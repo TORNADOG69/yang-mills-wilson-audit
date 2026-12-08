@@ -2,7 +2,7 @@
 
 Working notes and reproducible checks on an SU(2) Wilson-lattice route to the Yang–Mills mass gap. This is a follow-up to the [original lattice project](https://github.com/Tornadoguy69/yang-mills-mass-gap-lattice), not a replacement for it.
 
-**The four-dimensional continuum mass gap is not proved here.** These are exploratory notes, not a peer-reviewed paper. The results include local bounds, conditional reductions, counterexamples to particular proof strategies, and lower-dimensional checks. A counterexample to an inference is not a counterexample to Yang–Mills itself.
+**OpenAI constructed the 4D theory. Whether it has a positive mass gap remains open.** These are exploratory notes, not a peer-reviewed paper. The results include local bounds, conditional reductions, counterexamples to particular proof strategies, and lower-dimensional checks. A counterexample to an inference is not a counterexample to Yang–Mills itself.
 
 ## What OpenAI proved, and what remains open
 
