@@ -1,0 +1,25 @@
+# Yang–Mills lattice audit
+
+Working notes and reproducible checks on an SU(2) Wilson-lattice route to the Yang–Mills mass gap. This is a follow-up to the [original lattice project](https://github.com/Tornadoguy69/yang-mills-mass-gap-lattice), not a replacement for it.
+
+**The four-dimensional continuum mass gap is not proved here.** These are exploratory notes, not a peer-reviewed paper. The results include local bounds, conditional reductions, counterexamples to particular proof strategies, and lower-dimensional checks. A counterexample to an inference is not a counterexample to Yang–Mills itself.
+
+## Where to start
+
+| Question | Notes |
+| --- | --- |
+| What would a continuum proof still need? | [Initial audit and exact finite-time counterexample](Yang-Mills-Audit.md), [buffered transfer obstruction](Buffered-Transfer-Obstruction.md) |
+| What can be controlled under the Wilson law? | [Fixed-link staple errors](Fixed-Link-Staple-Errors.md), [alignment](Volume-Uniform-Staple-Alignment.md), [sharp tails](Sharp-Staple-Tails.md), [defect clusters](Staple-Defect-Clusters.md), [entropy thresholds](Sharp-Entropy-Thresholds.md) |
+| What does exact link elimination change? | [Exact SU(2) link elimination](Exact-SU2-Link-Elimination.md), [absolute layer obstruction](Wilson-Absolute-Layer-Obstruction.md), [centered layer obstruction](Wilson-Centered-Layer-Obstruction.md) |
+| What would control low-energy states? | [Defect pressure](Wilson-Defect-Pressure.md), [quadratic pressure](Wilson-Quadratic-Pressure.md), [energy form and parallel layer](Wilson-Energy-Form-and-Parallel-Layer.md), [midpoint reduction](Wilson-Midpoint-Equivalence.md), [occupation-time reduction](Wilson-Occupation-Reduction.md) |
+| What can be tested exactly before taking a continuum limit? | [Wilson cylinder](Wilson-Transfer-Positive-Control.md), [infinite-spin control](Wilson-Cylinder-Infinite-Spin-Control.md), [centered plaquette bound in 1+1D](Wilson-Cylinder-Centered-Plaquette.md), [spin transitions](Wilson-Tube-Spin-Transitions.md), [integer chord budget](Wilson-Tube-Integer-Chord-Budget.md), [exact chord amplitude](Wilson-Chord-Exact-Amplitude.md) |
+
+## Reproduce the checks
+
+Use Python 3 and install the dependencies with `python3 -m pip install -r requirements.txt`. From the repository root, run `python3 verify_witness.py` for the exact rational-moment witness, or `python3 check_cylinder_centered_plaquette.py` for the Bessel and Haar-integration comparisons. Other `check_*.py` files test the companion calculations. Some checks use numerical quadrature or toy models; those do not prove the analytic bounds or test the full four-dimensional theory. The notes specify the scope of each check.
+
+## Open question
+
+For the exact four-dimensional Wilson transfer, can a signed, vacuum-centered local insertion be controlled on low-energy states uniformly in volume and as the cutoff is removed? The centered plaquette comparison on the exact 1+1D cylinder is a useful control, not an argument that extends to 4D. A cutoff-uniform lower bound in physical energy units still needs to be proved.
+
+This is the working archive for subsequent Yang–Mills checkpoints. Keep new proofs, failed approaches, and numerical checks explicitly distinguished. The notes and checks were developed with AI assistance; they are shared for inspection and reproduction, not as an independently reviewed solution.
