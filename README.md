@@ -4,6 +4,14 @@ Working notes and reproducible checks on an SU(2) Wilson-lattice route to the Ya
 
 **The four-dimensional continuum mass gap is not proved here.** These are exploratory notes, not a peer-reviewed paper. The results include local bounds, conditional reductions, counterexamples to particular proof strategies, and lower-dimensional checks. A counterexample to an inference is not a counterexample to Yang–Mills itself.
 
+## What OpenAI proved, and what remains open
+
+The [Yang–Mills review group](https://github.com/yang-mills-group/YM) concluded that OpenAI's construction gives a four-dimensional Yang–Mills quantum field theory satisfying the Wightman axioms as a scaling limit of Wilson lattice gauge theory, for any simple compact gauge group. This is an **existence result**. The review does not establish uniqueness of the infinite-volume limit or a positive mass gap.
+
+A **mass gap** is a strictly positive lower bound on the energy of every physical excitation above the vacuum. A gap on a finite grid does not by itself give a gap in the continuum: the bound, measured in physical units, must stay positive as the lattice spacing goes to zero and the volume grows. [Clay still lists the full Millennium Prize problem as unsolved](https://www.claymath.org/millennium/yang-mills-the-maths-gap/).
+
+This repository studies that missing gap estimate. Its exact 1+1D cylinder results and its finite-lattice checks are not a 4D continuum proof.
+
 ## Where to start
 
 | Question | Notes |
