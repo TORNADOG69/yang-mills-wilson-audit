@@ -41,7 +41,7 @@ Each piece gets a note and a check script. Status is updated as pieces land.
 |---|---|---|
 | P1 | free abelian averaging: $\inf\mathrm{spec}(-\Delta|_{\ker Q})=4\sin^2(\pi/2L)$, uniform in volume and steps; Feynman and Landau corollaries; explicit decay | **proved and checked** (Balaban-Free-Block-Averaging-Coercivity-2026-12-10.md) |
 | P2 | free abelian minimizer $H_k=a_kG_kQ_k^T$ and $G_k$: exponential decay uniform in $k$, explicit constants | **proved and checked** in soft-constraint Feynman form (Balaban-Free-Green-Decay-Uniform-2026-12-10.md) |
-| P3 | Gaussian step: the free abelian fluctuation integral reproduces the free action at the coarse scale with an explicit $a_{k+1}$ recursion | planned |
+| P3 | Gaussian step: coarse action $1/(a^{-1}+s(k))$, recursion, uniform decay, fixed point $\approx$ coarse Laplacian | **proved and checked** (Balaban-Free-Gaussian-Step-2026-12-10.md); gauge averaging closes only up to bounded multipliers |
 | P4 | non-abelian linearization: $Q$ and $H$ around a small smooth SU(2) background, with constants that survive small perturbations | planned |
 | P5 | one small-field SU(2) step at weak coupling: one-loop coupling flow and a bound on the local remainder, checked numerically against lattice perturbation theory | planned |
 | P6 | large-field suppression for one step | open-ended |
