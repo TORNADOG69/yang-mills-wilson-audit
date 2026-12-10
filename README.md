@@ -29,6 +29,7 @@ This repository studies that missing gap estimate. Its exact 1+1D cylinder resul
 | How massive is the fluctuation field after one free block-spin step? | [Exactly $4\sin^2(\pi/2L)$ on the kernel of the averaging, for scalar and gauge averaging, in any volume and after any number of steps](Balaban-Free-Block-Averaging-Coercivity-2026-12-10.md) |
 | Does the free block Green's function decay at the coarse scale uniformly in the number of steps? | [Yes, with explicit constants: rate 0.16 per coarse spacing proved, about 1.5 measured](Balaban-Free-Green-Decay-Uniform-2026-12-10.md) |
 | What does the free field look like after many block-spin steps? | [A coarse action 1/(1/a + s(k)) that decays uniformly and flows to a fixed point equal to the coarse Laplacian at long distance](Balaban-Free-Gaussian-Step-2026-12-10.md) |
+| Do the free block-spin bounds survive a small SU(2) background? | [Yes for one step, with explicit constants, needing small plaquettes only inside each block](Balaban-SU2-Background-Step-2026-12-10.md) |
 | What can be tested exactly before taking a continuum limit? | [Wilson cylinder](Wilson-Transfer-Positive-Control.md), [infinite-spin control](Wilson-Cylinder-Infinite-Spin-Control.md), [centered plaquette bound in 1+1D](Wilson-Cylinder-Centered-Plaquette.md), [spin transitions](Wilson-Tube-Spin-Transitions.md), [integer chord budget](Wilson-Tube-Integer-Chord-Budget.md), [exact chord amplitude](Wilson-Chord-Exact-Amplitude.md) |
 
 ## Reproduce the checks
