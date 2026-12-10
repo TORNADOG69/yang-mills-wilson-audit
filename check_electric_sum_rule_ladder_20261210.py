@@ -15,6 +15,8 @@ import numpy as np
 from functools import lru_cache
 from scipy.linalg import expm, null_space
 import scipy.sparse as sp
+import scipy.sparse.linalg as sla
+from scipy.linalg import eigh
 
 # ---------- SU(2) representation data ----------
 @lru_cache(None)

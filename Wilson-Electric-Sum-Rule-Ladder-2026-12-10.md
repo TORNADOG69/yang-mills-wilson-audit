@@ -46,7 +46,7 @@ Results, window $E=13$ (one- and two-face loops at these couplings):
 | block of 2, 3, 4 rungs, τ=4 | 0.377, 0.379 | 0.378, 0.383, 0.407 |
 | all links, τ=1 / τ=4 | 1.073 / 1.167 | 1.099 / 1.139 |
 
-Cutoffs $M=3$ and $M=4$ agree to $10^{-3}$ on $N=3$. So at strong to intermediate coupling the single-link quotient does not change from three to four faces, and block quotients saturate near twice the one-rung value, the footprint of one face excitation (two rungs). The triangle inequality $\mathcal R_E(A_B)\le n_B\max_e\mathcal R_E(A_e)$ overestimates by about $n_B/2$. The sum rule holds on the lowest level to $10^{-6}$ against finite-difference derivatives at $\tau=0.5,2,6$.
+Cutoffs $M=3$ and $M=4$ agree to $10^{-3}$ on $N=3$. So at strong to intermediate coupling the single-link quotient does not change from three to four faces, and block quotients saturate near twice the one-rung value, the footprint of one face excitation (two rungs). The triangle inequality $\mathcal R_E(A_B)\le n_B\max_e\mathcal R_E(A_e)$ overestimates by about $n_B/2$. This saturation is a small-size fact: four faces hold at most two disjoint faces, too few for the coherent $\sqrt M$ channel of open PR #1. See [the matched block energy note](Wilson-Matched-Block-Energy-Ladder-2026-12-10.md). The sum rule holds on the lowest level to $10^{-6}$ against finite-difference derivatives at $\tau=0.5,2,6$.
 
 This ladder is quasi-one-dimensional and far from the scaling regime. It cannot test the $(a/\ell)^3$ question or the $\sqrt\tau$ growth of point 2, and nothing here is evidence about four dimensions.
 
