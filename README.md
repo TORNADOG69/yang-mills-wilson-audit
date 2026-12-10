@@ -23,6 +23,7 @@ This repository studies that missing gap estimate. Its exact 1+1D cylinder resul
 | Is a one-link response bound easier than a gap? | [No: a uniform centered response bound forces a gap, given visibility](Wilson-Centered-Response-Gap-Link-2026-12-10.md) |
 | What is the window response of the whole electric energy? | [Exactly one minus the log-derivative of the gap, so it cannot stay bounded if the gap scales as asymptotic freedom predicts; exact SU(2) ladder checks](Wilson-Electric-Sum-Rule-Ladder-2026-12-10.md) |
 | Does the matched block energy D_B − τV_B escape the kinetic block obstruction? | [On the exact ladder its quotient stays within 4% of 1 while the proved cut bound reaches 5; the signed boundary estimate is still unproved](Wilson-Matched-Block-Energy-Ladder-2026-12-10.md) |
+| Is the matched block energy bound weaker than a gap? | [No: it fails like √L in the massless free field, so it is itself gap-strength](Wilson-Matched-Energy-Gapless-NoGo-2026-12-10.md) |
 | What can be tested exactly before taking a continuum limit? | [Wilson cylinder](Wilson-Transfer-Positive-Control.md), [infinite-spin control](Wilson-Cylinder-Infinite-Spin-Control.md), [centered plaquette bound in 1+1D](Wilson-Cylinder-Centered-Plaquette.md), [spin transitions](Wilson-Tube-Spin-Transitions.md), [integer chord budget](Wilson-Tube-Integer-Chord-Budget.md), [exact chord amplitude](Wilson-Chord-Exact-Amplitude.md) |
 
 ## Reproduce the checks
