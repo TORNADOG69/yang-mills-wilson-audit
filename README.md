@@ -25,6 +25,8 @@ This repository studies that missing gap estimate. Its exact 1+1D cylinder resul
 | Does the matched block energy D_B − τV_B escape the kinetic block obstruction? | [On the exact ladder its quotient stays within 4% of 1 while the proved cut bound reaches 5; the signed boundary estimate is still unproved](Wilson-Matched-Block-Energy-Ladder-2026-12-10.md) |
 | Is the matched block energy bound weaker than a gap? | [No: it fails like √L in the massless free field, so it is itself gap-strength](Wilson-Matched-Energy-Gapless-NoGo-2026-12-10.md) |
 | Where does every route on the one-link branch stop? | [All the uniform window estimates tried are at least as strong as the gap; none proves it](Wilson-Route-Status-Map-2026-12-10.md) |
+| What would a Bałaban-style multiscale programme look like here? | [A roadmap in seven pieces, with what each would prove; even all of it gives UV stability, not the gap](Balaban-RG-Roadmap-2026-12-10.md) |
+| How massive is the fluctuation field after one free block-spin step? | [Exactly $4\sin^2(\pi/2L)$ on the kernel of the averaging, for scalar and gauge averaging, in any volume and after any number of steps](Balaban-Free-Block-Averaging-Coercivity-2026-12-10.md) |
 | What can be tested exactly before taking a continuum limit? | [Wilson cylinder](Wilson-Transfer-Positive-Control.md), [infinite-spin control](Wilson-Cylinder-Infinite-Spin-Control.md), [centered plaquette bound in 1+1D](Wilson-Cylinder-Centered-Plaquette.md), [spin transitions](Wilson-Tube-Spin-Transitions.md), [integer chord budget](Wilson-Tube-Integer-Chord-Budget.md), [exact chord amplitude](Wilson-Chord-Exact-Amplitude.md) |
 
 ## Reproduce the checks
