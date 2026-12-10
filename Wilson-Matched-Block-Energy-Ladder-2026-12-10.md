@@ -34,3 +34,11 @@ So on this model $|\mathcal R_E(H_B)-1|\le0.033$ in every case where the window 
 If $\mathcal R_E(H_B-\langle H_B\rangle)\le C$ held uniformly in block size, coupling and volume, then dividing by $|B|$ would give the inverse-volume dilution $O(1/|B|)$ that the kinetic insertion cannot have. Combined with uniform visibility, the gap lemma would then give a gap. The ladder supports such a bound only in a quasi-one-dimensional model at strong-to-intermediate coupling. That is far from four dimensions and from the scaling regime. No proof of the signed boundary estimate is given here. The diagonal Hellmann–Feynman form ($d\Delta_n/d\lambda$ for $H+\lambda H_B$) reproduces only the cut bound $1+2w/\Delta$.
 
 Run `python3 check_matched_block_ladder_20261210.py` (NumPy and SciPy, about three minutes). It checks the E=13 rows at τ=1, 4, 8 and the cutoff agreement at τ=8. The E=20 and τ=16 rows come from scratch runs of the same code. It imports the ladder solver from `check_electric_sum_rule_ladder_20261210.py`.
+
+## Strong coupling adds nothing new
+
+At small $\tau$ the cut bound is already uniform once a gap is known. A fixed block has a fixed number $c_B$ of crossing faces, independent of the volume, so $\mathcal R_E(H_B)\le1+2|\tau|c_B/\Delta(\tau)$. If $\Delta(\tau)\ge\Delta_0>0$ uniformly in volume for $|\tau|<\tau_0$, the matched quotient is uniformly bounded there.
+
+A volume-uniform gap at strong coupling is the expected output of a strong-coupling cluster expansion (Osterwalder–Seiler 1978 for the Euclidean Wilson action at large $g$). The Hamiltonian version would go through local perturbation theory around the gapped $\tau=0$ point (gap 6 here), in the style of Yarotsky's small-perturbation gap theorems. I have not checked that those theorems cover the gauge constraint and the unbounded rotor fibres, so this paragraph is a remark, not a lemma.
+
+Either way the logic runs from the gap to the matched bound, not the other way. Together with the gapless no-go (Wilson-Matched-Energy-Gapless-NoGo-2026-12-10.md), this closes the matched block energy route: it is equivalent in strength to the gap at every coupling studied.
