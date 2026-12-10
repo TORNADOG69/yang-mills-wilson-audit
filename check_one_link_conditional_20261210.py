@@ -15,6 +15,8 @@ These are checks of algebra and constants, not Wilson simulations or proofs.
 import numpy as np
 
 rng = np.random.default_rng(20261210)
+# np.trapz was removed in numpy 2; np.trapezoid is missing before numpy 2.
+trapezoid = getattr(np, "trapezoid", None) or np.trapz
 
 
 def y_moments(h, kmax=2, n=400_001):
@@ -23,8 +25,8 @@ def y_moments(h, kmax=2, n=400_001):
     s = np.linspace(0.0, smax, n)
     y = s * s
     w = 2.0 * s * s * np.sqrt(np.clip(2.0 - y / h, 0.0, None)) * np.exp(-y)
-    z = np.trapezoid(w, s)
-    return np.array([np.trapezoid(w * y**k, s) / z for k in range(kmax + 1)])
+    z = trapezoid(w, s)
+    return np.array([trapezoid(w * y**k, s) / z for k in range(kmax + 1)])
 
 
 def A_and_Aprime(h):

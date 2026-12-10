@@ -2,6 +2,9 @@ import itertools
 import numpy as np
 from scipy.special import jn_zeros, ive
 
+# np.trapz was removed in numpy 2; np.trapezoid is missing before numpy 2.
+trapezoid = getattr(np, "trapezoid", None) or np.trapz
+
 def p(x, a, b, l):
     def add(k):
         y=list(x); y[k]=(y[k]+1)%l; return tuple(y)
@@ -32,6 +35,6 @@ for lam in (1,6,100,1000):
         f=np.ones_like(u)
         np.divide(-np.expm1(-2*u),2*u,out=f,where=u>0)
         dens=lam/(np.pi*ive(1,lam))*r*f*np.exp(-lam*((y-b0)**2+(r-s)**2)/2)
-        assert abs(np.trapz(dens,y)-1)<.035
+        assert abs(trapezoid(dens,y)-1)<.035
         assert max(dens)<=2*(1+lam)
 print('geometry, curvature samples, and projected-density checks passed')
