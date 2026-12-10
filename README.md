@@ -24,7 +24,7 @@ This repository studies that missing gap estimate. Its exact 1+1D cylinder resul
 
 ## Reproduce the checks
 
-Use Python 3 and install the dependencies with `python3 -m pip install -r requirements.txt`. From the repository root, run `python3 verify_witness.py` for the exact rational-moment witness, or `python3 check_cylinder_centered_plaquette.py` for the Bessel and Haar-integration comparisons. Other `check_*.py` files test the companion calculations. Some checks use numerical quadrature or toy models; those do not prove the analytic bounds or test the full four-dimensional theory. The notes specify the scope of each check.
+Use Python 3 and install the dependencies with `python3 -m pip install -r requirements.txt`. From the repository root, run `python3 verify_witness.py` for the exact rational-moment witness, or `python3 check_cylinder_centered_plaquette.py` for the Bessel and Haar-integration comparisons. Other `check_*.py` files test the companion calculations; `check_one_link_conditional_20261210.py` covers the 10 December one-link covariance, temporal-pair and state-weighted notes and needs only numpy. Some checks use numerical quadrature or toy models; those do not prove the analytic bounds or test the full four-dimensional theory. The notes specify the scope of each check.
 
 ## Open question
 
