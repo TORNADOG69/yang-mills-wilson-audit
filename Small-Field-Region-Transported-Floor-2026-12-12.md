@@ -117,7 +117,7 @@ Part (e) shows why the split is needed. It guarantees the global small-field eve
 | $\mathbb P(b\text{ bad})\le1\%$ | for $\beta\ge3.84\times10^5$ |
 | Bad clusters subcritical, $80e\rho\le1/2$ | for $\beta\ge1.80\times10^7$ |
 
-These thresholds are very weak couplings. They come from the worst-case constant $K_2=\sqrt{338}$, the $\epsilon\to E$ conversion and the factor $1/144$ in (c). None of them is optimized. They are bare-scale numbers, so they say nothing about the coupling range $\beta\approx2$–$3$ where the continuum limit is usually studied.
+These thresholds are very weak couplings. They come from the worst-case constant $K_2=\sqrt{338}$, the $\epsilon\to E$ conversion and the factor $1/144$ in (c). None of them is optimized. #42 to #44 indicate that the true single-plaquette rate at small deficit is about $2\beta\delta$, not the $\beta\delta$ used here, but only asymptotically and without explicit constants, so it is not used. Even so, these are bare-scale numbers, so they say nothing about the coupling range $\beta\approx2$–$3$ where the continuum limit is usually studied.
 
 ## 6. What this does not do
 
