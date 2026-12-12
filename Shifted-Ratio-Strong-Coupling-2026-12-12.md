@@ -85,6 +85,29 @@ absolute K).
   needs beta < beta_0. A continuum gap would need a/(lattice spacing) bounded below as
   beta -> infinity. That is the Millennium problem, unchanged.
 
+## Explicit constants (proved, crude; checked)
+
+The theorem can be made explicit with the cruder textbook constants.
+
+- In d = 4 each plaquette shares a link with exactly 20 others. (checked)
+- So the number of link-connected sets of n plaquettes through a given one is at most
+  (20e)^{n-1}, the standard animal bound for a graph of degree 20. (checked for n <= 4:
+  1, 20, 458, 11132)
+- A polymer Y is incompatible with X when Y meets one of the at most 21|X| plaquettes that
+  share a link with X or lie in X. With weights w'(Y) = w(Y) e^{a|Y|} and |w'(Y)| <= (eps e^a)^{|Y|},
+  the Kotecky-Preiss condition with size function |X| holds once 21 x/(1-x) <= 1 for
+  x = 20 e^2 eps e^a, that is eps e^a <= eps_max = 1/(22 * 20 e^2) = 3.08e-4.
+- Hence the theorem holds for beta < beta_0 = 3.08e-4 with rate
+  a = log(eps_max / eps(beta)) in lattice units. At beta = 1e-4 that is a >= 1.12.
+  (checked)
+
+These constants are far from sharp: the leading tube guess at beta = 1e-4 is 4|log u| = 42.
+Better counting would raise beta_0 by maybe one or two orders of magnitude. The point stands
+either way. What is proved sits at beta below about 1e-3, while a continuum limit needs
+beta -> infinity (in practice beta around 2.3 and up for SU(2) before lattice results look
+continuum-like). Nobody has an expansion that covers the range in between. That range is
+where the mass gap problem lives, and this note does not enter it.
+
 ## Leading rate (guess)
 
 The first clusters that tell the two tori apart are closed 1x1 tubes wrapping the time
@@ -103,7 +126,7 @@ already showed that proving the decay uniformly in the cutoff is the gap itself.
 
     python3 check_shifted_ratio_strong_coupling_20261212.py
 
-Needs numpy and scipy. About 25 seconds. Prints ALL CHECKS PASSED.
+Needs numpy and scipy. About 27 seconds. Prints ALL CHECKS PASSED.
 
 ## References
 

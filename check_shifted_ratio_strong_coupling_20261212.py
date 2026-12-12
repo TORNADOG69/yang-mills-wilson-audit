@@ -10,6 +10,8 @@
    so Z_1 = Z_0 exactly. Checked by brute force for Z_2 gauge fields on
    P x P tori with and without the shift.
 5. Control: in three dimensions the shift does change Z (P = 2, Z_2), so test 4 is not vacuous.
+6. An explicit radius: counting constants for link-connected plaquette sets in d = 4 and the
+   resulting beta_0 at which the Kotecky-Preiss criterion of the note holds.
 The leading wrapping-tube rate 4|log u|, u = a_{1/2}(beta), is printed for reference.
 """
 import itertools
@@ -183,12 +185,92 @@ def check_3d_control():
         assert 0 < D < 1
 
 
+def eps_of_beta(beta):
+    rs = np.arange(0.5, 40, 0.5)
+    return float(sum((2 * r + 1) ** 2 * iv(2 * r + 1, beta) / iv(1, beta) for r in rs))
+
+
+def connected_counts(nmax=4, d=4):
+    """Number of link-connected plaquette sets of size n containing a fixed plaquette."""
+    p0 = ((0,) * d, 0, 1)
+    link_to_plaqs = {}
+
+    def plaqs_on_link(l):
+        if l in link_to_plaqs:
+            return link_to_plaqs[l]
+        v, mu = l
+        v = np.array(v)
+        e = np.eye(d, dtype=int)
+        out = []
+        for nu in range(d):
+            if nu == mu:
+                continue
+            a, b = min(mu, nu), max(mu, nu)
+            out.append((tuple(v), a, b))
+            out.append((tuple(v - e[nu]), a, b))
+        link_to_plaqs[l] = out
+        return out
+
+    def nbrs(p):
+        out = set()
+        for l in plaq_links(p):
+            out.update(plaqs_on_link(l))
+        out.discard(p)
+        return out
+
+    deg = len(nbrs(p0))
+    # Redelmeier-style enumeration of connected sets containing p0
+    counts = [0] * (nmax + 1)
+    seen = set()
+    frontier = {frozenset([p0])}
+    counts[1] = 1
+    for n in range(2, nmax + 1):
+        nxt = set()
+        for S in frontier:
+            cand = set()
+            for p in S:
+                cand |= nbrs(p)
+            for q in cand - S:
+                nxt.add(S | {q})
+        frontier = nxt
+        counts[n] = len(frontier)
+    return deg, counts
+
+
+def check_explicit_radius():
+    print("6. explicit Kotecky-Preiss radius for SU(2), d = 4:")
+    deg, counts = connected_counts()
+    assert deg == 20, deg
+    K0 = 20 * math.e
+    for n in range(1, len(counts)):
+        assert counts[n] <= K0 ** (n - 1), (n, counts[n])
+        print(f"   connected sets of size {n} through a plaquette: {counts[n]} <= (20e)^{n-1} = {K0**(n-1):.0f}")
+    eps_max = 1.0 / (22 * 20 * math.e ** 2)
+    lo, hi = 1e-6, 1e-2
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if eps_of_beta(mid) < eps_max:
+            lo = mid
+        else:
+            hi = mid
+    beta0 = lo
+    print(f"   each plaquette shares a link with {deg} others; eps_max = 1/(22*20*e^2) = {eps_max:.4e}")
+    print(f"   beta_0 (eps(beta_0) = eps_max) = {beta0:.4e}")
+    for beta in (1e-5, 5e-5, 1e-4, 2e-4):
+        a = math.log(eps_max / eps_of_beta(beta))
+        print(f"   beta={beta:.0e}: proved rate a >= log(eps_max/eps) = {a:.3f}, "
+              f"leading tube guess 4|log u| = {4*abs(math.log(iv(2, beta)/iv(1, beta))):.2f}")
+        assert a > 0
+    assert 2.5e-4 < beta0 < 3.5e-4
+
+
 def main():
     check_injectivity()
     check_diameter()
     check_characters()
     check_2d()
     check_3d_control()
+    check_explicit_radius()
     print("ALL CHECKS PASSED")
 
 
