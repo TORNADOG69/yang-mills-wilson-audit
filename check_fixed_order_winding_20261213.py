@@ -12,6 +12,7 @@ Checks
   4. Lemma A: |det h(k)| >= 2^46 (7/8)^14 ((3 - cosh y)/2)^3 for real p, Im k0 = y (random + near-boundary samples)
   5. a genuine two-loop graph (sunset, charges +2,-2,0) on the real kernel: twist curvature alternates in sign
      and decays at rate log(3+2 sqrt 2) times a power of n; derivative formulas checked by finite differences
+  6. a two-point insertion I gives a first-order curvature growing like n times the free one: the rate shift
 Needs numpy, scipy, mpmath; imports kernel from #78's checker.
 """
 import sys, math, itertools, random
@@ -185,10 +186,32 @@ def check5(nmax):
           f"sign (-1)^(n+1) for n = 3..{nmax}; fit on n >= 7: rate {r:.4f} (log rho = {LOGRHO:.4f}), power n^{k:.2f}")
     print(f"      D(n) rho^n: {tab}")
 
+# ---------- 6
+def check6():
+    ns = list(range(5, 12)); ratio = []
+    for n in ns:
+        k = grid(n); C1 = 0; I1 = 0
+        for s0 in range(0, len(k), 4096):
+            h, h1, h2 = symbols(k[s0:s0+4096]); G = np.linalg.inv(h); A = G@h1
+            C1 += 4*(np.einsum('nii->', G@h2)-np.einsum('nij,nji->', A, A)).real
+            I1 += 4*np.einsum('nii->', -G@h2@G+2*A@A@G).real
+        ratio.append(I1/C1)
+    d = np.diff(ratio)
+    assert all(-0.45 < x < -0.38 for x in d), d
+    z0 = -RHO; sp = []
+    for s0 in np.linspace(0, np.pi, 9)[1:]:
+        p = np.array([s0, 0, 0])
+        Hz = lambda der: sum((z0**(-R[0]) if der == 0 else -R[0]*z0**(-R[0]-1))*np.exp(-1j*np.dot(R[1:], p))*K[R] for R in RS)
+        U, S, Vh = np.linalg.svd(Hz(0)); x = Vh[-1].conj(); w = U[:, -1].conj()
+        sp.append(((-(w@x)/(w@Hz(1)@x))/z0).real)
+    assert min(sp) > 0.3 and max(sp) < 0.62 and min(sp) < -d.mean() < max(sp)
+    print(f"[ok] 6. insertion eps*I: first-order/free curvature ratio {ratio[0]:.3f} .. {ratio[-1]:.3f} for n = 5..11, "
+          f"steps {d.min():.3f}..{d.max():.3f} (linear in n); axis zero speed d(log|z0|)/d eps in [{min(sp):.3f}, {max(sp):.3f}]")
+
 def main():
     nmax = 11
     if "--nmax" in sys.argv: nmax = int(sys.argv[sys.argv.index("--nmax")+1])
-    check1(); check2(); check3(); check4(); check5(nmax)
+    check1(); check2(); check3(); check4(); check5(nmax); check6()
     print("All checks passed.")
 
 if __name__ == "__main__":

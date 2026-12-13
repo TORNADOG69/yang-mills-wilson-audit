@@ -2,7 +2,7 @@
 
 13 December 2026 · stacked on [#89](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/89) (uses [#78](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/78)'s kernel and [#84](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/84)'s root location)
 
-[#84](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/84) proves that the flat one-loop twist curvature satisfies $|C(n)|\asymp n^4\rho^{-n}$, $\rho=3+2\sqrt2$, and names the next estimate: the interacting correction. This note does the part of that which can be done order by order. Every fixed order of the formal $1/\beta$ expansion of the one-step fiber integral has twist curvature $O(n^{c}\rho^{-n})$. The rate cannot get worse at any finite order. A genuine two-loop graph on the real kernel shows the rate is attained, not beaten.
+[#84](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/84) proves that the flat one-loop twist curvature satisfies $|C(n)|\asymp n^4\rho^{-n}$, $\rho=3+2\sqrt2$, and names the next estimate: the interacting correction. This note does the part of that which can be done order by order. Every fixed order of the formal $1/\beta$ expansion of the one-step fiber integral has twist curvature $O(n^{c}\rho^{-n})$. A genuine two-loop graph on the real kernel shows the exponential rate is attained, not beaten. The polynomial factors matter, though: a two-point insertion already costs one extra power of $n$, and that power is the first-order term of a shift of the decay rate. So the interacting rate should be $\log\rho+O(1/\beta)$, not $\log\rho$ itself (section 3).
 
 What it does not do is sum the orders. That needs a convergent single-step expansion, discussed at the end.
 
@@ -72,7 +72,7 @@ $$
 $$
 For $n\ge2$ the last sum is at most $2e\rho^{-n}$. ∎
 
-**Corollary.** For every $L$, the coefficient of $\beta^{-L}$ in the twist curvature of the one-step fiber is $O_L(n^{c_L}\rho^{-n})$, with $c_L=4+3\max I$ over the graphs of that order. Order by order, the interacting winding curvature decays at least as fast as #84's free one. The powers $n^{3I}$ are an artifact of the sup bound. Integrating the shifted contour instead, with the pole only near the axes, should bring them down to the free $n^4$ times a fixed power. Not done.
+**Corollary.** For every $L$, the coefficient of $\beta^{-L}$ in the twist curvature of the one-step fiber is $O_L(n^{c_L}\rho^{-n})$, with $c_L=4+3\max I$ over the graphs of that order. Order by order, each coefficient decays at #84's exponential rate up to a polynomial. Part of the powers $n^{3I}$ is an artifact of the sup bound. Part is real, as section 3 shows. Integrating the shifted contour instead, with the pole only near the axes, should bring them down to the free $n^4$ times a fixed power. Not done.
 
 ## 3. The rate is attained at two loops (checked)
 
@@ -88,18 +88,20 @@ $\partial_\alpha^2W$ is computed exactly from $G'=-Gh'G$, $G''=2Gh'Gh'G-Gh''G$, 
 
 So the two-loop curvature decays at exactly the free rate, with a polynomial factor of about $n^{3.7}$ in this range. For comparison, the one-loop $C(n)\rho^n/n^4$ is still growing slowly at $n=15$ (local power about $n^{4.8}$). That is pre-asymptotic: #84 proves $n^4$, and the transverse Gaussian sums $\sum_je^{-4\pi^2c j^2/n}$ with $c\approx0.01$ to $0.03$ only reach their $\sqrt n$ regime for $n$ in the hundreds.
 
+**A two-point insertion shifts the rate (checked).** Replace $h$ by $h+\varepsilon V$ with the local insertion $V=I$. The first-order coefficient is the one-loop graph $4\sum_k\partial_0^2\operatorname{tr}(G(k)V)$. Its ratio to the free $C(n)$ is $-2.09,-2.51,\dots,-6.21$ for $n=5,\dots,15$: linear in $n$, slope $-0.41$ (check 6). This is $C(n)e^{-\varepsilon n\,\bar r}$ to first order. Here $\bar r$ is a weighted mean of the outward speed $r'(s)$ of the axis zero, which I computed from the null vectors as $0.31$ to $0.61$ along the axis. So fixed-order coefficients can grow like $n^L\rho^{-n}$ relative to the free term, and they resum to a shifted rate. The true self-energy fixes the size and sign of the shift. This is not computed here.
+
 ## What this does and does not show
 
 Proved: Lemma A, Lemma B, the hyperoctahedral symmetry and the sup-norm covariance decay (given #84's derivation), the Theorem and its Corollary, for the formal expansion in the setup of section 2.
 
 Checked: the symmetric formula numerically and the invariance of $\det 4h$ by a randomized exact test, the leading coefficient, Lemma A on samples, and the two-loop rate.
 
-Assumed: that the formal $1/\beta$ series is what the setup says. At fixed $n$ this is Laplace's method on a compact fiber, which also needs the flat background to be the unique minimizer of the fiber action. Nondegeneracy is #84 ($h>0$ on the real torus). Uniqueness is not checked here.
+Assumed: that the formal $1/\beta$ series is what the setup says. At fixed $n$ this is Laplace's method on a compact fiber. That needs the flat background to be the unique minimizer up to gauge, and nondegenerate. Nondegeneracy is #84 ($h>0$ on the real torus). For uniqueness, [#86](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/86) section 5 proves the zero-flux case for its composed fiber: flat minimizers are gauge-unique once outputs are fixed. One step with a constant twist transition is a special case of that argument. I have not re-checked it line by line.
 
-Not shown: anything uniform in the order. The constants $K_\Gamma$ grow with the graph, and the number of graphs grows factorially. So this does not give $|C_{\rm int}(n)|\le C\beta^{-1}n^k\rho^{-n}$ at fixed large $\beta$.
+Not shown: the size or sign of the $O(1/\beta)$ rate shift, and anything uniform in the order. The constants $K_\Gamma$ grow with the graph, and the number of graphs grows factorially. So this does not give a bound uniform in $n$ at fixed large $\beta$. By the insertion check, the right uniform target is $|C_{\rm int}(n)|\le C\beta^{-1}n^k e^{-(\log\rho-C'/\beta)n}$, not one at rate exactly $\log\rho$.
 
 A correction to my earlier wording on the task: that uniform one-step bound is not the gap itself. It is a single-scale statement about a massive, weakly coupled lattice integral (Lemma B is the mass). The proper tool is a convergent cluster expansion of the one-step fiber with small-field/large-field splitting, i.e. one Bałaban step. It is hard, but it is not equivalent to the mass gap. #84's scope still applies after it: the multiscale control and the physical-time estimate of [#64](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/64) remain.
 
 ## Running the checker
 
-`python3 check_fixed_order_winding_20261213.py` (about 3 minutes on 4 cores, sunset up to $n=11$). `--nmax 15` runs the longer series quoted above (about 10 minutes). It prints `[ok] 1` to `[ok] 5` and `All checks passed.`
+`python3 check_fixed_order_winding_20261213.py` (about 4 minutes on 4 cores, sunset up to $n=11$). `--nmax 15` runs the longer series quoted above (about 10 minutes). It prints `[ok] 1` to `[ok] 6` and `All checks passed.`
