@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checker for Flat-Harmonic-Curvature-Parity-2026-12-13.md (NumPy + SciPy, about 2 minutes).
+"""Checker for Flat-Harmonic-Curvature-Parity-2026-12-13.md (NumPy + SciPy, about 2.5 minutes).
 
 Independent of the #75 and #77 code: builds the fine lattice from quaternion links, comb gauge,
 the normalized comb-path averages of #59/#66 and exact first-order left-tangent formulas, then
@@ -8,6 +8,7 @@ the normalized comb-path averages of #59/#66 and exact first-order left-tangent 
   3. twisted-symbol harmonic curvature on coarse n^4 tori, n = 3..14 (sign alternates with n)
   4. Fourier coefficients of the log-det symbol along one axis (decay rate, alternating sign)
   5. decay of the fiber covariance G = H^-1 along a coarse axis (same rate)
+  6. the exact Poisson identity C(n) = -4 n^6 sum_m m_0^2 ghat(n m), and dominance of the m = +-e_0 term
 """
 import itertools, sys, time
 import numpy as np, scipy.sparse as sp
@@ -198,6 +199,23 @@ def main():
     assert 1.7 < rates[12] < 1.9
     print("[ok] 5. |G(d e_0)|, d=0..13: " + " ".join(f"{x:.1e}" for x in nr[:14])
           + f"; log ratio 12->13: {rates[12]:.3f}")
+    N = 28
+    kk1 = 2*np.pi*np.arange(N)/N
+    kt3 = np.array(list(itertools.product(kk1, repeat=3)))
+    F = np.empty((N, N, N, N))
+    for i, a in enumerate(kk1):
+        F[i] = np.linalg.slogdet(hsym(np.hstack([np.full((len(kt3), 1), a), kt3])))[1].reshape(N, N, N)
+    G4 = np.fft.fftn(F).real/N**4
+    print("[ok] 6. C(n) vs -4 n^6 sum_m m0^2 ghat(n m) (FFT on 28^4), and lead term -8 n^6 ghat(n e0):")
+    for n in range(3, 10):
+        M = (N//2-1)//n
+        S = -4*n**4*sum((n*m[0])**2*G4[tuple(np.mod(n*np.array(m), N))]
+                        for m in itertools.product(range(-M, M+1), repeat=4))
+        lead = -8*n**6*G4[n, 0, 0, 0]
+        if n <= 6:
+            assert abs(S-c[n]) < 1e-5*abs(c[n])
+        assert abs(lead/c[n]-1) < 0.01
+        print(f"       {n}  C {c[n]:+.6e}  identity {S:+.6e} (rel. diff {abs(S/c[n]-1):.1e})  lead/C {lead/c[n]:.4f}")
     print("\nall checks passed")
 
 

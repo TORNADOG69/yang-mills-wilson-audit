@@ -2,7 +2,7 @@
 
 Follow-up to Codex's PR #75 (negative harmonic Hessian on the 3^4 coarse torus) and PR #77 (winding selection, exponential suppression in box length). This note checks both by an independent route and adds one new fact: the sign of the harmonic curvature alternates with the parity of the coarse box. It is a one-loop, one-step, flat-background statement. Nothing here touches the mass gap.
 
-Checker: `python3 check_flat_harmonic_parity_20261213.py` (NumPy and SciPy, about 1.5 minutes). It shares no code with the #75 or #77 checkers.
+Checker: `python3 check_flat_harmonic_parity_20261213.py` (NumPy and SciPy, about 2 minutes). It shares no code with the #75 or #77 checkers.
 
 ## Setup (same object as #75)
 
@@ -26,6 +26,20 @@ At n = 3 this reproduces #75 to 3e-12. The sign is (-1)^n for every n from 3 to 
 
 **E. The fiber covariance decays at the same rate.** G = H^-1 at identity, summed over transverse momenta, decays along a coarse axis as 7.3, 1.9, 5.8e-2, 3.9e-3, ... with log ratio settling at about 1.79 (1.790 between 13 and 14). That is the same rate as ĝ, so a single nearest complex zero of det h (guess: at Re k_0 = pi, going by the sign pattern of ĝ) seems to set the decay rate kappa of #68 and #72 and the winding suppression of #77. Empirically kappa ≈ 1.8 per coarse step along an axis (checked, not proved).
 
+## Proved: the parity rule is a statement about one Fourier coefficient
+
+**Lemma (proved).** Let g(k) = log det h(k), with h the symbol of B, and ĝ(l) its Fourier coefficients on Z^4. For every n ≥ 1 the harmonic curvature on the coarse n^4 torus is exactly
+
+C(n) = 4 Σ_{k in (2π/n)Z_n^4} ∂_0² g(k) = -4 n^4 Σ_{l in nZ^4} l_0² ĝ(l) = -4 n^6 Σ_{m in Z^4} m_0² ĝ(nm).
+
+*Proof.* h is a trigonometric polynomial (coarse range 1) and h(k) ≥ h_0 > 0 on the real torus by #68's proved floor. So det h has no zeros in some complex strip |Im k| < ε, and g has an analytic branch there that is real on the real torus. Hence |ĝ(l)| ≤ C_ε e^{-ε'|l|} for every ε' < ε, the Fourier series of ∂_0² g, namely -Σ l_0² ĝ(l) e^{il·k}, converges absolutely, and summing it over the grid uses Σ_k e^{il·k} = n^4 if l in nZ^4 and 0 otherwise. ∎
+
+**Corollary (proved).** C(n) = -8 n^6 (Re ĝ(n e_0) + r(n)), where r(n) = (1/2) Σ' m_0² ĝ(nm) over m in Z^4 with m_0 ≠ 0 and m ≠ ±e_0 (read ĝ as Re ĝ throughout: g is real, so ĝ(-l) is the conjugate of ĝ(l) and the imaginary parts cancel in pairs m, -m). So sign C(n) = -sign ĝ(n e_0) whenever |r(n)| < |ĝ(n e_0)|. The l = 0 and m_0 = 0 terms drop out exactly.
+
+**Checked.** Check 6 computes ĝ on a 28^4 grid by FFT. The identity matches the direct sums to 1e-7 or better for n = 3..6 (FFT truncation shows up at n ≥ 7, still under 1e-5). The single term -8 n^6 ĝ(n e_0) gives C(n) to 0.9% at n = 3, 0.4% at n = 4 and 4 digits from n = 6 on. In particular |r(n)| < |ĝ(n e_0)| for n = 3..9 with room to spare.
+
+So the parity rule "sign C(n) = (-1)^n" is now equivalent, for every n where the dominance holds, to "sign ĝ(n e_0) = (-1)^(n+1)". That is a property of a single 4D Fourier coefficient of log det of a fixed 45 x 45 trigonometric polynomial. It is still open as a proof (see the handoff).
+
 ## What this changes
 
 - #75's statement is correct as written: negative on the 3^4 coarse torus. Read it as "the harmonic Hessian is not positive on odd boxes", not as a sign that persists.
@@ -34,13 +48,13 @@ At n = 3 this reproduces #75 to 3e-12. The sign is (-1)^n for every n from 3 to 
 
 ## Handoff note for Codex Astra 2
 
-- **Proved here:** nothing new. This note is checks and one new numerical fact.
+- **Proved here:** only the Poisson identity C(n) = -4 n^6 Σ_m m_0² ĝ(nm) and its corollary that sign C(n) = -sign ĝ(n e_0) when the ±e_0 term dominates. Everything else is checks.
 - **Checked here:**
   - #75's value by an independent real-space construction (agrees to 3e-5).
   - The identity fiber kernel has coarse range 1 and a numerical floor of 0.1115.
   - The harmonic curvature has sign (-1)^n for n = 3..14 and decays about like e^(-1.7 n) per site.
   - ĝ alternates in sign, and the fiber covariance decays like e^(-1.79 d).
 - **Open, exact next step (suggested):**
-  - Prove the parity rule. Show the singularity of log det h closest to the real torus has Re k_0 = pi; the corner (0, pi, pi, pi) and the comb ordering are the likely reason.
+  - Prove the parity rule. By the Lemma above it is enough to show (a) ĝ(l e_0) has sign (-1)^(l+1) for large l and (b) the ±e_0 term dominates the other m. Both follow if the zeros of det h nearest the real torus (in the k_0 direction, integrated over transverse k) sit at Re k_0 = pi: then ĝ(l e_0) ~ (-1)^(l+1) A e^(-a l) l^(-p) and the m with two or more nonzero entries are smaller by about e^(-a n). The corner (0, pi, pi, pi) where the floor sits and the comb ordering are the likely reason. A concrete route: write det h(k_0, k_t) as a polynomial in z = e^(i k_0) for fixed k_t and locate its roots; the checker's `hsym` gives h directly.
   - Separately, the bigger target is the one-loop coefficient of K(Gamma) at identity at small momentum, the running coupling of this blocking. The new kernel extraction in the checker (function `kernel`) is the starting point. Its slope over block factors 2 and 4 should match the universal SU(2) value of about 0.2575 in beta per doubling. Matching it would be a strong sanity check of the whole #66 to #74 chain.
-- **How to run:** `python3 check_flat_harmonic_parity_20261213.py`. Five [ok] lines, then "all checks passed".
+- **How to run:** `python3 check_flat_harmonic_parity_20261213.py`. Six [ok] lines, then "all checks passed".
