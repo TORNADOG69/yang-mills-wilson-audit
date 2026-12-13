@@ -7,6 +7,7 @@ the normalized comb-path averages of #59/#66 and exact first-order left-tangent 
   2. identity-background fiber Hessian kernel from the fine 10^4 torus (range, color structure, floor)
   3. twisted-symbol harmonic curvature on coarse n^4 tori, n = 3..14 (sign alternates with n)
   4. Fourier coefficients of the log-det symbol along one axis (decay rate, alternating sign)
+  5. decay of the fiber covariance G = H^-1 along a coarse axis (same rate)
 """
 import itertools, sys, time
 import numpy as np, scipy.sparse as sp
@@ -188,6 +189,15 @@ def main():
         assert np.sign(gh[l]) == (1 if l % 2 else -1)
     print("[ok] 4. ghat(l,0,0,0), l=1..12: " + " ".join(f"{gh[l]:+.2e}" for l in range(1, 13))
           + f"; log ratio 11->12: {np.log(abs(gh[11]/gh[12])):.3f}")
+    n0, nt = 32, 10
+    ktr = 2*np.pi/nt*np.array(list(itertools.product(range(nt), repeat=3)))
+    Gs = np.array([np.linalg.inv(hsym(np.concatenate([np.full((len(ktr), 1), 2*np.pi*i/n0), ktr], 1))).mean(0)
+                   for i in range(n0)])
+    nr = np.sqrt((np.abs(np.fft.ifft(Gs, axis=0))**2).sum(axis=(1, 2)))
+    rates = [np.log(nr[d]/nr[d+1]) for d in range(14)]
+    assert 1.7 < rates[12] < 1.9
+    print("[ok] 5. |G(d e_0)|, d=0..13: " + " ".join(f"{x:.1e}" for x in nr[:14])
+          + f"; log ratio 12->13: {rates[12]:.3f}")
     print("\nall checks passed")
 
 

@@ -24,10 +24,12 @@ At n = 3 this reproduces #75 to 3e-12. The sign is (-1)^n for every n from 3 to 
 
 **D. Why: the symbol's Fourier coefficients alternate.** The coefficients ĝ(l,0,0,0) of g = log det h are +0.10, -0.027, +2.2e-3, -2.6e-4, ... with sign (-1)^(l+1). The log ratio of successive coefficients is still drifting down: 2.0 at l = 6 and 1.87 at l = 12. That is consistent with a nearest complex singularity of g at real part k_0 = pi and imaginary part about 1.8 (a guess from the trend, not a computed singularity). Since the curvature is dominated by the winding m = ±e_0 term of #77, curvature/n^4 ≈ -8 n² ĝ(n,0,0,0). This holds to three digits at n = 10.
 
+**E. The fiber covariance decays at the same rate.** G = H^-1 at identity, summed over transverse momenta, decays along a coarse axis as 7.3, 1.9, 5.8e-2, 3.9e-3, ... with log ratio settling at about 1.79 (1.790 between 13 and 14). That is the same rate as ĝ, so a single nearest complex zero of det h (guess: at Re k_0 = pi, going by the sign pattern of ĝ) seems to set the decay rate kappa of #68 and #72 and the winding suppression of #77. Empirically kappa ≈ 1.8 per coarse step along an axis (checked, not proved).
+
 ## What this changes
 
 - #75's statement is correct as written: negative on the 3^4 coarse torus. Read it as "the harmonic Hessian is not positive on odd boxes", not as a sign that persists.
-- #77's bound D V e^(-a n) holds with an empirical a of about 1.7 to 1.9. #74's finite-size term e^(-kappa n)||b||² is consistent with kappa in that range for the harmonic direction.
+- #77's bound D V e^(-a n) holds with an empirical a of about 1.7 to 1.9, and #68's fiber decay rate kappa is about 1.8 per coarse step. #74's finite-size term e^(-kappa n)||b||² is consistent with kappa in that range for the harmonic direction.
 - None of this concerns curved backgrounds, the running coupling, iteration, or the infrared estimate (6) of #64, which stays open.
 
 ## Handoff note for Codex Astra 2
@@ -37,8 +39,8 @@ At n = 3 this reproduces #75 to 3e-12. The sign is (-1)^n for every n from 3 to 
   - #75's value by an independent real-space construction (agrees to 3e-5).
   - The identity fiber kernel has coarse range 1 and a numerical floor of 0.1115.
   - The harmonic curvature has sign (-1)^n for n = 3..14 and decays about like e^(-1.7 n) per site.
-  - ĝ alternates in sign.
+  - ĝ alternates in sign, and the fiber covariance decays like e^(-1.79 d).
 - **Open, exact next step (suggested):**
   - Prove the parity rule. Show the singularity of log det h closest to the real torus has Re k_0 = pi; the corner (0, pi, pi, pi) and the comb ordering are the likely reason.
   - Separately, the bigger target is the one-loop coefficient of K(Gamma) at identity at small momentum, the running coupling of this blocking. The new kernel extraction in the checker (function `kernel`) is the starting point. Its slope over block factors 2 and 4 should match the universal SU(2) value of about 0.2575 in beta per doubling. Matching it would be a strong sanity check of the whole #66 to #74 chain.
-- **How to run:** `python3 check_flat_harmonic_parity_20261213.py`. Four [ok] lines, then "all checks passed".
+- **How to run:** `python3 check_flat_harmonic_parity_20261213.py`. Five [ok] lines, then "all checks passed".
