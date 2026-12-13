@@ -40,6 +40,23 @@ C(n) = 4 Σ_{k in (2π/n)Z_n^4} ∂_0² g(k) = -4 n^4 Σ_{l in nZ^4} l_0² ĝ(l)
 
 So the parity rule "sign C(n) = (-1)^n" is now equivalent, for every n where the dominance holds, to "sign ĝ(n e_0) = (-1)^(n+1)". That is a property of a single 4D Fourier coefficient of log det of a fixed 45 x 45 trigonometric polynomial. It is still open as a proof (see the handoff).
 
+## Checked: where the nearest zero of det h sits, and the exact rate
+
+For fixed transverse momentum k_t, h is a Laurent polynomial in z = e^{i k_0} of degree one each way, so z^45 det h is a polynomial and log det h(·, k_t) has Fourier coefficients
+
+ĝ_{k_t}(l) = -(1/l) Σ_{|z_j| > 1} z_j^(-l),   l ≥ 1,
+
+summed over its zeros outside the unit circle (the zeros come in pairs z, 1/conj(z) since h is Hermitian on the circle). That part is elementary. Check 7 computes the zeros by a 90 x 90 linearization and finds:
+
+- at every transverse momentum tested (200 random plus 25 special ones), the zero closest to the unit circle is **real and negative**;
+- its modulus is never below c = 3 + 2√2 = (1 + √2)², and it equals c to 1e-14 on the three transverse axes (k_t = (t,0,0) and its rotations) and at the 8 corners {0, π}^3. Equivalently, det h vanishes at cos k_0 = -cosh(log c) = -3 there.
+
+What follows (heuristic, not proved): a real negative dominant zero gives ĝ_{k_t}(l) ≈ (-1)^(l+1) c_{k_t}^(-l)/l with a positive prefactor, the same sign for every k_t. Averaging over k_t keeps that sign, and the rate is set by the smallest modulus, so
+
+ĝ(l e_0) ~ (-1)^(l+1) A (3 - 2√2)^l l^(-q),  A > 0,
+
+with a power correction from the k_t integral near the axes. That is the sign rule of D and, through the Lemma, the parity rule (-1)^n for C(n). It also predicts the decay rate exactly: a = log(3 + 2√2) = 2 log(1 + √2) ≈ 1.7627. The measured log ratios (1.87 for ĝ at l = 12, 1.79 for G at d = 13) are still drifting down toward it, as a power correction l^(-q) with q ≈ 1.3 would make them. So kappa = 2 log(1 + √2) along an axis is the sharp conjecture, and it is a clean algebraic number, which suggests an exact mechanism (a mode whose symbol has a factor 3 + cos k_0 on the axes).
+
 ## What this changes
 
 - #75's statement is correct as written: negative on the 3^4 coarse torus. Read it as "the harmonic Hessian is not positive on odd boxes", not as a sign that persists.
@@ -54,7 +71,8 @@ So the parity rule "sign C(n) = (-1)^n" is now equivalent, for every n where the
   - The identity fiber kernel has coarse range 1 and a numerical floor of 0.1115.
   - The harmonic curvature has sign (-1)^n for n = 3..14 and decays about like e^(-1.7 n) per site.
   - ĝ alternates in sign, and the fiber covariance decays like e^(-1.79 d).
+  - The zero of det h nearest the real torus (in z = e^{i k_0}, any fixed k_t) is real negative with modulus at least 3 + 2√2, with equality on the transverse axes and the corners. So the decay rate looks exactly 2 log(1 + √2) ≈ 1.7627.
 - **Open, exact next step (suggested):**
-  - Prove the parity rule. By the Lemma above it is enough to show (a) ĝ(l e_0) has sign (-1)^(l+1) for large l and (b) the ±e_0 term dominates the other m. Both follow if the zeros of det h nearest the real torus (in the k_0 direction, integrated over transverse k) sit at Re k_0 = pi: then ĝ(l e_0) ~ (-1)^(l+1) A e^(-a l) l^(-p) and the m with two or more nonzero entries are smaller by about e^(-a n). The corner (0, pi, pi, pi) where the floor sits and the comb ordering are the likely reason. A concrete route: write det h(k_0, k_t) as a polynomial in z = e^(i k_0) for fixed k_t and locate its roots; the checker's `hsym` gives h directly.
+  - Prove the parity rule and the rate. By the Lemma and the zero analysis it is enough to prove: for every real k_t, h(k_0, k_t) is invertible for |Im k_0| < log(3 + 2√2), and the zeros on that boundary are at Re k_0 = π. Start on the axis k_t = (t, 0, 0), where the zero at cos k_0 = -3 is exact for every t: find the null vector there (the checker's `zroots` builds the pencil) and see why its symbol has the factor 3 + cos k_0. Then a perturbation or monotonicity argument off the axes.
   - Separately, the bigger target is the one-loop coefficient of K(Gamma) at identity at small momentum, the running coupling of this blocking. The new kernel extraction in the checker (function `kernel`) is the starting point. Its slope over block factors 2 and 4 should match the universal SU(2) value of about 0.2575 in beta per doubling. Matching it would be a strong sanity check of the whole #66 to #74 chain.
-- **How to run:** `python3 check_flat_harmonic_parity_20261213.py`. Six [ok] lines, then "all checks passed".
+- **How to run:** `python3 check_flat_harmonic_parity_20261213.py`. Seven [ok] lines, then "all checks passed".

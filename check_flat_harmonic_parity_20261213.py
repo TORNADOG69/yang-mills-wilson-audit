@@ -9,9 +9,11 @@ the normalized comb-path averages of #59/#66 and exact first-order left-tangent 
   4. Fourier coefficients of the log-det symbol along one axis (decay rate, alternating sign)
   5. decay of the fiber covariance G = H^-1 along a coarse axis (same rate)
   6. the exact Poisson identity C(n) = -4 n^6 sum_m m_0^2 ghat(n m), and dominance of the m = +-e_0 term
+  7. zeros of det h in z = e^{i k_0} at fixed transverse k: the nearest one is real negative, never closer
+     than 3 + 2 sqrt 2, and exactly at -(3 + 2 sqrt 2) on the transverse axes and at the corners {0, pi}^3
 """
 import itertools, sys, time
-import numpy as np, scipy.sparse as sp
+import numpy as np, scipy.sparse as sp, scipy.linalg as sl
 
 def qmul(a, b):
     a0,a1,a2,a3 = a; b0,b1,b2,b3 = b
@@ -216,6 +218,25 @@ def main():
             assert abs(S-c[n]) < 1e-5*abs(c[n])
         assert abs(lead/c[n]-1) < 0.01
         print(f"       {n}  C {c[n]:+.6e}  identity {S:+.6e} (rel. diff {abs(S/c[n]-1):.1e})  lead/C {lead/c[n]:.4f}")
+    def zroots(kt):
+        P = {d: sum(np.exp(-1j*np.dot(kt, R[1:]))*M for R, M in zip(Rs, Ms) if R[0] == d) for d in (-1, 0, 1)}
+        Z, I = np.zeros((45, 45)), np.eye(45)   # z h(z) = P[-1] z^2 + P[0] z + P[1]
+        w = sl.eigvals(np.block([[Z, I], [-P[1], -P[0]]]), np.block([[I, Z], [Z, P[-1]]]))
+        w = w[np.isfinite(w)]
+        out = w[np.abs(w) > 1+1e-9]
+        return out[np.argmin(np.abs(out))]
+    a = np.log(3+2*np.sqrt(2))
+    rng = np.random.default_rng(7)
+    zs = [zroots(rng.uniform(0, 2*np.pi, 3)) for _ in range(200)]
+    zs += [zroots(np.array(kt, float)) for t in (0.0, 0.4, 1.3, 2.5, np.pi)
+           for kt in ([t, 0, 0], [0, t, np.pi], [np.pi, np.pi, t], [t, t, 0], [t, 1.1, 0.7])]
+    ex = np.array([np.log(abs(z))-a for z in zs]); dev = max(abs(abs(np.angle(z))-np.pi) for z in zs)
+    assert dev < 1e-8 and ex.min() > -1e-10
+    lines = [zroots(np.array(kt, float)) for t in (0.4, 1.3, 2.5) for kt in ([t, 0, 0], [0, t, 0], [0, 0, t])]
+    lines += [zroots(np.array(kt, float)) for kt in itertools.product((0, np.pi), repeat=3)]
+    assert max(abs(np.log(abs(z))-a) for z in lines) < 1e-10
+    print(f"[ok] 7. nearest zero of det h in z = e^(i k0), {len(zs)} transverse momenta: real negative (|arg| = pi to {dev:.0e}), "
+          f"log|z| - log(3+2 sqrt2) >= {ex.min():.0e}; equal to it (to 1e-10) on the transverse axes and the 8 corners")
     print("\nall checks passed")
 
 
