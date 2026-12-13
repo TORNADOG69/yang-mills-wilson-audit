@@ -6,7 +6,8 @@
 
 Checks
   1. momentum-space one-loop curvature on the coarse 3^4 torus equals #75's exact value
-  2. det h is invariant under the 384 hyperoctahedral maps of k (randomized exact test mod p)
+  2. the manifestly symmetric alias formula for det h (from #84's derivation) matches the kernel at complex k;
+     det h is invariant under the 384 hyperoctahedral maps of k (randomized exact test mod p)
   3. leading coefficient of #84's P(t) is -8 prod_i (1 - sin^2(p_i/2)/2), in [-8, -1]
   4. Lemma A: |det h(k)| >= 2^46 (7/8)^14 ((3 - cosh y)/2)^3 for real p, Im k0 = y (random + near-boundary samples)
   5. a genuine two-loop graph (sunset, charges +2,-2,0) on the real kernel: twist curvature alternates in sign
@@ -80,7 +81,22 @@ def check2():
             w = [pow(z[perm[mu]], sg[mu] % (p-1), p) for mu in range(4)]
             assert det4(w) == d0
     # error probability per trial <= (total degree)/p < 2^10/2^61 after clearing denominators
-    print(f"[ok] 2. det 4h(k) agrees mod 2^61-1 under all {len(maps)} coordinate permutations and reflections "
+    import itertools as it
+    def symform(k):
+        k = np.asarray(k, complex); pD = 1; C = np.zeros(4, complex)
+        for sh in it.product((0, 1), repeat=4):
+            q = k/2+np.pi*np.array(sh); D = 4*np.sum(np.sin(q/2)**2); pD *= D
+            cc = np.cos(q/2)**2; C += 0.25*cc*np.prod(cc)/D
+        g2 = 4*np.sin(k/2)**2
+        return 8**8*pD**2*sum(g2[m]*np.prod([C[j] for j in range(4) if j != m]) for m in range(4))
+    rng = np.random.default_rng(13); worst = 0
+    for _ in range(20):
+        k = rng.uniform(-np.pi, np.pi, 4)+1j*rng.uniform(-1, 1, 4)
+        worst = max(worst, abs(symform(k)/np.linalg.det(H(k))-1))
+    assert worst < 1e-11
+    print(f"[ok] 2. det h = 8^8 (prod Delta_q)^2 sum_mu 4 sin^2(k_mu/2) prod_(nu != mu) C_nu at 20 complex k "
+          f"(rel. err. {worst:.1e}); this form is visibly hyperoctahedral")
+    print(f"[ok] 2'. det 4h(k) agrees mod 2^61-1 under all {len(maps)} coordinate permutations and reflections "
           f"at 2 random points (Schwartz-Zippel: per map a false pass has probability < 2^-100)")
 
 # ---------- 3

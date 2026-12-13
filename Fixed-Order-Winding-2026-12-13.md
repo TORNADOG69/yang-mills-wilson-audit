@@ -31,7 +31,20 @@ The power 3 is sharp: at the transverse origin the root at $t=2$ is triple. On a
 
 **Lemma B.** For the same $k$, $\|G(k)\|\le \|h(k)\|^{44}/|\det h(k)|\le C_h\,(3-\cosh y)^{-3}$, with $\|h(k)\|\le\sum_R\|K(R)\|e^{|R_0||y|}$ and $C_h$ explicit. This is $1/\sigma_{\min}\le\sigma_{\max}^{44}/\prod\sigma$. Crude, but polynomial in $1/(\log\rho-|y|)$, which is all that is used.
 
-**Symmetry (checked, randomized exact).** $\det h(k)$ is invariant under all 384 permutations and sign changes of $(k_0,k_1,k_2,k_3)$ (check 2: equality of $\det 4h$ mod $2^{61}-1$ at random points, Schwartz-Zippel). So the strip $|\Im k_\mu|<\log\rho$ holds in every lattice direction with the others real, and the fiber covariance decays at rate $\log\rho-\varepsilon$ along every axis. This is only checked. An exact proof would need the determinant symbolically, or the symmetry of the blocking map itself. Nothing below depends on it; it matters for the cluster expansion in the handoff.
+**Symmetry (proved, from #84's derivation).** The derivation of #84's formula (2) passes through
+$$
+\det h(k)=8^8\Big(\prod_q\Delta_q\Big)^2\,\sum_{\mu=0}^{3}4\sin^2\tfrac{k_\mu}2\prod_{\nu\ne\mu}C_\nu(k),\qquad
+C_\mu=\sum_q\frac{\cos^2(q_\mu/2)\prod_\nu\cos^2(q_\nu/2)}{4\,\Delta_q},
+$$
+the sums and products running over the 16 aliases $q$ with $2q\equiv k$ and $\Delta_q=4\sum_\mu\sin^2(q_\mu/2)$. This is $\det h=8^8(\prod\Delta_q)^2\Delta_c\det G$ with the cofactor formula for the compression of $\operatorname{diag}(C_\mu)$ to the complement of the coarse gradient. #84 then sums the two temporal aliases, which is where time looks special. The displayed form is visibly invariant under all 384 permutations and sign changes of $(k_0,\dots,k_3)$, since each of them permutes the aliases.
+
+So the strip $|\Im k_\mu|<\log\rho$ holds in every lattice direction with the others real, and Lemma A holds with $t$ replaced by $\sin^2(k_\mu/2)$. Shifting the contour along the coordinate with the largest $|x_\mu|$ gives, for every $0<\eta\le1$,
+$$
+\|G(x)\|\le C\eta^{-3}e^{-(\log\rho-\eta)\|x\|_\infty}
+$$
+for the infinite-volume fiber covariance. This is the decay input a cluster expansion needs.
+
+I re-checked the displayed formula against the kernel to $5\cdot10^{-14}$ at complex $k$ (check 2), and the symmetry of $\det 4h$ itself by an exact randomized test mod $2^{61}-1$. The proof rests on #84's derivation, which I tested but did not re-derive line by line.
 
 ## 2. Fixed-order theorem (proved, given the setup below)
 
@@ -77,9 +90,9 @@ So the two-loop curvature decays at exactly the free rate, with a polynomial fac
 
 ## What this does and does not show
 
-Proved: Lemma A, Lemma B, the Theorem and its Corollary, for the formal expansion in the setup of section 2.
+Proved: Lemma A, Lemma B, the hyperoctahedral symmetry and the sup-norm covariance decay (given #84's derivation), the Theorem and its Corollary, for the formal expansion in the setup of section 2.
 
-Checked: hyperoctahedral invariance of $\det h$ (randomized exact), the leading coefficient, Lemma A on samples, and the two-loop rate.
+Checked: the symmetric formula numerically and the invariance of $\det 4h$ by a randomized exact test, the leading coefficient, Lemma A on samples, and the two-loop rate.
 
 Assumed: that the formal $1/\beta$ series is what the setup says. At fixed $n$ this is Laplace's method on a compact fiber, which also needs the flat background to be the unique minimizer of the fiber action. Nondegeneracy is #84 ($h>0$ on the real torus). Uniqueness is not checked here.
 
