@@ -168,6 +168,38 @@ def check_mixed(t):
         ok &= abs(mix) <= bnd; lines.append(f"(0,{m},{n}): {abs(mix):.2e} <= {bnd:.2e}")
     report(ok, "Corollary 3B on the toy (third mixed difference of log Z, three tilts a = 0.2): " + "; ".join(lines))
 
+def check_toy_full(t):
+    """Theorem 3C' (per-slot weights): |kappa_3| <= 2 e^{2g} tau3 / (2 lambda'(g)^3) * e^{-g * Steiner}, only lambda'(g) > 0 needed."""
+    n = 14; gs = np.linspace(0.005, 3, 600); ok = True; lines = []; worst = 0
+    def Bf(g):
+        l = t.lam(g); return np.inf if l <= 0 else np.exp(2*g)*t.tau3/l**3
+    gmax = max(g for g in gs if t.lam(g) > 0)
+    for a, b, c in [(0, 1, 2), (0, 5, 10), (2, 7, 12), (0, 7, 14), (1, 2, 13), (0, 13, 14)]:
+        k = t.k3(n, a, b, c); bnd = min(Bf(g)*np.exp(-g*(c - a)) for g in gs)
+        ok &= abs(k) <= bnd; worst = max(worst, abs(k)/bnd); lines.append(f"({a},{b},{c}): {abs(k):.2e} <= {bnd:.2e}")
+    ks = [abs(t.k3(n, 0, 1, s)) for s in range(9, 14)]
+    rate = -np.diff(np.log(ks)).min()
+    report(ok and rate >= gmax, f"Theorem 3C' on the toy (full rate, admissible gamma up to {gmax:.3f} vs 3C's {gmax/2:.3f}): " + "; ".join(lines[:4]) + f"; worst ratio {worst:.1e}; true rate {rate:.3f} >= {gmax:.3f}")
+
+def check_k4(t):
+    """Evidence for the general-k claim: exact kappa_4 on the toy decays in the Steiner length at a rate above the HS rate."""
+    n = 14; x = t.x
+    def k4(sites):
+        E = lambda d: t.E(n, d)
+        m = {s: E({s: x}) for s in sites}
+        c = {s: x - m[s] for s in sites}
+        def Ec(ss):
+            d = {}
+            for s in ss: d[s] = d.get(s, 1)*c[s]
+            return E(d)
+        a, b, cc, dd = sites
+        return Ec(sites) - Ec((a, b))*Ec((cc, dd)) - Ec((a, cc))*Ec((b, dd)) - Ec((a, dd))*Ec((b, cc))
+    vals = [abs(k4((0, 1, 2, s))) for s in range(6, 14)]
+    rate = -np.diff(np.log(vals)).min()
+    gmax = max(g for g in np.linspace(0.005, 3, 600) if t.lam(g) > 0)
+    v0 = abs(k4((0, 1, 2, 3)))
+    report(v0 > 1e-5 and rate >= gmax, f"kappa_4 on the toy: kappa_4(x0,x1,x2,x3) = {v0:.2e} (nonzero), decay in the span {rate:.3f} per site >= full HS rate {gmax:.3f} (consistent with the general-k claim, not a proof)")
+
 # ---------------------------------------------------------------- 5a. l-infinity norm of K^-1 (for Lemma P's mean shift)
 def check_Kinv_inf():
     import check_wilson_integer_flat_kernel_20261213 as K80
@@ -223,18 +255,25 @@ def wilson(c, b2T, b3T, Ginf):
         lam0 = LAM - delta
         tail = lam0*(rho - np.sqrt(3/lam0) - mshift)**2/2
         # three-body prefactor for corridor observables X_i = v.grad_{C_i} V: |g| <= 176+delta, H <= tau3
-        gx = 176 + delta; Om = (tau3 + np.exp(2*g)*tau3*gx/l2)/(2*l1)
-        B3 = 2*(gx*(tau3*gx/l1 + gx*Om))/l1
-        out.append((name, beta, g, l1, l2, delta, tau3, tail, B3, mshift))
-        print(f"   {name:8s} beta >= 10^{np.log10(beta):.2f}: gamma = {g:.4f}, lambda'(g) = {l1:.5f}, lambda'(2g) = {l2:.5f}, delta' = {delta:.2e}, tau3 = {tau3:.2e}, mean shift {mshift:.1e}, Lemma P tail e^-{tail:.1f} per link, kappa_3 prefactor per unit |v|^3 = {B3:.2e}")
+        # corridor observables per unit field: |grad| <= gx, |Hess| <= hx (quadratic part of the corridor terms)
+        gx = hx = 176 + delta
+        Om = (hx + np.exp(2*g)*tau3*gx/l2)/(2*l1)
+        B3 = 2*(gx*(hx*gx/l1 + gx*Om))/l1                       # Theorem 3C, rate gamma = g2/2
+        lf = l2                                                    # Theorem 3C': only lambda'(g2) is needed
+        B3f = 2*(hx*gx*gx/lf**2 + (gx/lf)*(np.exp(g2)*hx + np.exp(2*g2)*tau3*gx/lf)/(2*lf)*gx)   # rate g2, Steiner tree
+        out.append((name, beta, g, l1, l2, delta, tau3, tail, B3, mshift, g2, B3f))
+        print(f"   {name:8s} beta >= 10^{np.log10(beta):.2f}: delta' = {delta:.2e}, tau3 = {tau3:.2e}, mean shift {mshift:.1e}, Lemma P tail e^-{tail:.1f} per link;"
+              f" Thm 3C rate {g:.4f} prefactor {B3:.2e}; Thm 3C' rate {g2:.4f} (lambda' = {lf:.5f}) prefactor {B3f:.2e}")
     report(all(o[3] > 0 and o[4] > 0 and o[7] > 50 for o in out),
-           f"constants: three-body decay rate {out[0][2]:.4f} (flat) / {out[1][2]:.4f} (twisted) per block at beta >= 10^{np.log10(out[0][1]):.2f} / 10^{np.log10(out[1][1]):.2f}; tails e^-{out[0][7]:.0f} per link after mean shift {out[0][9]:.1e}")
+           f"constants: three-body decay rate {out[0][10]:.4f} (flat) / {out[1][10]:.4f} (twisted) per block of Steiner length (3C'; 3C gives half) at beta >= 10^{np.log10(out[0][1]):.2f} / 10^{np.log10(out[1][1]):.2f}; tails e^-{out[0][7]:.0f} per link after mean shift {out[0][9]:.1e}")
 
 if __name__ == "__main__":
     c = check_counts()
     b2T, b3T = check_profile()
     check_identity()
     t = check_toy()
+    check_toy_full(t)
+    check_k4(t)
     check_mixed(t)
     Ginf = check_Kinv_inf()
     wilson(c, b2T, b3T, Ginf)
