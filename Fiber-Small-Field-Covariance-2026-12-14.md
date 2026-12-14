@@ -196,4 +196,4 @@ branches). Prints PASS/FAIL lines and ALL PASS at the end.
 - **Next step I'd take:** (2). Take #96's width-1 corridor, write the conditional Hessian on the corridor as
   K_C + E_C with E_C range 1, bound ||E_C||_S on the corridor using #93's 12 eps lemma (links near a bad block
   stay within 12 eps of background if their 62 plaquettes are small), then apply Lemma W.
-- **Run:** python3 -W error::RuntimeWarning check_fiber_small_field_covariance_20261214.py (about 10 s, 13 PASS).
+- **Run:** python3 -W error::RuntimeWarning check_fiber_small_field_covariance_20261214.py (about 10 s, 12 PASS).
