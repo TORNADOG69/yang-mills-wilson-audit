@@ -10,7 +10,7 @@ Labels: **Proved** (argument here), **Checked** (numerical certificate, not a pr
 
 | Item | Status |
 |---|---|
-| Lemma A: T(b) = b (1 + (b.b/s0^2)^m)^(-1/2m), m = 20, s0 = 2 rho, is analytic on the per-link strip \|Im b\| <= 6, \|T b\| <= 238.6 there, and \|T b - b\| <= 2.7e-12 on small fields | Proved (real-axis bound, Bernoulli); strip properties Checked on a dense grid + 2e5 random points + Cauchy-integral test, with the argument for the asymptotic tail |
+| Lemma A: T(b) = b (1 + (b.b/s0^2)^m)^(-1/2m), m = 20, s0 = 2 rho, is analytic on the per-link strip \|Im b\| <= 6, \|T b\| <= 238.6 there, and \|T b - b\| <= 2.7e-12 on small fields | Proved (analyticity: argument in section 1; real-axis bound: Bernoulli); the value 238.6 of sup\|T b\| Checked on a dense grid + 2e5 random points + Cauchy-integral test |
 | Prop H3: f_x = e^{-R_x(T b)} - 1 satisfies #91's (H3) on the whole strip, delta_f = 2 sqrt3, eps_f = 1.8e-26 | Proved given #92's polydisc bounds; numbers Checked |
 | (H1) on any Dirichlet set by Combes-Thomas: K = 580, m = 0.0177 | Proved |
 | #91's KP condition e lambda <= 1/2 holds at beta >= 10^34.15; cluster rate m - delta = 0.009 per block | Checked (constants) |
@@ -28,7 +28,7 @@ Per link, b in C^3 (three color components, rescaled b = sqrt(beta) a). Let s0 =
 
 (a) Real axis (Proved). For real |b| <= s0, 0 <= 1 - g <= (|b|/s0)^{2m}/(2m) by Bernoulli, so |T b - b| <= |b|(|b|/s0)^{2m}/(2m). At |b| <= rho this is <= rho 4^{-20}/40 = 2.7e-12. T is O(3)-equivariant (conjugation acts on b by rotations), so #91's (H2) is kept.
 
-(b) Strip (Checked, with the following argument). Real rotations fix b.b and the Hermitian norm, so b = x + iy reduces to x = (X,0,0), y = Y(cos th, sin th, 0) with Y <= w. Then u = X^2 - Y^2 + 2iXY cos th. Since m is an integer, z = (u/s0^2)^m is entire in u; g is analytic wherever 1 + z avoids (-inf, 0]. For |u| <= s0^2/2^{1/m}, |z| <= 1/2. For larger |u|, X >= 0.98 s0 and |arg u| <= 2wX/(X^2 - w^2) <= 0.052, so |arg z| <= 1.04 < pi/2. Hence Re(1 + z) > 0 throughout. For X -> infinity, |T b| -> s0. The grid (X up to 1e8 s0, 41 x 25 values of (Y, th)) gives min|1 + z| = 1.000, max|arg(1 + z)| = 0.898, sup|T b| = rho_T = 238.60; 2e5 random points of C^3 agree; Cauchy integrals along 60 random complex circles in the strip vanish to 3e-16.
+(b) Strip (analyticity Proved; the sup of |T b| Checked). Real rotations fix b.b and the Hermitian norm, so b = x + iy reduces to x = (X,0,0), y = Y(cos th, sin th, 0) with Y <= w. Then u = X^2 - Y^2 + 2iXY cos th. Since m is an integer, z = (u/s0^2)^m is entire in u; g is analytic wherever 1 + z avoids (-inf, 0]. For |u| <= s0^2/2^{1/m}, |z| <= 1/2. For larger |u|, X >= 0.98 s0 and |arg u| <= 2wX/(X^2 - w^2) <= 0.052, so |arg z| <= 1.04 < pi/2. Hence Re(1 + z) > 0 throughout. For X -> infinity, |T b| -> s0. The grid (X up to 1e8 s0, 41 x 25 values of (Y, th)) gives min|1 + z| = 1.000, max|arg(1 + z)| = 0.898, sup|T b| = rho_T = 238.60; 2e5 random points of C^3 agree; Cauchy integrals along 60 random complex circles in the strip vanish to 3e-16.
 
 The strip is Euclidean width w = 6 per link, so every coordinate strip |Im b_k| <= delta_f = 6/sqrt3 = 3.46 (the form #91 uses) is inside it.
 
@@ -52,7 +52,7 @@ So |R_x(T b)| <= E := 810 (4.42) t^3/(1-t) + (4(0.439) + 45(4.1e-4)) t^2 on the 
 
 ## 3. Theorem G (exact decomposition)
 
-Fix a small-field threshold rho_c (per link) and let chi_e = 1{|b_e| <= rho_c}, chibar_e = 1 - chi_e. For a configuration let X be its set of links with |b_e| > rho_c, B(X) the blocks meeting X, C the width-1 corridor of blocks around B, G the rest. Then (Proved):
+Fix a small-field threshold rho_c <= rho = s0/2 (per link, so Lemma A's real-axis bound applies) and let chi_e = 1{|b_e| <= rho_c}, chibar_e = 1 - chi_e. For a configuration let X be its set of links with |b_e| > rho_c, B(X) the blocks meeting X, C the width-1 corridor of blocks around B, G the rest. Then (Proved):
 
   Z = sum_X Z_X,   Z_X = int db_{B u C} prod_X chibar prod_{(B u C) \ X} chi  e^{-V_bad(b_B, b_C)}  Z_G(X; b_C),
 
