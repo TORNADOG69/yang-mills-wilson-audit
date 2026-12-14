@@ -15,7 +15,7 @@ Re-closes #96 with #98's certified symbol floor 2/121 (no numeric inputs left at
   5. dependence counts used in the drift bound, exact enumeration on 10^4: N_p = 18 plaquettes and N_e = 2 pivot
      sets depend on any one fiber link (pivot dependence included)
   6. Demko-Moss-Smith entry decay on a principal submatrix of K (a line of 24 blocks): every entry of the inverse
-     obeys C q^d; the constants A, q used in the drift bound
+     obeys C q^d; 6b: the weighted-l2 (Combes-Thomas) inequality behind A_w = 7.3e7, which replaces DMS's 2.2e13
   7. integration-by-parts mean bound on an exactly integrable 3-variable toy: |(M m)_i| <= eta + (2/rho + Gamma rho) T
   8. per-bad-block exponent a(beta) and where it beats log 10: flat certified (proved), flat certified with the
      checked corridor norm, and twist (proved, drift included)
@@ -50,6 +50,18 @@ def dms(lam=LAMC, Lam=KMAX, dmax=200000):
     return C*S, q, C
 _DMS = dms()
 
+def weighted_A(lam=LAMC, S=KMAX, dmax=400000):
+    """weighted-l2 Combes-Thomas: with psi_j = e^{-gamma d(block i, block j)}, Sym(psi M psi^-1) >= lam - S (cosh gamma - 1)
+    (S = block row sum of |k_ij|, each 3x3 block is k_ij times a rotation), so
+    |m_i| <= ||psi m||_2 <= sqrt(sum_j psi_j^2) |M m|_inf / lam_gamma.  Returns (A_w, gamma*)."""
+    d = np.arange(1, dmax); N = (2*d+1.0)**4 - (2*d-1.0)**4
+    best = (np.inf, None)
+    for g in np.linspace(1e-3, np.arccosh(1 + lam/S), 400)[:-1]:
+        lg = lam - S*(np.cosh(g) - 1)
+        best = min(best, (np.sqrt(135*(1 + np.sum(N*np.exp(-2*g*d))))/lg, g))
+    return best
+_AW = weighted_A()
+
 def delta_h(beta, t, Rr):
     if 3*t >= 1: return np.inf
     return 3*DC.GSUM*54*M/Rr**2*t/(1-3*t) + 3*DC.GJSUM*2*DC.j_fun(t+0.5)/(Rr/4)**2/beta
@@ -60,7 +72,7 @@ def drift(beta, rho, Rr, lam=LAMC, Gam=KMAX*np.sqrt(2)):
     if 2*t >= 1: return np.inf
     s = rho/sb
     eta = NP*sb*8*M*t*t/((1-2*t)*Rr) + NE_*4*DC.j_fun(t+0.25)/(Rr*sb) + 2*(s/3 + s**3/30)/sb
-    A = _DMS[0]
+    A = min(_DMS[0], _AW[0])
     kap = lam - delta_h(beta, t, Rr)
     if kap <= 0: return np.inf
     m_ok = rho/(8*np.sqrt(3))
@@ -193,6 +205,16 @@ def main():
     report(ev[0] >= LAMC - 1e-12 and ev[-1] <= KMAX and bad == 0,
            f"6 DMS on a 24-block line of K: spectrum [{ev[0]:.4f}, {ev[-1]:.2f}], all entries <= C q^d (C = {C:.1f}, q = {q:.4f}); "
            f"observed decay per block e^{rate:.2f} (bound uses q = e^{np.log(q):.4f}); A = {A:.3e}")
+    # 6b. weighted-l2 bound on the same line
+    gw = _AW[1]; phi = np.repeat(np.arange(nb), n); worst_w = np.inf
+    for c0 in (0, nb//2, nb-1):
+        ps = np.exp(-gw*np.abs(phi - c0)); B = ps[:, None]*Mline/ps[None, :]
+        worst_w = min(worst_w, np.linalg.eigvalsh((B + B.T)/2)[0] - (ev[0] - KMAX*(np.cosh(gw) - 1)))
+        sv = np.linalg.svd(B, compute_uv=False)[-1]
+        worst_w = min(worst_w, sv - (ev[0] - KMAX*(np.cosh(gw) - 1)))
+    report(worst_w >= -1e-12 and _AW[0] < A,
+           f"6b weighted-l2 bound: at gamma = {gw:.4f}, Sym(psi M psi^-1) and the smallest singular value of psi M psi^-1 stay above "
+           f"lambda_min - 176 (cosh gamma - 1) (margin {worst_w:.2e}); A_w = {_AW[0]:.3e} vs DMS {A:.3e}")
     # 7. IBP mean bound on an exact 3-variable toy (quadrature)
     rho_, eps_ = 3.0, 0.4
     Mt = np.array([[1.0, -0.3, 0.1], [-0.3, 0.8, -0.2], [0.1, -0.2, 1.2]])

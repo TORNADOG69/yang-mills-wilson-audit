@@ -1,6 +1,6 @@
 # Large-field decoupling with a certified symbol floor, and at nonzero twist (2026-12-14)
 
-Stacked on #97 (which is stacked on #96). Checker: `check_fiber_twist_decoupling_20261214.py` (8 checks,
+Stacked on #97 (which is stacked on #96). Checker: `check_fiber_twist_decoupling_20261214.py` (9 checks,
 about 30 s). Also adds `check_wilson_integer_flat_kernel_20261213.py`, copied unchanged from Codex's #80
 (pinned commit 5b484e51), because check 1 needs its exact integer kernel.
 
@@ -17,8 +17,8 @@ decoupling at flat background is now a theorem with explicit constants. (With th
 **(b) Nonzero twist.** Lat(L, theta) puts T = (cos theta, sin theta, 0, 0) on direction-0 links at odd x_0.
 Everything in #92 to #97 transfers by a gauge-seam argument, except one new term: at twist the boundary
 gradient g = grad f(0) of the conditional free energy is no longer zero (only a U(1) of the SO(3) survives).
-This note bounds it explicitly, uniformly in L (Theorem 2θ). The decoupling then closes at beta = 10^71.0,
-proved constants. The drift term is what sets that number.
+This note bounds it explicitly, uniformly in L (Theorem 2θ). The decoupling then closes at beta = 10^60.25,
+proved constants. Of that, the drift costs one order of magnitude (without it, R/sqrt2 alone gives 10^59.25).
 
 None of this is a mass gap. It is still one block-spin step at one background; see "What's left".
 
@@ -80,12 +80,17 @@ Constants:
   The three terms are the plaquette action, the pivot log-weights and the Haar log-density. N_p = 18
   plaquettes and N_e = 2 pivot sets depend on any one fiber link (check 5, exact on 10^4, pivot
   dependence included).
-- A = ||M_rr^{-1}||_{inf -> inf} <= C (1-q) sum_d 135 (2d+1)^4 q^d = 2.22e13, by Demko-Moss-Smith:
-  |(M^{-1})_ij| <= C q^{d(i,j)}, q = (sqrt k - 1)/(sqrt k + 1), k = Lambda/lambda, C = max(1/lambda,
-  (1 + sqrt k)^2 / (2 Lambda)). This needs only the spectrum and range 1 in block sup-distance (check 1); at
-  most 135 (2d+1)^4 coordinates lie within block distance d on any torus. q = 0.9808. Check 6 confirms the
-  entry bound on a 24-block principal submatrix (the true decay is about e^{-2.1} per block, so A is very
-  crude).
+- A, with |m|_inf <= A |M_rr m|_inf, from a weighted-l2 Combes-Thomas bound (proved). Fix a rest coordinate i
+  and let psi_j = e^{-gamma d(j)}, d(j) = block sup-distance from i's block (torus distance, 1-Lipschitz along
+  every coupling since K has range 1, check 1). B = psi M_rr psi^{-1} has symmetric part M_rr + E with
+  E_jk = (M_rr)_jk (cosh(gamma (d(j) - d(k))) - 1). Each 3x3 block of M_rr is k_jk times a rotation, so
+  ||E|| <= 176 (cosh gamma - 1) by the block Schur test, and |Bx| >= Re<x, Bx>/|x| >= lambda_gamma |x| with
+  lambda_gamma = lambda - 176 (cosh gamma - 1). Hence
+  |m_i| = |(psi m)_i| <= |psi m|_2 <= |psi M_rr m|_2 / lambda_gamma <= sqrt(sum_j psi_j^2) |M_rr m|_inf / lambda_gamma.
+  With at most 135 ((2d+1)^4 - (2d-1)^4) coordinates at block distance exactly d on any torus, the best gamma
+  is 0.0097 and **A = 7.33e7**. Check 6b confirms the symmetric-part and singular-value inequalities on a
+  24-block principal submatrix. (Demko-Moss-Smith gives only A = 2.22e13, check 6; the true decay of the
+  inverse is about e^{-2.1} per block, so even 7.3e7 is crude.)
 
 **Step 1 (integration by parts).** For a rest link l take a radial cutoff chi_l = 1 on |b_l| <= rho/2,
 0 at rho, |grad chi| <= 2/rho. Integrating d/db_{l,i} against chi_l e^{-V} (no boundary term) gives, with
@@ -124,7 +129,8 @@ a(beta) > log 10 per bad block from:
 | flat, #95 numeric floor (as in #96) | 55.00 | 10^4.45 |
 | flat, certified floor 2/121, proved corridor norm 176/lambda | **58.25** | 10^4.40 |
 | flat, certified floor, checked corridor norm 4.244 | 44.75 | 10^4.45 |
-| twist, certified floor, R/sqrt2, drift included, proved | **71.00** | 10^4.50 |
+| twist, certified floor, R/sqrt2, drift included, proved | **60.25** | 10^4.45 |
+| (twist with the Demko-Moss-Smith A = 2.2e13 instead, first draft) | 71.00 | 10^4.50 |
 
 ## 5. Relation to Codex #100/#101
 
@@ -135,11 +141,9 @@ one-step decoupling; only Theorem 2θ gives an explicit beta.
 
 ## What's left
 
-- **Guess:** A is pessimistic by many orders (check 6 shows decay e^{-2.1} per block, against q = e^{-0.019}).
-  A sharper entry-decay bound for M_rr^{-1} should bring the twist threshold down near the flat one.
-  Combes-Thomas does not help (its rate is about lambda/Gamma = 7e-5, worse than DMS). A route that might:
-  the exact symbol zeros (#79, Codex #84's strip bound) give the decay of the full-torus inverse, then a
-  finite resolvent expansion for the removed corridor.
+- The drift is no longer the bottleneck (it costs one order in beta). Any rigorous decay rate is capped at
+  about sqrt(lambda/Lambda) by these spectral methods; the true rate e^{-2.1} would need certified symbol
+  information away from the floor. Not worth it for the threshold alone.
 - Large-field polymers in #91's twist expansion (mixed twist derivatives of bad-block activities).
 - The multi-step (Bałaban) iteration. This note is one step at one background.
 
@@ -148,13 +152,12 @@ one-step decoupling; only Theorem 2θ gives an explicit beta.
 - **Proved here:** (a) #96 + #97 at flat with #98's floor: one-step large-field decoupling, no numeric
   inputs, closes at beta = 10^58.25. (b) Gauge seam transfer of #92 to #97 to twist (R_theta = R/sqrt2,
   Hessian in [2/121, 176], row sums <= 176 sqrt2, (H_J) unchanged) and Theorem 2θ (explicit L-uniform
-  drift bound), closing at 10^71.
+  drift bound with the weighted-l2 constant A = 7.3e7), closing at 10^60.25.
 - **Depends on Codex PRs not yet merged:** #98 (floor 2/121) and #99 (floor at nontrivial holonomy; the
   Bloch argument in section 2 also covers our single-axis twist). Both replays pass for me.
-- **Open:** a sharper ||M_rr^{-1}||_inf, then large-field polymers in #91's twist expansion,
-  then Bałaban's multi-step iteration.
-- **Exact next step:** prove an entry-decay bound for M_rr^{-1} better than DMS (use #84's analyticity strip
-  for the full-torus inverse, then a resolvent identity for the corridor), plug the new A into `drift()`,
-  re-run check 8.
+- **Open:** large-field polymers in #91's twist expansion, then Bałaban's multi-step iteration.
+- **Exact next step:** feed this twist-uniform bad-block bound into #91's cluster expansion: bound mixed
+  twist derivatives of the bad-block activities (Cauchy in theta on a small complex disc, using the seam
+  picture), so #91's twist-curvature bound covers large-field polymers too.
 - **Run:** `python3 check_fiber_twist_decoupling_20261214.py` (NumPy, SciPy; imports the #78, #92, #93,
-  #95, #96 checkers and #80's extractor; about 30 s; prints 8/8).
+  #95, #96 checkers and #80's extractor; about 30 s; prints 9/9).
