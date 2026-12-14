@@ -13,6 +13,7 @@ Checks
     converges to M^-1 when ||R|| < 1, including a complex range-1 perturbation (analyticity domain).
  5. Twisted Hessian on 6^4 (theta = 0.7, 1.9): crossing row sums <= sqrt2 * flat, off-diagonal <= sqrt2 * 94.5.
  6. Explicit constants: gamma, lambda_gamma, cube side s with 544 eps(s) <= 1/2 (flat and twisted).
+ 7. Corollary H1: #91's (H1) constants K = 1/lambda_gamma, m = gamma, and #91's resulting eps_f threshold.
 """
 import itertools, sys
 import numpy as np
@@ -189,7 +190,17 @@ def main():
            f"twisted gamma = {g_t:.5f}, lambda_gamma = {lg_t:.5f}, s = {s_t}, 544 eps = {544*eps_t:.3f}; "
            f"walk tail rate ln2/(2s) = {kap_f:.2e} (flat), {kap_t:.2e} (twisted) per block; with a complex range-1 perturbation of Schur norm <= lambda_gamma/(4e^gamma): s = {s_fp} (flat), {s_tp} (twisted); "
            f"analyticity domain: range-1 complex E with Schur norm <= lambda_gamma/(4 e^gamma) = {lg_f/(4*np.exp(g_f)):.2e}")
-    print(f"\n{6-len(FAIL)}/6 checks passed")
+    # 7. Corollary H1 -> #91 constants
+    Kc = 1/lg_f; N, B, r = 135, 81, 1; out = []
+    R = np.arange(0, 400000); sh = np.where(R == 0, 1, (2*R+1)**4 - (2*R-1)**4).astype(float)
+    for frac in (0.5, 0.25):
+        dl = frac*g_f
+        S1 = np.sum(sh*(1+R)*np.exp(-dl*R)); W = (B*N)**2*Kc*np.exp(2*g_f*r); coef = 8*np.e**2*W*S1
+        out.append((dl, S1, W, coef, 1/(2*np.e*coef)))
+    ok7 = abs(Kc - 582) < 1 and 2.7e-27 < out[0][4] < 2.9e-27 and out[1][4] < out[0][4]
+    report(ok7, "7 Corollary H1 for #91: K = %.0f, m = %.4f; " % (Kc, g_f) + "; ".join(
+        f"delta {dl:.4f}: S_1 {S1:.3e}, W {W:.3e}, eps_f <= {th:.2e} delta_f^2 (rate {g_f-dl:.4f})" for dl, S1, W, coef, th in out))
+    print(f"\n{7-len(FAIL)}/7 checks passed")
     sys.exit(1 if FAIL else 0)
 
 if __name__ == "__main__":

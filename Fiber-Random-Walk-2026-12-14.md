@@ -113,6 +113,37 @@ With a complex range-1 perturbation of Schur norm up to lambda_gamma/(4 e^gamma)
 becomes 1013 (flat) and 1225 (twisted). Every constant is explicit, and the scan only
 chooses gamma; any gamma in range gives a valid s.
 
+## Corollary H1 (explicit input for #91) — proved
+
+On the infinite block lattice, RW1 with Omega = Z^4 and E = 0 gives #91's hypothesis (H1) for the flat fiber
+Gaussian (3 colors x 45 coordinates, N = 135 per block), with
+
+  K = 1/lambda_gamma = 582,   m = gamma = 0.0200 per block.
+
+Translation invariance and the rotation equivariance (H2-type) hold at flat background. Plugging these numbers
+into #91's constants, with a window of 3^4 = 81 blocks (r = 1) and delta = m/2, gives S_1 = 1.54e13,
+W = 7.24e10 and lambda = 6.57e25 eps_f / delta_f^2. So #91's smallness condition e lambda <= 1/2 reads
+
+  eps_f <= 2.8e-27 delta_f^2,   with interacting decay rate m - delta = 0.010 per block.
+
+With delta = m/4 the rate is 0.015 and the condition is eps_f <= 8.8e-29 delta_f^2 (check 7). The missing
+input is the same as on #91: hypothesis (H3) (analytic, small on a strip) for the actual fiber small-field
+factor, which needs the small-field cutoff to be handled (non-Gaussian half of (M2)). The threshold
+1e-27 is far above the perturbative size beta^{-1/2} at the beta ~ 1e60 where #115 closes. That is a
+comparison only, **not** a proof that (H3) holds there.
+
+## A structural route that does not help (proved inequality, remark)
+
+Codex #98 certifies the floor through a local left inverse B with B D = I (K = D*D, ||B||^2 <= 121/2).
+Conjugating by psi gives B_g D_g = I for D_g = psi D psi^{-1}, B_g = psi B psi^{-1}, and
+psi K psi^{-1} = D_{-g}^* D_g. Splitting D_g a into its parts along and across range(D_{-g}) gives
+
+  sigma_min(psi K psi^{-1}) >= sigma_min(D_{-g}) (sigma_min(D_g) - ||D_g - D_{-g}||),
+  with sigma_min(D_{+-g}) >= 1/||B_{+-g}||.
+
+Here ||D_g - D_{-g}|| = O(sinh g). This scales like sqrt(lambda), the same as RW1, so it cannot reach an O(1)
+rate. The true rate 1.76 comes from the nonlocal projection onto range D.
+
 ## Checks (all pass, about 1.5 min)
 
 1. Kernel row sums above (exact).
@@ -126,6 +157,7 @@ chooses gamma; any gamma in range gives a valid s.
 5. Twisted Hessian on 6^4 at theta = 0.7, 1.9: crossing row sums at most 103.8 <= 74 sqrt2 = 104.65,
    off-diagonal at most 124.3 <= 94.5 sqrt2, total 205.8 <= 176 sqrt2.
 6. Constants table.
+7. Corollary H1 constants for #91 (S_1 summed exactly over l_inf shells).
 
 ## What this does and does not give
 
@@ -166,4 +198,4 @@ None of this is a step that changes the status of the mass gap problem.
 - **Next step:** write the cube-decoupled small-field measure (Bałaban's s-parameters on cube faces), and
   bound its polymer activities using RW for each covariance block. Then run KP with explicit entropy.
 - **How to run:** `python3 -W error::RuntimeWarning check_fiber_random_walk_20261214.py`. Needs numpy and
-  scipy, takes about 1.5 min, and should print 6/6.
+  scipy, takes about 1.5 min, and should print 7/7.
