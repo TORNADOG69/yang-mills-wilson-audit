@@ -4,7 +4,7 @@ Stacked on #119 (two-body boundary layer). Same setting as #91-#119: one SU(2) W
 blocks of side 2, comb gauge, 45 fiber links x 3 colors and 4 pivots per block, rescaled coordinates
 b = sqrt(beta) a, kernel K = Codex #80's kernel4()/4 (range 1, row sum 176, floor 2/121 by Codex #98/#99).
 
-Checker: `python3 -W error::RuntimeWarning check_fiber_three_body_20261214.py` (numpy only, about 2 s, 7 PASS).
+Checker: `python3 -W error::RuntimeWarning check_fiber_three_body_20261214.py` (numpy only, about 5 s, 8 PASS).
 
 ## What this PR adds
 
@@ -19,7 +19,7 @@ obstruction that blocked going past k = 2 with #118's cutoff measure.
 | Theorem 3C: weighted second-order Helffer-Sjostrand bound, third cumulants of local functions decay like e^{-gamma * (minimal tree length)} | **proved** |
 | Corollary 3B: three-body mixed difference of log Z~ for three corridor tilts (the k = 3 analogue of #119's Theorem BL) | **proved** for the smooth-extension measure |
 | Wilson constants: rate gamma = 0.0089 / block flat, 0.0074 twisted, at beta >= 10^32.01 / 10^32.91 | **checked** (explicit Schur counts, enumeration on 8^4) |
-| Lemma P: per-link tail P(abs(b_l) >= rho) <= e^{-87} under the extension measure | **checked** for the centered fluctuation; the bound on the mean shift is a **guess** (see below) |
+| Lemma P: per-link tail P(abs(b_l) >= rho) <= e^{-87} under the extension measure | **proved** given one **checked** constant, the flat l-infinity norm of K^-1 (22.24, FFT, converged); twisted mean shift is a **guess** |
 | k >= 4 by iterating the same scheme | **guess / outline** |
 | Gluing the extension measure back to the true large-field polymers (#116's (M1) in full) | **open** |
 
@@ -123,13 +123,19 @@ with B3 = 2.2e11 per unit corridor field (checker part 5; scales with corridor s
 
 The beta threshold is about one decade above #118's (10^31.0 / 10^32.0), mainly from evaluating t at radius 4 rho.
 
-## 6. Lemma P and the honest gap
+## 6. Lemma P (per-link tails under the extension measure)
 
-Lemma P: under mu~, P(abs(b_l) >= rho) <= exp(-lambda0 (rho - sqrt(3/lambda0) - m)^2 / 2) with lambda0 = 2/121 - delta',
-where m bounds the mean shift abs(E b_l). The Gaussian concentration part is proved (Bakry-Emery, |b_l| is 1-Lipschitz).
-The table uses m = 0. A real bound on m needs the l-infinity norm of K^-1 against grad R(T b), which grows with the
-volume of the weighted sum unless one uses the remainder's vanishing at b = 0 and a self-consistent estimate. Labeled
-a guess until that is written.
+Lemma P: under mu~, P(abs(b_l - E b_l) >= r) <= e^{-lambda0 r^2/2} with lambda0 = 2/121 - delta' (Bakry-Emery,
+abs(b_l) is 1-Lipschitz), E abs(b_l - E b_l) <= sqrt(3/lambda0) (Brascamp-Lieb), and the mean shift is controlled by
+integration by parts: E grad V~ = 0, so K E b = -E[DT^T grad R(T b)] and
+
+    abs(E b_l) <= ||K^-1||_(inf->inf) * sup_k sup_b abs(d_k R(T b)) <= ||K^-1||_(inf->inf) (N c1 + J_N c1^J).
+
+||K^-1||_(inf->inf) = 22.24 for the flat kernel (FFT on the 6^4, 8^4, 10^4 tori: 22.219, 22.240, 22.242; the
+kernel's entries decay by a factor about 26 per block beyond distance 2). With 22.5 this gives a mean shift 0.023
+and a tail e^{-87} per link at rho = 119. Proved given that checked constant. For the twisted kernel the seam gauge
+rotates 3 x 3 color blocks, which can raise an l1 row sum by at most a factor 3; the shift would still be below 0.1.
+That factor is labeled a guess.
 
 ## 7. k >= 4 (outline, guess)
 
@@ -148,9 +154,9 @@ k! growth, which this outline does not yet control.
 - **Checked:** term counts on 8^4, retraction derivative profile, the identity in 1D, Theorem 3C and Corollary 3B
   against exact transfer-matrix values on a non-Gaussian chain (worst ratios 7e-4 and below), Wilson constants:
   rate 0.0089 flat / 0.0074 twisted at beta >= 10^32.01 / 10^32.91.
-- **Guess / open:** mean shift in Lemma P; k >= 4 with k-dependence good enough for Kotecky-Preiss; gluing mu~ to the
+- **Guess / open:** twisted mean shift in Lemma P (flat proved given the checked norm 22.24); k >= 4 with k-dependence good enough for Kotecky-Preiss; gluing mu~ to the
   true large-field polymers (#116's M1); multi-step.
-- **Next step:** replace the smoothstep with a Gevrey bump and redo section 3 for general k with per-tree weights,
-  or close Lemma P's mean shift via E grad V~ = 0 and grad R(0) = 0.
+- **Next step:** replace the smoothstep with a Gevrey bump and redo section 3 for general k with per-tree weights;
+  certify ||K^-1||_(inf->inf) rigorously (interval FFT or a Combes-Thomas l1 bound).
 - **Run:** `python3 -W error::RuntimeWarning check_fiber_three_body_20261214.py` from the repo root (imports the #92
-  checker). Expect 7 PASS lines then ALL PASS.
+  checker). Expect 8 PASS lines then ALL PASS.

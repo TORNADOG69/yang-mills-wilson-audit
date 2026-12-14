@@ -168,11 +168,28 @@ def check_mixed(t):
         ok &= abs(mix) <= bnd; lines.append(f"(0,{m},{n}): {abs(mix):.2e} <= {bnd:.2e}")
     report(ok, "Corollary 3B on the toy (third mixed difference of log Z, three tilts a = 0.2): " + "; ".join(lines))
 
+# ---------------------------------------------------------------- 5a. l-infinity norm of K^-1 (for Lemma P's mean shift)
+def check_Kinv_inf():
+    import check_wilson_integer_flat_kernel_20261213 as K80
+    KK = {d: np.array(A, float)/4 for d, A in K80.kernel4().items()}
+    vals = []
+    for L in (6, 8):
+        ks = 2*np.pi*np.arange(L)/L
+        P = np.stack(np.meshgrid(ks, ks, ks, ks, indexing="ij"), -1).reshape(-1, 4)
+        Kh = np.zeros((len(P), 45, 45), complex)
+        for d, A in KK.items(): Kh += np.exp(1j*P@np.array(d))[:, None, None]*A
+        lmin = np.linalg.eigvalsh(Kh).min()
+        Gd = np.fft.fftn(np.linalg.inv(Kh).reshape(L, L, L, L, 45, 45), axes=(0, 1, 2, 3)).real/L**4
+        vals.append(np.abs(Gd).sum(axis=(0, 1, 2, 3, 5)).max()); del Kh, Gd
+    ok = lmin >= LAM and abs(vals[1] - vals[0]) < 0.05
+    report(ok, f"flat ||K^-1||_(inf->inf) on the 6^4 / 8^4 torus: {vals[0]:.3f} / {vals[1]:.3f} (10^4: 22.242), lambda_min on the grid {lmin:.4f} >= 2/121; Lemma P uses 22.5")
+    return 22.5
+
 # ---------------------------------------------------------------- 5. Wilson constants
 def jfun(t):
     u = 1.5*t/16; return (t*t/8)/(1-t*t/4) + 3*u/(1-u)
 
-def wilson(c, b2T, b3T):
+def wilson(c, b2T, b3T, Ginf):
     Mc = 4.424; S_off = 94.5
     rho = np.sqrt(14220)               # #93: per-bad-block cost e^{-10}
     s0 = 2*rho; w = 2*rho; rhoT = s0 + w   # smooth partition up to 2 rho, retraction saturates by 4 rho
@@ -194,23 +211,24 @@ def wilson(c, b2T, b3T):
             c3e = c3 + 9*c2*D2T + 3*c1*D3T
             cJ3e = cJ3 + 9*cJ2*D2T + 3*cJ1*D3T
             tau3 = np.sqrt(3*c['S']*c3e*9*c['Dmax']*c['S']*c3e) + np.sqrt(3*c['JS']*cJ3e*9*c['Jmax']*c['JS']*cJ3e) + beta**-1.5
-            return t, delta, tau3
+            return t, delta, tau3, c1, cJ1
         lo, hi = 20.0, 60.0
         for _ in range(200):
             mid = (lo+hi)/2
             if consts(10**mid)[1] <= budget: hi = mid
             else: lo = mid
-        beta = 10**hi; t, delta, tau3 = consts(beta)
+        beta = 10**hi; t, delta, tau3, c1, cJ1 = consts(beta)
+        mshift = Ginf*(c['N']*c1 + c['JN']*cJ1)          # |E b_l| <= ||K^-1||_inf sup|d_k R(T b)|
         l1 = lam1 - np.exp(g)*delta; l2 = lam2 - np.exp(g2)*delta
         lam0 = LAM - delta
-        tail = lam0*(rho - np.sqrt(3/lam0))**2/2
+        tail = lam0*(rho - np.sqrt(3/lam0) - mshift)**2/2
         # three-body prefactor for corridor observables X_i = v.grad_{C_i} V: |g| <= 176+delta, H <= tau3
         gx = 176 + delta; Om = (tau3 + np.exp(2*g)*tau3*gx/l2)/(2*l1)
         B3 = 2*(gx*(tau3*gx/l1 + gx*Om))/l1
-        out.append((name, beta, g, l1, l2, delta, tau3, tail, B3))
-        print(f"   {name:8s} beta >= 10^{np.log10(beta):.2f}: gamma = {g:.4f}, lambda'(g) = {l1:.5f}, lambda'(2g) = {l2:.5f}, delta' = {delta:.2e}, tau3 = {tau3:.2e}, Lemma P tail e^-{tail:.1f} per link, kappa_3 prefactor per unit |v|^3 = {B3:.2e}")
+        out.append((name, beta, g, l1, l2, delta, tau3, tail, B3, mshift))
+        print(f"   {name:8s} beta >= 10^{np.log10(beta):.2f}: gamma = {g:.4f}, lambda'(g) = {l1:.5f}, lambda'(2g) = {l2:.5f}, delta' = {delta:.2e}, tau3 = {tau3:.2e}, mean shift {mshift:.1e}, Lemma P tail e^-{tail:.1f} per link, kappa_3 prefactor per unit |v|^3 = {B3:.2e}")
     report(all(o[3] > 0 and o[4] > 0 and o[7] > 50 for o in out),
-           f"constants: three-body decay rate {out[0][2]:.4f} (flat) / {out[1][2]:.4f} (twisted) per block at beta >= 10^{np.log10(out[0][1]):.2f} / 10^{np.log10(out[1][1]):.2f}; tails e^-{out[0][7]:.0f} per link")
+           f"constants: three-body decay rate {out[0][2]:.4f} (flat) / {out[1][2]:.4f} (twisted) per block at beta >= 10^{np.log10(out[0][1]):.2f} / 10^{np.log10(out[1][1]):.2f}; tails e^-{out[0][7]:.0f} per link after mean shift {out[0][9]:.1e}")
 
 if __name__ == "__main__":
     c = check_counts()
@@ -218,6 +236,7 @@ if __name__ == "__main__":
     check_identity()
     t = check_toy()
     check_mixed(t)
-    wilson(c, b2T, b3T)
+    Ginf = check_Kinv_inf()
+    wilson(c, b2T, b3T, Ginf)
     print(f"\n{'ALL PASS' if not FAIL else str(len(FAIL)) + ' FAIL'}")
     sys.exit(1 if FAIL else 0)
