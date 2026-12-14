@@ -136,6 +136,12 @@ chooses gamma; any gamma in range gives a valid s.
   rate the cubes would be about 10 blocks instead of about 1000. To prove it, certify sigma_min of the
   complex-shifted 45 x 45 symbol K(k + i gamma u) on the 4D torus (a Lipschitz grid is too fine at
   condition number 10^4; an adaptive grid or an algebraic certificate is needed).
+- **Checked obstruction (naive grid):** at gamma = 0.5 / 1.0 / 1.5 (4000 random k), the minimum of sigma_min of
+  K(k + i gamma e_0) is 0.109 / 0.101 / 0.082 and the median is 0.142 / 0.127 / 0.099. The l_inf Lipschitz
+  constant of the symbol in k is about 424 / 500 / 647. sigma_min is small over most of the torus, so even an
+  adaptive grid needs cells of side about 3e-4, that is about 1e17 cells (1e15 after the 384-fold
+  hyperoctahedral symmetry). A sharper rate therefore needs structure, such as a Gram/SOS certificate for
+  K(k + i gamma u)^* K(k + i gamma u) - c^2 like the one behind #98's floor, not brute force.
 - **Not done:**
   - the non-Gaussian half of (M2). Bałaban's polymer expansion built on this walk expansion (weakening
     parameters across cubes, then Kotecky-Preiss for the resulting polymer gas) is still open, with an
