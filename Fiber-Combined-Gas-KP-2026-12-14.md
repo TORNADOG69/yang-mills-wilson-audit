@@ -48,3 +48,8 @@ Both are self-consistent with the small-field analyticity radius (needs only bet
 - **Open:** (1) uniform Poisson bound <= 16 on Dirichlet sets (would drop beta from 10^51.8 to 10^42.5); (2) write the two-gas resummation out line by line for our incompatibility relation; (3) multi-step: express the one-step effective action in Bałaban's form so the next step's small-field / large-field split applies.
 - **Next step:** (3) is the real target; start by checking which of #91's polymer activities survive as an effective action of the same shape (local, analytic in a strip, same H3 form) at the next scale.
 - **Run:** `python3 check_fiber_combined_gas_kp_20261214.py` (pure Python + numpy, about 1 s).
+
+## 4. Addendum: what multi-step would need (Guess, back of the envelope)
+
+- **Shape closure.** The next step's (H3) needs epsilon_f' ~ 1.8e-26 (#123). But the good gas's polymer sum after this step is lambda = 1.03e25 epsilon_f ~ 0.19 at the KP threshold, so the fluctuation-dependent corrections step one hands to step two are not small on that scale. Since lambda and epsilon_f both scale like 1/beta, demanding lambda(beta) <= 1.8e-26 gives beta >~ 10^{34.15} x 1.03e25 ~ 10^59.2 per step, before large fields. This is only a heuristic: it assumes corrections enter the next (H3) at full size, which a real Bałaban-style renormalization (subtracting the relevant parts into beta') would improve.
+- **Direction of the flow.** Asymptotic freedom lowers beta by about 0.064 per L = 2 step (one-loop, SU(2)). Our constants only hold for beta >= 10^42-10^60, i.e. deep in the ultraviolet. The mass gap lives where beta has run down to O(1), and nothing here reaches that regime. Bridging weak coupling to strong coupling is the open problem itself.
