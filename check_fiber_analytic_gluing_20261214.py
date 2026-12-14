@@ -15,6 +15,7 @@ Checks
     complex directions) so they obey |.| <= 0.439 t^2 and 4.1e-4 t^2 on the polydisc.
  5. #91 constants: (H1) by Combes-Thomas on any Dirichlet set (K = 1/lambda'(0.0177) = 578, m = 0.0177), (H3) global with delta_f = w/sqrt3 and
     eps_f from the #92 polydisc bounds at |a|_1 <= sqrt3 rho_T / sqrt(beta); KP condition e*lambda <= 1/2 gives beta threshold.
+ 7. Poisson constant ||K_GG^-1 K_GC||_inf on sample Dirichlet sets (half-space, pockets): about 16.
  6. Gluing remainders: the extension error xi on small-field windows and the per-link large-field insertion
     (Gaussian domination with the floor 2/121).
 """
@@ -155,11 +156,47 @@ def constants(rhoT, atrho):
            f"#91 hypotheses hold globally on the good region at beta >= 10^{hi:.2f} (H1 by Combes-Thomas on any Dirichlet set, H3 from Lemma A with eps_f = {ef:.1e}); "
            f"extension error {xi:.0e}; per-link large-field insertion e^-{-math.log(ins):.0f}")
 
+def check_poisson():
+    """Prop L': the true Poisson constant ||K_GG^-1 K_GC||_inf on sample Dirichlet sets is ~16, not the crude 4.6e15."""
+    import itertools, check_wilson_integer_flat_kernel_20261213 as K80
+    KK = {d: np.array(A, float)/4 for d, A in K80.kernel4().items()}
+    def pocket(Gset):
+        Gs = sorted(Gset); gi = {q: k for k, q in enumerate(Gs)}
+        Cs = sorted({tuple(np.add(q, d)) for q in Gs for d in KK} - set(Gs)); ci = {q: k for k, q in enumerate(Cs)}
+        M = np.zeros((45*len(Gs), 45*len(Gs))); R = np.zeros((45*len(Gs), 45*len(Cs)))
+        for q, a in gi.items():
+            for d, A in KK.items():
+                t = tuple(np.add(q, d))
+                if t in gi: M[a*45:(a+1)*45, gi[t]*45:(gi[t]+1)*45] += A
+                else: R[a*45:(a+1)*45, ci[t]*45:(ci[t]+1)*45] += A
+        return np.abs(np.linalg.solve(M, R)).sum(1).max()
+    def halfspace(L=6, D=10):
+        ks = 2*np.pi*np.arange(L)/L
+        P = np.stack(np.meshgrid(ks, ks, ks, indexing="ij"), -1).reshape(-1, 3)
+        Ks = {sh: np.zeros((len(P), 45, 45), complex) for sh in (-1, 0, 1)}
+        for d, A in KK.items(): Ks[d[0]] += np.exp(1j*P@np.array(d[1:]))[:, None, None]*A
+        out = np.zeros((len(P), D, 45, 45), complex)
+        for q in range(len(P)):
+            M = np.zeros((D*45, D*45), complex)
+            for i in range(D):
+                for sh in (-1, 0, 1):
+                    j = i + sh
+                    if 0 <= j < D: M[i*45:(i+1)*45, j*45:(j+1)*45] = Ks[sh][q]
+            rhs = np.zeros((D*45, 45), complex); rhs[:45] = Ks[-1][q]
+            out[q] = np.linalg.solve(M, rhs).reshape(D, 45, 45)
+        Pr = np.fft.ifftn(out.reshape(L, L, L, D, 45, 45), axes=(0, 1, 2)).real
+        return np.abs(Pr).sum(axis=(0, 1, 2, 5)).max()
+    vals = {"half-space": halfspace(), "1 block": pocket({(0, 0, 0, 0)}), "2 blocks": pocket({(0, 0, 0, 0), (1, 0, 0, 0)}),
+            "2^4 cube": pocket(set(itertools.product((0, 1), repeat=4)))}
+    report(max(vals.values()) < 20, "Poisson constant on sample Dirichlet sets: " + ", ".join(f"{k} {v:.2f}" for k, v in vals.items())
+           + " (also, not in this checker: inner corner 7.87, 3^4 cube 15.04); crude bound was 4.6e15")
+
 if __name__ == "__main__":
     rhoT = check_strip()
     check_cauchy()
     atrho = check_real()
     check_schwarz()
     constants(rhoT, atrho)
+    check_poisson()
     print(f"\n{'ALL PASS' if not FAIL else str(len(FAIL)) + ' FAIL'}")
     sys.exit(1 if FAIL else 0)

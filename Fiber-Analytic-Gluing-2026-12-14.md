@@ -84,3 +84,22 @@ With boundary data (the real issue). Conditionally on corridor values |b_C| <= r
 - **Open:** G1 (insertions next to a bad region: Poisson O(1) bound on Dirichlet sets, or wide corridor), G2 (one KP condition for the combined gas), multi-step.
 - **Next step:** compute or bound ||K_GG^{-1} K_GC||_inf on Dirichlet sets (try a sign-structure / comparison argument, or a certified computation on cubes of side ~ 20 blocks with a random-walk tail bound as in #117). If it is O(10-100), G1 closes with two thresholds and beta grows only mildly.
 - **Run:** `python3 -W error::RuntimeWarning check_fiber_analytic_gluing_20261214.py` (about 3 s; expects 5 PASS and `ALL PASS`).
+
+## 7. Addendum: the true Poisson constant (checked, not proved)
+
+Prop L uses the crude Dirichlet Poisson bound p = ||K_GG^-1 K_GC||_inf <= 4.6e15 (Combes-Thomas sum over the whole good set), which is what pushes the insertion-free distance to d0 ~ 2116 blocks. Section 7 of the checker computes the true constant directly on sample Dirichlet sets G (C = complement):
+
+| Dirichlet set | p (checked) |
+|---|---|
+| half-space (transverse torus 6^3, depth 10) | 4.56 |
+| one good block | 12.84 |
+| two good blocks | 15.45 |
+| 2^4 cube | 15.62 |
+| inner 2D corner (scratch, not in checker) | 7.87 |
+| 3^4 cube (scratch, not in checker) | 15.04 |
+
+The worst tested value is 15.6, and it saturates as pockets grow (decay about 6x per block away from C). So the true p looks like ~16, eleven orders of magnitude below the crude bound.
+
+**Consequence (guess, conditional on p <= 16 for every Dirichlet set).** With a corridor threshold rho_c and the good-region cutoff rho, the conditional mean of a good link is at most 16 rho_c, so an indicator insertion at distance >= 1 from the bad set costs at most e^{-lambda (rho - 16 rho_c)^2 / 2} per link in the Gaussian part (HS covariance from #118 for the non-Gaussian part). Taking rho >= 32 rho_c gives e^{-lambda rho^2/8} per link with no d0: G1 would close with a width-1 corridor. What's missing is a proof of a uniform O(1) Poisson bound on arbitrary Dirichlet sets (a discrete maximum principle fails because K is not an M-matrix; the 4D inner orthant corner was not tested for memory reasons).
+
+Status of G1: proved with d0 ~ 2116 (crude p); checked that p ~ 16 on the tested sets; uniform bound open.
