@@ -121,6 +121,14 @@ Missing:
   2/121 and range 1 are enough to start one. The per-step factor would be about
   1 - lambda/Lambda = 1 - 1/10648, which converges only after cube-level preconditioning. This is a guess
   about where the constants land.
+- **Checked, for (M2):** any numerical-range (Combes-Thomas type) decay bound is capped far below the true
+  rate. The Hermitian part of the exponentially weighted symbol, sum_d K_d cosh(gamma u.d) e^{-ik.d}, has
+  minimum eigenvalue 0.1115 at gamma = 0. Along u = e_0 it is already -0.29 at gamma = 0.25, along e_3 it is
+  0.0031 at gamma = 0.5, and along the 4-diagonal it is -0.35 at gamma = 0.5 (random starts plus local
+  minimization over k). So such methods give at most about 0.2 per block. The true decay is about 2.1 per
+  block (#115 check 6). Reaching it needs a certified lower bound on the *smallest singular value* of the
+  complex-shifted 45x45 symbol K(k + i gamma u), not its Hermitian part. With 0.2 per block, Dirichlet cubes
+  of side about 25 blocks would be needed.
 
 Both are untwisted. That is the point of this note.
 
