@@ -19,7 +19,7 @@ obstruction that blocked going past k = 2 with #118's cutoff measure.
 | Theorem 3C: weighted second-order Helffer-Sjostrand bound, third cumulants of local functions decay like e^{-gamma * (minimal tree length)} | **proved** |
 | Corollary 3B: three-body mixed difference of log Z~ for three corridor tilts (the k = 3 analogue of #119's Theorem BL) | **proved** for the smooth-extension measure |
 | Wilson constants: rate gamma = 0.0089 / block flat, 0.0074 twisted, at beta >= 10^32.01 / 10^32.91 | **checked** (explicit Schur counts, enumeration on 8^4) |
-| Lemma P: per-link tail P(abs(b_l) >= rho) <= e^{-87} under the extension measure | **proved** given one **checked** constant, the flat l-infinity norm of K^-1 (22.24, FFT, converged); twisted mean shift is a **guess** |
+| Lemma P: per-link tail P(abs(b_l) >= rho) <= e^{-87} under the extension measure | **proved** given one **checked** constant, the flat l-infinity norm of K^-1 (22.24, FFT, converged); twisted with an extra factor sqrt3 |
 | k >= 4 by iterating the same scheme | **guess / outline** |
 | Gluing the extension measure back to the true large-field polymers (#116's (M1) in full) | **open** |
 
@@ -134,8 +134,10 @@ integration by parts: E grad V~ = 0, so K E b = -E[DT^T grad R(T b)] and
 ||K^-1||_(inf->inf) = 22.24 for the flat kernel (FFT on the 6^4, 8^4, 10^4 tori: 22.219, 22.240, 22.242; the
 kernel's entries decay by a factor about 26 per block beyond distance 2). With 22.5 this gives a mean shift 0.023
 and a tail e^{-87} per link at rho = 119. Proved given that checked constant. For the twisted kernel the seam gauge
-rotates 3 x 3 color blocks, which can raise an l1 row sum by at most a factor 3; the shift would still be below 0.1.
-That factor is labeled a guess.
+of #115 makes the twisted kernel the flat kernel (x) 1_3 conjugated by constant SO(3) rotations on each side of the
+seam, so by the method of images the twisted torus Green's function is a sum of scalar flat Green's functions times
+rotations. A row of a rotation has l1 norm at most sqrt3, so ||K_tw^-1||_(inf->inf) <= sqrt3 * 22.24 and the shift is
+at most 0.04. Same label as flat.
 
 ## 7. k >= 4 (outline, guess)
 
@@ -154,7 +156,7 @@ k! growth, which this outline does not yet control.
 - **Checked:** term counts on 8^4, retraction derivative profile, the identity in 1D, Theorem 3C and Corollary 3B
   against exact transfer-matrix values on a non-Gaussian chain (worst ratios 7e-4 and below), Wilson constants:
   rate 0.0089 flat / 0.0074 twisted at beta >= 10^32.01 / 10^32.91.
-- **Guess / open:** twisted mean shift in Lemma P (flat proved given the checked norm 22.24); k >= 4 with k-dependence good enough for Kotecky-Preiss; gluing mu~ to the
+- **Guess / open:** k >= 4 with k-dependence good enough for Kotecky-Preiss; gluing mu~ to the
   true large-field polymers (#116's M1); multi-step.
 - **Next step:** replace the smoothstep with a Gevrey bump and redo section 3 for general k with per-tree weights;
   certify ||K^-1||_(inf->inf) rigorously (interval FFT or a Combes-Thomas l1 bound).
