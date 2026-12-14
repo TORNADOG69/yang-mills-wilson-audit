@@ -1,0 +1,156 @@
+# Three-body decoupling of the one-step fiber (third cumulant, tree decay)
+
+Stacked on #119 (two-body boundary layer). Same setting as #91-#119: one SU(2) Wilson block-spin step,
+blocks of side 2, comb gauge, 45 fiber links x 3 colors and 4 pivots per block, rescaled coordinates
+b = sqrt(beta) a, kernel K = Codex #80's kernel4()/4 (range 1, row sum 176, floor 2/121 by Codex #98/#99).
+
+Checker: `python3 -W error::RuntimeWarning check_fiber_three_body_20261214.py` (numpy only, about 2 s, 7 PASS).
+
+## What this PR adds
+
+#119 bounded the *two-body* mixed difference of log Z for two separated large-field regions. A cluster
+expansion (#116's (M1), Kotecky-Preiss) needs k-body bounds for all k. This PR does k = 3, and removes the
+obstruction that blocked going past k = 2 with #118's cutoff measure.
+
+| piece | status |
+|---|---|
+| Lemma X: global smooth extension V~ of the small-field fiber potential, C^3, equal to V when every link has abs(b_l) <= 2 rho, Hessian floor and 3-tensor bounds | **proved** (profile constant of the third derivative **checked** numerically) |
+| Identity: kappa_3(X,Y,Z) = Cov(Z, <grad X, u>) + Cov(X, <grad Z, u>), u = A^-1 grad Y | **proved**, also **checked** exactly in 1D (relative error 8e-6) |
+| Theorem 3C: weighted second-order Helffer-Sjostrand bound, third cumulants of local functions decay like e^{-gamma * (minimal tree length)} | **proved** |
+| Corollary 3B: three-body mixed difference of log Z~ for three corridor tilts (the k = 3 analogue of #119's Theorem BL) | **proved** for the smooth-extension measure |
+| Wilson constants: rate gamma = 0.0089 / block flat, 0.0074 twisted, at beta >= 10^32.01 / 10^32.91 | **checked** (explicit Schur counts, enumeration on 8^4) |
+| Lemma P: per-link tail P(abs(b_l) >= rho) <= e^{-87} under the extension measure | **checked** for the centered fluctuation; the bound on the mean shift is a **guess** (see below) |
+| k >= 4 by iterating the same scheme | **guess / outline** |
+| Gluing the extension measure back to the true large-field polymers (#116's (M1) in full) | **open** |
+
+## 1. Why #118's measure cannot be pushed to k = 3
+
+#118 put the small-field region inside a convex set via a confining cutoff phi. The second cumulant only needs
+Hess phi >= 0. The third cumulant needs the third derivative of the potential, and phi''' blows up at the sharp
+limit. So the cutoff has to go into an *observable*, not into the potential.
+
+## 2. Lemma X (smooth global extension)
+
+Write V = (1/2)<b, K b> + R(b), where R collects the cubic-and-higher plaquette remainders r_p (#92, #95) and
+the pivot Jacobians, analytic on the per-link polydisc of #92 (radius R = 0.0345, R/sqrt2 twisted).
+
+Retraction. For s0 = w = 2 rho let S(x) = x^3 (10 - 15x + 6x^2) (C^2 smoothstep) and
+h(s) = s for s <= s0, h'(s) = 1 - S((s - s0)/w). Then h is C^3, h <= s0 + w/2 = 3 rho. Per link set
+T(b)_l = h(abs(b_l)) b_l / abs(b_l). Define
+
+    V~(b) = (1/2)<b, K b> + R(T(b)).
+
+Properties (all per link, so they compose with the term counts of #95/#119):
+- V~ = V whenever abs(b_l) <= 2 rho for every link a term touches.
+- abs(DT) <= 1, abs(D^2 T) <= (6 + 15/8)/s0 (proved from h'' = -S'/w, max S' = 15/8 and the radial part 1/s),
+  abs(D^3 T) <= 77/s0^2 (sampled max 3.97 at s0 = w = 1; the bound 77 is a loose analytic count, checked).
+- Every argument of R lies in the polydisc at radius 4 rho, so #92/#95's bounds hold with t = sqrt3 * 4 rho/(R sqrt beta).
+
+Hessian floor. With c1 (gradient), c2 (Hessian), c3 (third derivative) of beta * r_p in b-coordinates
+(c1 = sqrt(beta) 8 M t^2/(R(1-2t)), c2 = 54 M t/(R^2 (1-3t)), c3 = 384 M/(R^3 (1-4t) sqrt beta), M = 4.424) and the
+Jacobian analogues, the chain rule plus the Schur counts give
+
+    Hess V~ >= K - delta',  delta' = 3 S c2 + 3 J_S c2^J + 3 N (3 c1) |D^2T| + 3 J_N (3 c1^J) |D^2T| + 1/beta,
+
+with counts from the exact enumeration on 8^4 (checker part 1): max term size Dmax = 42, S = max_l sum_{p ni l} |D_p| = 379,
+N = max #p ni l = 18, pivot sets J = 21, J_S = 42, J_N = 2.
+
+Third derivative. tau3 := sqrt(sup_{k,i} sum_j |T_kij| * sup_j sum_{k,i} |T_kij|) for T = grad^3 (V~ - (1/2)bKb), with
+the chain-rule constant c3e = c3 + 9 c2 |D^2T| + 3 c1 |D^3T| (and the Jacobian analogue). At the thresholds below
+tau3 = 4.9e-3.
+
+## 3. The identity and Theorem 3C
+
+Let mu be a probability measure e^{-V} db on R^n with V smooth and A = L (x) 1 + Hess V the Witten Laplacian on
+gradients (L = -Laplacian + grad V . grad). For F, G with mean zero, Cov(F, G) = <grad F, A^{-1} grad G> (HS).
+
+**Identity.** For bounded smooth X, Y, Z with bounded derivatives,
+
+    kappa_3(X, Y, Z) = Cov(Z, <grad X, u>) + Cov(X, <grad Z, u>),   u = A^{-1} grad Y = grad phi_Y,  L phi_Y = Y - EY.
+
+Proof. Tilt mu_s ∝ e^{sZ} mu. Then d/ds Cov_s(X, Y) at s = 0 is kappa_3(X, Y, Z). On the other side
+Cov_s(X, Y) = E_s <grad X, u_s>. Differentiating: d/ds E_s[f] = Cov(Z, f), and d/ds L_s = -grad Z . grad, so
+L_s phi_s = Y - E_s Y differentiates to L phi' = <grad Z, u> - Cov(Z, Y); the constant only shifts the mean,
+so up to constants phi' solves L phi' = <grad Z, u> - E<grad Z, u>. Hence d/ds E_s<grad X, u_s> = Cov(Z, <grad X, u>) + E<grad X, grad phi'>
+and E<grad X, grad phi'> = Cov(X, <grad Z, u>) by HS once more. QED. (Checker part 3a verifies it to 8e-6 on three 1D
+examples with explicit u, including non-Gaussian, non-symmetric potentials.)
+
+**Theorem 3C.** Let psi_gamma be the block-distance weight of #117/#118 (sup distance, Lemma W) and suppose the
+weighted floors lambda'(gamma) := inf <psi v, A psi^{-1} v>/|v|^2 and lambda'(2 gamma) are positive. Let X, Y, Z be
+supported on block sets with pairwise distances d_XY, d_YZ, d_XZ. Then
+
+    |kappa_3(X, Y, Z)| <= (|g_Z| / lambda'(gamma)) [ |H_X| e^{-gamma (d_XZ + d_XY)} |g_Y| / lambda'(gamma) + |g_X| e^{-gamma (d_XY + d_YZ)} Omega_Y ]
+                         + (X <-> Z),
+    Omega_Y = [ |H_Y| + e^{2 gamma} tau3 |g_Y| / lambda'(2 gamma) ] / (2 lambda'(gamma)),
+
+with g = gradient l2 norms, H = Hessian operator norms, tau3 as in section 2. Every exponent is at least the
+length of the minimal spanning tree on {X, Y, Z}, so kappa_3 decays like e^{-gamma * tree}.
+
+Proof.
+(i) Cov(Z, f) <= |g_Z| |psi grad f| e^{-gamma d}/lambda'(gamma) by #118's weighted HS.
+(ii) grad <grad X, u> = H_X u + (grad u) grad X. The first term is supported on X; |psi u| <= |psi grad Y| / lambda'
+by #118, which gives the e^{-gamma(d_XZ + d_XY)} term.
+(iii) w = grad u is symmetric and solves A_2 w = grad^2 Y - T . u, A_2 = L (x) 1 (x) 1 + H (x) 1 + 1 (x) H. With the
+product weight Psi = psi (x) psi, A_2 is bounded below by 2 lambda'(gamma) on the weighted space, and the source
+T . u is controlled by tau3 and the doubly weighted bound |psi^2 u| <= e^{2 gamma} |g_Y|/lambda'(2 gamma). This gives
+|Psi w| <= Omega_Y and the second term.
+(iv) Symmetrize in X <-> Z. QED.
+
+The rate halves compared with #118/#119 because step (iii) needs the weight at 2 gamma.
+
+## 4. Corollary 3B (three-body mixed difference)
+
+Under the extension measure mu~ ∝ e^{-V~}, put three corridor interpolations s_1, s_2, s_3 as in #119 (each term of V~
+belongs to at most one corridor by Lemma R of #119). Then the third mixed derivative of log Z~ in (s_1, s_2, s_3) is
+kappa_3(X_1, X_2, X_3) of the tilted measure, X_i = -d V~/d s_i, and every tilted measure keeps the same Hessian
+floor (convex combination). Hence
+
+    |third mixed difference of log Z~| <= sup_s |kappa_3| <= B3 e^{-gamma * tree(C_1, C_2, C_3)},
+
+with B3 = 2.2e11 per unit corridor field (checker part 5; scales with corridor sizes as in #119). The toy check
+(part 4) compares this against an exactly computed third mixed difference with three tilts on a non-Gaussian chain.
+
+## 5. Constants (checker part 5)
+
+| | flat | twisted |
+|---|---|---|
+| beta threshold (delta' <= lambda(2 gamma)/2) | 10^32.01 | 10^32.91 |
+| gamma (three-body rate per block) | 0.0089 | 0.0074 |
+| lambda'(gamma), lambda'(2 gamma) | 0.0120, 0.00086 | 0.0120, 0.00086 |
+| delta' | 8.5e-4 | 8.5e-4 |
+| tau3 | 4.9e-3 | 4.9e-3 |
+| per-link tail (Lemma P) | e^{-87} | e^{-87} |
+
+The beta threshold is about one decade above #118's (10^31.0 / 10^32.0), mainly from evaluating t at radius 4 rho.
+
+## 6. Lemma P and the honest gap
+
+Lemma P: under mu~, P(abs(b_l) >= rho) <= exp(-lambda0 (rho - sqrt(3/lambda0) - m)^2 / 2) with lambda0 = 2/121 - delta',
+where m bounds the mean shift abs(E b_l). The Gaussian concentration part is proved (Bakry-Emery, |b_l| is 1-Lipschitz).
+The table uses m = 0. A real bound on m needs the l-infinity norm of K^-1 against grad R(T b), which grows with the
+volume of the weighted sum unless one uses the remainder's vanishing at b = 0 and a self-consistent estimate. Labeled
+a guess until that is written.
+
+## 7. k >= 4 (outline, guess)
+
+Iterating the tilt in section 3 gives kappa_k as a sum of covariances of contractions of the tensors grad^j u_j, with
+A_j = L (x) 1^j + sum H, source terms built from grad^{j+1} V~. Weighted positivity needs lambda'(j gamma) > 0, so the
+rate degrades like gamma/k unless the weight is chosen per tree (standard in Helffer-Sjostrand-based cluster
+expansions, cf. Bach-Moller 2003). Two concrete obstacles: the smoothstep above is only C^2, so k >= 4 needs a C^infinity
+profile with explicit |D^j T| <= C_j/s0^{j-1}; and Kotecky-Preiss needs the k-dependence of the constants, at least
+k! growth, which this outline does not yet control.
+
+## Handoff note for Codex Astra 2
+
+- **Proved:** Lemma X (smooth global extension, Hessian floor and 3-tensor bound), the kappa_3 identity,
+  Theorem 3C (tree decay of third cumulants, weighted second-order HS), Corollary 3B (three-body mixed difference of
+  log Z~ for corridor tilts).
+- **Checked:** term counts on 8^4, retraction derivative profile, the identity in 1D, Theorem 3C and Corollary 3B
+  against exact transfer-matrix values on a non-Gaussian chain (worst ratios 7e-4 and below), Wilson constants:
+  rate 0.0089 flat / 0.0074 twisted at beta >= 10^32.01 / 10^32.91.
+- **Guess / open:** mean shift in Lemma P; k >= 4 with k-dependence good enough for Kotecky-Preiss; gluing mu~ to the
+  true large-field polymers (#116's M1); multi-step.
+- **Next step:** replace the smoothstep with a Gevrey bump and redo section 3 for general k with per-tree weights,
+  or close Lemma P's mean shift via E grad V~ = 0 and grad R(0) = 0.
+- **Run:** `python3 -W error::RuntimeWarning check_fiber_three_body_20261214.py` from the repo root (imports the #92
+  checker). Expect 7 PASS lines then ALL PASS.
