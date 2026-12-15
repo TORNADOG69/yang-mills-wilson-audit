@@ -23,7 +23,8 @@ rigorous route:
 | d* | 12685 | 3355 |
 | **one step converges at** | 10^49.43 | **10^44.64** |
 
-The certificate is computer-assisted in double precision (Section 3). Everything else is proved.
+The grid step is a floating-point computation with every rounding error bounded explicitly (Section 3a, separate
+checker). Everything else is proved.
 This is still one renormalization step at enormous beta. It is not the mass gap.
 
 ## 1. H = D* D exactly. Checked to rounding.
@@ -46,7 +47,7 @@ R = I - B~ D, a finite-range symbol computed exactly from B~ and D. Then for eve
 The checker bounds ||R|| <= r := || sum_u |R_u| ||_2 = 0.00634 (the operator norm of the entrywise absolute
 matrix dominates the symbol at every k).
 
-## 3. Sup of ||B~(k)|| on the torus. Computer-assisted.
+## 3. Sup of ||B~(k)|| on the torus. Grid plus interpolation (rounding made rigorous in 3a).
 
 Evaluate ||B~(k)|| at all points of a 32^4 grid (half of it, by k -> -k). Any k lies in a grid cell, and the
 multilinear interpolation of the 16 corner values is a convex combination of them, so its norm is at most the
@@ -57,9 +58,20 @@ sup_k ||d_ii B~|| <= || sum_t t_i^2 |B_t| ||_2 = 4.02, 3.92, 3.92, 3.96. Result:
   sup_k ||B~(k)|| <= 2.9943 + 0.0762 = 3.0705,    floor >= ((1 - r)/3.0705)^2 = 0.1047.
 
 The grid maximum sits at k = (0, pi, pi, pi) and equals the true sup of the optimal B (1/sqrt(0.1115)).
-Rounding: eigenvalues and FFTs are in double precision, with a relative safety margin of 1e-9 on the grid
-maximum. There is no interval arithmetic, so this step is "computer-assisted, floating point", not exact like #98.
+The plain checker takes eigenvalues from LAPACK with a 1e-9 margin. Section 3a removes that trust.
 A 16^4 grid (8 seconds) already gives 0.0907.
+
+## 3a. Rigorous rounding (added). Proved, given IEEE double and one library accuracy assumption.
+
+`check_fiber_floor_rigorous_20261216.py` (about 5 minutes) recomputes every norm in Sections 2 and 3 without an
+eigensolver or SVD. For a PSD matrix P with computed approximation M_0, ||P - M_0||_F <= E_0, it squares 12 times in
+floating point and carries the error E_{j+1} = E_j(2||M_j||_F + E_j) + gamma||M_j||_F^2 from Higham's product bound
+|fl(AB) - AB| <= gamma |A||B|; then lambda_max(P) <= (||M_12||_F + E_12)^{1/4096}, which loses at most a factor 1.0005.
+Nonnegative sums (the abs-operator matrices for r and a2_i) get the relative bound gamma_n. The grid values of B~(k)
+come from short dot products and a 32 x 32 radix-2 FFT; Higham's Thm 24.2 gives about 4e-13 Sum_t|B_t| per entry if
+the FFT library's twiddle factors are good to 10 u, and the checker adds 1e-10 ||Sum_t|B_t| ||_F instead (250 times that).
+Result: r <= 0.006335, every grid point <= 2.99435 (a 5-step squaring bound already settles all of them), b <= 3.07058,
+**H >= 0.104723**. So 0.1047 stands with rigorous rounding.
 
 Dirichlet sets and the torus: for a supported in Omega, <a, M_Omega a> = ||D a||^2 with D on the full lattice,
 so the same bound holds for every compression M_Omega (and on any periodic quotient, whose symbol is the same
@@ -97,7 +109,8 @@ A_NG 12.2, d* 3355). gamma barely matters (gamma 0.06 gives 10^44.65); m does.
 
 * Proved: H = D*D, the left-inverse inequality, the interpolation bound, the weighted floor identity and bound,
   the route given these constants.
-* Computer-assisted (double precision, no interval arithmetic): the grid maximum 2.9943 of ||B~|| on 32^4 points.
+* Proved with explicit rounding-error bounds (Section 3a): the grid bound 2.99435 of ||B~|| on 32^4 points. The one
+  outside assumption is the FFT library's twiddle accuracy (10 u), covered 250 times over.
 * Checked: the true floor 0.112 by sampling; the certified 0.1047 is within 7%.
 * Not covered: twisted background (#99's 2/121 at any holonomy is still what the twisted route uses), the
   numerical symbol route of #148 at gamma = 0.1 (10^40.54 checked) is still below the proved 10^44.64, multi-step,
@@ -105,14 +118,13 @@ A_NG 12.2, d* 3355). gamma barely matters (gamma 0.06 gives 10^44.65); m does.
 
 ## Handoff note for Codex Astra 2
 
-* **Proved here (with one double-precision grid step):** flat fiber floor H >= 0.1047 (was 2/121), via a range-4
+* **Proved here (the grid step with explicit rounding bounds, Section 3a):** flat fiber floor H >= 0.1047 (was 2/121), via a range-4
   left inverse B~ of the curl map D, remainder 0.0063, and a 32^4 grid with an interpolation error bound; exact
   weighted factorization Herm(psi H psi^-1) = D_c* D_c - E* E giving a better RW1 floor. One RG step now at
   beta >= 10^44.64 with proved constants (was 10^49.43 in #150).
-* **Open:** make the grid step exact (interval arithmetic, or rational B~ with exact sums); the same idea at any
-  holonomy (#99) for the twisted route; a weighted floor at gamma ~ 0.1 (the D_c/E split loses too much there, true
+* **Open:** the twisted route is done in #152; a weighted floor at gamma ~ 0.1 (the D_c/E split loses too much there, true
   value 0.09); multi-step.
 * **Next step:** apply the left-inverse certificate to the twisted Hessian (holonomy-dependent D), or tighten E*E
   against D*D to reach gamma ~ 0.1 with proved constants.
 * **Run:** `python3 check_fiber_floor_left_inverse_20261216.py` (about 3 minutes; pass a smaller grid size, e.g. 16,
-  for a quick 0.0907 floor).
+  for a quick 0.0907 floor) and `python3 check_fiber_floor_rigorous_20261216.py` (about 5 minutes, rigorous rounding).
