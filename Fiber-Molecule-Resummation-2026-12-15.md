@@ -4,7 +4,7 @@ Stacked on #124 (research/fiber-combined-gas-kp-20261214). Checker: `python3 che
 
 Labels: **Proved** = full argument here or in the cited PR. **Checked** = numerical. **Guess** = conjecture.
 
-#124 stated Theorem G2 (one KP condition for large-field sets plus the good gas) with the resummation only sketched. This note writes it out and redoes the constants with the extra factors the full argument needs. Result: same conclusion, and better constants: beta >= 10^49.84 (proved route) / 10^40.43 (conditional on the Poisson constant <= 16). The improvement comes from using #93's own bad-block cost rho^2/1422; #124 had applied the factor 12 twice (165888 in place of 1422), which was conservative but wrong.
+#124 stated Theorem G2 (one KP condition for large-field sets plus the good gas) with the resummation only sketched. This note writes it out and redoes the constants with the extra factors the full argument needs. Result: same conclusion, and better constants: beta >= 10^49.85 (proved route) / 10^40.43 (conditional on the Poisson constant <= 16). The improvement comes from using #93's own bad-block cost rho^2/1422; #124 had applied the factor 12 twice (165888 in place of 1422), which was conservative but wrong.
 
 ## 1. Input (Proved, cited)
 
@@ -45,7 +45,7 @@ Per bad block the weight must beat: Haar entropy 67.5 ln(beta/2 pi); per absorbe
 
 | route | rho_c | entropy per bad block | r_X | molecule KP at |
 |---|---|---|---|---|
-| proved (crude Poisson, d0 = 2116) | 8.4e9 | 37.2 | 5.1e-9 | beta >= 10^49.84 |
+| proved (crude Poisson, d0 = 2116) | 8.4e9 | 37.2 | 5.1e-9 | beta >= 10^49.85 |
 | conditional (Poisson <= 16, rho = 32 rho_c) | 5.2e3 | 8.8 | 5.1e-9 | beta >= 10^40.43 |
 
 Compared with #124 (10^51.82 / 10^42.45): the attachment factor e^{45} per absorbed block and the counting factor were missing there (about +0.1 in the exponent), and #124's bad-block cost was 117 times too small (about -2.1). #124's conclusion stands with these numbers replacing its table.
