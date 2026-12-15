@@ -54,7 +54,7 @@ Proof: root each surviving closed walk at its first visit to S_i (this cancels t
 
 **Constants (checker line 4):** γ = 0.02, θ = 0.8, λ_γ = 0.00173, K = 579, K' = 5.38e6, Q = 1.50e12, **d_* = 6139** blocks gives ν'' = 9.9e-7. Per absorbed block the multi-unit Gaussian terms cost ε = 22.5 ν''²/(1−ν'') = 2.2e-11.
 
-Checker line 3 tests Lemma W on banded chains with three separated regions (d = 3 per site), computing every Φ_J exactly from log-determinants and n(x,y) exactly from D^{-1}O. Ratios lhs/bound range 0.002-0.016. The series decomposition is exact to 1e-9.
+Checker line 3 tests Lemma W on banded chains with three separated regions (d = 3 per site), computing every Φ_J exactly from log-determinants and n(x,y) exactly from D^{-1}O. Ratios lhs/bound range from 2e-5 to 0.016. The series decomposition is exact to 1e-9.
 
 ## 4. Hypothesis (NG): the non-Gaussian part
 
