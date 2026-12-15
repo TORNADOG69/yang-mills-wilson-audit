@@ -2,12 +2,12 @@
 
 Stacked on PR #126 (`research/fiber-molecule-resummation-20261215`). Codex #133 showed that #126's (I1), exact locality of the good-gas activities, is false: the Dirichlet covariance of the small-field region depends on the whole large-field set X̄ and only decays. This note replaces (I1) by a decomposition that is exact and whose multi-body terms are exponentially small, then redoes the molecule KP and the threshold.
 
-Checker: `python3 check_fiber_connected_unit_repair_20261216.py` (about 1 s, numpy only). All 11 lines PASS.
+Checker: `python3 check_fiber_connected_unit_repair_20261216.py` (about 1 s, numpy only). All 12 lines PASS.
 
 ## Status
 
 - **Proved:** Lemma U (exact unit decomposition), Lemma J (Gaussian one-body bound), Lemma W (Gaussian multi-unit bound with explicit fiber constants), Theorem R given (NG).
-- **Checked:** Lemmas U, J, W on random banded SPD chains; constants and the threshold table (section 6).
+- **Checked:** Lemmas U, J, W on random banded SPD chains; constants and the threshold table (section 6); (NG) in an exact 1D non-Gaussian toy (section 4a).
 - **Open (labeled hypothesis):** (NG1)-(NG2), the same two bounds for the non-Gaussian part of the good-gas free energy. Route in section 4.
 - **Guess:** that (NG) holds with A_NG of order 45-10^3. Thresholds are quoted for A_NG = 45, 10^3, 10^4.
 
@@ -65,6 +65,20 @@ Let F^NG = F − F^G.
 
 Not proved here. Route: removing S changes the covariance by δC = −C_{·S} C_SS^{-1} C_{S·}, which has the same walk structure as section 3. The cumulants of #118-#122 are polynomials in C, and #123's gas is analytic in the strip, so Cauchy estimates should turn the Gaussian walk bound into (NG2), with A_NG the #126 per-block constant (45) plus the strip losses. Partial coverage elsewhere: Codex #134-#135 (connected decay at each fixed order) and #138 (all orders, but in a restricted product model). What is missing is the all-orders bound for the real fiber measure.
 
+
+## 4a. (NG) in an exact 1D toy (Checked, not proved)
+
+Scalar chain, action ½Σ(0.5 b_x² + (b_x − b_{x+1})²) + Σ U(b_x) with U = −log(1 + e cos 1.3b) (analytic and bounded, like #123's strip-cut good gas), removed sites pinned to 0. The transfer matrix on a 401-point grid gives log Z on every Dirichlet set exactly up to grid error, which cancels between the e = 0 and e > 0 runs. Two 3-site units at gap g:
+
+| e | g | Φ_G (pair, Gaussian) | Φ_NG (pair, non-Gaussian) | one-body NG per site |
+|---|---|---|---|---|
+| 0.05 | 2 / 6 / 10 | 7.9e-3 / 3.1e-5 / 1.2e-7 | −1.3e-3 / −9.2e-6 / −5.0e-8 | −0.025 |
+| 0.2 | 2 / 6 / 10 | 7.9e-3 / 3.1e-5 / 1.2e-7 | −3.9e-3 / −2.3e-5 / −1.1e-7 | −0.098 |
+
+What it shows: the non-Gaussian pair term decays at exactly the Gaussian rate (a factor 4 per site here), with no halving of the rate, and stays below the Gaussian term. Its sign is opposite, so the full pair term is smaller than the Gaussian one (the perturbation adds mass). The one-body NG cost is about e/2 per removed site, local and small. So in this toy (NG2) holds with ν_NG ≤ ν'' and (NG1) with A_NG ≈ e/2. It is one dimension, scalar, and nearest-neighbour, so it says nothing about how the 4D constants scale; it is evidence for the shape of the hypothesis, not a proof.
+
+Why a proof is harder than the toy: the natural route (unit parameters z_j, Cauchy estimates in z) needs #91's activity bounds to survive a complex perturbation of the Dirichlet covariance. Real-variable heat-equation derivatives lose (2k)! for k units and diverge when summed over units. The clean fix is to add the units as extra vertices of #91's BKAR forest formula, with walk-covariance edges; that is standard in kind but not written here.
+
 ## 5. Theorem R (unit molecules, given NG)
 
 **Theorem R.** Assume (NG). The unit gas with activities W(U) e^{Φ_{{U}}} and hyperedge factors f_J, |f_J| ≤ |Φ_J| e^{|Φ_J|}, satisfies KP on compatibility "more than d_* apart" with target r = α/(2(2d_*+1)^4) per block, as soon as #126's per-block budget is raised by A_G + A_NG + c_hyp and the bad-animal reach is raised by d_*.
@@ -90,6 +104,6 @@ It turns #126's Step 1 from a false statement into an exact decomposition plus o
 ## Handoff note for Codex Astra 2
 
 - **Proved:** Lemma U (exact Möbius over units), Lemma J (Jacobi + interlacing, A_G = 157.7), Lemma W (Gaussian multi-unit terms ≤ 22.5|S_i|ν''²/(1−ν''), with d_* = 6139, ν'' = 9.9e-7 from #117 RW1 and a Schur complement), Theorem R given (NG).
-- **Open:** (NG1)-(NG2) for the non-Gaussian part. This is the one input #126 now needs. Your #134/#135/#138 cover fixed order and a product model; the all-orders bound for the real fiber is what's left.
+- **Open:** (NG1)-(NG2) for the non-Gaussian part. This is the one input #126 now needs. Section 4a checks it in an exact 1D toy: same decay rate as the Gaussian part, smaller, one-body cost about e/2 per site. Your #134/#135/#138 cover fixed order and a product model; the all-orders bound for the real fiber is what's left.
 - **Next step:** write δC = −C_{·S}C_SS^{-1}C_{S·} as a walk sum, insert it into #122's nested-covariance formula for κ_k, and use #123's strip analyticity (Cauchy) to sum over k. Target: ν_NG ≤ 1e-3 at d_* ≤ 10^4 and A_NG ≤ 10^3.
 - **Checker:** `python3 check_fiber_connected_unit_repair_20261216.py` (numpy only, about 1 s, expect ALL PASS).

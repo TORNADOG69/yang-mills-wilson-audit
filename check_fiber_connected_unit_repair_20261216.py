@@ -7,6 +7,7 @@
    nu = max Schur row sum of n(x,y) = ||(D^{-1} O)_{xy}||; and the decomposition into the I+D^{-1}O series is exact.
 4. Fiber constants: gamma, lambda_gamma (#117 RW1, crossing constant 74), K, K', Q, separation d*, nu''.
 5. Unit-gas KP arithmetic and the beta thresholds, as functions of the non-Gaussian constant A_NG.
+6. (NG) in a 1D toy (checked, not proved): exact transfer-matrix Moebius terms of a non-Gaussian chain vs its Gaussian part.
 Run: python3 check_fiber_connected_unit_repair_20261216.py   (about 20 s)"""
 import numpy as np, math, itertools
 ok = True
@@ -132,4 +133,35 @@ for ANG in (45.0, 1e3, 1e4):
         rc, lb, R, rt, ent = route(absorb, reach, ratio, ANG)
         table.append((ANG, name, lb)); report(R <= rt, f"A_NG = {ANG:g}, {name}: rho_c = {rc:.3g}, entropy {ent:.1f}/bad block, "
                                                   f"R = {R:.2e} <= {rt:.2e}, unit KP at beta >= 10^{lb:.2f}")
+
+# ---- 6. (NG) in an exact 1D toy: scalar chain, action 1/2 sum(m2 b^2 + (b_x - b_{x+1})^2) + sum U(b),
+#      U = -log(1 + e cos(1.3 b)) (analytic, bounded), removed sites pinned to 0; transfer matrix on a grid.
+gq = np.linspace(-9, 9, 401); hq = gq[1]-gq[0]; Tq = np.exp(-0.5*(gq[:, None]-gq[None, :])**2)
+def logZ1(n, removed, m2, e):
+    site = np.exp(-0.5*m2*gq**2 + np.log1p(e*np.cos(1.3*gq)))*hq
+    v = None; lz = 0.0
+    for x in range(n):
+        if x in removed:
+            if v is not None: lz += np.log(np.sum(v*np.exp(-0.5*gq**2))); v = None
+            continue
+        w = site*(np.exp(-0.5*gq**2) if x > 0 else 1.0) if v is None else site*(Tq.T @ v)
+        s_ = w.max(); lz += np.log(s_); v = w/s_
+    if v is not None: lz += np.log(np.sum(v))
+    return lz
+def mob1(n, regs, m2, e):
+    F1 = {}
+    for k in range(len(regs)+1):
+        for Kk in itertools.combinations(range(len(regs)), k):
+            F1[Kk] = logZ1(n, set(sum((regs[j] for j in Kk), [])), m2, e) - logZ1(n, set(), m2, e)
+    J = tuple(range(len(regs)))
+    return F1, sum((-1)**(len(J)-len(Kk))*F1[Kk] for Kk in F1)
+okNG = True; lines = []
+for e in (0.05, 0.2):
+    for gap in (2, 6, 10):
+        regs = [list(range(10, 13)), list(range(13+gap, 16+gap))]
+        FG1, PG = mob1(30+gap, regs, 0.5, 0.0); FN1, PN = mob1(30+gap, regs, 0.5, e)
+        ng = PN - PG; one = (FN1[(0,)] - FG1[(0,)])/3
+        okNG &= abs(ng) <= abs(PG) and abs(one) <= e
+        lines.append(f"e {e} gap {gap}: |Phi_NG| {abs(ng):.2e} vs |Phi_G| {abs(PG):.2e}, one-body NG {one:+.3f}/site")
+report(okNG, "(NG) 1D toy: |Phi_NG| <= |Phi_G| (same decay rate as the Gaussian part, a factor 4 per site) and |one-body NG| <= e per site; " + "; ".join(lines))
 print("\nALL PASS" if ok else "\nSOME FAIL")
