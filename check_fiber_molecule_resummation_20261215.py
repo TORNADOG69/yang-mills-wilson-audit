@@ -77,7 +77,7 @@ report(rX_max > 0, f"r_C = {rC:.3f}; attach factor e^{{{attach:.1f}}} per neighb
 
 K97 = 4.7e15
 norm_block = 3*math.log(K97) + 1.0
-C_bad = 144*576*2
+C_bad = 576*math.pi**2/4   # #93 section 3: a bad block costs rho^2/1422 (eta = (2/pi) rho/sqrt(beta), plaquette > eta/12, overlap 2)
 def haar(logb): return 45*1.5*(logb*math.log(10) - math.log(2*math.pi))
 logb_ref, rho_ref = 34.15, 119.2
 def route(absorb, reach, ratio):

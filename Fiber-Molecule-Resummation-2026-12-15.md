@@ -4,7 +4,7 @@ Stacked on #124 (research/fiber-combined-gas-kp-20261214). Checker: `python3 che
 
 Labels: **Proved** = full argument here or in the cited PR. **Checked** = numerical. **Guess** = conjecture.
 
-#124 stated Theorem G2 (one KP condition for large-field sets plus the good gas) with the resummation only sketched. This note writes it out and redoes the constants with the extra factors the full argument needs. Result: same conclusion, beta >= 10^51.91 (proved route) / 10^42.51 (conditional on the Poisson constant <= 16).
+#124 stated Theorem G2 (one KP condition for large-field sets plus the good gas) with the resummation only sketched. This note writes it out and redoes the constants with the extra factors the full argument needs. Result: same conclusion, and better constants: beta >= 10^49.84 (proved route) / 10^40.43 (conditional on the Poisson constant <= 16). The improvement comes from using #93's own bad-block cost rho^2/1422; #124 had applied the factor 12 twice (165888 in place of 1422), which was conservative but wrong.
 
 ## 1. Input (Proved, cited)
 
@@ -41,14 +41,16 @@ E1 <= 81 r_X, E2 <= r_C/(e tau_cnt) 81^2 r_X with tau_cnt = tau - tau_kp - kappa
 
 ## 3. Constants (Checked arithmetic of proved inequalities)
 
-Per bad block the weight must beat: Haar entropy 67.5 ln(beta/2 pi); per absorbed block the #97 normalization 3 log K + 1 = 109.2, the KP weight alpha = 1 and the attachment factor 81 r_C = 45.0; the bad-animal entropy log(e (2 reach + 1)^4) per bad block (reach = 2 d0 + 1 or 3); a factor |absorbed set| because a component through a given block has a bad block within that reach; and the target log(1/r_X). The action supplies rho_c^2/165888 per bad block (#93).
+Per bad block the weight must beat: Haar entropy 67.5 ln(beta/2 pi); per absorbed block the #97 normalization 3 log K + 1 = 109.2, the KP weight alpha = 1 and the attachment factor 81 r_C = 45.0; the bad-animal entropy log(e (2 reach + 1)^4) per bad block (reach = 2 d0 + 1 or 3); a factor |absorbed set| because a component through a given block has a bad block within that reach; and the target log(1/r_X). The action supplies rho_c^2/1422 per bad block (#93 section 3: a link with |b| > rho_c has |U_l - U0_l| > eta = (2/pi) rho_c/sqrt(beta), so a plaquette of N(Y) has |U_p - 1| > eta/12 and action > beta eta^2/288; each plaquette lies in at most 2 sets N(Y), checked on 6^4 and 8^4 by #93's checker).
 
 | route | rho_c | entropy per bad block | r_X | molecule KP at |
 |---|---|---|---|---|
-| proved (crude Poisson, d0 = 2116) | 9.1e10 | 37.2 | 5.1e-9 | beta >= 10^51.91 |
-| conditional (Poisson <= 16, rho = 32 rho_c) | 5.6e4 | 8.8 | 5.1e-9 | beta >= 10^42.51 |
+| proved (crude Poisson, d0 = 2116) | 8.4e9 | 37.2 | 5.1e-9 | beta >= 10^49.84 |
+| conditional (Poisson <= 16, rho = 32 rho_c) | 5.2e3 | 8.8 | 5.1e-9 | beta >= 10^40.43 |
 
-Compared with #124 (10^51.82 / 10^42.45): the attachment factor e^{45} per absorbed block and the counting factor were missing there. Both move beta by about 0.1 in the exponent. #124's conclusion stands.
+Compared with #124 (10^51.82 / 10^42.45): the attachment factor e^{45} per absorbed block and the counting factor were missing there (about +0.1 in the exponent), and #124's bad-block cost was 117 times too small (about -2.1). #124's conclusion stands with these numbers replacing its table.
+
+**Locality of the action cost (Proved).** Each N(Y) consists of plaquettes within distance 1 of Y, so inside the width-1 corridor of Y's component. Corridors of different components are disjoint, so the bound e^{-beta S} <= prod_{Y bad} e^{-rho_c^2/1422} e^{-beta S'} (S' >= 0) splits over components and w(X) factorizes as Step 3 needs. This closes the overlap bookkeeping #124 listed as a weak point.
 
 **Checked (toy, section 1 of the checker).** On a 60-site ring with an exactly solvable hard-core interval gas and a corridor effect on intervals touching Xbar, the interaction log Z(X1 ∪ X2) - log Z(X1) - log Z(X2) + log Z(empty) decays like e^{-1.5 d} in the distance d: the X-dependence of log Z_good is local, as Step 1 uses.
 
@@ -62,6 +64,6 @@ Compared with #124 (10^51.82 / 10^42.45): the attachment factor e^{45} per absor
 
 - **Proved:** Steps 1-5 above (molecule gas and its KP condition) given #123 Theorem G and (I1)-(I2); constants in the checker.
 - **Checked:** toy locality decay e^{-1.5 d}; all arithmetic.
-- **Open:** (1) uniform Dirichlet Poisson bound (conditional route); (2) the overlap-2 bookkeeping between #93's plaquette sets and absorbed regions is still asserted, not enumerated; (3) multi-step, which is the wall.
-- **Next step:** (2) is small and finite: enumerate, for a bad block, which plaquettes #93's cost uses and check each plaquette is charged at most twice across absorbed regions.
+- **Open:** (1) uniform Dirichlet Poisson bound (conditional route); (2) multi-step, which is the wall.
+- **Next step:** (1). A route: prove a weighted l-infinity bound for K_GG^-1 restricted to boundary-layer sources with a rate near the true 1.76 per block, uniformly in G, from a finite-volume certificate plus a Schur-complement gluing.
 - **Run:** `python3 check_fiber_molecule_resummation_20261215.py` (pure Python, about 1 s).
