@@ -1,0 +1,13 @@
+{"exact_rational_commutator_checks": 2025}
+{"beta": 16, "H": 20, "sqrt_beta_rho": 0.11276046384569786, "hessian_per_spatial_site": -4.877928162493503, "relative_secant_error": 9.905372491669784e-05}
+{"beta": 256, "H": 80, "sqrt_beta_rho": 0.02827837918197647, "hessian_per_spatial_site": -19.610658642193954, "relative_secant_error": 9.794671415763734e-05}
+{"beta": 4096, "H": 320, "sqrt_beta_rho": 0.0070709757411495456, "hessian_per_spatial_site": -78.46741168805013, "relative_secant_error": 9.78775750665184e-05}
+{"beta": 65536, "H": 1280, "sqrt_beta_rho": 0.0017677655143544086, "hessian_per_spatial_site": -313.87584166723246, "relative_secant_error": 9.787325406285241e-05}
+{"beta": 1048576, "H": 5120, "sqrt_beta_rho": 0.00044194171576327347, "hessian_per_spatial_site": -1255.5049154076123, "relative_secant_error": 9.787298400043554e-05}
+{"gaussian_matrix_checks": 120}
+{"beta": 16, "moment": 1.2243178434299278, "scaled_gap_upper_at_m256": 1.2867791723055205e-20}
+{"beta": 256, "moment": 1.2303256155624165, "scaled_gap_upper_at_m256": 3.7338764650254926e-21}
+{"beta": 4096, "moment": 1.2307054999078921, "scaled_gap_upper_at_m256": 3.453553176696019e-21}
+{"beta": 65536, "moment": 1.2307292599526825, "scaled_gap_upper_at_m256": 3.43673917759454e-21}
+{"exact_nonorthogonal_commutator_checks": 1089, "exact_jet_coboundary_checks": 2500, "exact_profile_checks": 20}
+{"layer_corner_checks": 24, "gaussian_interface_checks": 72}
