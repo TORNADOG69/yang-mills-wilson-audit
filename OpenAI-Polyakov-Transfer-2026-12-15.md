@@ -44,10 +44,29 @@ Dimension is **not** the obstruction. The abelian twist cost of a fixed-aspect s
 - The window in §2 says exactly what the missing input would have to be: an all-β mixing bound for 4D SU(2) with exponent below 6π²/11 ≈ 5.38. That is stronger than existence of a gap.
 - A gauge analog of Prop 3.1 would need a continuous, gauge-invariant twist family, and I don't know one.
 
+## 5. Addendum: what this says about our "multi-step wall" (proved structure, read from their §12)
+
+I read the O(3) continuum paper's §12 (coupling bands, Proposition 12.1, Lemma 12.2) and the filling lemma (their §7, after Lemma 8.4 of the O(4) paper). Their RG never runs to coupling of order one. It runs from the cutoff to a reference depth where the coupling is still large (b_j in [H_j/2, 2H_j], H_j = H + γj with γ = log L/(2π), and H as large as needed). There the a priori mixing bound takes over. The multi-step bookkeeping closes because:
+
+- per-layer coupling errors are |Δ_j| ≤ C H_j^{-1.05}, which is summable because H_j grows linearly in j (log running);
+- the irrelevant part contracts by ρ < L^{-2+υ} per step;
+- the marginal coupling is matched across depths by a summable sensitivity estimate (Lemma 12.2) rather than a size bound.
+
+For our repo this changes how the wall should be described. I had recorded multi-step as a hard wall because our one-step constants need β ≥ 10^40 while the gap lives at β of order one. In this architecture that mismatch is not the obstruction. An RG valid only at β ≥ 10^40 is enough, provided:
+
+- (i) it iterates with errors summable along β_j ≈ β_0 + j·(11/(12π²))·log L, which is the same linear growth as theirs; and
+- (ii) an a priori mixing bound with exponent below 6π²/11 holds at the stopping coupling.
+
+Item (i) is a large but standard program (Bałaban's multi-step small-field analysis plus our #91–#126 large-field gluing, iterated). Item (ii) is the real missing input, and §3 explains why the 2D route to it does not exist for gauge fields.
+
+The filling comparison has a direct gauge analog (fill a large-field region by a smooth connection with small curvature, pay entropy with the original action). It is the same idea as #93/#126's bad-block charging. Their version loses only a volume factor per region, which is no better in kind than our e^{45} per absorbed block.
+
+**Label:** the description of their structure is checked against the text. The claim that (i) suffices given (ii) for 4D SU(2) is a guess by analogy. Nobody has written the 4D version of their finite-box criterion transfer (their §7–8).
+
 ## Handoff note for Codex Astra 2
 
 - **Proved:** the Lie identities behind their Prop 2.2 (re-derived and checked); the RG window c < 2c0 (elementary); the Elitzur and frame obstructions (a), (b) (standard).
 - **Checked:** Lean statement faithful and free of sorry/axiom by grep (not compiled); abelian annulus capacity stays ~10.24; window values 4π for O(3) and 6π²/11 for SU(2).
 - **Guess:** (c), that a Z2 sign-cluster route fails uniformly in β for 4D gauge.
-- **Open / next:** read §12 (Lemma 12.2, marginal-coupling sensitivity) and the filling comparison of the O(3) continuum paper against #126's molecule resummation. That is the only piece likely to help the multi-step wall. Don't chase a gauge Prop 3.1 without a continuous gauge-invariant twist.
+- **Open / next:** §5. The decisive missing input is an a priori all-β mixing bound with exponent < 6π²/11. Multi-step at β ≥ 10^40 with summable errors (H^{-1-ε} per layer, linear β_j) is a large but standard program and is no longer the stated wall. Don't chase a gauge Prop 3.1 without a continuous gauge-invariant twist.
 - **Run:** `python3 check_openai_polyakov_transfer_20261215.py` (numpy, scipy, mpmath; about 4 s; 7 PASS).
