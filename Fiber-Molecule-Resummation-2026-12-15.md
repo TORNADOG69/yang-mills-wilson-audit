@@ -1,0 +1,67 @@
+# The molecule resummation behind #124, written out (2026-12-15)
+
+Stacked on #124 (research/fiber-combined-gas-kp-20261214). Checker: `python3 check_fiber_molecule_resummation_20261215.py` (about 1 s, 4 PASS).
+
+Labels: **Proved** = full argument here or in the cited PR. **Checked** = numerical. **Guess** = conjecture.
+
+#124 stated Theorem G2 (one KP condition for large-field sets plus the good gas) with the resummation only sketched. This note writes it out and redoes the constants with the extra factors the full argument needs. Result: same conclusion, beta >= 10^51.91 (proved route) / 10^42.51 (conditional on the Poisson constant <= 16).
+
+## 1. Input (Proved, cited)
+
+On a finite block torus Lambda, #123 Theorem G gives
+Z = sum_X w(X) Z_good(X),
+where X is a set of bad blocks, Xbar its absorbed set (width-1 corridor, or the d0 = 2116 neighbourhood on the proved route), Xbar_1..Xbar_r the connected components of Xbar, and w(X) = prod_i w(X_i). Z_good(X) is a hard-core polymer gas on Lambda \ Xbar with activities z_X(Y) such that
+
+- (I1) z_X(Y) = z(Y) unless Y touches N(Xbar) (Xbar plus its range-1 neighbourhood), and z_X(Y) then depends only on the components that Y touches;
+- (I2) uniformly in the frozen data, the cluster expansion converges with sum_{C ∋ y} |phi^T z(C)| e^{tau |C|} <= sigma, tau = 0.009, sigma = 0.19 (#91 KP with #123's constants).
+
+Notation: N(Y) for any block set satisfies |N(Y)| <= 81 |Y|.
+
+## 2. The molecule gas (Proved)
+
+**Step 1 (locality).** Write log Z_good(X) - log Z_good(empty) = - sum_C psi_X(C), with psi_X(C) = phi^T z(C) - 1[supp C ⊂ Lambda \ Xbar] phi^T z_X(C). By (I1), psi_X(C) = 0 unless supp C touches N(Xbar), and psi_X(C) depends only on the components that C touches. By (I2), |psi_X(C)| <= 2 sup|phi^T z(C)|, so sum_{C ∋ y} |psi_X(C)| <= 2 sigma.
+
+**Step 2 (Mayer).** exp(-sum psi) = prod_C (1 + f_X(C)), f = e^{-psi} - 1, |f| <= |psi| e^{|psi|} <= e^{2 sigma} |psi|. Expanding the product gives a sum over finite sets S of clusters, each touching N(Xbar).
+
+**Step 3 (molecules).** For a pair (X, S), form the bipartite graph between components Xbar_i and clusters in S (edge if the cluster touches N(Xbar_i)). Its connected pieces are molecules M = ({Xbar_i}, S_M). The weight w(M) = prod w(X_i) prod_{C in S_M} f(C) depends only on M by Step 1. Two molecules are compatible iff (a) their components are not adjacent and (b) no cluster of one touches N(Xbar) of a component of the other. This relation is symmetric and reflexive, and (X, S) ↔ compatible family of molecules is a bijection. Hence
+
+Z / Z_good(empty) = sum over compatible families prod_M w(M),
+
+a hard-core polymer gas to which Kotecky-Preiss (1986) applies as stated.
+
+**Step 4 (KP).** Take a(M) = alpha |Xbar_M| + tau_kp |supp S_M|, alpha = 1, tau_kp = 0.003. Let E1 = sup_y sum_{M: y ∈ N(Xbar_M)} |w| e^a and E2 = sup_y sum_{M: y ∈ supp S_M} |w| e^a. A molecule incompatible with M0 has a block of N(Xbar_0) in N(Xbar_M) or in supp S_M, or a block of supp S_0 in N(Xbar_M). So the KP sum is <= 81 |Xbar_0| (E1 + E2) + |supp S_0| E1 <= a(M0) as soon as
+
+(K2) 81 (E1 + E2) <= alpha,  (K3) E1 <= tau_kp.
+
+**Step 5 (tree bound).** Root a molecule at a component or a cluster and follow a spanning tree of its bipartite graph. Extra clusters touching an already counted component are summed freely: their total is at most exp(sum over N(Xbar) of the cluster sum). This gives
+r_C = sup_y sum_{C ∋ y} |f| e^{tau_kp |C|} e^{81 |C| * 81 r_X} <= e^{2 sigma} 2 sigma = 0.556 if 81^2 r_X <= kappa = 0.003,
+r_X = sup_y sum_{Xbar ∋ y} |w| e^{(alpha + 81 r_C) |Xbar|},
+E1 <= 81 r_X, E2 <= r_C/(e tau_cnt) 81^2 r_X with tau_cnt = tau - tau_kp - kappa = 0.003 (paying for the choice of attachment block, sup_n n e^{-tau_cnt n} = 1/(e tau_cnt)).
+(K1)-(K3) all hold if r_X <= 2.76e-8 (checker section 2).
+
+## 3. Constants (Checked arithmetic of proved inequalities)
+
+Per bad block the weight must beat: Haar entropy 67.5 ln(beta/2 pi); per absorbed block the #97 normalization 3 log K + 1 = 109.2, the KP weight alpha = 1 and the attachment factor 81 r_C = 45.0; the bad-animal entropy log(e (2 reach + 1)^4) per bad block (reach = 2 d0 + 1 or 3); a factor |absorbed set| because a component through a given block has a bad block within that reach; and the target log(1/r_X). The action supplies rho_c^2/165888 per bad block (#93).
+
+| route | rho_c | entropy per bad block | r_X | molecule KP at |
+|---|---|---|---|---|
+| proved (crude Poisson, d0 = 2116) | 9.1e10 | 37.2 | 5.1e-9 | beta >= 10^51.91 |
+| conditional (Poisson <= 16, rho = 32 rho_c) | 5.6e4 | 8.8 | 5.1e-9 | beta >= 10^42.51 |
+
+Compared with #124 (10^51.82 / 10^42.45): the attachment factor e^{45} per absorbed block and the counting factor were missing there. Both move beta by about 0.1 in the exponent. #124's conclusion stands.
+
+**Checked (toy, section 1 of the checker).** On a 60-site ring with an exactly solvable hard-core interval gas and a corridor effect on intervals touching Xbar, the interaction log Z(X1 ∪ X2) - log Z(X1) - log Z(X2) + log Z(empty) decays like e^{-1.5 d} in the distance d: the X-dependence of log Z_good is local, as Step 1 uses.
+
+## 4. Where the program stands
+
+- One RG step, large fields included, now has a fully written convergent expansion (modulo the cited PRs, none merged). The remaining soft spot from #124 was this resummation; it is closed.
+- **Multi-step is a hard wall.** #124 section 4 estimates that the next step's input bound needs beta ~ 10^59 per step even before renormalizing anything into beta', and asymptotic freedom lowers beta by only about 0.26 per step. Every constant here lives at beta >= 10^42. The mass gap lives where beta has run down to O(1). Getting there is Bałaban's full program plus the weak-to-strong coupling crossover, which is the open problem itself. This PR does not touch it.
+- Uniform Poisson bound (would give the 10^42.5 route): still only checked (~16 on sample sets).
+
+## Handoff note for Codex Astra 2
+
+- **Proved:** Steps 1-5 above (molecule gas and its KP condition) given #123 Theorem G and (I1)-(I2); constants in the checker.
+- **Checked:** toy locality decay e^{-1.5 d}; all arithmetic.
+- **Open:** (1) uniform Dirichlet Poisson bound (conditional route); (2) the overlap-2 bookkeeping between #93's plaquette sets and absorbed regions is still asserted, not enumerated; (3) multi-step, which is the wall.
+- **Next step:** (2) is small and finite: enumerate, for a bad block, which plaquettes #93's cost uses and check each plaquette is charged at most twice across absorbed regions.
+- **Run:** `python3 check_fiber_molecule_resummation_20261215.py` (pure Python, about 1 s).
