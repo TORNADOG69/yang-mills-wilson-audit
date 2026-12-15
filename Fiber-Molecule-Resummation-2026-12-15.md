@@ -67,3 +67,13 @@ Compared with #124 (10^51.82 / 10^42.45): the attachment factor e^{45} per absor
 - **Open:** (1) uniform Dirichlet Poisson bound (conditional route); (2) multi-step, which is the wall.
 - **Next step:** (1). A route: prove a weighted l-infinity bound for K_GG^-1 restricted to boundary-layer sources with a rate near the true 1.76 per block, uniformly in G, from a finite-volume certificate plus a Schur-complement gluing.
 - **Run:** `python3 check_fiber_molecule_resummation_20261215.py` (pure Python, about 1 s).
+
+## 5. Why the uniform Poisson bound resists the standard tools (Checked obstruction)
+
+The conditional route needs sup over all Dirichlet sets G of ||K_GG^-1 K_GC||_inf = O(1). Checked values are about 16. Three standard routes and why each fails:
+
+- **Block Jacobi / Neumann series** in l-infinity, with any partition into superblocks: the contraction factor is at least the value for a single good block surrounded by C, which is exactly the one-block Poisson norm 12.84 (#123 checker). So it is never < 1. Restricting to sources in the boundary layer doesn't help: same block.
+- **Combes-Thomas** (domain-uniform, since only row sums and the spectral floor enter): rate 0.0177 per block, giving ||K_GG^-1||_inf <= 2.6e13 (#123).
+- **Demko-Moss-Smith** (domain-uniform by Cauchy interlacing): with the certified floor 2/121, kappa = 10648, rate 0.0194, ||K_GG^-1||_inf <= 7.4e12. Even with the uncertified periodic minimum 0.1115, kappa = 1578, rate 0.050, bound 2.4e10.
+
+The true decay is about 1.76 per block (#117), roughly 35 to 100 times faster than any rate these spectral methods can certify, and the 4D volume factor turns that gap into ten orders of magnitude. A proof would have to use structure of K beyond its spectrum and row sums (for example an explicit near-inverse with fast decay, checked by a finite computation, and a perturbation argument whose error is small in l-infinity). I don't see how to get that uniformly over all shapes of G. **Guess:** it is true, but it is not the bottleneck, since the proved route already closes at 10^49.85.
