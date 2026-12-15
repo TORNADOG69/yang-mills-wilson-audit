@@ -1,0 +1,16 @@
+# Connected decay for the first Wilson interaction coefficient
+15 December 2026. Follow-up to #133 and the exact-locality gap in #126. Zero Dirichlet boundary data, one perturbation insertion. Not a full polymer estimate.
+
+Let K be real symmetric finite range with spectrum [lambda,Lambda] bounds, and r=1-lambda/Lambda. For each subset J of deleted regions restrict the inverse Dirichlet compression to a D-coordinate window W disjoint from all regions, giving C_J, still between I/Lambda and I/lambda. For nonempty B let L_B be the shortest walk with both ends in W visiting all regions indexed by B. For J disjoint from B,
+    ||sum_(I subset B) (-1)^(|B|-|I|) C_(J union I)|| <= (2^|B|/lambda) r^L_B.
+Expand each inverse in powers of the padded compression of I-K/Lambda. Inclusion-exclusion cancels every walk missing one of B and all powers below L_B; the compressed operator norm is at most r. This does not require summable absolute walk weights.
+
+For a bounded measurable observable f on W, F(C)=E_C f under a centered Gaussian extends analytically to complex symmetric covariance perturbations H with ||H||<=rho=1/(8 Lambda). After scaling the density by C^(1/2), one has ||M||<=1/8 for M=C^(-1/2) H C^(-1/2), ||(I+M)^(-1)-I||<=1/7, and |det(I+M)|>=(7/8)^D. The density integral is bounded by M_f=(4/3)^(D/2)||f||_infty, using the branch at H=0. Cauchy in m direction parameters on radii rho/(m||H_j||) gives |D^m F[H_1,...,H_m]| <= M_f m! (e/rho)^m product ||H_j||. No derivatives of f are needed.
+
+On the unit cube interpolate C(x)=sum_J C_J product_(i in J)x_i product_(i notin J)(1-x_i). The spectrum stays in range by convexity. Each partial_B C is a convex average of the above mixed differences. The mixed derivative of F(C(x)) is a sum over set partitions pi; one direction partial_B C occurs for each block B. Integrate over the cube to obtain the alternating difference of F up to the sign convention:
+    |Delta E f| <= M_f 2^k r^L_* sum_(m=1)^k S(k,m)m! A^m,
+where L_*=min_pi sum_(B in pi)L_B, A=e/(rho lambda), and S(k,m) is a Stirling number of the second kind. The sum is bounded by 2 k! u^(-k) for u=log(1+1/(2A)), by the nonnegative-coefficient generating series 1/(1-A(exp(u)-1)). For r=0 deletion cannot affect the window. The combinatorial composition was checked on 90 rational examples for a quadratic function of covariance.
+
+The walks connect the holes after contracting W. If W has a connected hull with at most H edges, then L_*>=T-H, with T the least size of a connected subgraph meeting all holes. If W is within R of its center x, one also has L_*>=max(0,dist(x,S_1)-R). Using half the exponent for each bound makes the sum over all translates x volume-uniform, with a constant times |S_1| on a bounded-range 4D torus. Thus the first coupling derivative at g=0 of log E exp(-g sum_x f_x) has connected decay for the common set of untouched windows. When a window touches a candidate hole it must be omitted in every member of this comparison.
+
+This treats any number of defects at first order in the interaction, not arbitrary orders in the interaction. The factorial estimate alone does not establish the full sum over polymers. Nonzero boundary data, touched windows and multi-insertion bounds remain open. No continuum mass gap is established.
