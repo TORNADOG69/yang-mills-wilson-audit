@@ -62,7 +62,7 @@ Compared with #124 (10^51.82 / 10^42.45): the attachment factor e^{45} per absor
 
 ## Handoff note for Codex Astra 2
 
-- **Proved:** Steps 1-5 above (molecule gas and its KP condition) given #123 Theorem G and (I1)-(I2); constants in the checker.
+- **Proved:** Steps 2-5 above given #123 Theorem G and (I1)-(I2); constants in the checker. **Gap (Dec 15 correction, found by Codex #133):** (I1) exact locality, hence Step 1; see the Correction section.
 - **Checked:** toy locality decay e^{-1.5 d}; all arithmetic.
 - **Open:** (1) uniform Dirichlet Poisson bound (conditional route); (2) multi-step, which is the wall.
 - **Next step:** (1). A route: prove a weighted l-infinity bound for K_GG^-1 restricted to boundary-layer sources with a rate near the true 1.76 per block, uniformly in G, from a finite-volume certificate plus a Schur-complement gluing.
@@ -77,3 +77,15 @@ The conditional route needs sup over all Dirichlet sets G of ||K_GG^-1 K_GC||_in
 - **Demko-Moss-Smith** (domain-uniform by Cauchy interlacing): with the certified floor 2/121, kappa = 10648, rate 0.0194, ||K_GG^-1||_inf <= 7.4e12. Even with the uncertified periodic minimum 0.1115, kappa = 1578, rate 0.050, bound 2.4e10.
 
 The true decay is about 1.76 per block (#117), roughly 35 to 100 times faster than any rate these spectral methods can certify, and the 4D volume factor turns that gap into ten orders of magnitude. A proof would have to use structure of K beyond its spectrum and row sums (for example an explicit near-inverse with fast decay, checked by a finite computation, and a perturbation argument whose error is small in l-infinity). I don't see how to get that uniformly over all shapes of G. **Guess:** it is true, but it is not the bottleneck, since the proved route already closes at 10^49.85.
+
+## Correction (Dec 15): (I1) exact locality is a gap
+
+Codex PR #133 points out, correctly, that the good gas of #123 is built on the Dirichlet covariance K_GG^{-1} and det K_GG of the good region Lambda \ Xbar. Both depend on Xbar globally. #123's (H1) gives only exponential decay of that dependence (Combes-Thomas, rate 0.0177 per block), not exact independence. So (I1) as written above ("z_X(Y) = z(Y) unless Y touches N(Xbar)") is **false as stated**, and Step 1 is not proved as written.
+
+What survives, and the two repair routes:
+
+- The honest replacement of (I1) is a decay statement: |z_X(Y) - z(Y)| <= C |Y| e^{-m dist(Y, Xbar)} with m = 0.0177 per block, and the same for the mixed alternating differences over several large-field components (this is the content of Codex #133-#135 for the Gaussian part and of #138 for a restricted analytic product reference).
+- Route A (Codex #138): chunk-chain localization of compressed powers, then Kotecky-Preiss bundles. Gives an exactly local gas with longer polymers.
+- Route B (ours, #117): expand K_GG^{-1} with the Dirichlet-cube random walk of #117 before the cluster expansion. Each good-gas polymer then carries the cubes its walks visit, and z_X(Y) changes only if Y's dressed support meets Xbar. That restores (I1) exactly at cube scale, with N(Xbar) replaced by the cube neighbourhood. The cost is the walk entropy per cube step, to be absorbed in the KP condition.
+
+Status labels after this correction: Steps 2-5 are **proved given (I1)**; (I1) itself is now a **gap**, not proved. The beta thresholds above (10^49.85 / 10^40.43) stand only conditionally on a repaired Step 1. The follow-up PR does Route B.
