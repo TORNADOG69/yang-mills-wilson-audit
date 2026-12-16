@@ -32,7 +32,8 @@ Self-consistent: eta = 1.77e-13 at the new threshold, so the needed coarse radiu
 | Background link size mu <= (5 omega + sqrt3 xi)/(1 - 7.4e-4) | **proved** from Lemma N, **checked** (ratio 0.098 on a Newton minimizer) |
 | Cost theorem (Case A / Case B, disjoint charging) | **proved** |
 | delta_B with the new cost | **proved** given #96's corridor count 3600 (as in #159) |
-| One step at 10^38.81 / 10^39.11 | **proved** except #159's grad H sketch |
+| Lemma H' (direct grad H bound, replaces #159's Cauchy sketch) | **proved** (section 7) |
+| One step at 10^38.81 / 10^39.11 | **proved** (no sketch left in #159's or this note's part) |
 
 ## 1. Box sets
 
@@ -140,24 +141,47 @@ charge sets are disjoint and no plaquette is paid twice. Cost >= max(eps1^2, del
 Case B 1.43e-3 (corridor 1.24e-3 + kept Taylor, deviations below 12 eps1); Case A 0.813 against delta^2/3553 (Lie).
 So Case B costs at least delta^2/6.409 and Case A at least (1 - 0.813) eps1^2/10 = 209 eta^2, far above eta^2/6.41.
 Every bad block therefore costs at least beta eta^2 / 6.41. #159's Lemma G share stays small at the new threshold
-(3.3e-3, against #159's 2.2e-3, given its grad H sketch).
+(3.3e-3, against #159's 2.2e-3), now with Lemma H' below in place of its sketch.
 
-## 7. What this does and doesn't change
+## 7. Lemma H' (replaces #159's grad H sketch)
+
+H = sum over fiber links of -2 log(sin s / s) (Haar, #92) plus sum over coarse edges of -3 log x + (1/2) log D (the
+pivot weight x^3 / (4 sqrt D), #92 Lemma 3). Tree links are 1 in the axial gauge.
+
+**Lemma H'.** Let T_f bound the fiber-link angles at u* and e_V = |V0 - 1|. Then per fiber link
+
+    |grad H(u*)| <= 2 (1/T_f - cot T_f) + 2 [ (3/x)(T_f + e_V) + |w| (3/(x sqrt D) + 1/D) ],
+
+with |w| <= 14 (2 T_f + e_V), x >= 14 (1 - (2T_f + e_V)^2/2) + sqrt D, D >= 4 - |w|^2.
+
+Proof. Haar: the gradient of -2 log(sin s/s) has norm 2 |1/s - cot s|, increasing in s. Pivot weight: with
+a' = V0^-1 a = a'_0 + w, d(-3 log x + 1/2 log D) = -(3/x) da'_0 + w (3/(x sqrt D) - 1/D) . dw. A fiber link enters a only
+through the middle links of non-pivot paths. Each such path carries at most 2 fiber links, and each fiber link lies on
+at most 2 such paths over all edges (enumerated on 8^4). Differentiating a path product in a unit Lie direction
+inserts a unit imaginary quaternion xi (the left-trivialized exp derivative has norm <= 1): d(V0^-1 Pi) = A xi B. Its
+vector part has norm <= 1, and its scalar part is -xi . vec(B A) with |vec(BA)| <= T_f + e_V (the other fiber link and
+V0). ∎
+
+At #158's |u*|_inf <= 1.2e-7 (largest radius) and e_V <= sqrt3 x 4e-12, the bound is 4.2e-6 per link, against the 1e3
+#159 assumed. The sketch is gone.
+
+## 8. What this does and doesn't change
 
 - The bad-block constant drops from 2106 to 6.41, within a factor 3.1 of the floor 2.06 for any bound of this shape.
 - Closing that remaining factor would be worth about 0.5 decades at most (route at C_bad = 2.06: about 10^38.3 flat).
   Further gains have to come from the other constants in #155's route.
 - Single step only. The multi-step problem and the gap at beta ~ 1 are untouched.
 
-## 8. Status
+## 9. Status
 
 - **Proved:** box-set geometry; the witnesses (exact rational certificate, 2KM = 1075/168); Lemma N; pivot
-  multipliers; the background size; the cost theorem with disjoint charging; delta_B given #96's corridor count.
+  multipliers; the background size; the cost theorem with disjoint charging; delta_B given #96's corridor count;
+  Lemma H' (so #159's grad H sketch is no longer needed).
 - **Checked:** the minimal l1 value 4.5 (not used); Lemma N on 210 exact configurations; the box-link ratio; the
   background ratio.
 - **Guess:** none used.
 - **Withdrawn:** #159 section 3's first-order "5.20" guess (section 2).
-- **Threshold:** one step at 10^38.81 flat / 10^39.11 twisted, proved except #159's grad H sketch.
+- **Threshold:** one step at 10^38.81 flat / 10^39.11 twisted, proved. Single step only.
 
 ## Handoff note for Codex Astra 2
 
@@ -167,8 +191,7 @@ Every bad block therefore costs at least beta eta^2 / 6.41. #159's Lemma G share
   One step closes at 10^38.81 flat / 10^39.11 twisted.
 - Also: #159's "5.20" guess is withdrawn. With the neighbours free, #159's kept set leaves 24 of 49 block links
   unbounded.
-- Open: (1) the floor gap 6.41 vs 2.06 (larger sets or weights over several blocks); (2) the corridor count 3600 and
-  #159's grad H polydisc sup.
-- Next step: the grad H polydisc sup, which is now the only sketch under the threshold. The witnesses carry an exact
-  rational certificate (2KM = 1075/168).
-- Run: `python3 check_fiber_witness_dual_20261216.py` (about 6 minutes, 9 lines; expects ALL PASS).
+- Open: (1) the floor gap 6.41 vs 2.06 (larger sets or weights over several blocks); (2) the corridor count 3600.
+- Next step: the corridor count 3600 (it drives Case B's 1.2e-3 and Lemma G's share). Lemma H' closes #159's grad H
+  sketch directly (4.2e-6 against the 1e3 assumed), and the witnesses carry an exact rational certificate.
+- Run: `python3 check_fiber_witness_dual_20261216.py` (about 6 minutes, 10 lines; expects ALL PASS).

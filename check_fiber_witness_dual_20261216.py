@@ -13,8 +13,9 @@
 5. Sanity floor: exact single-coordinate minimal action gives cost constant >= 2 max (H^-1)_ll = 2.06 < 6.40.
 6. Background size: Newton minimizer at a random coarse field (4^4 blocks), max link chord vs 5 omega + 4 |V0 - 1|.
 7. Costs: Case B (all S plaquettes within eps1) and Case A, the negative Bregman terms (#159's constants with the new
-   cost), eps1 and eta self-consistent, and the one-step route rerun (#155's twisted choice).
-Run: python3 check_fiber_witness_dual_20261216.py   (numpy/scipy, about 6 minutes)."""
+   cost), eps1 and eta self-consistent, the one-step route rerun (#155's twisted choice), Lemma H' (direct grad H bound)
+   and #159's Lemma G share.
+Run: python3 check_fiber_witness_dual_20261216.py   (numpy/scipy, about 6 minutes; 10 lines)."""
 import sys, os, math, time, itertools
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sla
 from scipy.optimize import linprog
@@ -324,10 +325,31 @@ report(dA < 1 and netA >= eta**2/CB and 10*eta <= xi and dBB < 0.01,
 report(r[1] < base[1] and 10*eta <= xi,
        f"one step: 10^{r[0]:.2f} flat / 10^{r[1]:.2f} twisted (#159: 10^41.34 / 10^41.64; base 10^{base[0]:.2f} / 10^{base[1]:.2f}); "
        f"eta {eta:.2e}, needed coarse radius {10*eta:.2e} <= {xi:.1e}")
+# Lemma H': direct bound on |grad H(u*)| (replaces #159's Cauchy sketch). H = sum_links -2 log(sin s/s) + sum_edges
+# (-3 log x + 1/2 log D) (#92's Haar weight and pivot weight x^3/(4 sqrt D)). Non-pivot paths carry at most 2 fiber links
+# (the rest are axial-tree links = 1), and every fiber link lies on at most 2 non-pivot paths over all edges.
+fibset_ = set(s.fiber); occ = {}; maxf = 0
+for m in range(4):
+    for pa in paths[m][1]:
+        ls = [l for l, _ in pa]
+        if piv[m] in ls: continue
+        fl = [l for l in ls if l in fibset_]; maxf = max(maxf, len(fl))
+        for l in fl:
+            key = (tuple(c % 2 for c in s.sites[l//4]), l % 4); occ[key] = occ.get(key, 0) + 1
+Nocc = max(occ.values())
+ust = max(BR.USTAR.values()); Tf = math.sqrt(3)*ust; ev = math.sqrt(3)*max(BR.OMEGA)     # fiber link angle, |V0 - 1|
+c1 = 2*Tf + ev; wmax = 14*c1; a0min = 14*(1 - c1**2/2); Dmin = 4 - wmax**2; xmin = a0min + math.sqrt(Dmin)
+haar = 2*(Tf/3 + Tf**3/45)*1.001                                     # 2 |1/s - cot s| <= 2 (s/3 + s^3/45 + ...)
+edge = Nocc*((3/xmin)*(Tf + ev) + wmax*(3/(xmin*math.sqrt(Dmin)) + 1/Dmin))
+gradH_proved = haar + edge
+report(maxf <= 2 and Nocc == 2 and gradH_proved <= 1e3,
+       f"Lemma H' (direct, replaces #159's sketch): fiber links per non-pivot path <= {maxf}, paths per fiber link over all "
+       f"edges <= {Nocc}; at |u*|_inf <= {ust:.1e}, |V0 - 1| <= {ev:.1e}: |grad H(u*)| <= Haar {haar:.1e} + pivot weights "
+       f"{edge:.1e} = {gradH_proved:.1e} per link (#159 needed 1e3)")
 # #159's Lemma G share (corridor gradient of the rest integral) with the new cost and threshold, flat/twisted RW1 (#151/#152)
-lam = 0.1047 - 0.0063; half = 0.5*K['c3']/lam; gradH = 1e3; sqb = math.sqrt(10**r[1])
+lam = 0.1047 - 0.0063; half = 0.5*K['c3']/lam; gradH = gradH_proved; sqb = math.sqrt(10**r[1])
 nsum = 1.0 + sum(((2*dd_ + 1)**4 - (2*dd_ - 1)**4)*math.exp(-0.07*dd_) for dd_ in range(1, 40000))
 kapD = 135*nsum*155.9; ga = gradH + 176*kapD*(gradH + half) + half
 shareG = CB*BR.NC_96*math.sqrt(3)*ga/sqb/r[2]
-report(shareG < 0.01, f"#159's Lemma G share at the new cost and threshold: {shareG:.1e} (#159: 2.2e-3), given #159's sketched |grad H(u*)| <= 1e3")
+report(shareG < 0.01, f"#159's Lemma G share at the new cost and threshold: {shareG:.1e} (#159: 2.2e-3), with Lemma H' in place of the 1e3 sketch")
 print(f"{'ALL PASS' if not FAIL else 'FAILURES: ' + str(len(FAIL))}")
