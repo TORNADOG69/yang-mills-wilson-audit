@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checker for Fiber-Qn-Uniform-Decay-2026-12-16.md (tree-level Q_n, uniform decay reduction).
 
-numpy + scipy only, self-contained, about 1 to a few minutes (12 tests). Prints PASS/FAIL per test.
+numpy + scipy only, self-contained, about 1 to a few minutes (13 tests). Prints PASS/FAIL per test.
 Conventions: comb block spin with 1/16 path weights (#80, #158); Q_n(x) = min{W(u): C_n u = x} (#172);
 symbols at coarse Bloch momentum k, fine aliases q_l = (k + 2 pi l)/L, L = 2^n.
 """
@@ -309,5 +309,62 @@ for kk in itertools.product(np.linspace(0, np.pi, 5), repeat=4):
 s0 = (np.linalg.norm(beta((2*np.pi*MM)/2 + 0.0j), ord=2, axis=(1, 2))**2).sum()/64
 report('12 Lemma T: depth-1 term = one-step transfer of depth-0 blocks; c_1 grid sup, k = 0 value 1/16', err12 < 1e-8 and abs(s0 - 1/16) < 1e-12 and 1.9 < c1 < 2.0,
        f'n2 depth-1 terms {", ".join(info12)}, transfer rel err {err12:.1e}; c_1 (5^4 grid) {c1:.3f}, k = 0 sum {s0:.4f}')
+
+
+# 13. Section 5f: depth-0 term R0 by a comb-symbol formula; two-level contraction of the symbol recursion (R0 bounded for every size)
+ent13 = []
+for a_, ra in enumerate(LS2):
+    for mu in range(4):
+        for s_ in (1, -1):
+            rb = ra.copy(); rb[mu] += s_; e_ = (1 if (ra[mu] == 1 and s_ == 1) else (-1 if (ra[mu] == 0 and s_ == -1) else 0)); rb[mu] %= 2
+            ent13.append((a_, int(np.ravel_multi_index(rb, (2,)*4)), mu, e_))
+def hext(qp):   # harmonic-extension symbol: fine Fourier amplitude per unit coarse amplitude, qp (N,4) fine momenta
+    P = np.mod(2*qp + np.pi, 2*np.pi) - np.pi; N = len(P); M = np.zeros((N, 16, 16), complex); M[:, np.arange(16), np.arange(16)] = 8
+    for (a_, b_, mu, e_) in ent13: M[:, a_, b_] -= np.exp(1j*P[:, mu]*e_)
+    ph = np.concatenate([np.ones((N, 1)), -np.linalg.solve(M[:, 1:, 1:], M[:, 1:, 0][..., None])[..., 0]], axis=1)
+    return (ph*np.exp(-1j*qp@LS2.T)).sum(1)/16
+def prodbeta(q, d):
+    B = np.broadcast_to(np.eye(4, dtype=complex), (len(q), 4, 4)).copy()
+    for i in range(d): B = beta((2**i)*q)@B
+    return B
+def r0_symbol(k, m, sg, Mg1, s_=0.05):
+    Lg = np.array(list(itertools.product(range(2**m), repeat=4))); q = (k[None, :] + 2*np.pi*Lg)/2**m
+    qz = (k[None, :] + 1j*sg*s_*np.array([1, 0, 0, 0.]) + 2*np.pi*Lg)/2**m; amp = np.ones(len(q), complex)
+    for i in range(m - 1): amp *= hext((2**i)*q)
+    v = np.einsum('lij,lj->li', prodbeta(qz, m), np.exp(1j*q) - np.exp(1j*qz))*amp[:, None]; tix = np.ravel_multi_index((Lg % 2).T, (2,)*4)
+    A = np.array([v[tix == t].sum(0) for t in range(16)]).T@scl.null_space(np.ones((1, 16)))*np.sqrt(16.0/2**(4*m))
+    return np.linalg.eigvalsh(A@np.linalg.solve(Mg1/16**(m - 1), A.conj().T))[-1]/s_**2
+def sP(P): return np.sqrt((np.sin(P/2)**2).sum(-1))
+k13 = np.array([0.01, 0, 0, 0]); ok13 = True
+def mg_top(k, m):   # exact energy matrix of top-level-only gauge fields (15 x 15) from the full operator
+    Lg = np.array(list(itertools.product(range(2**m), repeat=4))); q = (k[None, :] + 2*np.pi*Lg)/2**m; amp = np.ones(len(q), complex)
+    for i in range(m - 1): amp *= hext((2**i)*q)
+    Hh = Hz(k, m, 0.0, 16.0, 1.0, 1.0); NA = Hh.NA; K0 = Side(k.astype(complex), m)
+    assert np.allclose(K0.q.real, q)
+    E = np.zeros((NA, 16), complex); E[np.arange(NA), np.ravel_multi_index((Lg % 2).T, (2,)*4)] = amp
+    g = np.exp(1j*K0.q) - 1; P = np.zeros((4*NA, NA), complex)
+    for l in range(NA): P[4*l:4*l + 4, l] = g[l]
+    B = P@E@scl.null_space(np.ones((1, 16))); M = B.conj().T@np.array([Hh.mv(B[:, c]) for c in range(15)]).T; return (M + M.conj().T)/2
+Mg1 = mg_top(k13, 1); Mg2 = mg_top(k13, 2); sc13 = np.abs(Mg2 - Mg1/16).max()/np.abs(Mg2).max()
+Hh = Hz(k13, 2, 0.0, 16.0, 1.0, 1.0); g, Z, Mg = gauge_basis(Hh, k13, 2, keep=1)   # dense depth-0 term, n = 2
+dense13 = max(np.linalg.eigvalsh(coarse_var(k13, 2, 0.05, sg, g, Z, Mg))[-1] for sg in (1, -1))/0.05**2
+sym13 = [max(r0_symbol(k13, m, sg, Mg1) for sg in (1, -1)) for m in (1, 2, 3, 4)]
+ok13 &= sc13 < 1e-12 and abs(sym13[1] - dense13) < 1e-9*dense13 and max(sym13) - min(sym13) < 0.01
+# two-level contraction in the norm max(|a|, kappa sup|f_perp|/s(P)), kappa = 0.8
+Lg2 = np.array(list(itertools.product(range(4), repeat=4))); kap = 0.8
+Ps13 = np.vstack([np.array(list(itertools.product(np.linspace(-np.pi, np.pi, 5), repeat=4))), rng.uniform(-np.pi, np.pi, (200, 4)),
+                  0.02*rng.normal(size=(20, 4)), 0.3*rng.normal(size=(20, 4))]); Ps13 = Ps13[sP(Ps13) > 1e-9]
+T1 = T2 = A11 = S1 = 0
+for P in Ps13:
+    for d in (1, 2):
+        Lg = LS2 if d == 1 else Lg2; q = (P[None, :] + 2*np.pi*Lg)/2**d; amp = np.ones(len(q), complex)
+        for i in range(d): amp *= hext((2**i)*q)
+        C = prodbeta(q.astype(complex), d); w = np.abs(amp)/2**d
+        b11 = np.abs(C[:, 0, 0]); b1p = np.linalg.norm(C[:, 0, 1:], axis=1); bp1 = np.linalg.norm(C[:, 1:, 0], axis=1); bpp = np.linalg.norm(C[:, 1:, 1:], ord=2, axis=(1, 2))
+        if d == 1: A11 = max(A11, (w*b11).sum()); S1 = max(S1, (w*bp1).sum()/sP(P))
+        else: T1 = max(T1, (w*(b11 + b1p*sP(q)/kap)).sum()); T2 = max(T2, (w*(bp1*kap + bpp*sP(q))).sum()/sP(P))
+ok13 &= A11 <= 1 + 1e-12 and kap*S1 <= 1 and T1 <= 1 + 1e-12 and T2 < 1
+report('13 R0 symbol formula = dense, flat in size; two-level symbol recursion contracts (kappa = 0.8)', ok13,
+       f'Mg scaling err {sc13:.1e}; R0 sizes 1..4: {", ".join(f"{x:.4f}" for x in sym13)} (dense size 2 {dense13:.4f}); one level a11 {A11:.4f}, source {S1:.3f}; two levels T1 {T1:.6f}, T2 {T2:.4f}')
 
 print(f'{"ALL PASS" if ok_all else "SOME FAIL"}  ({time.time() - t0:.0f} s)')

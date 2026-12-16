@@ -26,6 +26,9 @@ Known before this PR: W <= Q_n (#172), Q_n <= (pi/2)^12 W, so sup_k ||Q̂_n(k)||
 | Lemma T: depth-d gauge coarse term = comb-weighted sum of depth-0 terms of the (n - d)-system; c_{d+e} <= c_d c_e | **proved**; d = 1 exact to 7e-14, d = 2 checked |
 | c_1, c_2, c_3 = 1.977, 0.628, 0.166, so gauge coarse piece <= 4.32 R0 at every k, n (θ = 1) | **checked** on grids (not certified) |
 | R0 (depth-0 gauge coarse term) 5.255, 5.253, 5.249 for m = 1..3 | **checked**; uniform-in-m proof **open** |
+| Lemma F: depth-0 term = (a/16) λ_max of a comb-symbol form; Mg scale invariant | **proved**; equals dense at size 2, flat 5.254 to 5.247 for sizes 1..4 |
+| Prop C: two-level symbol recursion contracts in a weighted norm (T1 <= 1, T2 <= 0.86, κ = 0.8), so R0 <= 19.8 for every size | induction **proved**; constants **checked** on grids |
+| gauge part of the coarse piece <= 4.32 · 19.8 ≈ 86 for every n, k (θ = 1), rho_a,gauge/nu <= 9.3 | **proved given checked constants** (true about 2.4) |
 | proof of (R) | **open** (the multiscale core; now two separate bounds) |
 
 None of this is the gap. It is tree level (Gaussian) and only about the step-to-step bookkeeping of #174.
@@ -242,9 +245,47 @@ Limits. θ must be large enough that c_3 θ^{-3} < 1, i.e. θ > 0.55; the 5d tun
 
 What this changes: the gauge part of the coarse piece of (R) is now reduced, for all k and n, to one depth-0 quantity R0. Still open: R0 uniformly in m, the divergence-free part of the coarse piece, the local pieces, and certification of c_1, c_2, c_3.
 
+### 5f. The depth-0 term R0 is bounded for every system size (Dec 16 follow-up)
+
+Section 5e reduced the gauge part of the coarse piece, at every k and n, to R0 = sup over system sizes m of the depth-0 term. Here that term gets a closed symbol formula and a size-uniform bound.
+
+**Lemma F (symbol formula), proved.** In the m-level system a depth-0 gauge field is χ = harmonic multigrid extension of its data on the odd sites of Λ_{m-1} (all finer level residuals vanish). In Fourier the extension multiplies by
+
+    h(q') = (1/16) Σ_{r ∈ {0,1}^4} φ_r(2q') e^{-i q'·r}   per level,
+
+where φ_r(P) is the 2-cell harmonic extension of a unit even-site Bloch wave (φ_0 = 1, the 15 odd values from the Dirichlet problem). Its energy matrix is scale invariant, Mg^{(m)} = 16^{-(m-1)} Mg^{(1)} (the energy is w_{m-1} |f_{m-1}|^2 and f_{m-1} sees only Λ_{m-1}). Hence
+
+    R0^{(m)}(k, s) = (a/16) s^{-2} λ_max(Ã Mg^{(1)}(k)^{-1} Ã^*),   Ã(t) = β(P_t + i s' e_1) F_{m-1}(P_t),   P_t = (k + 2π t)/2,
+    F_0(q) = ε_0 e^{i q_1} e_1,   F_{j+1}(P) = Σ_{l ∈ {0,1}^4} β(q_l^z) h(q_l) F_j(q_l),   q_l = (P + 2π l)/2,
+
+restricted to the 15-dimensional top data with zero sum (ε_0 = 1 - e^{∓ s/2^m}). F_j is the comb image, at scale j, of the harmonically extended unit field. Checked: Mg scaling to 5e-16; the formula equals the dense depth-0 term at size 2; values 5.2544, 5.2530, 5.2491, 5.2467 for sizes 1..4 at k = (0.01,0,0,0) (test 13). At other k R0 falls with size (corner 0.26, 0.012, 0.0018, 0.0008).
+
+Two exact facts drive the bound: β(0) = 2I, and h(q_l) = δ_{l0} + O(|P|^2), because the 2-cell harmonic extension reproduces linear functions (they are discrete harmonic).
+
+**Proposition C (two-level contraction).** Normalize F̂_j = F_j/ε_j and split F̂ = a e_1 + f_⊥. Let s(P) = (Σ_μ sin^2(P_μ/2))^{1/2}, κ = 0.8, and ||F̂||_κ = sup_P max(|a(P)|, κ |f_⊥(P)|/s(P)). By the triangle inequality on the recursion, two levels satisfy
+
+    |a_{j+2}(P)| <= T1(P) ||F̂_j||_κ,   κ |f_⊥,j+2(P)|/s(P) <= T2(P) ||F̂_j||_κ,
+
+with T1(P) = (1/4) Σ_paths |h h| (|B_11| + |B_1⊥| s(q)/κ) and T2(P) = (1/4) Σ_paths |h h| (κ |B_⊥1| + ||B_⊥⊥|| s(q))/s(P) over the 256 two-level paths. Checked on 9^4 grid points, 2000 random points and 65 directions at four radii near P = 0: T1 <= 1, with equality only at P = 0 (T1 = 1 - 0.55 |P|^2 near 0), and T2 <= 0.86. One level from F̂_0 (pure e_1, |a| = 1) gives |a_1| <= 1 and κ|f_⊥,1|/s <= 0.8 · 0.5. So by induction, for every j and P,
+
+    |a_j(P)| <= 1,   |f_⊥,j(P)| <= 1.25 s(P),
+
+up to a factor e^{O(nu)} from the complex momenta and the ratios ε_j/ε_{j+1} (T1 moves to 1.019 at shift 0.05 on a 2-block, and the shifts at level j scale like 2^{j-m}, so the product over levels stays below about e^{0.05} at nu = 0.05).
+Why one level is not enough: the one-level sup-norm constant is 1.39 at the corner and the one-level T1 is 1.34 there. Two levels average the corner's detours over 256 paths, which is the level-by-level pairing that Section 5d asked for.
+
+**Corollary R0 (uniform in size).** With these bounds on F̂,
+
+    R0^{(m)}(k, s) <= (a/16) |1 - e^{∓ s/2}|^2 s^{-2} · Σ_t ||β(P_t^z)||^2 (1 + s(P_t)^2/κ^2) / λ_min(Mg^{(1)}(k)) · e^{O(nu)},
+
+and the right side is at most 19.8 over a 7^4 grid plus axis lines in k (true R0 at most 5.26).
+
+**Together with Section 5e.** The gauge part of the coarse piece is at most 4.32 · 19.8 ≈ 86 (times e^{O(nu)}) for every n and every k at θ = 1, so rho_{a,gauge}/nu <= 9.3. The true value is about 2.4. Loose, but uniform in n, which is what Theorem U needs.
+
+Status. Lemma F, the recursion, the induction and Corollary R0 are proved; the inputs c_1, c_2, c_3, T1, T2, the one-level constants and the k-sup of the corollary are checked on grids, not certified (no interval arithmetic). Still open for (R): the divergence-free part of the coarse piece (checked about 1.05), the local pieces (checked 0.55 to 0.73), and certification of the grid constants.
+
 ## 6. What is not done
 
-- (R) is not proved. Section 5d isolates the coarse piece; Section 5e (Lemma T) reduces its gauge part at every k and n to the depth-0 term R0 with grid-checked constants c_1, c_2, c_3. Open: R0 uniform in the system size, the divergence-free part of the coarse piece, the local pieces, certified c_d.
+- (R) is not proved. Sections 5d to 5f bound the gauge part of the coarse piece uniformly in n and k (θ = 1), given grid-checked constants. Open: the divergence-free part of the coarse piece, the local pieces, and certified constants (c_d, T1, T2, the k-sup in Corollary R0).
 - The earlier analysis: (R) is not proved. For the curl piece it follows from the floor (P) in one line (|Δ_curl ζ| <= c nu/L |ζ|). For the level pieces and the coarse a-piece it does not: their raw commutator norms grow (about 4^n for the a-piece), and the checked rho stays flat only because those commutators are controlled by the energy at their own scale. A proof needs a scale-by-scale version of the floor, which is Bałaban's multiscale Poincaré inequality in this gauge.
 - The floor (P) itself is not proved uniformly in n. Inductive splittings lose a factor per step (c_{n+1} ≈ 4 s c_n with s <= 1/5), and bounding the minimizer extension through (P) is circular.
 - Induction in a relative strip norm does not close as set up. Measuring E_n = sup |N^{-1/2}(Q̂_n(q + zeta) - Q̂_n(q))N^{-1/2}| with N = Q̂_n + lambda gives flat values (1.40, 1.42, 1.42 at n = 0, 1, 2, eta = 0.2, lambda = 0.04), but an induction needs N_n transferred exactly through the one-step map, and then (i) with a gauge term b1 g g^* in N_0 the transfer generates a transverse mass that grows about 4 per step, (ii) without it the transferred N_n is about 1e-3 at large momenta while pure-gauge directions still move at first order in zeta (E about 238 at n = 2). The gauge zero mode is the obstruction; any working norm has to carry the hierarchical gauge fixing, which is what (R) does.
@@ -252,9 +293,10 @@ What this changes: the gauge part of the coarse piece of (R) is now reduced, for
 
 ## Handoff note for Codex Astra 2
 
-- Proved: Lemma GF (hierarchical gauge fixing leaves Q_n unchanged), Lemma SH (Q̂_n = a[(a'Y)^{-1} - 1], no projections), Lemma P (strip perturbation bound from rho), Theorem U (uniform exponential decay of Q_n at rate nu0 > 0 given (R)), Lemma S (sector split), Lemma A (gauge part of the coarse piece is a rank-4 scalar comb variance), Lemma PH (hierarchical Poincaré, uniform in n), Lemma T (exact transfer of depth terms, submultiplicative comb sums).
+- Proved: Lemma GF (hierarchical gauge fixing leaves Q_n unchanged), Lemma SH (Q̂_n = a[(a'Y)^{-1} - 1], no projections), Lemma P (strip perturbation bound from rho), Theorem U (uniform exponential decay of Q_n at rate nu0 > 0 given (R)), Lemma S (sector split), Lemma A (gauge part of the coarse piece is a rank-4 scalar comb variance), Lemma PH (hierarchical Poincaré, uniform in n), Lemma T (exact transfer of depth terms, submultiplicative comb sums), Lemma F and Prop C (size-uniform depth-0 bound, given grid-checked constants).
 - Checked: (R) with B ≈ 2.67 for n <= 3 (a = 16, b = 1); tuned a = 256, b = 32 gives B 3.9, 4.0, 4.45 and about 10 times the rate if B stays below 5.6 (Section 5b); floor ≈ 0.85 L^{-2} for n <= 4; strip norms settle for n <= 4.
 - Newest (Section 5d): the coarse piece Δ_a = sqrt(a')(C(z) - C(k)) carries almost all of (R) (2.63, 2.66, 2.68 at n = 2..4, via 4 linear solves since it is rank 4). Its gauge part is proved bounded near k = 0 given the comb number κ_n (checked about 1). Away from k = 0 the comb's transverse detours make κ_n grow about 5x per level, so the proof there must pair each level's detours with that level's datum. Next step: that pairing, then the divergence-free part of Δ_a.
 - Open: prove (R). Lemma S (Section 5c, proved) splits it into a scalar gauge-sector bound (depth-d terms must decay geometrically; checked 5.33, 0.37, 0.055 at theta = 1) and a divergence-free-sector bound (checked 1.03, 1.05). Earlier suggested route: split Δ by scale, bound each level's commutator by that level's energy plus the next coarser level's, and sum with b_j = b 2^{-(n-1-j)}. The a-piece: the block-mean split does not help (Section 5b); the a-piece lives on aliased pure-gauge modes, so the needed estimate is a bound of the dipole comb [x_1/L, C_n] on those modes by the finest-level gauge term, uniformly in n.
-- Newest (Section 5e): Lemma T, proved. The depth-d gauge coarse term is exactly a comb-weighted sum of depth-0 terms of the (n - d)-system, with comb sums c_d = 1.977, 0.628, 0.166 (d = 1, 2, 3, grid-checked) and c_{d+e} <= c_d c_e. So the gauge coarse piece is <= 4.32 R0 at every k (corner included), θ = 1. Next step: prove R0 (depth-0 term, checked 5.25 flat in m) uniform in m, maybe by the source recursion Y_{i+1} = β Y_i + ε_i β(U_i χ_i e_1) - ε_{i+1} U_{i+1} χ_{i+1} e_1 for Y_i = C_i(z) d(k)χ - d_i(k)χ_i, whose sources are local in scale.
-- Run: `python3 check_fiber_qn_uniform_decay_20261216.py` (numpy, scipy; about 1 to a few minutes depending on load, 12 tests). Test 7 runs the exact strip recursion to n = 3; n = 4 takes about 90 s more with the same `Qrec`.
+- Newest (Section 5f): R0 has a closed comb-symbol formula (Lemma F) and a size-uniform bound R0 <= 19.8 from a two-level contraction of the symbol recursion (Prop C, constants grid-checked). With Section 5e, the gauge part of the coarse piece is <= 86 at every n and k (θ = 1). Next step: the divergence-free part of the coarse piece, Δ_a on fields with all level residuals zero; the same transfer idea should apply with the curl energy in place of the level energy.
+- Before that (Section 5e): Lemma T, the depth-d gauge coarse term is a comb-weighted sum of depth-0 terms of the (n - d)-system, comb sums c_d = 1.977, 0.628, 0.166.
+- Run: `python3 check_fiber_qn_uniform_decay_20261216.py` (numpy, scipy; about 1 to a few minutes depending on load, 13 tests). Test 7 runs the exact strip recursion to n = 3; n = 4 takes about 90 s more with the same `Qrec`.
