@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checker for Fiber-Qn-Uniform-Decay-2026-12-16.md (tree-level Q_n, uniform decay reduction).
 
-numpy + scipy only, self-contained, about 1 to a few minutes. Prints PASS/FAIL per test.
+numpy + scipy only, self-contained, about 1 to a few minutes (12 tests). Prints PASS/FAIL per test.
 Conventions: comb block spin with 1/16 path weights (#80, #158); Q_n(x) = min{W(u): C_n u = x} (#172);
 symbols at coarse Bloch momentum k, fine aliases q_l = (k + 2 pi l)/L, L = 2^n.
 """
@@ -270,5 +270,44 @@ for n in (1, 2):
 ok11 &= worstP <= 1 and idmax < 1e-10 and rkmax < 1e-8
 report('11 Lemma A (rank-4 gauge coarse piece) and Lemma PH (hierarchical Poincare)', ok11,
        f'c0 {c0:.4f} (min over p {cmin:.4f}), extension <= {ext:.3f}; P_n/P* <= {worstP:.3f}; identity err {idmax:.1e}, rank-4 vs dense {rkmax:.1e}')
+
+# 12. Section 5e (Lemma T): depth-1 term of the n = 2 gauge coarse piece equals the one-step transfer of n = 1 depth-0 blocks; c_1 on a grid
+def gauge_basis(Hh, k, n, keep=None):
+    NA = Hh.NA; g = np.exp(1j*Side(k.astype(complex), n).q) - 1; P = np.zeros((4*NA, NA), complex)
+    for l in range(NA): P[4*l:4*l + 4, l] = g[l]
+    rows = [np.ones((1, NA))]
+    if keep is not None:   # chi has nonzero level data only at level keep
+        for i, (j, mid, NM, cid, NC) in enumerate(Hh.lev):
+            if i == keep: continue
+            Rr = []
+            for c in range(NA):
+                U = P[:, c].reshape(NA, 4); zz = np.zeros(NM, complex); np.add.at(zz, mid, np.einsum('li,li->l', Hh.TR[j], U))
+                zc = np.zeros(NC, complex); np.add.at(zc, cid, zz); Rr.append(zz - zc[cid]/16)
+            rows.append(np.array(Rr).T)
+    Z = scl.null_space(np.vstack(rows)); B = P@Z
+    Mg = B.conj().T@np.array([Hh.mv(B[:, c]) for c in range(B.shape[1])]).T; return g, Z, (Mg + Mg.conj().T)/2
+def coarse_var(k, n, nu_, sg, g, Z, Mg):
+    z = k + 1j*sg*nu_*np.array([1, 0, 0, 0.]); R = Side(z, n); gz = np.exp(1j*R.q) - 1
+    A = np.sqrt(16.0/2**(4*n))*np.array([np.einsum('lj,lj->l', R.Cn[:, i, :], g - gz) for i in range(4)])@Z
+    return A@np.linalg.solve(Mg, A.conj().T)
+nu12 = 0.05; err12 = 0; info12 = []
+for k in (np.array([0.01, 0, 0, 0]), np.array([3.0, 3, 3, 3])):
+    Hh = Hz(k, 2, 0.0, 16.0, 1.0, 1.0); g, Z, Mg = gauge_basis(Hh, k, 2, keep=0)   # level 0 = depth 1
+    for sg in (1, -1):
+        dense = np.linalg.eigvalsh(coarse_var(k, 2, nu12, sg, g, Z, Mg))[-1]/nu12**2
+        S = np.zeros((4, 4), complex)
+        for m in LS2:
+            p = (k + 2*np.pi*m)/2; H1 = Hz(p, 1, 0.0, 16.0, 1.0, 1.0); g1, Z1, M1 = gauge_basis(H1, p, 1)
+            Bp = beta((p + 1j*sg*nu12/2*np.array([1, 0, 0, 0.]))[None, :])[0]
+            S += Bp@coarse_var(p, 1, nu12/2, sg, g1, Z1, M1)@Bp.conj().T
+        tr = np.linalg.eigvalsh(S)[-1]/16/nu12**2; err12 = max(err12, abs(tr - dense)/dense); info12.append(f'{dense:.4f}')
+c1 = 0; MM = LS2
+for kk in itertools.product(np.linspace(0, np.pi, 5), repeat=4):
+    for sg in (1, -1):
+        q = (np.array(kk)[None, :] + 1j*sg*nu12*np.array([1, 0, 0, 0.]) + 2*np.pi*MM)/2
+        c1 = max(c1, (np.linalg.norm(beta(q), ord=2, axis=(1, 2))**2).sum()/64)
+s0 = (np.linalg.norm(beta((2*np.pi*MM)/2 + 0.0j), ord=2, axis=(1, 2))**2).sum()/64
+report('12 Lemma T: depth-1 term = one-step transfer of depth-0 blocks; c_1 grid sup, k = 0 value 1/16', err12 < 1e-8 and abs(s0 - 1/16) < 1e-12 and 1.9 < c1 < 2.0,
+       f'n2 depth-1 terms {", ".join(info12)}, transfer rel err {err12:.1e}; c_1 (5^4 grid) {c1:.3f}, k = 0 sum {s0:.4f}')
 
 print(f'{"ALL PASS" if ok_all else "SOME FAIL"}  ({time.time() - t0:.0f} s)')
