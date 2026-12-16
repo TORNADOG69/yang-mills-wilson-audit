@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Checker for Fiber-Qn-Uniform-Decay-2026-12-16.md (tree-level Q_n, uniform decay reduction).
+
+numpy + scipy only, self-contained, about 3 to 6 minutes. Prints PASS/FAIL per test.
+Conventions: comb block spin with 1/16 path weights (#80, #158); Q_n(x) = min{W(u): C_n u = x} (#172);
+symbols at coarse Bloch momentum k, fine aliases q_l = (k + 2 pi l)/L, L = 2^n.
+"""
+import itertools, time, sys
+import numpy as np, scipy.linalg as scl
+
+# ---------- comb block spin symbol beta(q) (4x4), analytic in q ----------
+PL = list(itertools.combinations(range(4), 2)); E4 = np.eye(4, dtype=int)
+def comb(Y, r):
+    out = []; x = np.array(Y)
+    for i in range(4):
+        if r[i]: out.append((tuple(x), i)); x = x + E4[i]
+    return out
+BS = {m: {} for m in range(4)}
+for m in range(4):
+    Y = np.zeros(4, int)
+    for r in itertools.product(range(2), repeat=4):
+        x = Y + np.array(r); Y2 = Y + 2*E4[m]
+        path = [(l, 1) for l in comb(Y, r)] + [((tuple(x), m), 1), ((tuple(x + E4[m]), m), 1)] + [(l, -1) for l in reversed(comb(Y2, r))]
+        for (d, i), sg in path: BS[m][(d, i)] = BS[m].get((d, i), 0) + sg/16
+TERMS = [(m, i, np.array(d), c) for m in range(4) for (d, i), c in BS[m].items()]
+TD = np.array([t[2] for t in TERMS]); TC = np.array([t[3] for t in TERMS])
+TM = np.array([t[0] for t in TERMS]); TI = np.array([t[1] for t in TERMS])
+def beta(q):
+    ph = np.exp(1j*q@TD.T)*TC; B = np.zeros(q.shape[:-1] + (4, 4), complex)
+    for t in range(len(TERMS)): B[..., TM[t], TI[t]] += ph[..., t]
+    return B
+def Cop(q):   # curl symbol, 6x4
+    g = np.exp(1j*q) - 1; C = np.zeros(q.shape[:-1] + (6, 4), complex)
+    for r, (m, n) in enumerate(PL): C[..., r, m] = -g[..., n]; C[..., r, n] = g[..., m]
+    return C
+def Wc(z):    # Wilson symbol continued: conj(C(conj z))^T C(z)
+    return np.einsum('...ri,...rj->...ij', np.conj(Cop(np.conj(z))), Cop(z))
+
+# ---------- one-step exact recursion (Lemma GF with n = 1 + Lemma SH), any complex momenta ----------
+LS = np.array(list(itertools.product(range(2), repeat=4)))
+def Qrec(Z, n, a=1.0, b=1.0, CH=1024):
+    if n == 0: return Wc(Z)
+    sh0 = Z.shape[:-1]; Zf = Z.reshape(-1, 4)
+    if len(Zf) > CH:
+        return np.concatenate([Qrec(Zf[i:i+CH], n, a, b, CH) for i in range(0, len(Zf), CH)]).reshape(sh0 + (4, 4))
+    Z = Zf; sh = Z.shape[:-1]; q = (Z[..., None, :] + 2*np.pi*LS)/2
+    Qf = Qrec(q, n - 1, a, b)
+    H = np.zeros(sh + (16, 4, 16, 4), complex)
+    for l in range(16): H[..., l, :, l, :] = Qf[..., l, :, :]
+    g = np.exp(1j*q) - 1; gb = np.exp(-1j*q) - 1
+    H += b*np.einsum('...li,lm,...mj->...limj', g, np.eye(16) - 1/16, gb)
+    Bz = beta(q); Bs = np.conj(beta(np.conj(q)))
+    H += (a/16)*np.einsum('...lki,...mkj->...limj', Bs, Bz)
+    Hm = H.reshape(sh + (64, 64))
+    Cz = np.moveaxis(Bz, -3, -2).reshape(sh + (4, 64))
+    Cs = np.conj(np.moveaxis(np.conj(Bs), -3, -2).reshape(sh + (4, 64)))
+    Y = Cz@np.linalg.solve(Hm, np.swapaxes(Cs, -1, -2))
+    return (16*(np.linalg.inv(Y) - (a/16)*np.eye(4))).reshape(sh0 + (4, 4))
+
+# ---------- full hierarchical fiber operator H_n(z) = W + G_n + a' C_n^# C_n (Lemma GF, all levels) ----------
+class Side:
+    def __init__(s, k, n):
+        L = 2**n; s.ls = np.array(list(itertools.product(range(L), repeat=4))); s.q = (k + 2*np.pi*s.ls)/L
+        s.C = Cop(s.q); s.T = []; Cj = np.broadcast_to(np.eye(4, dtype=complex), (len(s.q), 4, 4)).copy()
+        for j in range(n + 1):
+            P = 2**(n - j); mid = np.ravel_multi_index((s.ls % P).T, (P,)*4)
+            if j < n:
+                p = (k + 2*np.pi*np.array(list(itertools.product(range(P), repeat=4))))/P
+                s.T.append(np.einsum('li,lij->lj', (np.exp(-1j*p) - 1)[mid], Cj)/16**j)
+            else: s.Cn = Cj.copy()
+            Cj = beta((2**j)*s.q)@Cj
+def levels(R, n):
+    out = []
+    for j in range(n):
+        P = 2**(n - j); mid = np.ravel_multi_index((R.ls % P).T, (P,)*4)
+        P2 = max(P//2, 1); m2 = np.array(list(itertools.product(range(P), repeat=4))) % P2
+        out.append((j, mid, P**4, np.ravel_multi_index(m2.T, (P2,)*4), P2**4))
+    return out
+class Hz:
+    """e^w H_n e^-w at Bloch momentum k + i nu e (nu in coarse units); level weight b theta^(n-1-j)"""
+    def __init__(s, k, n, nu=0.0, a=1.0, b=1.0, theta=0.5, e=(1, 0, 0, 0)):
+        z = k + 1j*nu*np.array(e, float); R = Side(z, n); Lf = Side(np.conj(z), n)
+        s.n, s.a, s.L, s.NA = n, a, 2**n, len(R.q)
+        s.W = np.einsum('lri,lrj->lij', np.conj(Lf.C), R.C); s.lev = levels(R, n)
+        s.TR = R.T; s.TL = [np.conj(t) for t in Lf.T]; s.w = [b*theta**(n - 1 - j) for j in range(n)]
+        s.CnR = R.Cn; s.CnL = np.conj(Lf.Cn)
+    def mv(s, v):
+        U = v.reshape(s.NA, 4); out = np.einsum('lij,lj->li', s.W, U)
+        for (j, mid, NM, cid, NC) in s.lev:
+            zz = np.zeros(NM, complex); np.add.at(zz, mid, np.einsum('li,li->l', s.TR[j], U))
+            zc = np.zeros(NC, complex); np.add.at(zc, cid, zz)
+            out += s.w[j]*s.TL[j]*(16**j*zz - 16**(j - 1)*zc[cid])[mid][:, None]
+        y = np.einsum('lij,lj->i', s.CnR, U); out += s.a/s.L**4*np.einsum('lji,j->li', s.CnL, y)
+        return out.reshape(-1)
+    def dense(s):
+        I = np.eye(4*s.NA, dtype=complex); return np.array([s.mv(c) for c in I]).T
+    def Crow(s): return s.CnR.transpose(1, 0, 2).reshape(4, -1)
+    def Csharp(s): return s.CnL.transpose(0, 2, 1).reshape(-1, 4)
+def Q_full(k, n, a=1.0, b=1.0, theta=0.5, nu=0.0):
+    H = Hz(k, n, nu, a, b, theta); M = H.dense(); Y = H.Crow()@np.linalg.solve(M, H.Csharp())
+    return a*(np.linalg.inv((a/H.L**4)*Y) - np.eye(4))
+class Delta:
+    """stacked square-root pieces: Delta^* Delta = sum_p (D_p(z) - D_p(k))^* (D_p(z) - D_p(k))"""
+    def __init__(s, k, n, nu, a=1.0, b=1.0, theta=0.5, e=(1, 0, 0, 0)):
+        z = k + 1j*nu*np.array(e, float); R = Side(z, n); K0 = Side(k.astype(complex), n)
+        s.L = 2**n; s.NA = len(R.q); s.dC = R.C - K0.C; s.dCn = (R.Cn - K0.Cn)*np.sqrt(a/s.L**4)
+        s.lev = levels(R, n); s.dT = [(R.T[j] - K0.T[j])*np.sqrt(b*theta**(n - 1 - j)*16**j) for j in range(n)]
+    def mv(s, v):
+        U = v.reshape(s.NA, 4); x = np.einsum('lri,li->lr', s.dC, U); out = np.einsum('lri,lr->li', np.conj(s.dC), x)
+        for (j, mid, NM, cid, NC) in s.lev:
+            zz = np.zeros(NM, complex); np.add.at(zz, mid, np.einsum('li,li->l', s.dT[j], U))
+            zc = np.zeros(NC, complex); np.add.at(zc, cid, zz)
+            out += np.conj(s.dT[j])*(zz - zc[cid]/16)[mid][:, None]
+        y = np.einsum('lij,lj->i', s.dCn, U); out += np.einsum('lji,j->li', np.conj(s.dCn), y)
+        return out.reshape(-1)
+    def dense(s):
+        I = np.eye(4*s.NA, dtype=complex); return np.array([s.mv(c) for c in I]).T
+
+ok_all = True
+def report(name, ok, info=''):
+    global ok_all; ok_all &= bool(ok); print(('PASS' if ok else 'FAIL'), name, info, flush=True)
+t0 = time.time(); rng = np.random.default_rng(7)
+KS = [t*np.array(d, float) + 1e-4*np.array([1, 2, 3, 4]) for d in ([1, 0, 0, 0], [1, 1, 1, 1]) for t in (0.05, 1.5, 3.0)]
+
+# 1. pure gauge: block spin of d(phi) is d of the restriction (beta(q) g(q) = g(2q)), also at complex q
+q = rng.normal(size=(20, 4)) + 1j*rng.normal(size=(20, 4))*0.3
+err = np.abs(np.einsum('...ij,...j->...i', beta(q), np.exp(1j*q) - 1) - (np.exp(2j*q) - 1)).max()
+report('1 pure gauge commutes with block spin (complex q)', err < 1e-13, f'err {err:.1e}')
+
+# 2. Lemma GF + SH: Q_n from the full hierarchical Schur is independent of a, b, theta and equals the one-step recursion
+k = np.array([0.7, 0.3, -0.2, 0.1]); worst = 0
+for n in (1, 2):
+    ref = Qrec(k, n)
+    for (a, b, th) in ((1, 1, 0.5), (4, 0.3, 1.0), (0.25, 5, 0.25)):
+        worst = max(worst, np.abs(Q_full(k, n, a, b, th) - ref).max()/np.abs(ref).max())
+report('2 Q_n independent of a, b, theta; full Schur = recursion (n=1,2)', worst < 1e-10, f'rel err {worst:.1e}')
+
+# 3. corner value Q_1 = 4 W (#172) and W top = 16
+kc = np.array([np.pi - 1e-3]*4); r = np.linalg.eigvalsh(Qrec(kc, 1))[-1]/np.linalg.eigvalsh(Wc(kc))[-1]
+report('3 Q_1/W at the corner = 4 (#172)', abs(r - 4) < 1e-5, f'{r:.8f}')
+
+# 4. continuation consistency: full operator at k + i nu reproduces the recursion's Q_n(k + i nu)
+z = k + 1j*0.4*np.array([1, 0, 0, 0]); worst = 0
+for n in (1, 2):
+    worst = max(worst, np.abs(Q_full(k, n, nu=0.4) - Qrec(z, n)).max()/np.abs(Qrec(z, n)).max())
+report('4 complex-momentum continuation: full = recursion (n=1,2, nu=0.4)', worst < 1e-9, f'rel err {worst:.1e}')
+
+# 5. floor (P) at real momenta, L^2 lambda_min(H_n), a = b = 1, theta = 0.5
+fl = {}
+for n in (1, 2):
+    fl[n] = min(4**n*np.linalg.eigvalsh(Hz(kk, n, a=1.0, b=1.0).dense())[0] for kk in KS + [0.35*np.array([1., 0, 0, 0]) + 1e-4*np.array([1, 2, 3, 4])])
+report('5 floor L^2 lambda_min(H_n) at n=1,2 (sample; full table in note)', fl[1] > 0.9 and fl[2] > 0.85, f'{fl[1]:.4f} {fl[2]:.4f}')
+
+# 6. Lemma P on samples: ||K|| <= 2 rho + rho^2 and ||a'(Y(z)-Y(k))|| <= eta, a = 16, nu = 0.05; rho/nu table
+a = 16.0; nu = 0.05; ok6 = True; rr = {}
+for n in (1, 2):
+    rmax = 0
+    for kk in KS:
+        H0 = Hz(kk, n, 0.0, a); Hzz = Hz(kk, n, nu, a); M = H0.dense(); Mz = Hzz.dense()
+        w, V = np.linalg.eigh(M); Si = V@np.diag(w**-0.5)@V.conj().T
+        Dl = Delta(kk, n, nu, a); Dm = Delta(kk, n, -nu, a)
+        rho = np.sqrt(max(scl.eigh(Dl.dense(), M, eigvals_only=True)[-1], scl.eigh(Dm.dense(), M, eigvals_only=True)[-1]))
+        K = Si@(Mz - M)@Si; dK = np.linalg.norm(K, 2)
+        ap = a/H0.L**4; Y0 = H0.Crow()@np.linalg.solve(M, H0.Csharp()); Yz = Hzz.Crow()@np.linalg.solve(Mz, Hzz.Csharp())
+        dY = np.linalg.norm(ap*(Yz - Y0), 2); eta = (4*rho + 2*rho**2)/(1 - 2*rho - rho**2)
+        ok6 &= dK <= 2*rho + rho**2 + 1e-12 and dY <= eta + 1e-12; rmax = max(rmax, rho/nu)
+    rr[n] = rmax
+report('6 Lemma P bounds hold on samples (n=1,2, a=16, nu=0.05)', ok6, f'rho/nu = {rr[1]:.3f}, {rr[2]:.3f}')
+
+# 7. strip: sup over samples of ||Q_n(k + i nu e1)||, n = 1..3
+ks = np.array([v for v in ([0.05, 0, 0, 0], [0.7, 0.3, -0.2, 0.1], [1.5, 0, 0, 0], [3.0, 0, 0, 0], [1.5, 1.5, 1.5, 1.5],
+               [3.1, 3.1, 3.1, 3.1], [2, -1, 0.5, 0.3], [3.1, 3.1, 0, 0])], float) + 1e-4*np.array([1, 2, 3, 4])
+rows = []
+for n in (1, 2, 3):
+    Zs = np.concatenate([ks + 1j*v*np.array([1., 0, 0, 0]) for v in (0.0, 0.5, 1.0)])
+    rows.append(np.linalg.norm(Qrec(Zs, n), 2, axis=(-2, -1)).reshape(3, -1).max(1))
+rows = np.array(rows); rat = rows[:, 2]/rows[:, 0]
+report('7 strip norms bounded, ratio at nu=1 settling (n=1..3)', np.all(np.diff(rat) > 0) and rat[-1] < 2.5 and np.diff(rat)[-1] < np.diff(rat)[0],
+       'nu=0/0.5/1: ' + '; '.join(f'n{n+1} {r[0]:.1f}/{r[1]:.1f}/{r[2]:.1f}' for n, r in enumerate(rows)))
+
+# 8. Theorem U arithmetic: rate nu0 from Lemma P with rho <= B nu, margin a/(a+T)
+def nu0(a, B, T):
+    m = a/(a + T); lo, hi = 0.0, 1.0
+    for _ in range(200):
+        v = (lo + hi)/2; r = B*v; d = 2*r + r*r
+        good = d < 1 and (4*r + 2*r*r)/(1 - d) <= m/2
+        lo, hi = (v, hi) if good else (lo, v)
+    return lo, a*(2/m + 1)
+v1, M1 = nu0(16.0, 2.7, 3600.0); v2, M2 = nu0(16.0, 2.7, 200.0)
+report('8 Theorem U numbers (B = 2.7, a = 16)', 1e-4 < v1 < 1e-3 and v2 > 1e-3,
+       f'T=3600 (proved, #173): nu0 {v1:.2e}, sup|Q(z)| <= {M1:.0f};  T=200 (checked): nu0 {v2:.2e}, <= {M2:.0f}')
+print(f'{"ALL PASS" if ok_all else "SOME FAIL"}  ({time.time() - t0:.0f} s)')

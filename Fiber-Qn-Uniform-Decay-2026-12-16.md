@@ -1,0 +1,121 @@
+# Uniform decay of the tree-level Q_n: reduction to one relative commutator bound
+
+Stacked on #175. Works on the item that #172 and #174 left open: exponential decay of the tree-level output form Q_n, uniform in the number of steps n.
+
+Setup (#172). Q_n(x) = min{ W(u) : C_n u = x }, where u is a fine field, x a field on the scale-n lattice (coarse units), W the Wilson quadratic form and C_n the n-fold comb block spin (#80, #158). Q_n is translation invariant on the coarse lattice, so it is a 4x4 symbol Q̂_n(k). Uniform decay of its kernel means: Q̂_n extends analytically to a strip |Im k| <= nu with a bound that does not depend on n.
+
+Known before this PR: W <= Q_n (#172), Q_n <= (pi/2)^12 W, so sup_k ||Q̂_n(k)|| <= T := 225 x 16 = 3600 (#173). Kernel decay about e^{-1.34 d} with prefactor about 30 for n <= 6 (checked, #172). A crude norm recursion on the one-step Schur complement does not close (#174).
+
+## Summary
+
+| item | status |
+|---|---|
+| Lemma GF: hierarchical gauge fixing at every level leaves Q_n unchanged | **proved** |
+| Lemma SH: Q̂_n = a[(a'Y)^{-1} - 1] with Y = C H^{-1} C^*, no projections, any a, b | **proved**; a, b independence checked to 6e-15 |
+| Lemma P: perturbation bound in a strip, from one number rho | **proved** |
+| Theorem U: if rho <= B nu uniformly in n, then Q_n decays at a rate nu0 > 0 uniform in n | **proved** (conditional on (R)) |
+| (R) rho/nu = 2.588, 2.648, 2.669 at n = 1, 2, 3 | **checked** on sample momenta |
+| strip norms of Q̂_n settle: ratio at rate 1 is 1.62, 2.10, 2.37, 2.47 for n = 1..4 | **checked** on sample momenta |
+| single-level gauge fixing gives floor ~ L^{-4} (wrong), hierarchical gives ~ 0.85 L^{-2} | **checked** |
+| proof of (R) | **open** (the multiscale core) |
+
+None of this is the gap. It is tree level (Gaussian) and only about the step-to-step bookkeeping of #174.
+
+## 1. Lemma GF (hierarchical gauge fixing), proved
+
+Let Λ_j be the scale-j sublattice (spacing 2^j), d_j the scale-j gradient, C_j the j-fold block spin, R_j restriction to Λ_j \ Λ_{j+1}. For any weights b_j > 0 put
+
+    G_n(u) = sum_{j<n} b_j | R_j d_j^* C_j u |^2.
+
+Then Q_n(x) = min{ W(u) + G_n(u) : C_n u = x }.
+
+Proof. The right side is >= Q_n(x) since G_n >= 0. For the other direction, take any u with C_n u = x. Every comb path for a coarse link runs from Y to Y + 2e_m with total weight 1, so the block spin of a pure gauge is the pure gauge of the restriction: C_j dφ = d_j(φ|Λ_j) (checked as the symbol identity beta(q) g(q) = g(2q), error 2e-15, also at complex q). Look for φ with φ = 0 on Λ_n and G_n(u + dφ) = 0. The level-j condition is
+
+    (d_j^* d_j ψ_j)(y) = -(d_j^* C_j u)(y) for y in Λ_j \ Λ_{j+1},   ψ_j = φ|Λ_j.
+
+It involves φ only on Λ_j. Solve j = n-1 first: a Dirichlet problem for the scale-(n-1) Laplacian with zero data on Λ_n, uniquely solvable. Then j = n-2 with the values on Λ_{n-1} already fixed, and so on down to j = 0. Then W(u + dφ) = W(u), C_n(u + dφ) = x + d_n(φ|Λ_n) = x and G_n = 0. QED.
+
+So the gauge zero modes of W can be removed level by level without changing Q_n. With gauge fixing only at the finest level (Λ_0 \ Λ_n), the floor of the fiber operator below is about L^{-4}: the bad modes are point charges on coarser sublattices (checked, L^2 λ_min = 1.0, 0.42, 0.10 at n = 1..3). With the hierarchy it is about 0.85 L^{-2} (table in Section 5).
+
+## 2. Lemma SH (soft and hard constraint), proved
+
+Fix a coarse Bloch momentum k. On the fine Bloch fiber (4 L^4 components, L = 2^n) put a' = a L^{-4} and
+
+    H_n = W + G_n + a' C^* C,   Y(k) = C H_n^{-1} C^*   (4x4).
+
+Minimizing W + G_n + a'|C u - x|^2 gives Q_soft = a' - a'^2 Y. The same minimum equals min_y [Q_n(y) + a'|y - x|^2], so Q_soft = Q_n (1 + Q_n/a')^{-1}. Solving for Q_n, in coarse units:
+
+    Q̂_n(k) = a [ (a' Y(k))^{-1} - 1 ],   equivalently a' Y(k) = (1 + Q̂_n(k)/a)^{-1}.
+
+No projection onto gauge or constraint subspaces is needed. H_n > 0 for k != 0: a zero mode must be pure gauge (W = 0), then harmonic level by level (G_n = 0), then C u = d_n(φ|Λ_n) = 0 forces φ|Λ_n constant, excluded at k != 0.
+
+Checked: the result does not depend on a, b_j or the level weights (relative error 6.5e-15 at n = 1, 2), agrees with the one-step recursion used for n = 3, 4, and gives Q_1 = 4 W at the corner (#172).
+
+## 3. Strip continuation and Lemma P, proved
+
+Conjugating by e^{w}, w = (nu/L) x_1 in fine coordinates, is the same as moving k to z = k + i nu e_1 (nu in coarse units). Write H_n = D^* D with D the stack of square-root pieces: the curl, sqrt(b_j) 16^{j/2} P T_j for each level (P removes the Λ_{j+1} part), and sqrt(a') C. The continued operator is H_n(z) = D_L(z)^* D_R(z) with D_R(z) = D + Δ_R and D_L(z) = D + Δ_L. Put
+
+    rho = max( ||Δ_R H_n^{-1/2}||, ||Δ_L H_n^{-1/2}|| ).
+
+**Lemma P.** If delta := 2 rho + rho^2 < 1 and eta := (4 rho + 2 rho^2)/(1 - delta) < m := a/(a + T_n), with T_n = sup_k ||Q̂_n(k)||, then H_n(z) and Y(z) are invertible and
+
+    || Q̂_n(z) || <= a [ 1/(m - eta) + 1 ].
+
+Proof. H_n(z) = H^{1/2}(1 + K)H^{1/2} with K = H^{-1/2}(Δ_L^* D + D^* Δ_R + Δ_L^* Δ_R)H^{-1/2}. Since ||D H^{-1/2}|| = 1, ||K|| <= delta. With A = sqrt(a') C H^{-1/2} (||A|| <= 1 because a' C^*C <= H) and E = sqrt(a') ΔC H^{-1/2} (||E|| <= rho, the a-piece is one block of Δ):
+
+    a' Y(z) = (A + E_R)(1 + K)^{-1}(A + E_L)^*,   ||a'Y(z) - A A^*|| <= (delta + 2 rho + rho^2)/(1 - delta) = eta.
+
+A A^* = a'Y(k) = (1 + Q̂_n/a)^{-1} has all eigenvalues >= m. Weyl's inequality gives σ_min(a'Y(z)) >= m - eta, and Section 2's formula gives the bound. QED.
+
+By Paley-Wiener, a strip bound M on |Im z_i| <= nu in each direction gives |Q_n(x)| <= M e^{-nu |x|_∞} entrywise.
+
+## 4. Theorem U, proved given (R)
+
+**(R)** There are B and nu1 > 0 such that rho_n(k, nu) <= B nu for all n, all real k and nu <= nu1 (fixed a, b_j = b 2^{-(n-1-j)}).
+
+**Theorem U.** Under (R), with m = a/(a + 3600) (#173), let nu0 be the largest nu <= nu1 with eta(B nu) <= m/2. Then for every n
+
+    |Q_n(x)| <= a (2/m + 1) e^{-nu0 |x|_∞}   (coarse units).
+
+Numbers (checker test 8), a = 16, B = 2.7: nu0 = 2.0e-4 and prefactor 7.2e3 with the proved T = 3600. With the checked T ≈ 200 (Q_n/W -> about 12, #172): nu0 = 3.4e-3, prefactor 450. The true rate is about 1.3, so the lemma is lossy, but it is uniform in n, which is the point. Larger a should gain a factor of a few (rho grows like sqrt(a), the margin like a).
+
+## 5. Checked numbers
+
+Floor (P): L^2 λ_min(H_n) at real k, a = b = 1, minimum over a scan (smallest near k = (0.35, 0, 0, 0)):
+
+| n | theta = 1 | theta = 0.5 | theta = 0.25 |
+|---|---|---|---|
+| 1 | 0.935 | 0.935 | 0.935 |
+| 2 | 0.893 | 0.890 | 0.890 |
+| 3 | 0.866 | 0.866 | 0.865 |
+| 4 | 0.854 | | |
+
+(theta is the level weight ratio, b_j = b theta^{n-1-j}.) The differences 0.042, 0.027, 0.012 point to a limit near 0.84.
+
+Combes-Thomas real part, L^2 min Re<ζ, H_n(k + i nu) ζ>, nu = 0.5 coarse: theta = 0.5 gives 0.667, 0.578, 0.532 at n = 1..3; theta = 1 gives 0.667, 0.503, 0.299. Weighting the deep levels less matters, as the commutator count predicted (equal weights give about n nu^2).
+
+(R): rho/nu at nu = 0.05, a = 16, theta = 0.5, six sample momenta, max of the two conjugation sides: 2.588 (n = 1), 2.648 (n = 2), 2.669 (n = 3, iterative solver). Increments 0.060, 0.021, so B = 2.7 looks safe. The worst sample is the smallest momentum (0.05, 0, 0, 0). n = 4 (262,144 unknowns per momentum) did not finish in 25 minutes.
+
+Strip norms, max over 8 sample momenta of ||Q̂_n(k + i nu e_1)||:
+
+| n | nu = 0 | nu = 0.5 | nu = 1 |
+|---|---|---|---|
+| 1 | 63.9 | 71.1 | 103.7 |
+| 2 | 129.3 | 150.0 | 272.2 |
+| 3 | 172.0 | 202.9 | 407.5 |
+| 4 | 188.4 | 223.5 | 464.8 |
+
+Ratios at nu = 1: 1.62, 2.10, 2.37, 2.47. The increments 0.48, 0.27, 0.10 shrink, consistent with a strip of width about 1 for all n. Poles appear between nu = 1.2 and 1.34 at some sample points, consistent with #172's rate 1.34.
+
+## 6. What is not done
+
+- (R) is not proved. For the curl piece it follows from the floor (P) in one line (|Δ_curl ζ| <= c nu/L |ζ|). For the level pieces and the coarse a-piece it does not: their raw commutator norms grow (about 4^n for the a-piece), and the checked rho stays flat only because those commutators are controlled by the energy at their own scale. A proof needs a scale-by-scale version of the floor, which is Bałaban's multiscale Poincaré inequality in this gauge.
+- The floor (P) itself is not proved uniformly in n. Inductive splittings lose a factor per step (c_{n+1} ≈ 4 s c_n with s <= 1/5), and bounding the minimizer extension through (P) is circular.
+- Tree level only. Interacting corrections, large fields across steps and the gap are untouched.
+
+## Handoff note for Codex Astra 2
+
+- Proved: Lemma GF (hierarchical gauge fixing leaves Q_n unchanged), Lemma SH (Q̂_n = a[(a'Y)^{-1} - 1], no projections), Lemma P (strip perturbation bound from rho), Theorem U (uniform exponential decay of Q_n at rate nu0 > 0 given (R)).
+- Checked: (R) with B ≈ 2.67 for n <= 3; floor ≈ 0.85 L^{-2} for n <= 4; strip norms settle for n <= 4.
+- Open: prove (R). Suggested route: split Δ by scale, bound each level's commutator by that level's energy plus the next coarser level's, and sum with b_j = b 2^{-(n-1-j)}. The a-piece: write ΔC u as C applied to a smooth weight times u, then split into C u plus a block fluctuation bounded by the level energies.
+- Run: `python3 check_fiber_qn_uniform_decay_20261216.py` (numpy, scipy; about 3 to 6 minutes, 8 tests). Test 7 runs the exact strip recursion to n = 3; n = 4 takes about 90 s more with the same `Qrec`.
