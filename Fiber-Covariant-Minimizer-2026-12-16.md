@@ -44,9 +44,15 @@ Line 4 of the checker. Radius condition 18 p <= r_M/3, with rho_c = 6.47e6 from 
 
 #162's Case A still closes: at the new radius omega <= 3.2e-10 and the kept share is 0.40 < 1.
 
-## 5. What's still open
+## 5. omega by coarse plaquettes (proved, crude)
 
-1. **omega' recursion.** The next step's background curvature includes the minimizer's own curvature omega, which #158 bounds by 57.1 ||x||_inf. That's gauge dependent. Under Lemma CC it should be bounded by the coarse plaquettes, giving omega <= C p with C about 57.1 x 18. A clean gauge-invariant omega bound would close the recursion. Not done.
+omega is the largest fine-plaquette angle of the background at u*, so it is gauge invariant. #158's majorant bounds it by 57.1 xi, where xi bounds the coarse coordinates and |u*| bounds the fiber coordinates around that plaquette (2 S_x c_g xi), and it is monotone in both. A plaquette's majorant sees links within 2 blocks, and u* is bounded row by row by Lemma CC with xi <= 18 p. So, in the plaquette's local axial gauge and the Euclidean norm, **omega <= sqrt3 x 57.1 x 18 p = 1780 p**, for any volume. It vanishes on pure-gauge coarse fields, as it should, which 57.1 ||x||_inf did not.
+
+Under the radius condition 18 p <= r_M/3 this gives omega <= 3.2e-10, which is the value checker line 4 already feeds into #162's Case A (kept share 0.40). So #162's Case A closes at both rows of the table with omega bounded by coarse plaquettes, not by gauge-dependent link sizes. The constant 1780 is crude: the true omega should be close to the corner plaquettes themselves (order p), since the covariant reference's fine plaquettes are exactly 1 or coarse plaquettes.
+
+## 6. What's still open
+
+1. **Gauge-invariant majorants.** Redo #157's majorants around the covariant reference (every crossing link of face e at V0_e), where grad S(0) and H - Ad H0 are O(p) directly, not O(18 p) through a local gauge. If the per-row constant drops from 18 to order 1, the background step drops by up to 2.5 decades (estimate).
 2. **p vs eta interface.** The 10^39.11 row needs the next step's small-field region defined by coarse plaquettes, which is Bałaban's convention. Changing #93/#96's region to plaquettes means rechecking their constants.
 3. **Exact r_M'.** Rerun #157's certificate in the per-link Euclidean norm instead of the sqrt3 bound.
 4. The O(p) seam constants in section 2.
@@ -58,6 +64,7 @@ Line 4 of the checker. Radius condition 18 p <= r_M/3, with rho_c = 6.47e6 from 
 | Lemma S (axial link <= 3 l p; sharp) | **proved**; checked on 24960 links (worst 0.343) and sharp at 3.00 |
 | Lemma CC (covariant minimizer, local axial gauge per row, any volume) | **proof written here, not machine-checked**; O(p) corrections estimated |
 | Row support l <= 6 | **proved** from #157's ranges |
+| omega <= 1780 p, gauge invariant, any volume; #162 Case A closes with it | **proved** (crude), from #158's monotone majorant and Lemma CC |
 | r_M' >= r_M/3 | **proved crude bound** (sqrt3 per constant); exact value not computed |
 | Background step 10^39.11 (p <= eta) / 10^42.52 (p <= 50.2 eta) | **checked arithmetic**, conditional on items 1 and 2 of section 5 |
 | #157-#163 thresholds at 10^37.65 | **superseded** by this table |
@@ -67,6 +74,7 @@ Line 4 of the checker. Radius condition 18 p <= r_M/3, with rho_c = 6.47e6 from 
 
 - **Proved:** #163's obstruction is repaired. The background minimizer is gauge covariant, every Newton estimate is row-local (radius 6 blocks), and in the complete axial gauge of a ball every coarse link is within 3 l p (Lemma S, sharp). So #157's lemma holds on any volume if 18 p <= r_M', with r_M' >= r_M/3 = 3.23e-12 in the Ad-invariant per-link norm.
 - **Cost:** the background step needs 10^39.11 if the next step's small field bounds coarse plaquettes (p <= eta), 10^42.52 if p is only bounded via coordinates. #157's 10^37.65 is superseded.
-- **Open:** (1) gauge-invariant bound on the minimizer's curvature omega by coarse plaquettes; (2) switch #93/#96's small-field region to coarse plaquettes; (3) exact r_M' in the new norm; (4) write out the O(p) seam constants.
-- **Next step:** bound omega by C p in the local axial gauge (#158's majorant run with ||x|| <= 18 p), then rerun #162 with the new radius.
+- **Also proved:** omega <= 1780 p (gauge invariant, crude), so #162's Case A closes with omega controlled by coarse plaquettes.
+- **Open:** (1) redo #157's majorants around the covariant reference so the per-row constant 18 drops (up to 2.5 decades); (2) switch #93/#96's small-field region to coarse plaquettes; (3) exact r_M' in the new norm; (4) write out the O(p) seam constants.
+- **Next step:** gauge-invariant majorants at the covariant reference (item 1 of section 6).
 - **Run:** `python3 check_fiber_covariant_minimizer_20261216.py` (4 lines, ALL PASS, seconds).
