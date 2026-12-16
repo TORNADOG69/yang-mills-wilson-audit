@@ -116,3 +116,26 @@ Q_n >= W keeps every floor, and Lemma P applies to E_n alone. What has to be red
 - **Next step:** decay of Q_1's kernel from #153's weighted floor (strip analyticity of H(k)^-1, then of T^* T), then an
   inductive decay bound for Q_n via the alias recursion.
 - **Run:** `python3 check_fiber_tree_level_form_20261216.py` (about 95 s, numpy and scipy).
+
+## Addendum: the n-step profile settles (checked, not proved)
+
+Checker: `python3 check_fiber_tree_level_limit_20261216.py` (about 90 s, numpy only).
+
+It iterates the same exact one-step recursion as above on a shifted 16^4 coarse grid (32^4 fine), moving between scales through the position-space kernel cut at |t|_inf <= 8.
+
+| n | max Q_n/W on grid | relative change | kernel decay rate per site |
+|---|---|---|---|
+| 1 | 3.943 | | 1.78 |
+| 2 | 7.895 | 0.50 | 1.46 |
+| 3 | 10.455 | 0.245 | 1.38 |
+| 4 | 11.432 | 0.086 | 1.35 |
+| 5 | 11.720 | 0.025 | 1.35 |
+| 6 | 11.792 | 0.006 | 1.34 |
+
+- **Checked:** the grid matches the exact recursion at corner points to 8e-4 for n <= 4.
+- **Checked:** successive changes shrink by 0.35, 0.29, 0.25. That is the rate 1/4 one expects from the first irrelevant (order k^2) direction at the Gaussian block-spin fixed point.
+- **Checked:** the top of Q_n/W settles near 11.8 on this grid (the exact corner (pi,pi,pi,pi) is not a grid point; its n <= 4 values 4, 8.09, 10.77, 11.80 suggest a limit near 12).
+- **Checked:** the kernel of Q_n decays like e^{-1.34 d} per site for every n <= 6, with a prefactor that stays about 30.
+- **Not reported:** small k. There the absolute interpolation error divided by W ~ k^2 grows about 8x per step, and by n = 7 the grid run goes unstable. That region is covered by the proved bound Q_n >= W.
+- **Guess, not proved here:** sup_n Q_n <= 12.5 W and uniform exponential decay of Q_n's kernel. This is the tree-level part of open item O1. A uniform-in-n bound of this kind is what Balaban's propagator papers (Commun. Math. Phys. 95 (1984) 17-40, and part II) are built to give for multi-step gauge-field averaging. We have not checked that their averaging matches ours, so we cite them only as the expected source, not as a proof of these constants.
+- **Tried and failed:** the simple invariant set Q <= W (1 + c s^2), with s^2 = sum sin^2(k_i/2). One step maps it outside itself at k = (0,pi,pi,0) for every c in [0.5, 6]; the worst ratio is 3.0 at c = 0.5 and 2.15 at c = 6. A proof by invariant set needs a form that weights the (0,pi,pi,0)-type sectors separately.
