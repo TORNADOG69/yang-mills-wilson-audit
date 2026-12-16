@@ -32,8 +32,8 @@ Known before this PR: W <= Q_n (#172), Q_n <= (pi/2)^12 W, so sup_k ||Q̂_n(k)||
 | Lemma DF: divergence-free coarse piece <= (Σ_i sqrt τ_i)^2 over per-level terms (telescoped shift) | **proved**; split bound 1.54, 2.18, 2.58 at the corner for n = 2..4 |
 | divergence-free coarse piece D itself: 0.74, 1.01, 1.23, 1.38 (corner), 1.01, 1.05, 1.20, 1.32 (k near 0), n = 1..4 | **checked**; uniform bound **open**, convergence a **guess** |
 | plain transverse (Landau) slice of the same quantity grows about 0.27 (corner) and 1.1 (k near 0) per level, i.e. like log L | **checked** obstruction (exact alias-sum formula **proved**) |
-| Q_m >= W for all m (comb Stokes factorization, λ_max Σ K K^* <= 16) | **proved given grid-checked** λ_max bound (sharp) |
-| Lemma M: τ_d(n) <= τ*_d (smallest system), so D(n) <= (Σ_d sqrt τ*_d)^2 for every n | **proved** given the above; τ*_d = 0.68, 0.42, 0.20, 0.07 at the corner (**checked**), decay **open** |
+| Q_m >= W for all m (comb Stokes factorization, λ_max Σ K K^* <= 16) | **proved** (#172 Lemma S, Schur test on the real-space Stokes kernel); bound sharp at p = 0 |
+| Lemma M: τ_d(n) <= τ*_d (smallest system), so D(n) <= (Σ_d sqrt τ*_d)^2 for every n | **proved**; τ*_d = 0.68, 0.42, 0.20, 0.07 at the corner (**checked**), decay **open** |
 | Lemma RC: exact 8x8 recursion for τ*_d from the 16 children (Gaussian marginalization) | **proved**; equals dense at sizes 1, 2 and CG at 3, 4 |
 | τ*_d at the corner 0.74, 0.45, 0.21, 0.073, 0.022 (d = 0..4), ratios toward 1/4; slow part is the smooth coarse-gauge direction | **checked** |
 | Lemma RS: τ*_d = Schur part + regression part ≤ a_d^2 4^{-d}; Schur part obeys the Lemma T alias recursion plus a remainder R >= 0 | **proved**; reduction to a_* = sup a_d < ∞ is a **sketch** with grid-checked constants |
@@ -348,7 +348,7 @@ Three 4x4 alias sums. Matches the dense transverse computation to 1e-16 at n = 1
 
 Section 5g left the per-level terms τ_d(n) (depth d = n - 1 - i) of Lemma DF depending on n. This section removes the n-dependence: each is at most its value in the smallest system that has it.
 
-**Lemma Q (one step), proved given one grid-checked constant.** The comb satisfies an exact Stokes factorization: for each fine alias q_l of a coarse momentum p there is K_l(p) with
+**Lemma Q (one step), proved (it is #172 Lemma S in Fourier form).** The comb satisfies an exact Stokes factorization: for each fine alias q_l of a coarse momentum p there is K_l(p) with
 
     Cop(p) β(q_l) = K_l(p) Cop(q_l)
 
@@ -356,7 +356,7 @@ Section 5g left the per-level terms τ_d(n) (depth d = n - 1 - i) of Lemma DF de
 
     Q̂_1(p) >= (16 / λ_max S(p)) W(p) >= W(p),   since λ_max S(p) <= 16.
 
-Checked: λ_max S <= 15.9976 on a 6^4 grid plus 200 random points, = 16 at p = 0. The bound is sharp: the true min of Q̂_1/W equals 16/λ_max S to 6 digits on 63 test points. (A real-space proof would show the Stokes kernel is nonnegative with row and column sums 4; not done.)
+Checked: λ_max S <= 15.9976 on a 6^4 grid plus 200 random points, = 16 at p = 0. The bound is sharp: the true min of Q̂_1/W equals 16/λ_max S to 6 digits on 63 test points. (Correction, Dec 16: the real-space proof is already in #172 Lemma S. There the coarse curl is L applied to the fine curvature, L has weights (1/16)(1,2,1)x(1,2,1) in plane and 1 on the 2x2 transverse positions, row sums 4 and column sums 1/4, so ||L|| <= 1 by the Schur test. That is λ_max S <= 16 for every p. The grid check stays as a consistency test.)
 
 **Corollary Q (all m), proved given Lemma Q.** The one-step map Q ↦ Q' (minimize the finer action at fixed block field) is monotone, so Q_{m-1} >= W implies Q_m >= Q_1 >= W. Checked directly: min Q̂_m/W = 1.00002 (m = 1, 2) on grids, approached at small momentum; at the corner Q̂_1/W = 4 (#172).
 
@@ -383,7 +383,7 @@ So uniformity of the divergence-free coarse piece is now a statement about one f
 
 At the corner the ratios are 0.62, 0.47, 0.35, so the series converges if this continues; the partial bound through d = 3 is (2.19)^2 = 4.8 (true D at n = 4 is 1.28). For d >= 2 τ*_d is within 2% of the finest-level gauge term g_d, which is a scalar problem and cheap (g_3 = 0.068 at the corner took under 3 minutes).
 
-**Status.** Proved: Stokes factorization, the reduction Lemma Q ⇒ Corollary Q ⇒ Lemma M ⇒ D(n) <= (Σ sqrt τ*_d)^2. Grid-checked: λ_max S <= 16. Open: decay of τ*_d (a fixed-size finest-level quantity; plausible route: a Lemma F type symbol formula for the finest-level divergence-free term, or a proof that τ*_d <= C g_d plus geometric decay of g_d), uniformly in k.
+**Status.** Proved: Stokes factorization, the reduction Lemma Q ⇒ Corollary Q ⇒ Lemma M ⇒ D(n) <= (Σ sqrt τ*_d)^2. λ_max S <= 16 is proved by #172 Lemma S (Schur test). Open: decay of τ*_d (a fixed-size finest-level quantity; plausible route: a Lemma F type symbol formula for the finest-level divergence-free term, or a proof that τ*_d <= C g_d plus geometric decay of g_d), uniformly in k.
 
 ### 5i. Exact 8x8 recursion for τ*_d, and a reduction of its decay to one bounded sequence (Dec 16 follow-up)
 
@@ -430,6 +430,8 @@ so **τ*_d decays geometrically, uniformly in k, provided a_* = sup_{d,k} a_d < 
 
 **The one open input: a_*.** Checked flat: corner 0.50, 0.59, 0.43, 0.38 (d = 0..3); near k = 0, 0.53 to 0.57; grid sups 0.66 (d = 0), 0.69 (d = 1) on 5^4. Near k = 0 the normalized A is the same matrix at every d (diagonal -0.245, first row -0.245, 0.239, 0.239, 0.239; singular values 0.53, 0.245, 0.245, 0.114). The plain norm contraction Σ_m ‖β(p_m^z)‖ ‖H_m‖ fails (7.95 at the corner, 1.025 near 0), so a proof needs a structured norm, in the spirit of Prop C for the gauge part, or the representation A_d = T ∘ Ext_d (finest perturbation applied to the tree minimizer) with a smoothness bound on the tree extension.
 
+**Attempts at a_* (checked obstructions, Dec 16).** (i) The tree extension has bounded L^2 norm: with G̃_d(k) the normalized Gram matrix of Ext_d (1 for constant fields), λ_max G̃_d at the corner is 1.99, 3.27, 4.31, 4.84 for d = 0..3 (increments 1.27, 1.05, 0.53) and 1.60, 1.97, 2.13, 2.20 at the random k; it obeys the exact recursion G̃_{d+1}(k) = 4 Σ_m H_m^* G̃_d(p_m) H_m. But Cauchy-Schwarz |T Ext Y| <= ||T|| ||Ext Y|| loses: the bound on a_d is 2.9, 11.5, 29 at the corner (true 0.52, 0.62, 0.46), because ||T|| concentrates on aliases the extension does not use. (ii) The scalar induction a_{d+1}(k) <= Σ_m ||β(p_m^z)|| a_d(p_m) ||H_m(k)|| gives 0.52, 4.7, 22.6 at the corner. (iii) The blocked action gives an exact right contraction, 16 Σ_m H_m^* Q̂_m H_m = Q̂ (checked to 1e-10), and λ_max Σ_m H_m^* H_m <= 0.61 on a 5^4 grid plus 300 random points at d = 1 (0.25 at k = 0), but the left factor λ_max Σ_m β(p_m)β(p_m)^* reaches 122 at the corner, so a weighted sup norm with weight (Q̂ + λ)^{1/2} does not close. Neither does the weight (Q̂ + λ)^{-1} as a supersolution for G̃ (one-step ratio up to 16). Bounded G̃ is the floor (P) restricted to extension fields, so a proof of a_* < ∞ likely needs the scale-by-scale floor as well. Next idea: a commutator (Leibniz) expansion of T against M C with M = ∂_0β(0)β(0)^{-1}; level-i commutators [β(2^i q), M] are O(|k| 2^{i-d}), so only the coarsest levels cost O(1).
+
 **Status.** Proved: Lemma RC, Lemma RS (1 with the one-line argument above, 2 to 4 exactly). Checked: the τ* table, the grid sups, R >= 0, a_d flat. Sketch: the reduction to a_* < ∞ (constants c̃_1, K grid-checked). Open: a_* < ∞, and certification of the grid constants.
 
 ## 6. What is not done
@@ -442,7 +444,7 @@ so **τ*_d decays geometrically, uniformly in k, provided a_* = sup_{d,k} a_d < 
 
 ## Handoff note for Codex Astra 2
 
-- Proved: Lemma GF (hierarchical gauge fixing leaves Q_n unchanged), Lemma SH (Q̂_n = a[(a'Y)^{-1} - 1], no projections), Lemma P (strip perturbation bound from rho), Theorem U (uniform exponential decay of Q_n at rate nu0 > 0 given (R)), Lemma S (sector split), Lemma A (gauge part of the coarse piece is a rank-4 scalar comb variance), Lemma PH (hierarchical Poincaré, uniform in n), Lemma T (exact transfer of depth terms, submultiplicative comb sums), Lemma F and Prop C (size-uniform depth-0 bound, given grid-checked constants), Lemma DF (level split of the divergence-free coarse piece), the transverse alias-sum formula, the Stokes factorization and Lemma M (given the grid-checked λ_max S <= 16).
+- Proved: Lemma GF (hierarchical gauge fixing leaves Q_n unchanged), Lemma SH (Q̂_n = a[(a'Y)^{-1} - 1], no projections), Lemma P (strip perturbation bound from rho), Theorem U (uniform exponential decay of Q_n at rate nu0 > 0 given (R)), Lemma S (sector split), Lemma A (gauge part of the coarse piece is a rank-4 scalar comb variance), Lemma PH (hierarchical Poincaré, uniform in n), Lemma T (exact transfer of depth terms, submultiplicative comb sums), Lemma F and Prop C (size-uniform depth-0 bound, given grid-checked constants), Lemma DF (level split of the divergence-free coarse piece), the transverse alias-sum formula, the Stokes factorization, Corollary Q (Q_m >= W, by #172 Lemma S) and Lemma M; Lemma RC and Lemma RS (Section 5i).
 - Checked: (R) with B ≈ 2.67 for n <= 3 (a = 16, b = 1); tuned a = 256, b = 32 gives B 3.9, 4.0, 4.45 and about 10 times the rate if B stays below 5.6 (Section 5b); floor ≈ 0.85 L^{-2} for n <= 4; strip norms settle for n <= 4.
 - Newest (Section 5d): the coarse piece Δ_a = sqrt(a')(C(z) - C(k)) carries almost all of (R) (2.63, 2.66, 2.68 at n = 2..4, via 4 linear solves since it is rank 4). Its gauge part is proved bounded near k = 0 given the comb number κ_n (checked about 1). Away from k = 0 the comb's transverse detours make κ_n grow about 5x per level, so the proof there must pair each level's detours with that level's datum. Next step: that pairing, then the divergence-free part of Δ_a.
 - Open: prove (R). Lemma S (Section 5c, proved) splits it into a scalar gauge-sector bound (depth-d terms must decay geometrically; checked 5.33, 0.37, 0.055 at theta = 1) and a divergence-free-sector bound (checked 1.03, 1.05). Earlier suggested route: split Δ by scale, bound each level's commutator by that level's energy plus the next coarser level's, and sum with b_j = b 2^{-(n-1-j)}. The a-piece: the block-mean split does not help (Section 5b); the a-piece lives on aliased pure-gauge modes, so the needed estimate is a bound of the dipole comb [x_1/L, C_n] on those modes by the finest-level gauge term, uniformly in n.
