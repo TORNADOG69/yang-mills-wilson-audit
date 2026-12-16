@@ -1,0 +1,34 @@
+# A one-step weighted Hessian bound and a regenerated quadratic term
+Dec 16, 2026. Real affine weak-interaction model over the exact flat quadratic comb. Uses [#176](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/176), [#177](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/177), and the convex covariance mechanism in [#179](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/179). Addresses a restricted real Hessian version of O1 in [#155](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/155), not its analytic/polymer requirements.
+
+**Result.** A uniformly small exponentially localized Hessian remains small and exponentially localized after one exact affine fiber integral, with a scale-independent estimate C₁ε+C₂ε². The connected score contribution itself is quadratic in ε. But the expected Hessian has a genuinely linear term, even if the input interaction has *zero* Hessian at the origin. Thus a recursive class based only on eliminating the input quadratic Taylor term does not close. A separate extraction of the new quadratic term or a more refined cancellation is needed.
+
+## Centering in the fixed flat comb geometry
+
+In common block units, write a fine lift as L₀Y+Jz, where J is the fixed zero-coarse-field fiber stencil of [#80](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/80)/[#174](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/174) in the local axial gauge of that chart. A finite-stencil L₀ is obtained by setting only the private pivot on each coarse edge. For the straight length-two average modulo gradients, pick link start at offset 1 along its edge direction and offset 0 transversely. It occurs in the two traversals (starting offsets 0 and 1 along the edge direction) among the 16 anchors, so has coefficient 1/8 in its own coarse link. The longitudinal overlapping endpoint offsets 0/2 are not used; no other coarse link uses this pivot. Set its increment to 8Y. The same statement on the universal cover gives the twisted chart in transported coordinates. This is a local affine right inverse, not a global non-Abelian lift claim.
+
+For quadratic input Q_n set H_n=J*Q_nJ and L_n=L₀−JH_n⁻¹J*Q_nL₀. Completing the square gives x=L_nY+Jz, with quadratic fine energy split into the exact next coarse form plus ½ z*H_n z. The translations of z are affine at fixed Y and have unit Jacobian; the fixed original parameterization has a Y-independent Jacobian. By #176/#177 the kernels Q_n,H_n⁻¹ have uniformly bounded exponential Schur norms. Products preserve those bounds at a common smaller weight, so L_n also has uniform exponentially weighted rows and columns. Use block indices throughout (finitely many fine labels per block); no claim about unchanged rate after arbitrary nonlinear rescaling is needed.
+
+## The exact derivative identity and output control
+
+Let the input add εU(x), with C² growth, and assume the block entries of D²U are bounded at all x by a single nonnegative symmetric envelope E with finite exponential Schur norm K. References to small ε below mean |ε|≤ε₀ with ε₀||J||² K < a/2 for the uniform real H_n floor a. The resulting z-action at fixed Y is uniformly convex, no sign or evenness condition required. The effective correction to the next quadratic form, up to a Y-independent normalization, is
+```
+R_n(Y) = -log E_(z Gaussian H_n⁻¹) exp[-ε U(L_nY+Jz)].
+D²_YY R_n =
+ ε E_ε[L_n* D²U(x) L_n] − ε² Cov_ε(L_n*DU(x), L_n*DU(x)).
+```
+This is differentiation under the finite-dimensional integral; strong convexity at fixed Y and the quadratic upper growth of U and linear growth of DU justify the derivatives locally in Y. No assertion about complex Y is made. For the linear term, the absolute entries are majorized by |L_n*| E |L_n|, interpreted as block norms. Its weighted Schur norm is uniformly bounded.
+
+For the covariance, let ℒ be the scalar nonnegative reversible generator of the z-measure. The vector operator A=ℒ I+D²_zz S has floor ≥a/2 on vector-valued L². Its off-diagonal form has a uniformly summable exponential envelope from H_n and |ε| |J*| E |J|. Conjugation by an exponential lattice-distance weight changes only the Hessian, by norm O(γ), and preserves inverse boundedness for fixed small γ. Hence individual inverse blocks as operators on configuration L² obey ||A⁻¹_ab||≤C exp(-γ d(a,b)). Their deterministic envelope has uniform exponential Schur norm at any smaller rate. For each coarse score i, its z-gradient at block a is bounded uniformly in configuration by [|J*| E |L_n|]_ai. Apply the Helffer–Sjöstrand covariance identity (see [Helffer 1998](https://doi.org/10.1006/jfan.1997.3239)) and sum the corresponding deterministic envelope products. This gives a uniform exponential Schur bound on the score covariance matrix. At the common smaller rate the output bound is C₁|ε|+C₂ε² uniformly in Y, n, twist and volume. This is not an invariant small ball unless the *rescaled and projected* first-order map is made contractive or treated separately. Nor does a weighted Hessian bound automatically produce a small analytic polymer activity.
+
+## A genuine order-ε obstruction in the allowable class
+
+Take one linearized fine plaquette curl F=P x in its adjoint color space and U(x)=φ(Px), with φ(v)=|v|²−log(1+|v|²). This perturbation is invariant under linearized gauge shifts and adjoint rotations, is quartic at the origin, and has bounded Hessian. Choose a nondegenerate mode with P J≠0 and P L_n h≠0 for some coarse direction h. Those two conditions are all this example needs; it is not a claim about the numerical coefficient of the full Wilson perturbation. At Y=0 the first ε-variation of h*D²R_n(0)h is
+```
+ E[(P L_n h)* D²φ(PJz) (P L_n h)],
+ D²φ(v) = [2|v|²/(1+|v|²)] I + 4 vv*/(1+|v|²)².
+```
+This is strictly positive because the Gaussian P J z is not almost surely zero. A scalar reduction P L_n h=P J=1, H=1 already gives the obstruction explicitly. Continuity at ε=0 and bounded Gaussian moments validate the derivative; the covariance term starts at order ε². Thus even a zero-Hessian perturbation can immediately generate a quadratic coefficient. This is the usual Gaussian contraction mechanism in a bounded-Hessian example; it does not establish a specific Wilson running coupling, nor exclude cancellation after all Wilson, Haar, Jacobian and pivot terms are combined.
+
+**Checks.** The included quadrature compares the exact expectation-minus-covariance formula with a finite difference of the scalar log integral; it also verifies the linear coefficient and short-range pivot pattern. The scope remains the real affine fiber on all of Euclidean space. Actual nonlinear fibers, hard boundaries, large-field exceptions, the stable running quadratic subtraction, and the relative physical shear estimate [#64 Eq. (6)](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/64) remain open.
+
