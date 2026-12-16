@@ -322,9 +322,14 @@ report(dA < 1 and netA >= eta**2/CB and 10*eta <= xi and dBB < 0.01,
        f"costs at |x| <= {xi:.1e} (omega {om:.2e}, background links <= {mu:.2e}): Case B threshold eps1 = {e1/eta:.1f} eta, "
        f"cost >= delta^2 (cos T - theta)^2 / {CW:.3f}, negative Bregman share {dBB:.2e}, so C_bad = {CB:.3f} (Lie; #159: 1421 x 1.482); "
        f"Case A negative share {dA:.3f}, net cost >= {netA/eta**2:.0f} eta^2 > eta^2/{CB:.2f}")
-report(r[1] < base[1] and 10*eta <= xi,
-       f"one step: 10^{r[0]:.2f} flat / 10^{r[1]:.2f} twisted (#159: 10^41.34 / 10^41.64; base 10^{base[0]:.2f} / 10^{base[1]:.2f}); "
-       f"eta {eta:.2e}, needed coarse radius {10*eta:.2e} <= {xi:.1e}")
+# The coarse radius condition 10 rho_c/sqrt(beta) <= xi binds the flat (untwisted seam) route too, with its own rho_c
+# (correction: the first version reported the flat route's 10^38.81, where 10 eta = 2.5e-12 > 1.8e-12).
+import check_fiber_multistep_interface_20261216 as MI_
+_b = MI_.S.C_bad; MI_.S.C_bad = _b*CB/BR.C_BAD; rcf = MI_.route_dt(0.04, 0.0, 0.0345)[0]['rc']; MI_.S.C_bad = _b
+lf = max(r[0], 2*math.log10(10*rcf/xi))
+report(r[1] < base[1] and 10*eta <= xi and 10*rcf/math.sqrt(10**lf) <= xi*(1 + 1e-9),
+       f"one step: 10^{lf:.2f} flat / 10^{r[1]:.2f} twisted (flat route alone 10^{r[0]:.2f}, raised to meet the coarse radius; "
+       f"#159: 10^41.34 / 10^41.64; base 10^{base[0]:.2f} / 10^{base[1]:.2f}); eta {eta:.2e}, needed coarse radius {10*eta:.2e} <= {xi:.1e}")
 # Lemma H': direct bound on |grad H(u*)| (replaces #159's Cauchy sketch). H = sum_links -2 log(sin s/s) + sum_edges
 # (-3 log x + 1/2 log D) (#92's Haar weight and pivot weight x^3/(4 sqrt D)). Non-pivot paths carry at most 2 fiber links
 # (the rest are axial-tree links = 1), and every fiber link lies on at most 2 non-pivot paths over all edges.

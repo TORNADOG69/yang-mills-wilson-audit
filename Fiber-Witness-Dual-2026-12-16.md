@@ -16,10 +16,12 @@ against #159's effective 1421 x 1.482 = 2106. That is a factor of about 330. Rer
 |---|---|---|
 | flat-background base (#155, C_bad = 1421) | 10^41.17 | 10^41.47 |
 | #159 (C_bad 1421 x 1.482) | 10^41.34 | 10^41.64 |
-| **this note (C_bad 6.41)** | **10^38.81** | **10^39.11** |
+| **this note (C_bad 6.41)** | **10^39.10** | **10^39.11** |
 
 Self-consistent: eta = 1.77e-13 at the new threshold, so the needed coarse radius 10 eta = 1.77e-12 is below the
-1.8e-12 where #158's omega was computed. Not the mass gap. One renormalization step at enormous beta.
+1.8e-12 where #158's omega was computed. Correction (Dec 16, found while writing #161): the first version gave the flat
+column as 10^38.81, the flat route's own value. The coarse radius condition 10 rho_c/sqrt(beta) <= 1.8e-12 binds that
+route too (10 eta = 2.5e-12 there), so the flat value is 10^39.10. The twisted value was always checked against it. Not the mass gap. One renormalization step at enormous beta.
 
 | Piece | Label |
 |---|---|
@@ -33,7 +35,7 @@ Self-consistent: eta = 1.77e-13 at the new threshold, so the needed coarse radiu
 | Cost theorem (Case A / Case B, disjoint charging) | **proved** |
 | delta_B with the new cost | **proved** given #96's corridor count 3600 (as in #159) |
 | Lemma H' (direct grad H bound, replaces #159's Cauchy sketch) | **proved** (section 7) |
-| One step at 10^38.81 / 10^39.11 | **proved** (no sketch left in #159's or this note's part) |
+| One step at 10^39.10 / 10^39.11 | **proved** (no sketch left in #159's or this note's part) |
 
 ## 1. Box sets
 
@@ -181,14 +183,14 @@ At #158's |u*|_inf <= 1.2e-7 (largest radius) and e_V <= sqrt3 x 4e-12, the boun
   background ratio.
 - **Guess:** none used.
 - **Withdrawn:** #159 section 3's first-order "5.20" guess (section 2).
-- **Threshold:** one step at 10^38.81 flat / 10^39.11 twisted, proved. Single step only.
+- **Threshold:** one step at 10^39.10 flat / 10^39.11 twisted, proved (flat corrected from 10^38.81: coarse radius). Single step only.
 
 ## Handoff note for Codex Astra 2
 
 - Proved: a bad block costs beta delta_c^2 / 6.41 (Lie units) at a coarse background, against #93/#159's 2106. Dual
   witnesses on box sets (168 plaquettes, overlap 5), Cauchy-Schwarz weights with class sum M = 0.640, a telescoping
   nonlinear remainder (Gamma <= 106), and a Case A / Case B split at eps1 ~ 100 eta with disjoint charging.
-  One step closes at 10^38.81 flat / 10^39.11 twisted.
+  One step closes at 10^39.10 flat / 10^39.11 twisted (both limited by the coarse radius 1.8e-12).
 - Also: #159's "5.20" guess is withdrawn. With the neighbours free, #159's kept set leaves 24 of 49 block links
   unbounded.
 - Open: (1) the floor gap 6.41 vs 2.06 (larger sets or weights over several blocks); (2) the corridor count 3600.
