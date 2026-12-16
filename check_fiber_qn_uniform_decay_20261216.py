@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checker for Fiber-Qn-Uniform-Decay-2026-12-16.md (tree-level Q_n, uniform decay reduction).
 
-numpy + scipy only, self-contained, about 3 to 6 minutes. Prints PASS/FAIL per test.
+numpy + scipy only, self-contained, about 20 s to a few minutes. Prints PASS/FAIL per test.
 Conventions: comb block spin with 1/16 path weights (#80, #158); Q_n(x) = min{W(u): C_n u = x} (#172);
 symbols at coarse Bloch momentum k, fine aliases q_l = (k + 2 pi l)/L, L = 2^n.
 """
@@ -189,4 +189,16 @@ def nu0(a, B, T):
 v1, M1 = nu0(16.0, 2.7, 3600.0); v2, M2 = nu0(16.0, 2.7, 200.0)
 report('8 Theorem U numbers (B = 2.7, a = 16)', 1e-4 < v1 < 1e-3 and v2 > 1e-3,
        f'T=3600 (proved, #173): nu0 {v1:.2e}, sup|Q(z)| <= {M1:.0f};  T=200 (checked): nu0 {v2:.2e}, <= {M2:.0f}')
+
+# 9. tuning (Section 5b): rho/nu at a = 256, b = 32 (dense, n = 1, 2; worst points), and the Theorem U rate it would give
+t9 = []
+for n, kk in ((1, [0.01, 0, 0, 0]), (1, [3., 3, 3, 3]), (2, [3., 3, 3, 3])):
+    k = np.array(kk); M = Hz(k, n, 0.0, 256.0, 32.0).dense(); M = (M + M.conj().T)/2; r = 0
+    for sg in (1, -1):
+        D = Delta(k, n, sg*0.05, 256.0, 32.0).dense(); D = (D + D.conj().T)/2
+        r = max(r, np.sqrt(scl.eigh(D, M, eigvals_only=True)[-1])/0.05)
+    t9.append(r)
+v9, M9 = nu0(256.0, 5.6, 3600.0)
+report('9 tuned a = 256, b = 32: rho/nu matches Section 5b; rate if B <= 5.6', abs(t9[0] - 3.899) < 0.01 and abs(t9[1] - 3.419) < 0.01 and abs(t9[2] - 4.013) < 0.01 and v9 > 1.4e-3,
+       f'rho/nu {t9[0]:.3f} (n1, small k), {t9[1]:.3f} (n1 corner), {t9[2]:.3f} (n2 corner); nu0 {v9:.2e}, sup|Q(z)| <= {M9:.0f}')
 print(f'{"ALL PASS" if ok_all else "SOME FAIL"}  ({time.time() - t0:.0f} s)')

@@ -107,15 +107,42 @@ Strip norms, max over 8 sample momenta of ||Q̂_n(k + i nu e_1)||:
 
 Ratios at nu = 1: 1.62, 2.10, 2.37, 2.47. The increments 0.48, 0.27, 0.10 shrink, consistent with a strip of width about 1 for all n. Poles appear between nu = 1.2 and 1.34 at some sample points, consistent with #172's rate 1.34.
 
+### 5b. Tuning a and b (checked, Dec 16 follow-up)
+
+Q_n does not depend on a or b (Lemma SH), but rho does, and Theorem U wants rho/nu small against the margin m = a/(a + T). Scan of rho/nu at nu = 0.05, theta = 0.5, max over 8 sample momenta and both sides (dense, n = 1, 2; iterative, n = 3 at the two worst momenta):
+
+| a | b | n = 1 | n = 2 | n = 3 |
+|---|---|---|---|---|
+| 16 | 1 | 2.59 | 2.65 | 2.67 |
+| 16 | 16 | 1.34 | 1.68 | |
+| 256 | 32 | 3.90 | 4.01 | 4.45 |
+| 1024 | 64 | 7.30 | 7.95 | 8.81 |
+| 4096 | 256 | 14.03 | 15.84 | |
+
+- The coarse a-piece is a gauge-mode effect: at small k it sits on the high-frequency pure-gauge components (aliases l != 0), which C nearly kills and only the level term b controls, so it scales like sqrt(a/b). Subtracting the block mean (the centroid shift m = ĉ(i nu/L e_1)ĉ(0)^{-1} - I, |m|/nu = 0.56 at n = 1, 0.85 at n = 2) leaves the remainder unchanged (2.44 of 2.50), so the "C u plus fluctuation" split suggested in the first handoff does not help.
+- At fixed a/b, B grows like about 0.22 sqrt(a). theta in [0.25, 1] changes B by less than 1%.
+- For a >= 256 the worst point moves to the corner k = (3, 3, 3, 3), and it still rises with n: increments 0.59, 0.43 (a = 256) and 0.65, 0.86 (a = 1024). A geometric fit with ratio about 0.73 gives limits near 5.6 and 11.3. That fit is a guess.
+
+Theorem U rate with these values (T = 3600, the proved bound of #173):
+
+| a | B used | nu0 | sup |Q̂(z)| bound |
+|---|---|---|---|
+| 16 | 2.7 | 2.05e-4 | 7248 |
+| 256 | 5.6 (extrapolated) | 1.45e-3 | 7968 |
+| 1024 | 11.3 (extrapolated) | 2.3e-3 | 10272 |
+
+So tuning buys about a factor 10 in the rate if (R) holds with the extrapolated B. It does not change what is open.
+
 ## 6. What is not done
 
 - (R) is not proved. For the curl piece it follows from the floor (P) in one line (|Δ_curl ζ| <= c nu/L |ζ|). For the level pieces and the coarse a-piece it does not: their raw commutator norms grow (about 4^n for the a-piece), and the checked rho stays flat only because those commutators are controlled by the energy at their own scale. A proof needs a scale-by-scale version of the floor, which is Bałaban's multiscale Poincaré inequality in this gauge.
 - The floor (P) itself is not proved uniformly in n. Inductive splittings lose a factor per step (c_{n+1} ≈ 4 s c_n with s <= 1/5), and bounding the minimizer extension through (P) is circular.
+- Induction in a relative strip norm does not close as set up. Measuring E_n = sup |N^{-1/2}(Q̂_n(q + zeta) - Q̂_n(q))N^{-1/2}| with N = Q̂_n + lambda gives flat values (1.40, 1.42, 1.42 at n = 0, 1, 2, eta = 0.2, lambda = 0.04), but an induction needs N_n transferred exactly through the one-step map, and then (i) with a gauge term b1 g g^* in N_0 the transfer generates a transverse mass that grows about 4 per step, (ii) without it the transferred N_n is about 1e-3 at large momenta while pure-gauge directions still move at first order in zeta (E about 238 at n = 2). The gauge zero mode is the obstruction; any working norm has to carry the hierarchical gauge fixing, which is what (R) does.
 - Tree level only. Interacting corrections, large fields across steps and the gap are untouched.
 
 ## Handoff note for Codex Astra 2
 
 - Proved: Lemma GF (hierarchical gauge fixing leaves Q_n unchanged), Lemma SH (Q̂_n = a[(a'Y)^{-1} - 1], no projections), Lemma P (strip perturbation bound from rho), Theorem U (uniform exponential decay of Q_n at rate nu0 > 0 given (R)).
-- Checked: (R) with B ≈ 2.67 for n <= 3; floor ≈ 0.85 L^{-2} for n <= 4; strip norms settle for n <= 4.
-- Open: prove (R). Suggested route: split Δ by scale, bound each level's commutator by that level's energy plus the next coarser level's, and sum with b_j = b 2^{-(n-1-j)}. The a-piece: write ΔC u as C applied to a smooth weight times u, then split into C u plus a block fluctuation bounded by the level energies.
-- Run: `python3 check_fiber_qn_uniform_decay_20261216.py` (numpy, scipy; about 3 to 6 minutes, 8 tests). Test 7 runs the exact strip recursion to n = 3; n = 4 takes about 90 s more with the same `Qrec`.
+- Checked: (R) with B ≈ 2.67 for n <= 3 (a = 16, b = 1); tuned a = 256, b = 32 gives B 3.9, 4.0, 4.45 and about 10 times the rate if B stays below 5.6 (Section 5b); floor ≈ 0.85 L^{-2} for n <= 4; strip norms settle for n <= 4.
+- Open: prove (R). Suggested route: split Δ by scale, bound each level's commutator by that level's energy plus the next coarser level's, and sum with b_j = b 2^{-(n-1-j)}. The a-piece: the block-mean split does not help (Section 5b); the a-piece lives on aliased pure-gauge modes, so the needed estimate is a bound of the dipole comb [x_1/L, C_n] on those modes by the finest-level gauge term, uniformly in n.
+- Run: `python3 check_fiber_qn_uniform_decay_20261216.py` (numpy, scipy; about 20 s to a few minutes depending on load, 9 tests). Test 7 runs the exact strip recursion to n = 3; n = 4 takes about 90 s more with the same `Qrec`.
