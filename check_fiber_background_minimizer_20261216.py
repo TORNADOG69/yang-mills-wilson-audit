@@ -152,8 +152,9 @@ def rowvals(J):
     return g, row2, row3
 
 # ---------------- 1. structure ----------------
-GS, EXT = 0.1, 1.5            # gamma_s per block (#153) and support extent in blocks (line 1)
-LAM_S = 0.069                 # weighted floor (#153); a-units = #151's units (line 4 checks H0 = build exactly)
+GS, EXT = 0.1, 1.5            # gamma_s per block (#153) and support extent in blocks (line 2)
+LAM_S = 0.069                 # weighted floor (#153); a-units = #151's units (line 6 checks H0 = build exactly)
+S_CERT = [25.0]                # replaced by line 1's certificate before the radius is computed
 S_PROVED = 134824.7332772248  # #148 Lemma CS l_inf row sum of the flat fiber covariance at #154's constants (c.tail[0])
 def check_structure(st):
     lat = st.lat; L = lat.L
@@ -221,7 +222,7 @@ def check_majorants_and_radius(st):
     g, dH, L3 = totals(st, tabs, r, 1e-12)
     cg, cH = g/1e-12, dH/1e-12
     # the constants are evaluated at xi = 1e-12; xi enters monotonically, so recheck at the final radius below
-    for name, S in (("proved S", S_PROVED), ("checked S = 20", 20.0), ("S = 16", 16.0)):
+    for name, S in (("Lemma CS S", S_PROVED), ("certified S", S_CERT[0]), ("S = 20", 20.0)):
         xi = newton_radius(S, cg*1.001, cH*1.001, L3, r)
         g2, dH2, L32 = totals(st, tabs, r, max(xi, 1e-12))
         assert g2 <= cg*1.001*max(xi, 1e-12) and dH2 <= cH*1.001*max(xi, 1e-12) and L32 <= L3*1.0001
@@ -253,8 +254,38 @@ def check_torus():
         f"|x| {t:.0e}: |g| {a:.0f}|x|, |u1| {b:.2f}|x|, residual {c:.0f}|x|^2, next residual x{d:.3f}" for t, a, b, c, d in rows))
     return Sinf
 
+# ---------------- 5. certified l_inf bound on the flat fiber covariance ----------------
+def check_linf_certificate(n=12, rho=4):
+    """G~ = truncation to |t|_inf <= rho of the H^-1(k) kernel on an n^4 grid. G~ is just some finite-range
+    operator, so R = I - G~ H (range rho + 1 < n/2, hence the torus convolution is the Z^4 one) is computed exactly
+    by FFT. If ||R||_inf < 1 and ||I - H G~||_inf < 1, H is invertible on l_inf(Z^4) (and on every torus of side >= n)
+    with ||H^-1||_inf <= ||G~||_inf/(1 - ||R||_inf). Double precision; rounding ~1e-13 against margin ~0.9."""
+    import check_fiber_floor_left_inverse_20261216 as FL
+    DC, OFF = FL.DC, FL.OFF.astype(int); N = 45
+    k = 2*np.pi*np.arange(n)/n
+    K = np.stack(np.meshgrid(k, k, k, k, indexing='ij'), -1).reshape(-1, 4)
+    Dk = np.einsum('ks,spc->kpc', np.exp(-1j*K @ OFF.T), DC); del K
+    Hk = np.einsum('kpc,kpd->kcd', Dk.conj(), Dk); del Dk
+    Gk = np.linalg.inv(Hk)
+    kern = lambda Xk: np.fft.fftn(Xk.reshape(n, n, n, n, N, N), axes=(0, 1, 2, 3))/n**4
+    idx = np.array(list(np.ndindex(n, n, n, n))); sg = (idx + n//2) % n - n//2
+    mask = (np.abs(sg).max(1) <= rho).reshape(n, n, n, n)
+    Gt = kern(Gk); del Gk
+    Gt *= mask[..., None, None]
+    rowsum = lambda T: np.abs(T).sum((0, 1, 2, 3)).sum(1).max()
+    gG = rowsum(Gt); imG = np.abs(Gt.imag).max()
+    Gk2 = (np.fft.ifftn(Gt, axes=(0, 1, 2, 3))*n**4).reshape(-1, N, N); del Gt
+    I = np.eye(N)[None]
+    rl = rowsum(kern(I - Gk2 @ Hk)); rr = rowsum(kern(I - Hk @ Gk2))
+    S = gG/(1 - rl)
+    report(rho + 1 < n/2 and rl < 1 and rr < 1 and imG < 1e-10,
+           f"l_inf certificate for the flat fiber covariance (n {n}, range {rho}): ||G~||_inf {gG:.4f}, ||I - G~H||_inf {rl:.3e}, "
+           f"||I - HG~||_inf {rr:.3e}, so ||H0^-1||_inf <= {S:.4f}")
+    return S
+
 def main():
     t0 = time.time()
+    S_CERT[0] = math.ceil(check_linf_certificate()*1e3)/1e3
     st = Struct(8); check_structure(st); check_jets()
     cg, cH, L3, res = check_majorants_and_radius(st)
     Sinf = check_torus()
@@ -263,10 +294,10 @@ def main():
     for lb in (41.47,):
         need = cb*rc/10**(lb/2)
         print(f"     need (estimate): ||x|| up to c_b rho_c/sqrt(beta) = {need:.1e} at beta 10^{lb} (c_b = {cb}, rho_c = {rc:.2e} from #154's route)")
-    lbM = 2*math.log10(cb*rc/res["proved S"])
-    report(res["S = 16"] > need and res["proved S"] < need,
-           f"proved S closes the minimizer lemma only at beta >= 10^{lbM:.1f}; with the true l_inf norm (about {Sinf:.0f} on 4^4) "
-           f"it closes at 10^41.47 with margin {res['checked S = 20']/need:.1f}")
+    lbM = 2*math.log10(cb*rc/res["Lemma CS S"])
+    report(res["certified S"] > need and res["Lemma CS S"] < need,
+           f"Lemma CS's S closes the minimizer lemma only at beta >= 10^{lbM:.1f}; the certified S = {S_CERT[0]} closes it at 10^41.47 "
+           f"with margin {res['certified S']/need:.1f} (true l_inf norm about {Sinf:.0f} on 4^4)")
     print(f"{'ALL PASS' if not FAIL else 'FAILURES: ' + str(len(FAIL))}  ({time.time() - t0:.0f} s)")
 if __name__ == '__main__':
     main()
