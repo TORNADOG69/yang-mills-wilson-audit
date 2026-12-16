@@ -26,7 +26,8 @@ The other two kinds of pieces in #145/#150's unit gas are cheap to charge:
 * **Inter-unit terms (hyperedges).** Their bounds B(d) are built from e^{-gamma_s d} and tail sums. With
   gamma_s - tau in place of gamma_s, each bound is at least e^{tau d} times the old one, so the same sums
   with the reduced rate carry the e^{tau d} weight.
-* **Good clusters.** KP is run at rate gamma_s/2 - tau instead of gamma_s/2. #91/#123's cluster decay is
+* **Good clusters.** KP is run at rate gamma_s/2 - tau - eps instead of gamma_s/2 (eps = 0.001 pays
+  Lemma I's |Y| factor, and absorbed blocks pay tau + eps each). #91/#123's cluster decay is
   m1 - delta = 0.05 >= tau, so #123's threshold formula is unchanged.
 
 ## 2. Theorem A0 (no twist derivatives). Proved.
@@ -54,15 +55,21 @@ Checker line 1 runs it on an exactly solvable ring gas.
 
 For a non-wrapping Y, A_phi(Y) differs from A_0(Y) only through the Dirichlet covariance of the good region, which
 wraps and so sees the twist. In the e_+- sectors of #152 Lemma S the difference of inverses between x, y in Y
-must wind, so by Lemma LW (#148) at rate gamma_s it is at most K e^{-gamma_s (n - d_t)}, with d_t <= ext(Y).
+must wind, so by Lemma LW (#148) at rate gamma_s it is at most K e^{-gamma_s (n - d_t)}, with d_t <= ext(Y) < n.
 #150's Lemma TV bounds the change of a Gaussian expectation by e^{1.75 ||Delta||_tr} - 1 times the strip norm,
-and ||Delta||_tr <= 45 |Y| K e^{-gamma_s (n - d_t)}. With gamma_s >= tau,
-e^{-gamma_s (n - d_t)} <= e^{-tau n} e^{tau d_t}, so
+and ||Delta||_tr <= 45 |Y| K e^{-gamma_s (n - ext(Y))}. So
 
-    i(Y) e^{a(Y)} <= 1.75 * 45 K |Y| e^{-tau n} b0(Y) e^{a(Y) + tau ext(Y)} (1 + o(1)),
+    i(Y) <= c |Y| b0(Y) e^{-gamma_s (n - ext(Y))},   c = 1.75 * 45 K (1 + o(1)).
 
-and the image sum is <= C_I r e^{-tau n} once the KP weight carries 2 tau ext plus |Y| (absorbed by the slack
-between the cluster rate 0.05 and 2 tau = 0.06 at tau = 0.03; at tau = 0.02 there is room to spare).
+The reservation means KP holds with a'(Y) = a(Y) + tau ext(Y), where a is the weight the KP condition itself
+uses. In Theorem A0 the root of an image cluster costs i(Y) e^{a(Y) + |Y|_KP}. Since ext(Y) < n and
+tau <= gamma_s, -gamma_s (n - ext) <= -tau (n - ext), hence
+
+    i(Y) e^{a(Y)} <= c |Y| e^{-tau n} b0(Y) e^{a'(Y)},
+
+and |Y| is paid by the per-block slack eps = 0.001 (|Y| e^{-eps |Y|} <= 1/(e eps) = 368). So the image sum is
+<= 368 c r e^{-tau n} per root block, the same rate tau as the wrapping part. One reservation covers both.
+
 What is not written out: the activity of #150 as a Gaussian expectation with every covariance dependence in
 Lemma T form. That is why this is a sketch. Checker line 3 (checked): on a ring of n blocks at fixed transverse
 momentum, the twist-dependent part of the inverse on a two-block set decays at 1.76 to 1.80 per block, far
@@ -70,15 +77,15 @@ above gamma_s = 0.1, and stays below K e^{-0.1 (n - 1)} by a factor of at least 
 
 ## 4. Thresholds
 
-#153's route with the reserved rate (checker line 2; every charge of section 1 included):
+#153's route with the reserved rate (checker line 2; every charge of section 1 and eps = 0.001 included):
 
 | tau | flat | d* | A_NG |
 |---|---|---|---|
 | 0 | 10^40.69 | 2282 | 41.4 |
 | 0.01 | 10^40.71 | 2605 | 55.8 |
-| 0.02 | 10^40.74 | 3036 | 78.9 |
-| 0.03 | 10^40.78 | 4516 | 118.3 |
-| 0.04 | 10^40.86 | 28520 | 185.0 |
+| 0.02 | 10^40.74 | 3047 | 78.9 |
+| 0.03 | 10^40.78 | 4701 | 118.3 |
+| 0.04 | 10^40.86 | 46193 | 185.0 |
 
 Twisted (polydisc R/sqrt2), which is what b0 = sup over phi needs: 10^41.08 at tau = 0.03.
 

@@ -4,7 +4,8 @@
 1. Theorem A0 on an exactly solvable ring gas: |log Z(phi) - log Z(0)| <= 2 n sup_x sum_{W wraps, W ni x} b0(W) e^{a(W)},
    and the KP margin e^{tau |W|} turns it into 2 n e^{-tau n}.
 2. Reserving a rate tau in #150/#153's route: good-cluster KP rate gamma_s/2 - tau, inter-unit (hyperedge) sums at
-   decay gamma_s - tau, tau per absorbed block and tau (2 (L + d*) + 1) per bad block for unit gaps.
+   decay gamma_s - tau, tau per absorbed block and tau (2 (L + d*) + 1) per bad block for unit gaps, plus a
+   per-block slack eps = 0.001 (cluster rate and absorbed blocks) for the |Y| factor of Lemma I.
    Threshold vs tau, flat and twisted (polydisc R/sqrt2).
 3. Image term (checked): the twist-dependent part of the covariance on a non-wrapping set decays at the strip rate.
 Run: python3 check_fiber_twist_rate_20261216.py   (about 2-3 minutes)
@@ -47,7 +48,7 @@ def check_ring():
 
 # ---- 2. the route with a reserved rate ----
 D, Dm = S.D, S.Dm
-def route_tau(c, L, rho, tau, theta_frac=1/9, bn=1e-8):
+def route_tau(c, L, rho, tau, eps=0.001, theta_frac=1/9, bn=1e-8):
     """Copy of #150's route_full with the reserved twist rate charged: tau per absorbed block (A), and
     tau (2 (L + d*) + 1) per bad block for the time extent of the gaps of its unit. c.gam and c.kp are passed in
     already reduced by tau."""
@@ -71,7 +72,7 @@ def route_tau(c, L, rho, tau, theta_frac=1/9, bn=1e-8):
             else: lo = mid
         ds = hi; v, parts = tot(ds)
         Ebd = 94.5**2*45*rc**2*c.K*c.T1[min(ds, Dm-1)]*c.Kp
-        A = S.nb + S.alpha + S.AG + ANG + v + Ebd + tau
+        A = S.nb + S.alpha + S.AG + ANG + v + Ebd + tau + eps
         rt = S.alpha/(2*(2*ds + 1)**4)
         ent = math.log(math.e*(2*(L + ds) + 1)**4); need = math.log(2*L**4/rt)
         rc2 = math.sqrt(S.C_bad*(S.haar(lb) + L**4*A + ent + need + 1 + tau*(2*(L + ds) + 1)))
@@ -81,15 +82,16 @@ def route_tau(c, L, rho, tau, theta_frac=1/9, bn=1e-8):
     return dict(logb=lb, ANG=ANG, dn=dn, dstar=ds, nu=v, rc=rc)
 
 GS, LSC = 0.1, 0.069
+EPS = 0.001                   # per-block slack that pays the |Y| factor of Lemma I
 m123 = 0.0177; K123 = 1/(2/121 - 94.5*(math.cosh(m123) - 1)); DF = SS.DF
 BP = SS.lref_123(m123, K123, DF)
 def best_route(tau, R):
     best = None
     for r in (0.03, 0.05):
         # #91/#123 good gas: clusters decay at m1 - delta = gamma_s/2 = 0.05 >= tau, so lref is unchanged
-        c = S.Consts("C", GS, 1/LSC, 8, GS/2 - tau, GS, 1/LSC, 34.15 + TW.lref_R(GS, 1/LSC, DF - r, R) - BP, cs=True)
+        c = S.Consts("C", GS, 1/LSC, 8, GS/2 - tau - EPS, GS, 1/LSC, 34.15 + TW.lref_R(GS, 1/LSC, DF - r, R) - BP, cs=True)
         c.gam = GS - tau          # hyperedge sums with e^(+tau d) inside: decay gamma_s - tau
-        try: res = route_tau(c, 2*c.d0 + 1, r, tau)
+        try: res = route_tau(c, 2*c.d0 + 1, r, tau, EPS)
         except RuntimeError: continue
         if best is None or res['logb'] < best[0]['logb']: best = (res, r)
     return best
@@ -101,11 +103,11 @@ def check_route():
     for t in taus:
         r, rho = fl[t]
         print(f"     tau {t:.2f}: flat 10^{r['logb']:.2f} (rho {rho}, A_NG {r['ANG']:.1f}, d* {r['dstar']}, nu {r['nu']:.1e})")
-    ok = all(fl[t][0]['nu'] <= 1e-7 for t in taus) and abs(fl[0.0][0]['logb'] - 40.69) < 0.01 \
+    ok = all(fl[t][0]['nu'] <= 1e-7 for t in taus) and abs(fl[0.0][0]['logb'] - 40.69) < 0.02 \
         and all(fl[a][0]['logb'] <= fl[b][0]['logb'] + 1e-9 for a, b in zip(taus, taus[1:]))
     report(ok, f"reserved twist rate: tau 0.03 costs {fl[0.03][0]['logb'] - fl[0.0][0]['logb']:.2f} decades "
            f"(flat 10^{fl[0.03][0]['logb']:.2f}, twisted 10^{tw[0.03][0]['logb']:.2f}); tau 0.04 at 10^{fl[0.04][0]['logb']:.2f}; "
-           f"#153's tau = 0 route reproduced at 10^{fl[0.0][0]['logb']:.2f} / 10^{tw[0.0][0]['logb']:.2f}")
+           f"tau = 0 (eps only) at 10^{fl[0.0][0]['logb']:.2f} / 10^{tw[0.0][0]['logb']:.2f}")
 
 # ---- 3. image term: twist dependence of the covariance on a non-wrapping set (checked) ----
 def check_images():
