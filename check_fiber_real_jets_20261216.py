@@ -12,7 +12,9 @@ Checks:
   2. derivative facts used by the jets (sampled): ||D exp|| <= 1, |D^2 exp(a) - D^2 exp(0)| <= rho e^rho, ||D^2 Q|| <= 1/g^3
   3. the real-jet bound dominates sampled true row sums at random real points up to r = 0.03
   4. #169's route with the real-jet table: background step 10^33.41 -> 10^32.84 (p <= eta), 10^36.25 at p <= 50.2 eta
-Runtime about 2 minutes.
+  5. Case A chord factor: every Case A charge is bounded through min(delta, d0) <= 0.035, so the chord conversion
+     pi^2/4 in C_A can be (1 - d0^2/24)^-2: C_A 3553 -> 1440.4, background step 10^32.30 (p <= eta)
+Runtime about 2.5 minutes.
 """
 import sys, os, math, time
 import numpy as np
@@ -176,10 +178,19 @@ def check_domination(lw, rng):
 
 # ---------------- 4. the route ----------------
 D0 = (0.005, 0.0075, 0.01, 0.0125, 0.015, 0.0175, 0.02, 0.0225, 0.025, 0.0275, 0.03, 0.0325, 0.035)
-def check_route():
-    K = SP.constants(SP.P1); q = CR.pieces(SP.P1, *G.LIN); old = dict(K['tab2'])
-    K['tab2'] = {d0: max(c2_rj(l, d0 + q['ust'], q['xi'])[0] for l in blk) for d0 in D0}
-    report(all(K['tab2'][d] < old[d] for d in old if d in K['tab2']),
+def check_route(K=None, chord=False):
+    if K is None:
+        K = SP.constants(SP.P1); q = CR.pieces(SP.P1, *G.LIN); old = dict(K['tab2'])
+        K['tab2'] = {d0: max(c2_rj(l, d0 + q['ust'], q['xi'])[0] for l in blk) for d0 in D0}
+    else: old = {}
+    if chord:
+        ca_old = SP.CA.CA
+        SP.CA.CA = 1440*1.0002/(1 - max(D0)**2/24)**2
+        report(SP.CA.CA < 1440.5 and abs(ca_old - 1440*1.0002*math.pi**2/4) < 1e-9 and
+               all(2*math.sin(x/2) >= x*(1 - x*x/24)*(1 - 1e-14) for x in [i*max(D0)/1000 for i in range(1, 1001)]),
+               f"Case A chord factor: 2 sin(x/2) >= x (1 - x^2/24) (alternating series, next term x^5/1920 > 0) on (0, {max(D0)}], chord increasing on [0, pi], so C_A "
+               f"{ca_old:.1f} -> {SP.CA.CA:.1f} for charges bounded through min(delta, d0)")
+    if old: report(all(K['tab2'][d] < old[d] for d in old if d in K['tab2']),
            "c_q2(d0), #169 majorant -> real jets: " + ", ".join(f"{d}: {old[d]:.0f} -> {K['tab2'][d]:.0f}" for d in old if d in K['tab2'])
            + "; new radii " + ", ".join(f"{d}: {K['tab2'][d]:.0f}" for d in D0 if d not in old))
     KD = SP.kappa_at(SP.P1)
@@ -187,19 +198,22 @@ def check_route():
     f = lambda k: out[k][1]
     t1, t5, w5 = f((1.0, 0.1, 'twisted')), f((1.0, 0.5, 'twisted')), f((29*math.sqrt(3), 0.5, 'twisted'))
     good = all(o for o, _ in out.values())
-    report(good and t5['lb'] < 32.9 and t1['lb'] < 32.9 and w5['lb'] < 36.3,
-           "#169's route with the real-jet table: " + "; ".join(
+    lim = (32.35, 35.75) if chord else (32.9, 36.3)
+    report(good and t5['lb'] < lim[0] and t1['lb'] < lim[0] and w5['lb'] < lim[1],
+           ("#169's route with the real-jet table and C_A 1440.4: " if chord else "#169's route with the real-jet table: ") + "; ".join(
            f"p <= {pf:.1f} eta, Case B cap {cb}: 10^{f((pf, cb, 'flat'))['lb']:.2f} flat / 10^{f((pf, cb, 'twisted'))['lb']:.2f} twisted "
            f"(Case A kept {f((pf, cb, 'twisted'))['kA']:.3f} at d0 {f((pf, cb, 'twisted'))['d0']}, Case B {f((pf, cb, 'twisted'))['dBB']:.3f}, "
            f"theta {f((pf, cb, 'twisted'))['th']:.0e}, eps1 {f((pf, cb, 'twisted'))['e1']:.0f} eta, C_bad {f((pf, cb, 'twisted'))['C']:.2f})"
            for pf in (1.0, 29*math.sqrt(3)) for cb in (0.01, 0.1, 0.5)) + ". #169: 10^33.41 at p <= eta")
+    return K
 
 def main():
     t0 = time.time(); rng = np.random.default_rng(20261216)
     lw = check_centre()
     check_facts(rng)
     check_domination(lw, rng)
-    check_route()
+    K = check_route()
+    check_route(K, chord=True)
     print(f"{'ALL PASS' if not FAIL else str(len(FAIL)) + ' FAIL'} ({time.time() - t0:.0f} s)")
     sys.exit(1 if FAIL else 0)
 

@@ -1,4 +1,4 @@
-# Real-domain jets for #169's Taylor constant: background step 10^33.41 -> 10^32.84
+# Real-domain jets and the Case A chord factor: background step 10^33.41 -> 10^32.30
 
 Stacked on #174 (chain #157 ... #169, #171 ... #174). Single background step only. Not the gap.
 
@@ -50,17 +50,39 @@ The optimal d0 moves from 0.015 to 0.0275. With #169's route unchanged otherwise
 - **Checked (not used in the proof):** the true row sum stays near 366 to 379 at random real points up to r = 0.03,
   so the jets still lose about 1.5x at the centre and more at large r.
 
+## Section 2. The Case A chord factor (proved)
+
+#160 section 6 charges a Case A block max(eps1^2, delta_ch^2/144.0024)/10, with delta_ch = 2 sin(delta/2) the chord of
+the block's worst Lie deviation delta in [0, pi]. #169 turned this into delta^2/C_A with C_A = 1440 x 1.0002 x pi^2/4,
+using delta_ch >= (2/pi) delta, which is sharp only at delta = pi.
+
+Every charge in #169's repaired share (section 3 of #169) is bounded through min(delta, d0):
+- Taylor block part: sum of Delta_l^2 over the block's coordinates in Taylor plaquettes, each at most d0 and in total at
+  most 90 delta^2, so at most 90 min(delta, d0)^2;
+- Young own-block part: the same, with coordinates below d0;
+- Young large-block part, the omega^2 part and the eta parts: charged to a block with a coordinate above d0, against d0^2.
+
+The chord 2 sin(x/2) is increasing on [0, pi], and 2 sin(x/2) >= x (1 - x^2/24) (alternating series). So the cost is at
+least min(delta, d0)^2 (1 - d0^2/24)^2 / 1440.024 and C_A can be 1440 x 1.0002 / (1 - d0^2/24)^2 = 1440.4 for
+d0 <= 0.035, instead of 3553.8. This is a factor 2.47 on every Case A charge.
+
+**Proved:** with both changes the background step holds at beta >= **10^32.30** for p <= eta (10^35.70 for
+p <= 50.2 eta). At the new threshold: Case A kept 0.999 at d0 0.0275, Case B 0.069, theta 1e-2, eps1 34 eta, C_bad 7.08.
+
 ## What binds now
 
-At 10^32.84 Case A is still the binding share (0.999), now at d0 0.0275, where c_q2 starts climbing because the pivot
+At 10^32.30 Case A is still the binding share (0.999), now at d0 0.0275, where c_q2 starts climbing because the pivot
 bound V reaches 0.73 at r = 0.03 and 1 at r = 0.04. Two levers left:
 1. a sharper bound on |v| (it uses total path length x rho; first-order cancellations between paths are ignored);
-2. #169's other lead: charge Case A blocks to several plaquettes, which cuts C_A = 3553 in both parts.
+   (checked: v is linear to first order with coefficients +-1 and no cancellation between paths, so total path
+   length is the honest first-order constant; only randomness, not structure, keeps the true row sums small);
+2. #169's other lead: charge Case A blocks to several plaquettes, which cuts the remaining 1440 = 144 x 10.
 
 ## Checker
 
-`python3 check_fiber_real_jets_20261216.py` (about 70 s): ALL PASS.
+`python3 check_fiber_real_jets_20261216.py` (about 95 s): ALL PASS.
 1. exact row sums at the flat centre (complex step + central differences): max 366, min 246; real jets 552; majorant 1041
 2. jet inputs sampled: ||D exp|| <= 1, second-derivative drift <= rho e^rho, ||D^2 Q|| g^3 <= 1
 3. real jets dominate sampled true row sums at box corners and interior points up to r = 0.03
 4. #169's route with the real-jet table: 10^32.84 at p <= eta
+5. the chord inequality and C_A 1440.4; the route with both changes: 10^32.30 at p <= eta
