@@ -201,4 +201,29 @@ for n, kk in ((1, [0.01, 0, 0, 0]), (1, [3., 3, 3, 3]), (2, [3., 3, 3, 3])):
 v9, M9 = nu0(256.0, 5.6, 3600.0)
 report('9 tuned a = 256, b = 32: rho/nu matches Section 5b; rate if B <= 5.6', abs(t9[0] - 3.899) < 0.01 and abs(t9[1] - 3.419) < 0.01 and abs(t9[2] - 4.013) < 0.01 and v9 > 1.4e-3,
        f'rho/nu {t9[0]:.3f} (n1, small k), {t9[1]:.3f} (n1 corner), {t9[2]:.3f} (n2 corner); nu0 {v9:.2e}, sup|Q(z)| <= {M9:.0f}')
+
+# 10. Lemma S: orthogonal split u = d chi (chi = 0 on the coarsest lattice) + v (all level residuals zero); n = 1, 2, k = (0.01,0,0,0)
+def levres(Hh, U):
+    out = []
+    for (j, mid, NM, cid, NC) in Hh.lev:
+        zz = np.zeros(NM, complex); np.add.at(zz, mid, np.einsum('li,li->l', Hh.TR[j], U))
+        zc = np.zeros(NC, complex); np.add.at(zc, cid, zz); out.append(zz - zc[cid]/16)
+    return np.concatenate(out)
+def sec_ratio(D, M, B):
+    Mg = B.conj().T@M@B; Dg = B.conj().T@D@B
+    return np.sqrt(max(scl.eigh((Dg + Dg.conj().T)/2, (Mg + Mg.conj().T)/2, eigvals_only=True)[-1], 0))
+ok10 = True; info10 = []
+for n in (1, 2):
+    k = np.array([0.01, 0, 0, 0]); Hh = Hz(k, n, 0.0, 16.0, 1.0); M = Hh.dense(); M = (M + M.conj().T)/2; NA = Hh.NA
+    g = np.exp(1j*Side(k.astype(complex), n).q) - 1; P = np.zeros((4*NA, NA), complex)
+    for l in range(NA): P[4*l:4*l + 4, l] = g[l]
+    Bg = P@scl.null_space(np.ones((1, NA)))
+    Bt = scl.null_space(np.array([levres(Hh, e.reshape(NA, 4)) for e in np.eye(4*NA)]).T)
+    ok10 &= Bg.shape[1] + Bt.shape[1] == 4*NA and np.linalg.norm(Bg.conj().T@M@Bt) < 1e-9*np.linalg.norm(M)
+    r = np.zeros(3)
+    for sg in (1, -1):
+        D = Delta(k, n, sg*0.05, 16.0, 1.0).dense(); D = (D + D.conj().T)/2
+        r = np.maximum(r, [sec_ratio(D, M, np.eye(4*NA)), sec_ratio(D, M, Bg), sec_ratio(D, M, Bt)])
+    r /= 0.05; ok10 &= r[0] <= np.hypot(r[1], r[2]) + 1e-9; info10.append(f'n{n}: rho {r[0]:.3f}, g {r[1]:.3f}, t {r[2]:.3f}')
+report('10 Lemma S: sectors span, H-orthogonal, rho <= sqrt(g^2 + t^2)', ok10, '; '.join(info10))
 print(f'{"ALL PASS" if ok_all else "SOME FAIL"}  ({time.time() - t0:.0f} s)')

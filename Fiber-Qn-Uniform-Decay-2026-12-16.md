@@ -17,7 +17,9 @@ Known before this PR: W <= Q_n (#172), Q_n <= (pi/2)^12 W, so sup_k ||Q̂_n(k)||
 | (R) rho/nu = 2.588, 2.648, 2.669 at n = 1, 2, 3 | **checked** on sample momenta |
 | strip norms of Q̂_n settle: ratio at rate 1 is 1.62, 2.10, 2.37, 2.47 for n = 1..4 | **checked** on sample momenta |
 | single-level gauge fixing gives floor ~ L^{-4} (wrong), hierarchical gives ~ 0.85 L^{-2} | **checked** |
-| proof of (R) | **open** (the multiscale core) |
+| Lemma S: u = dχ + v splits H orthogonally into a gauge sector (χ = 0 on Λ_n) and a hierarchically divergence-free sector; rho <= sqrt(rho_g^2 + rho_t^2), rho_g^2 <= Σ_depth r_d | **proved**; split bound within 1% of rho, checked n = 1, 2 |
+| gauge-sector depth terms (theta = 1) 5.33, 0.37, 0.055; rho_t 1.03, 1.05 | **checked** (n <= 3 and n <= 2) |
+| proof of (R) | **open** (the multiscale core; now two separate bounds) |
 
 None of this is the gap. It is tree level (Gaussian) and only about the step-to-step bookkeeping of #174.
 
@@ -133,6 +135,36 @@ Theorem U rate with these values (T = 3600, the proved bound of #173):
 
 So tuning buys about a factor 10 in the rate if (R) holds with the extrapolated B. It does not change what is open.
 
+### 5c. Sector split of (R) (Lemma S proved, sector numbers checked)
+
+**Lemma S (orthogonal sector split).** Every field u at real k splits uniquely as u = dχ + v with
+- χ = 0 on the coarsest lattice Λ_n (gauge sector), and
+- T_j v = 0 for every level j < n (v hierarchically divergence-free),
+and (u, H u) = (dχ, H dχ) + (v, H v).
+
+Proof. Existence and uniqueness: solve for χ level by level, coarsest first: on Λ_j \ Λ_{j+1}, R_j Δ_j χ_j = T_j u with χ_{j+1} already fixed (χ_n = 0). This is a Dirichlet problem for the level-j Laplacian on the odd sites with the even sites as boundary, uniquely solvable. It uses T_j dχ = R_j Δ_j χ_j, which is C_j d = d_j(·|Λ_j) from Lemma GF. Orthogonality: curl dχ = 0 kills the W cross term; T_j v = 0 kills the level cross terms; C_n dχ = d_n(χ|Λ_n) = 0 kills the a cross term. ∎
+
+**Corollary.** With rho_g, rho_t the sup of |Δw|/|w|_H over each sector, rho ≤ sqrt(rho_g^2 + rho_t^2). And inside the gauge sector, writing χ through its level data f_j = R_j Δ_j χ_j (the energy is Σ_j w_j |f_j|^2, orthogonal by level), rho_g^2 ≤ Σ_j r_j, where r_j is the sup of |Δ dχ|^2/E over fields with only f_j nonzero. So (R) follows from two separate bounds: Σ_j r_j bounded uniformly in n, and rho_t bounded uniformly in n.
+
+Checked (a = 16, b = 1, nu = 0.05, max of both sides, per unit rate):
+
+| n | rho (all) | rho_g | rho_t | sqrt(g^2 + t^2) |
+|---|---|---|---|---|
+| 1 | 2.591 | 2.406 | 1.029 | 2.616 |
+| 2 | 2.652 | 2.463 | 1.052 | 2.678 |
+
+(k = (0.01, 0, 0, 0), the worst sample; the split bound is within 1% of the true value.) Gauge sector by depth d = n - 1 - j, r_j/nu^2 at k = (0.01, 0, 0, 0):
+
+| theta | n | d = 0 | d = 1 | d = 2 | sqrt(sum) |
+|---|---|---|---|---|---|
+| 0.5 | 1 | 5.786 | | | 2.406 |
+| 0.5 | 2 | 5.399 | 0.898 | | 2.510 |
+| 0.5 | 3 | 5.306 | 0.723 | 0.214 | 2.499 |
+| 1 | 2 | 5.411 | 0.460 | | 2.423 |
+| 1 | 3 | 5.327 | 0.367 | 0.055 | 2.398 |
+
+The depth terms scale as r_d(theta) = r_d(1) theta^{-d}, and at theta = 1 they fall by 0.069, 0.15 per level. So the gauge-sector part of (R) reduces to a geometric decay of the depth-d terms, which is a scalar question (χ is a function, all operators explicit). What is open is a proof of that decay for all d, and a proof that rho_t stays bounded (checked only to n = 2).
+
 ## 6. What is not done
 
 - (R) is not proved. For the curl piece it follows from the floor (P) in one line (|Δ_curl ζ| <= c nu/L |ζ|). For the level pieces and the coarse a-piece it does not: their raw commutator norms grow (about 4^n for the a-piece), and the checked rho stays flat only because those commutators are controlled by the energy at their own scale. A proof needs a scale-by-scale version of the floor, which is Bałaban's multiscale Poincaré inequality in this gauge.
@@ -144,5 +176,5 @@ So tuning buys about a factor 10 in the rate if (R) holds with the extrapolated 
 
 - Proved: Lemma GF (hierarchical gauge fixing leaves Q_n unchanged), Lemma SH (Q̂_n = a[(a'Y)^{-1} - 1], no projections), Lemma P (strip perturbation bound from rho), Theorem U (uniform exponential decay of Q_n at rate nu0 > 0 given (R)).
 - Checked: (R) with B ≈ 2.67 for n <= 3 (a = 16, b = 1); tuned a = 256, b = 32 gives B 3.9, 4.0, 4.45 and about 10 times the rate if B stays below 5.6 (Section 5b); floor ≈ 0.85 L^{-2} for n <= 4; strip norms settle for n <= 4.
-- Open: prove (R). Suggested route: split Δ by scale, bound each level's commutator by that level's energy plus the next coarser level's, and sum with b_j = b 2^{-(n-1-j)}. The a-piece: the block-mean split does not help (Section 5b); the a-piece lives on aliased pure-gauge modes, so the needed estimate is a bound of the dipole comb [x_1/L, C_n] on those modes by the finest-level gauge term, uniformly in n.
-- Run: `python3 check_fiber_qn_uniform_decay_20261216.py` (numpy, scipy; about 20 s to a few minutes depending on load, 9 tests). Test 7 runs the exact strip recursion to n = 3; n = 4 takes about 90 s more with the same `Qrec`.
+- Open: prove (R). Lemma S (Section 5c, proved) splits it into a scalar gauge-sector bound (depth-d terms must decay geometrically; checked 5.33, 0.37, 0.055 at theta = 1) and a divergence-free-sector bound (checked 1.03, 1.05). Earlier suggested route: split Δ by scale, bound each level's commutator by that level's energy plus the next coarser level's, and sum with b_j = b 2^{-(n-1-j)}. The a-piece: the block-mean split does not help (Section 5b); the a-piece lives on aliased pure-gauge modes, so the needed estimate is a bound of the dipole comb [x_1/L, C_n] on those modes by the finest-level gauge term, uniformly in n.
+- Run: `python3 check_fiber_qn_uniform_decay_20261216.py` (numpy, scipy; about 20 s to a few minutes depending on load, 10 tests). Test 7 runs the exact strip recursion to n = 3; n = 4 takes about 90 s more with the same `Qrec`.
