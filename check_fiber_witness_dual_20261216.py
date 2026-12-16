@@ -1,7 +1,7 @@
 """Checker for Fiber-Witness-Dual-2026-12-16.md: a sharper bad-block action cost from dual witnesses on box sets.
 1. Geometry on 8^4: the box set S(Y) (plaquettes with all corners in Y + [0,1]^3 x [0,3] in some direction) has 168
    plaquettes, contains #93's 62 swap plaquettes N(Y), and each plaquette lies in at most 5 blocks' sets.
-2. Linear witnesses (scalar flat curl, pivots solved): with #159's free set (block coordinates only) the LP gives 3.0;
+2. Linear witnesses (scalar flat curl, pivots solved; exact rational certificate in 3): with #159's free set (block coordinates only) the LP gives 3.0;
    with every coordinate of #159's kept set free the link is unbounded (a near-gauge direction through the pivots);
    with every coordinate of S free the best l1 witness is K = 4.5. Joint LP: witnesses y^l (l1 <= Kcap) and weights
    z >= |y^l| minimizing the class sum M; 2 Kcap M = 6.40 at Kcap = 5.0 (#93's cost constant 576).
@@ -14,7 +14,7 @@
 6. Background size: Newton minimizer at a random coarse field (4^4 blocks), max link chord vs 5 omega + 4 |V0 - 1|.
 7. Costs: Case B (all S plaquettes within eps1) and Case A, the negative Bregman terms (#159's constants with the new
    cost), eps1 and eta self-consistent, and the one-step route rerun (#155's twisted choice).
-Run: python3 check_fiber_witness_dual_20261216.py   (numpy/scipy, about 5 minutes)."""
+Run: python3 check_fiber_witness_dual_20261216.py   (numpy/scipy, about 6 minutes)."""
 import sys, os, math, time, itertools
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sla
 from scipy.optimize import linprog
@@ -166,6 +166,42 @@ report(kres < 1e-12 and G.max() <= 106 + 1e-9,
        f"max |kappa| {kmax:.3f}, max sum_e |kappa_e| {ksum:.3f}; path lengths {sorted({len(pa) for m in range(4) for pa in paths[m][1]})}; "
        f"Gamma_l <= {G.max():.1f}")
 GMAX = G.max()
+
+# exact rational certificate for the witnesses (the LP output rounded to fractions, then everything checked exactly)
+from fractions import Fraction as Fr
+JPq = [[Fr(v).limit_denominator(1000) for v in row] for row in JP]; JLq = [[Fr(v).limit_denominator(1000) for v in row] for row in JL]
+mat_exact = all(float(JPq[i][j]) == JP[i][j] for i in range(nS) for j in range(nf)) and all(float(JLq[i][j]) == JL[i][j] for i in range(nl) for j in range(nf))
+yq = [[Fr(v).limit_denominator(10**5) for v in row] for row in y]
+JPcols = [[(k, JPq[k][j]) for k in range(nS) if JPq[k][j]] for j in range(nf)]
+ident = all(sum(yq[i][k]*c for k, c in JPcols[j]) == JLq[i][j] for i in range(nl) for j in range(nf))
+Kq = max(sum(abs(v) for v in row) for row in yq)
+zq = [max(abs(yq[i][k]) for i in range(nl)) for k in range(nS)]
+Mq = max(sum(zq[j] for j in js) for js in cls.values())
+Jrows = {}
+for q in S:
+    x, m, nu = s.prow[q]; Jrows[q] = [(lid(x, m), 1), (lid(add(x, m), nu), 1), (lid(add(x, nu), m), -1), (lid(x, nu), -1)]
+accq = {m: {} for m in range(4)}
+for m in range(4):
+    for pa in paths[m][1]:
+        for l, sg in pa: accq[m][l] = accq[m].get(l, Fr(0)) + Fr(sg, 16)
+Gq, kq_ok = [], True
+for i, l in enumerate(links):
+    R = {l: Fr(1)}
+    for k, q in enumerate(S):
+        if yq[i][k]:
+            for ll, sg in Jrows[q]: R[ll] = R.get(ll, Fr(0)) - yq[i][k]*sg
+    kap = {}
+    for m in range(4):
+        p = lid(add(Y, m), m); kap[m] = R.get(p, Fr(0))/accq[m][p]
+        for ll, w in accq[m].items(): R[ll] = R.get(ll, Fr(0)) - kap[m]*w
+    kq_ok &= all(v == 0 for ll, v in R.items() if ll not in tree)
+    Gq.append(12*sum(abs(v) for v in yq[i]) + sum(abs(kap[m])*Fr(sum((len(pa) + 1)*len(pa) for pa in paths[m][1]), 16) for m in range(4)))
+Gqm = max(Gq)
+report(mat_exact and ident and kq_ok and 2*Kq*Mq <= Fr(6399, 1000) and Gqm <= 106,
+       f"exact rational certificate: curl and link maps have entries in (1/2)Z (exactly representable), witnesses rounded to "
+       f"fractions (denominators up to {max(v.denominator for row in yq for v in row)}) satisfy y A = P exactly; |y|_1 <= {Kq}, "
+       f"class sum M = {Mq}, so 2KM = {2*Kq*Mq} = {float(2*Kq*Mq):.6f}; pivot multipliers exact, tree remainder exactly 0, Gamma <= {Gqm} = {float(Gqm):.2f}")
+CW = float(2*Kq*Mq)
 
 # ---------------- 4. nonlinear lemma ----------------
 def qm(a, b):

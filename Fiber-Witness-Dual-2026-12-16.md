@@ -25,13 +25,14 @@ Self-consistent: eta = 1.77e-13 at the new threshold, so the needed coarse radiu
 |---|---|
 | Box sets S(Y): 168 plaquettes, contain #93's N(Y), overlap 5 | **proved** (finite enumeration) |
 | #159 section 3's "5.20" first-order constant | **withdrawn**: its LP held the neighbours fixed; with them free the kept set does not control the links (section 2) |
-| Witness K = 4.5 (min l1), joint weights 2KM = 6.399 at K = 5 | **checked** (floating LP, equality residual 9e-16; rational certificate not produced) |
-| Pivot multipliers kappa, Gamma <= 106 | **proved** given the witnesses (linear algebra), **checked** to 1e-15 |
+| Witnesses used (|y|_1 <= 5, class sum M = 215/336, 2KM = 1075/168 = 6.3988) | **proved** (exact rational certificate) |
+| Minimal l1 norm K = 4.5 (not used) | **checked** (floating LP) |
+| Pivot multipliers kappa, Gamma <= 106 | **proved** (exact fractions) |
 | Lemma N (nonlinear dual bound at any background) | **proved** (telescoping), **checked** on 210 exact configurations (ratio 0.99999995) |
 | Background link size mu <= (5 omega + sqrt3 xi)/(1 - 7.4e-4) | **proved** from Lemma N, **checked** (ratio 0.098 on a Newton minimizer) |
-| Cost theorem (Case A / Case B, disjoint charging) | **proved** given the LP witnesses |
+| Cost theorem (Case A / Case B, disjoint charging) | **proved** |
 | delta_B with the new cost | **proved** given #96's corridor count 3600 (as in #159) |
-| One step at 10^38.81 / 10^39.11 | **proved** except the floating-point LP certificate and #159's grad H sketch |
+| One step at 10^38.81 / 10^39.11 | **proved** except #159's grad H sketch |
 
 ## 1. Box sets
 
@@ -69,6 +70,10 @@ component (the curl is color-diagonal at the flat linearization), so no sqrt3 is
 - Joint LP: choose y^l with |y^l|_1 <= Kcap and weights z_p >= |y^l_p| for all l, minimizing M = the largest class
   sum of z over S. At Kcap = 5.0: M = 0.63988 and 2 Kcap M = 6.3988, the minimum over the scanned Kcap
   (4.5: 8.15, 4.6: 7.42, 4.8: 6.68, 5.0: 6.40, 5.1: 6.48, 5.4: 6.86).
+- Exact certificate: the curl and link maps have entries in (1/2)Z. The LP witnesses rounded to fractions
+  (denominators up to 1344) satisfy y A = P exactly, with |y^l|_1 <= 5 and class sum M = 215/336, so
+  2KM = 1075/168 = 6.39881 exactly. The multipliers kappa and Gamma <= 106 are recomputed in exact fractions, and the
+  remainder off the tree links is exactly 0. Nothing in the threshold rests on floating-point LP output.
 - Sanity floor: the exact minimal action at fixed single-coordinate deviation gives 2 max (H^-1)_ll = 2.06
   ((H^-1)_ll from 0.330 to 1.032 over the block's 45 fiber coordinates), so no bound of this shape can go below 2.06.
 
@@ -146,14 +151,13 @@ Every bad block therefore costs at least beta eta^2 / 6.41. #159's Lemma G share
 
 ## 8. Status
 
-- **Proved:** box-set geometry; Lemma N; pivot multipliers given the witnesses; the background size; the cost
-  theorem with disjoint charging; delta_B given #96's corridor count.
-- **Checked:** witness LP values K = 4.5 and 2KM = 6.399 (floating point, residual 9e-16); Lemma N on 210 exact
-  configurations; the box-link ratio; the background ratio.
+- **Proved:** box-set geometry; the witnesses (exact rational certificate, 2KM = 1075/168); Lemma N; pivot
+  multipliers; the background size; the cost theorem with disjoint charging; delta_B given #96's corridor count.
+- **Checked:** the minimal l1 value 4.5 (not used); Lemma N on 210 exact configurations; the box-link ratio; the
+  background ratio.
 - **Guess:** none used.
 - **Withdrawn:** #159 section 3's first-order "5.20" guess (section 2).
-- **Threshold:** one step at 10^38.81 flat / 10^39.11 twisted, proved except the LP certificate (mechanical) and
-  #159's grad H sketch.
+- **Threshold:** one step at 10^38.81 flat / 10^39.11 twisted, proved except #159's grad H sketch.
 
 ## Handoff note for Codex Astra 2
 
@@ -163,8 +167,8 @@ Every bad block therefore costs at least beta eta^2 / 6.41. #159's Lemma G share
   One step closes at 10^38.81 flat / 10^39.11 twisted.
 - Also: #159's "5.20" guess is withdrawn. With the neighbours free, #159's kept set leaves 24 of 49 block links
   unbounded.
-- Open: (1) a rational certificate for the LP witnesses (the values look rational: M = 215/336); (2) the floor gap
-  6.41 vs 2.06 (larger sets or weights over several blocks); (3) the corridor count 3600 and #159's grad H polydisc sup.
-- Next step: (1) is mechanical and makes the threshold fully proved apart from grad H. After that, the corridor count
-  is the biggest constant left in delta_B and in the route.
-- Run: `python3 check_fiber_witness_dual_20261216.py` (about 5 minutes; expects ALL PASS).
+- Open: (1) the floor gap 6.41 vs 2.06 (larger sets or weights over several blocks); (2) the corridor count 3600 and
+  #159's grad H polydisc sup.
+- Next step: the grad H polydisc sup, which is now the only sketch under the threshold. The witnesses carry an exact
+  rational certificate (2KM = 1075/168).
+- Run: `python3 check_fiber_witness_dual_20261216.py` (about 6 minutes, 9 lines; expects ALL PASS).
