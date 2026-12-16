@@ -7,6 +7,7 @@ without #158's tier split. Bregman form S(u) - S(u*) = sum_p D_p with D_p = 1/2|
 3. Constants on 8^4 (#157's majorants): kept plaquettes per block, their outside fiber coordinates, changed links,
    c_q1(0), c_q2(r); the kept-plaquette ratio (Taylor below delta0, linear above) and the corridor ratio.
 4. One-step route rerun (#155's twisted choice) with C_bad / (1 - delta_B), self-consistent in the coarse radius.
+5. Lemma G: crude l_inf bound on the corridor gradient of the rest integral at u*_C (RW1 constants of #151/#152).
 Run: python3 check_fiber_background_bregman_20261216.py   (numpy/scipy, about 3 minutes)."""
 import sys, os, math, time
 import numpy as np, scipy.sparse.linalg as sla
@@ -154,14 +155,15 @@ def main():
     gradH = 1e3                                            # ASSUMED bound on |grad H(u*)| (Haar + pivot weights; 0 at flat)
     sqb = math.sqrt(10**r[1]); outG = []
     for name, gam, lamp in (("flat, #151 RW1 (0.07, 1/155.9)", 0.07, 1/155.9),
-                            ("twisted, #117 RW1 at gamma 0.01", 0.01, 2/121 - 74*math.sqrt(2)*(math.cosh(0.01) - 1))):
+                            ("twisted, #152 (flat Schur sums and floor at any twist, so #151's RW1)", 0.07, 1/155.9),
+                            ("twisted, old #117 RW1 at gamma 0.01 (for comparison)", 0.01, 2/121 - 74*math.sqrt(2)*(math.cosh(0.01) - 1))):
         nsum = 1.0 + sum(((2*d + 1)**4 - (2*d - 1)**4)*math.exp(-gam*d) for d in range(1, 40000))
         kapD = 135*nsum/lamp
         ga = gradH + 176*kapD*(gradH + half) + half
         outG.append((name, kapD, C_BAD*NC_96*math.sqrt(3)*ga/sqb/r[2]))
-    report(outG[0][2] < 0.01, "Lemma G (crude l_inf route, |grad H(u*)| <= 1e3 assumed): share of a bad block's cost from the corridor "
+    report(outG[0][2] < 0.01 and outG[1][2] < 0.01, "Lemma G (crude l_inf route, |grad H(u*)| <= 1e3 assumed): share of a bad block's cost from the corridor "
            "gradient: " + "; ".join(f"{n}: kappa_D <= {k:.1e}, share <= {q:.1e}" for n, k, q in outG)
-           + f" (c_q3 {K['c3']:.3g}); flat closes, twisted needs a sharper decay bound (open)")
+           + f" (c_q3 {K['c3']:.3g}); closes flat and twisted with #151/#152's RW1")
     print(f"{'ALL PASS' if not FAIL else 'FAILURES: ' + str(len(FAIL))}  ({time.time() - t0:.0f} s)")
 if __name__ == '__main__':
     main()

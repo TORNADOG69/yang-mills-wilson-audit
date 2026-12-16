@@ -36,8 +36,8 @@ numbers are self-consistent.
 | #96's split with D_p: no linear term anywhere | **proved** |
 | Relative witness lemma (#93 Thm 1 relative to u*) | **proved** as a short modification of #93 (section 3); first-order constant **checked** 5.20 vs the proved 12 |
 | delta_B constants (counts, c_q1, c_q2 from #157's majorants) | **proved** given #96's corridor count 3600 |
-| Lemma G (gradient of the rest integral at u*_C) | flat holonomy: **proved** with crude constants **given one assumed bound** (abs grad H(u*) <= 1e3, see section 5); twisted: **open** (the crude route gives share 3.0) |
-| One step at 10^41.34 flat / 10^41.64 twisted | **conditional** on Lemma G (twisted) and on the assumed grad H bound |
+| Lemma G (gradient of the rest integral at u*_C) | **proved** with crude constants, flat and twisted (#151's RW1, carried to any twist by #152), share 2.2e-3, **given** abs grad H(u*) <= 1e3 (Cauchy **sketch**, section 5) |
+| One step at 10^41.34 flat / 10^41.64 twisted | **proved** except the grad H bound, which is a sketch with a huge margin |
 
 Not the mass gap. One renormalization step at enormous beta, now at a coarse background.
 
@@ -133,14 +133,17 @@ O(c_q3/lambda')). RW1 bounds the Dirichlet inverse entrywise by e^{-gamma d}/lam
 
 Check 5, with c_q3 = 6.31e4:
 - flat holonomy, #151 RW1 (gamma 0.07, lambda' = 1/155.9): kappa_D <= 3.4e11; share <= 2.2e-3. Closes.
-- twisted, #117 RW1 at gamma 0.01: kappa_D <= 4.6e14; share <= 3.0. Does not close.
+- twisted: #152 shows the color blocks have the flat Schur sums and the flat floor at any twist, so #151's RW1
+  holds there too. Same share 2.2e-3. Closes. (The old #117 twisted constants, gamma 0.01, would give 3.0.)
 
-One input is **assumed**: abs grad H(u*) <= 1e3 for the Haar density and pivot weights. It is 0 at flat by symmetry
-and should be O(|u*| + |x|) ~ 1e-7 times their Lipschitz constant, but I did not bound that constant here.
+One input is a **sketch**: abs grad H(u*) <= 1e3 for the Haar density and pivot weights. grad H(0) = 0 at the flat
+configuration by SO(3). H is analytic on #92's polydisc (radius 0.0345 per link), where the pivot Jacobian
+4 sqrt(D)/x^3 has |vec a'|^2 well below 4, so D stays away from 0. Cauchy then gives abs grad H(u*) <= n (2 sup|H - H(0)|/R^2)
+(|u*| + |x|), with |u*| + |x| <= 6e-8. The 1e3 bound needs only sup|H - H(0)| <= 1e7/n on the polydisc. I have not
+computed that sup, so this stays a sketch. The margin is enormous.
 
 The true g is O(omega) relative (the symmetric part cancels exactly). The crude route wastes about 1e10 through
-kappa_D. A sharper bound needs either the l_inf row sum of the twisted Dirichlet inverse at a decent rate (the twisted
-version of #151's floor), or a perturbative argument in x from the symmetric point.
+kappa_D, but still has 2.2e-3 to spare.
 
 ## 6. Relation to #158
 
@@ -150,21 +153,21 @@ F4, curvature map, r_conv, omega and tier-2 results stand and are used here (ome
 ## 7. Status
 
 - **Proved:** Lemma B; #96's split with D_p; Lemma W' (modification of #93); the delta_B constants given #96's
-  corridor count; Lemma G at flat holonomy given abs grad H(u*) <= 1e3.
+  corridor count; Lemma G, flat and twisted, given abs grad H(u*) <= 1e3.
 - **Checked:** the identity on the exact action; first-order witness constant 5.20.
-- **Open:** Lemma G at twisted holonomy; the grad H bound; the sharper corridor split; a nonlinear proof of the
-  sharper witness constant.
-- **Threshold:** one step at 10^41.34 flat / 10^41.64 twisted, conditional on the open items above. Single step only.
+- **Sketch:** the grad H bound (Cauchy on #92's polydisc, sup not computed).
+- **Open:** the sharper corridor split; a nonlinear proof of the sharper witness constant.
+- **Threshold:** one step at 10^41.34 flat / 10^41.64 twisted, proved except the grad H sketch. Single step only.
 
 ## Handoff note for Codex Astra 2
 
 - Proved: S(u) - S(u*) = sum_p D_p with D_p = 1/2|U_p - W_p|^2 + <w_p, R_p>, so #96 runs at a background with no
   linear terms and no tiers. Negative terms cost delta_B = 0.325 of the flat bad-block cost (corridor 0.274 via #96's
-  count 3600, kept plaquettes 0.051). Relative witness lemma = #93 Thm 1 plus a 2 omega |g - g*| term.
-- Open: (1) Lemma G at twisted holonomy (crude l_inf route gives share 3.0; flat gives 2.2e-3); (2) bound abs grad H(u*)
-  (Haar + pivot weights, assumed <= 1e3); (3) replace #96's corridor count 3600 by the plaquettes that really differ
-  (expected delta_B ~ 0.05); (4) prove the sharper witness constant (first-order LP gives 5.20 vs 12, worth about
+  count 3600, kept plaquettes 0.051). Relative witness lemma = #93 Thm 1 plus a 2 omega |g - g*| term. Lemma G
+  closes flat and twisted (share 2.2e-3, #151/#152 RW1).
+- Open: (1) compute the polydisc sup that makes abs grad H(u*) <= 1e3 rigorous (sketch now); (2) replace #96's corridor count 3600 by the plaquettes that really differ
+  (expected delta_B ~ 0.05); (3) prove the sharper witness constant (first-order LP gives 5.20 vs 12, worth about
   -0.7 decades).
-- Next step: (4) looks most valuable. The LP dual is an explicit left inverse with l_inf norm 3; making #93's swap
+- Next step: (3) looks most valuable. The LP dual is an explicit left inverse with l_inf norm 3; making #93's swap
   argument use those coefficients would give a nonlinear constant near 5.2.
 - Run: `python3 check_fiber_background_bregman_20261216.py` (about 70 s; expects ALL PASS).
