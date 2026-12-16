@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checker for Fiber-Qn-Uniform-Decay-2026-12-16.md (tree-level Q_n, uniform decay reduction).
 
-numpy + scipy only, self-contained, about 20 s to a few minutes. Prints PASS/FAIL per test.
+numpy + scipy only, self-contained, about 1 to a few minutes. Prints PASS/FAIL per test.
 Conventions: comb block spin with 1/16 path weights (#80, #158); Q_n(x) = min{W(u): C_n u = x} (#172);
 symbols at coarse Bloch momentum k, fine aliases q_l = (k + 2 pi l)/L, L = 2^n.
 """
@@ -226,4 +226,49 @@ for n in (1, 2):
         r = np.maximum(r, [sec_ratio(D, M, np.eye(4*NA)), sec_ratio(D, M, Bg), sec_ratio(D, M, Bt)])
     r /= 0.05; ok10 &= r[0] <= np.hypot(r[1], r[2]) + 1e-9; info10.append(f'n{n}: rho {r[0]:.3f}, g {r[1]:.3f}, t {r[2]:.3f}')
 report('10 Lemma S: sectors span, H-orthogonal, rho <= sqrt(g^2 + t^2)', ok10, '; '.join(info10))
+
+# 11. Section 5d: gauge-sector coarse piece is a rank-4 scalar comb sum (Lemma A); hierarchical Poincare (Lemma PH)
+LS2 = np.array(list(itertools.product(range(2), repeat=4)))
+def lap2(p):   # unit-step Laplacian on Z^4 in the 2-periodic Bloch basis (16 sublattice types, type 0 = even)
+    M = np.zeros((16, 16), complex)
+    for a_, ra in enumerate(LS2):
+        M[a_, a_] += 8
+        for mu in range(4):
+            for s in (1, -1):
+                rb = ra.copy(); rb[mu] += s; ph = np.exp(1j*p[mu]*(1 if (ra[mu] == 1 and s == 1) else (-1 if (ra[mu] == 0 and s == -1) else 0))); rb[mu] %= 2
+                M[a_, int(np.ravel_multi_index(rb, (2,)*4))] -= ph
+    return M
+od = np.arange(1, 16); c0 = np.linalg.eigvalsh(lap2(np.zeros(4))[np.ix_(od, od)])[0]
+ok11 = True; ext = 0; cmin = 9.0
+for p in np.vstack([np.zeros((1, 4)), rng.uniform(-np.pi, np.pi, (200, 4))]):
+    Mp = lap2(p); D = Mp[np.ix_(od, od)]; cmin = min(cmin, np.linalg.eigvalsh(D)[0])
+    o = -np.linalg.solve(D, Mp[od, 0]); ext = max(ext, 1 + np.vdot(o, o).real)   # harmonic extension of one even value
+ok11 &= cmin >= c0 - 1e-12 and ext <= 16 + 1e-9
+def Pstar(n, b, th): return 16**(n - 1)/(b*c0**2)*16*th/(16*th - 1)
+worstP = 0; idmax = 0; rkmax = 0
+for n in (1, 2):
+    for k in (np.array([0.01, 0, 0, 0]), np.array([3.0, 3, 3, 3]), rng.uniform(-np.pi, np.pi, 4)):
+        for th in (0.5, 1.0):
+            Hh = Hz(k, n, 0.0, 16.0, 1.0, th); NA = Hh.NA; K0 = Side(k.astype(complex), n); g = np.exp(1j*K0.q) - 1
+            P = np.zeros((4*NA, NA), complex)
+            for l in range(NA): P[4*l:4*l + 4, l] = g[l]
+            Z = scl.null_space(np.ones((1, NA))); B = P@Z
+            Mg = B.conj().T@np.array([Hh.mv(B[:, c]) for c in range(B.shape[1])]).T; Mg = (Mg + Mg.conj().T)/2
+            worstP = max(worstP, (1/np.linalg.eigvalsh(Mg)[0])/Pstar(n, 1.0, th))
+            if th == 1.0:
+                for sg in (1, -1):
+                    z = k + 1j*sg*0.05*np.array([1, 0, 0, 0.]); R = Side(z, n); gz = np.exp(1j*R.q) - 1
+                    Dd = Delta(k, n, sg*0.05, 16.0, 1.0, th); Dd.dC = 0*Dd.dC; Dd.dT = [0*t for t in Dd.dT]   # coarse piece only
+                    DB = np.array([Dd.mv(B[:, c]) for c in range(B.shape[1])]).T; Dg = B.conj().T@DB; Dg = (Dg + Dg.conj().T)/2
+                    dense = scl.eigh(Dg, Mg, eigvals_only=True)[-1]
+                    A = np.sqrt(16.0/2**(4*n))*np.array([np.einsum('lj,lj->l', R.Cn[:, i, :], g - gz) for i in range(4)])@Z
+                    rank4 = np.linalg.eigvalsh(A@np.linalg.solve(Mg, A.conj().T))[-1]
+                    rkmax = max(rkmax, abs(rank4 - dense)/dense)
+                    chi = Z@rng.normal(size=Z.shape[1])
+                    lhs = np.einsum('lij,lj->i', R.Cn - K0.Cn, g*chi[:, None]); rhs = np.einsum('lij,lj->i', R.Cn, (g - gz)*chi[:, None])
+                    idmax = max(idmax, np.abs(lhs - rhs).max()/np.abs(lhs).max())
+ok11 &= worstP <= 1 and idmax < 1e-10 and rkmax < 1e-8
+report('11 Lemma A (rank-4 gauge coarse piece) and Lemma PH (hierarchical Poincare)', ok11,
+       f'c0 {c0:.4f} (min over p {cmin:.4f}), extension <= {ext:.3f}; P_n/P* <= {worstP:.3f}; identity err {idmax:.1e}, rank-4 vs dense {rkmax:.1e}')
+
 print(f'{"ALL PASS" if ok_all else "SOME FAIL"}  ({time.time() - t0:.0f} s)')

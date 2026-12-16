@@ -19,6 +19,10 @@ Known before this PR: W <= Q_n (#172), Q_n <= (pi/2)^12 W, so sup_k ||Q̂_n(k)||
 | single-level gauge fixing gives floor ~ L^{-4} (wrong), hierarchical gives ~ 0.85 L^{-2} | **checked** |
 | Lemma S: u = dχ + v splits H orthogonally into a gauge sector (χ = 0 on Λ_n) and a hierarchically divergence-free sector; rho <= sqrt(rho_g^2 + rho_t^2), rho_g^2 <= Σ_depth r_d | **proved**; split bound within 1% of rho, checked n = 1, 2 |
 | gauge-sector depth terms (theta = 1) 5.33, 0.37, 0.055; rho_t 1.03, 1.05 | **checked** (n <= 3 and n <= 2) |
+| coarse piece Δ_a is almost all of (R) (2.50, 2.63, 2.66, 2.68 at n = 1..4); rank 4, so 4 linear solves | **checked** (n <= 4) |
+| Lemma A: gauge part of Δ_a equals ε C_n(z)(χ e_1), a 4x4 scalar block-spin variance; depth terms fall 16x per level | **proved**; decay **checked** |
+| Lemma PH: hierarchical Poincaré |χ|^2 <= 16^{n-1}/(b c0^2) · 16θ/(16θ-1) · E(χ), c0 = 0.4304 | **proved**; within 8% of measured |
+| near k = 0, (R) for the gauge coarse piece reduces to a comb-norm bound κ_n (checked 0.99 to 1.06); away from k = 0 this split fails (κ_n grows ~5x per level) | **checked** obstruction |
 | proof of (R) | **open** (the multiscale core; now two separate bounds) |
 
 None of this is the gap. It is tree level (Gaussian) and only about the step-to-step bookkeeping of #174.
@@ -165,16 +169,51 @@ Checked (a = 16, b = 1, nu = 0.05, max of both sides, per unit rate):
 
 The depth terms scale as r_d(theta) = r_d(1) theta^{-d}, and at theta = 1 they fall by 0.069, 0.15 per level. So the gauge-sector part of (R) reduces to a geometric decay of the depth-d terms, which is a scalar question (χ is a function, all operators explicit). What is open is a proof of that decay for all d, and a proof that rho_t stays bounded (checked only to n = 2).
 
+### 5d. The coarse piece of (R): rank 4, a proved Poincaré bound, and where the norm split breaks (Dec 16 follow-up)
+
+Split Δ into its coarse piece Δ_a = sqrt(a') (C_n(z) - C_n(k)) and the local pieces (curl and level terms). Since the pieces are stacked, rho^2 <= rho_a^2 + rho_loc^2. Checked (a = 16, b = 1, nu = 0.05, per unit rate, k = (0.01, 0, 0, 0)):
+
+| n | rho (all) | rho_a | rho_loc |
+|---|---|---|---|
+| 1 | 2.591 | 2.500 | 0.732 |
+| 2 | 2.652 | 2.625 | 0.554 |
+| 3 | 2.672 | 2.661 | 0.668 |
+| 4 | | 2.681 | |
+
+So the coarse piece is essentially all of (R). It is rank 4 (one coarse link per direction), so rho_a^2 = a' λ_max((C(z) - C(k)) H^{-1} (C(z) - C(k))^*) needs only 4 linear solves with H. That is how n = 4 (65,536 fine sites per coarse cell) was reached; n <= 3 agree with the dense values to 4 digits. The increments 0.125, 0.036, 0.020 shrink by about half per step (limit about 2.70; checked, not proved).
+
+**Lemma A (gauge part of the coarse piece), proved.** For a gauge-sector field dχ with χ = 0 on Λ_n,
+
+    (C_n(z) - C_n(k)) d(k) χ = C_n(z) (d(k) - d(z)) χ = ε C_n(z) (U χ e_1),   ε = e^{∓ nu/L} - 1,
+
+where U is a diagonal unitary (Bloch phases) and χ e_1 is χ placed on the direction-1 links. Proof: C_n(z) d(z) χ = d_n(z)(χ|Λ_n) = 0 (Lemma GF at complex momentum, test 1), and d(z) - d(k) multiplies each direction-1 link by e^{iq_1}(e^{∓nu/L} - 1). Consequently the gauge part of rho_a^2 is a' |ε|^2 λ_max(C_n(z) U e_1 K e_1^T U^* C_n(z)^*), K the inverse of the scalar hierarchical energy E(χ) = Σ_j w_j |f_j|^2: a 4x4 block-spin variance of a scalar Gaussian field. Since E is diagonal in the level data f_j (Lemma S), this is a sum over levels of positive 4x4 terms, so it is at most Σ_d r_a(d). Checked: r_a(d) = 5.249, 0.328, 0.0205 at d = 0, 1, 2 (n = 3, theta = 1), a factor 16.0 per level, independent of n (5.253, 0.328 at n = 2). The whole gauge part is 5.040 / 5.597 (two signs) at n = 3 and 5.043 / 5.596 at n = 4 (theta = 1).
+
+**Lemma PH (hierarchical Poincaré for the gauge sector), proved.** For χ = 0 on Λ_n, in fiber norms,
+
+    |χ|^2 <= P* E(χ),   P* = 16^{n-1} / (b c0^2) · 16θ / (16θ - 1),
+
+uniformly in n for θ > 1/16, with c0 = 0.43044 the lowest eigenvalue of the unit-step Laplacian on Z^4 restricted to the odd sites (even sublattice pinned) at Bloch momentum 0.
+Proof. (i) Level j datum: χ^{(j)}_j = (R_j Δ_j R_j^*)^{-1} f_j on Λ_j \ Λ_{j+1}. The Dirichlet operator is 8 - A(p) with |A(p)| <= A(0) entrywise and A(0) >= 0, so its lowest eigenvalue at any Bloch momentum p is at least the one at p = 0 (Perron-Frobenius), which is c0. So |χ^{(j)}_j| <= |f_j|/c0. (ii) Extension to finer levels: each finer level solves a Dirichlet problem with zero datum, so every odd-site value is a harmonic-measure average of the even-site values, χ(x) = Σ_y h(x, y) χ(y), h >= 0, Σ_y h = 1. By Jensen |χ(x)|^2 <= Σ_y h(x, y)|χ(y)|^2, and by translation symmetry Σ_x h(x, y) = 15 for every even y. So one level of extension multiplies |.|^2 by at most 16, and |χ^{(j)}|^2 <= 16^j |f_j|^2 / c0^2. (iii) χ = Σ_j χ^{(j)}; Cauchy-Schwarz with weights w_j = b θ^{n-1-j} gives |χ|^2 <= (Σ_j 16^j / (w_j c0^2)) E = P* E (the fiber factors 16^n cancel). ∎
+Checked: measured P_n / 16^n = 0.337, 0.333, 0.332 (θ = 1, n = 1..3) against the bound 0.360; 0.337, 0.353, 0.355 (θ = 1/2) against 0.386.
+
+**Corollary (near k = 0).** r_a,gauge <= a' |ε|^2 ||C_n(z) e_1||^2 P* / nu^2 = a κ_n(z) · 16 / (15 b c0^2) e^{O(nu)} with κ_n(z) = ||C_n(z) e_1||^2 / 4^n. Checked κ_n = 0.99, 1.05, 1.06 (n = 1..3) at k = (0.01, 0, 0, 0); the bound is 5.3 to 5.9 against the true 5.0 to 5.6.
+
+**Obstruction (checked): the norm split fails away from k = 0.** At generic coarse momentum κ_n grows about 5x per level, also after restricting to χ = 0 on Λ_{j+1}: at k = (3,3,3,3), 0.53, 12.0, 65.3 for n = 1, 2, 3; at random k, 4.6 to 6.8 (n = 2) and 24 to 37 (n = 3). The cause is the comb's transverse detours: the forward detour of one coarse link and the backward detour of the next sit on the same fine links with opposite signs, which cancel only at k = 0. The true gauge coarse piece at the corner is small (0.24, 0.21 at n = 1, 2) because the cheap (coarse, harmonically extended) gauge fluctuations do not excite the detours. So a proof for all k cannot bound the comb and the Poincaré constant separately; it has to pair them level by level (the detour at level i against the level-i datum).
+
+What this changes: (R) at k near 0 now reduces to a bound on κ_n(z) (a property of the comb alone, checked flat). What is still open: the coarse piece away from k = 0 (needs the level-by-level pairing above), the divergence-free part of the coarse piece, and the local pieces (small, 0.55 to 0.73, not proved).
+
 ## 6. What is not done
 
-- (R) is not proved. For the curl piece it follows from the floor (P) in one line (|Δ_curl ζ| <= c nu/L |ζ|). For the level pieces and the coarse a-piece it does not: their raw commutator norms grow (about 4^n for the a-piece), and the checked rho stays flat only because those commutators are controlled by the energy at their own scale. A proof needs a scale-by-scale version of the floor, which is Bałaban's multiscale Poincaré inequality in this gauge.
+- (R) is not proved. Section 5d isolates the coarse piece and proves its gauge part near k = 0 up to the comb-norm number κ_n; away from k = 0 a level-by-level pairing of comb detours against level data is needed.
+- The earlier analysis: (R) is not proved. For the curl piece it follows from the floor (P) in one line (|Δ_curl ζ| <= c nu/L |ζ|). For the level pieces and the coarse a-piece it does not: their raw commutator norms grow (about 4^n for the a-piece), and the checked rho stays flat only because those commutators are controlled by the energy at their own scale. A proof needs a scale-by-scale version of the floor, which is Bałaban's multiscale Poincaré inequality in this gauge.
 - The floor (P) itself is not proved uniformly in n. Inductive splittings lose a factor per step (c_{n+1} ≈ 4 s c_n with s <= 1/5), and bounding the minimizer extension through (P) is circular.
 - Induction in a relative strip norm does not close as set up. Measuring E_n = sup |N^{-1/2}(Q̂_n(q + zeta) - Q̂_n(q))N^{-1/2}| with N = Q̂_n + lambda gives flat values (1.40, 1.42, 1.42 at n = 0, 1, 2, eta = 0.2, lambda = 0.04), but an induction needs N_n transferred exactly through the one-step map, and then (i) with a gauge term b1 g g^* in N_0 the transfer generates a transverse mass that grows about 4 per step, (ii) without it the transferred N_n is about 1e-3 at large momenta while pure-gauge directions still move at first order in zeta (E about 238 at n = 2). The gauge zero mode is the obstruction; any working norm has to carry the hierarchical gauge fixing, which is what (R) does.
 - Tree level only. Interacting corrections, large fields across steps and the gap are untouched.
 
 ## Handoff note for Codex Astra 2
 
-- Proved: Lemma GF (hierarchical gauge fixing leaves Q_n unchanged), Lemma SH (Q̂_n = a[(a'Y)^{-1} - 1], no projections), Lemma P (strip perturbation bound from rho), Theorem U (uniform exponential decay of Q_n at rate nu0 > 0 given (R)).
+- Proved: Lemma GF (hierarchical gauge fixing leaves Q_n unchanged), Lemma SH (Q̂_n = a[(a'Y)^{-1} - 1], no projections), Lemma P (strip perturbation bound from rho), Theorem U (uniform exponential decay of Q_n at rate nu0 > 0 given (R)), Lemma S (sector split), Lemma A (gauge part of the coarse piece is a rank-4 scalar comb variance), Lemma PH (hierarchical Poincaré, uniform in n).
 - Checked: (R) with B ≈ 2.67 for n <= 3 (a = 16, b = 1); tuned a = 256, b = 32 gives B 3.9, 4.0, 4.45 and about 10 times the rate if B stays below 5.6 (Section 5b); floor ≈ 0.85 L^{-2} for n <= 4; strip norms settle for n <= 4.
+- Newest (Section 5d): the coarse piece Δ_a = sqrt(a')(C(z) - C(k)) carries almost all of (R) (2.63, 2.66, 2.68 at n = 2..4, via 4 linear solves since it is rank 4). Its gauge part is proved bounded near k = 0 given the comb number κ_n (checked about 1). Away from k = 0 the comb's transverse detours make κ_n grow about 5x per level, so the proof there must pair each level's detours with that level's datum. Next step: that pairing, then the divergence-free part of Δ_a.
 - Open: prove (R). Lemma S (Section 5c, proved) splits it into a scalar gauge-sector bound (depth-d terms must decay geometrically; checked 5.33, 0.37, 0.055 at theta = 1) and a divergence-free-sector bound (checked 1.03, 1.05). Earlier suggested route: split Δ by scale, bound each level's commutator by that level's energy plus the next coarser level's, and sum with b_j = b 2^{-(n-1-j)}. The a-piece: the block-mean split does not help (Section 5b); the a-piece lives on aliased pure-gauge modes, so the needed estimate is a bound of the dipole comb [x_1/L, C_n] on those modes by the finest-level gauge term, uniformly in n.
-- Run: `python3 check_fiber_qn_uniform_decay_20261216.py` (numpy, scipy; about 20 s to a few minutes depending on load, 10 tests). Test 7 runs the exact strip recursion to n = 3; n = 4 takes about 90 s more with the same `Qrec`.
+- Run: `python3 check_fiber_qn_uniform_decay_20261216.py` (numpy, scipy; about 1 to a few minutes depending on load, 11 tests). Test 7 runs the exact strip recursion to n = 3; n = 4 takes about 90 s more with the same `Qrec`.
