@@ -8,7 +8,9 @@
    per-block slack eps = 0.001 (cluster rate and absorbed blocks) for the |Y| factor of Lemma I.
    Threshold vs tau, flat and twisted (polydisc R/sqrt2).
 3. Image term (checked): the twist-dependent part of the covariance on a non-wrapping set decays at the strip rate.
-Run: python3 check_fiber_twist_rate_20261216.py   (about 2-3 minutes)
+4. Lemma I (proved): constants of the image bound from the time-cover representation, with the rate split
+   gamma_s = 2 tau (winding) + (gamma_s - 2 tau) (sequence sums), and Lemma TV at ||Delta|| <= 1/3.
+Run: python3 check_fiber_twist_rate_20261216.py   (about 1 minute)
 """
 import sys, os, math
 import numpy as np
@@ -85,13 +87,14 @@ GS, LSC = 0.1, 0.069
 EPS = 0.001                   # per-block slack that pays the |Y| factor of Lemma I
 m123 = 0.0177; K123 = 1/(2/121 - 94.5*(math.cosh(m123) - 1)); DF = SS.DF
 BP = SS.lref_123(m123, K123, DF)
-def best_route(tau, R):
+FI = 0.1                      # share of the imaginary mean-shift budget rho kept for Lemma I's twist parameter t
+def best_route(tau, R, fi=FI):
     best = None
     for r in (0.03, 0.05):
         # #91/#123 good gas: clusters decay at m1 - delta = gamma_s/2 = 0.05 >= tau, so lref is unchanged
         c = S.Consts("C", GS, 1/LSC, 8, GS/2 - tau - EPS, GS, 1/LSC, 34.15 + TW.lref_R(GS, 1/LSC, DF - r, R) - BP, cs=True)
         c.gam = GS - tau          # hyperedge sums with e^(+tau d) inside: decay gamma_s - tau
-        try: res = route_tau(c, 2*c.d0 + 1, r, tau, EPS)
+        try: res = route_tau(c, 2*c.d0 + 1, r*(1 - fi), tau, EPS); res['c'] = c
         except RuntimeError: continue
         if best is None or res['logb'] < best[0]['logb']: best = (res, r)
     return best
@@ -140,7 +143,95 @@ def check_images():
            f"image term (checked): twist-dependent covariance on a 2-block set decays at {min(rates):.3f}-{max(rates):.3f} per block in n "
            f"(three transverse momenta, n = 6..14); largest ratio to Lemma I's K e^(-0.1 (n - 1)) is {worst_ratio:.1e}")
 
+def tv_third(trials=4000, seed=1):
+    rng = np.random.default_rng(seed); worst = 0.0
+    for t in range(trials):
+        n = int(rng.integers(1, 7))
+        A = rng.normal(size=(n, n)) + 1j*rng.normal(size=(n, n)); A = A + A.T
+        if t % 3 == 0: A = 1j*np.diag(rng.normal(size=n))
+        A *= (1/3)/np.linalg.norm(A, 2)
+        worst = max(worst, NB.log_int_abs(A)/np.abs(np.linalg.svd(A, compute_uv=False)).sum())
+    return worst
+
+def scaled_tail(NL, g):
+    """NtS(d) = e^{g d} sum_{d' >= d} NL(d') e^{-g d'}, by backward recursion (no underflow)."""
+    out = np.empty_like(NL); acc = 0.0; q = math.exp(-g)
+    for i in range(len(NL) - 1, -1, -1):
+        acc = NL[i] + q*acc; out[i] = acc
+    return out
+
+def log_kinds(K, gam, L, rc, rho, th, ds, epsp):
+    """log of #150's three per-block bounds at decay rate gam (consts_B), computed in logs:
+    returns (log mean_abs, log op, log tr, log B) with B = max(mean_abs/rho, 4 op, tr 1.75/th) as in consts_B."""
+    kap = 176*K; gp = (1 - epsp)*gam
+    nn = np.arange(3, 4000); cnt = (nn + 2.0)**4
+    Se = float(np.sum(cnt*np.exp(-gam*epsp*(nn-1)*ds/2))); r1 = 2*kap*Se
+    assert r1 < 0.5
+    eta = sum((n+1)*r1**n for n in range(1, 60))
+    src = 2*rc*math.sqrt(45*((L+2)**4 - L**4))
+    NL = np.where(D == 0, 0.0, (L + 2*D)**4 - (L + 2*D - 2)**4)
+    NtS, NtpS = scaled_tail(NL, gam), scaled_tail(NL, gp)
+    la = lambda x, y: np.logaddexp(x, y)
+    le, lep = -gam*D, -gp*D; leta = math.log(eta)
+    m = math.log(K*176*src) + la(le, leta + lep)
+    o = math.log(176*K*K*176) + la(2*le + np.log(np.maximum(NtS, 1e-300)), leta + 2*lep + np.log(np.maximum(NtpS, 1e-300)))
+    t = math.log(176*45*K*K*176) + la(2*le, leta + 2*lep)
+    B = np.maximum.reduce([m - math.log(rho), o + math.log(4), t + math.log(1.75/th)])
+    return m, o, t, B
+
+def lemma_I(res, tau, gam=0.1, J=176.0, rho=0.03, fi=0.1, eps=0.001):
+    c = res['c']; L = 2*c.d0 + 1; ds, dn, rc = res['dstar'], res['dn'], res['rc']
+    th = c.kp/9
+    B, betas, NL = NB.consts_B(c, L, rho*(1 - fi), rc, th, ds)
+    beta = betas[0]
+    _, _, _, lB = log_kinds(c.K, c.gam, L, rc, rho*(1 - fi), th, ds, 0.2)
+    fin = B > 1e-250; assert np.allclose(np.log(B[fin]), lB[fin], rtol=0, atol=1e-6); nn = np.arange(1, 3000)
+    dmin = (dn + (nn - 1)*ds/2).astype(int); cntp = (2*(dn + nn*ds/2)/ds + 2)**4
+    Wl = float(np.sum(cntp*beta[np.clip(dmin, 0, Dm-1)]))
+    a = 2*tau; b = gam - a; gr = c.gam                    # c.gam = gamma_s - tau (route rate)
+    E2 = 0.25; delta = b*E2 - (gr/2)*0.2; assert delta > 0 and b*(1 - E2) > (gr/2)*0.8
+    kap = 176*c.K; m3 = np.arange(3, 4000)
+    rI = 2*math.sqrt(kap)*float(np.sum((m3 + 2.0)**4*np.exp(-delta*(m3 - 1)*ds/2))); assert rI < 0.5
+    etaI = sum((k+1)*rI**k for k in range(1, 60))
+    lm, lo_, lt, _ = log_kinds(c.K, b, L, rc, rho, th, ds, E2)
+    keep = dmin < Dm; idx = dmin[keep]
+    lw = np.log(cntp[keep]) - lB[idx]/2 + math.log((1 + etaI)/Wl)
+    Ss = []
+    for k in (lm, lo_, lt):
+        terms = lw + k[idx]
+        assert terms[-1] < terms.max() - 200 and np.all(np.diff(terms[-5:]) < -1)   # geometric tail beyond Dm is negligible
+        Ss.append(float(np.sum(np.exp(terms))))
+    Sm, So, St = Ss
+    rhoI = fi*rho; tail = c.tail                           # rate gamma_s, per coordinate
+    worst = -1e9
+    for u in range(1, 60000):
+        n = u + 1
+        base_op = 176*4*c.K*math.exp(-gam*u)/(1 - math.exp(-gam*n))
+        opv = 12*(base_op + 2*math.exp(-a*u)*So)
+        mnv = (2*J*rc*float(tail[min(u//2, Dm-1)]) + 2*math.exp(-a*u/2)*Sm)/rhoI   # window centered on Y: images travel >= u/2
+        trv = 1.75*(45*base_op + 2*math.exp(-a*u)*St)
+        cu = max(opv, mnv, trv)
+        lcu = math.log(cu) if cu > 0 else math.log(2*Sm/rhoI) - a*u/2     # then the mean image term dominates
+        lv = min(math.log(2.0), math.log(2*math.exp(1.75)) + lcu) + tau*u
+        if lv > worst: worst, wu = lv, u
+    cunit = 2*176*45*4*c.K/(1 - math.exp(-gam))
+    return dict(CI=worst, u=wu, Sm=Sm, So=So, St=St, etaI=etaI, rI=rI, Wl=Wl, delta=delta, cunit=cunit)
+
+def check_lemma_I():
+    tv = tv_third()
+    outs = []
+    for R, J in ((0.0345, 176.0), (0.0345/math.sqrt(2), 176*math.sqrt(2))):
+        res, r = best_route(0.03, R)
+        outs.append((res, lemma_I(res, 0.03, J=J, rho=r)))
+    (rf, of), (rt, ot) = outs
+    ok = tv <= 1.75 and all(o['rI'] < 0.5 and o['delta'] > 0 and o['u'] > 1000 for _, o in outs) \
+        and abs(rf['logb'] - 40.78) < 0.01 and abs(rt['logb'] - 41.08) < 0.01
+    report(ok, f"Lemma I (proved): image part of every activity <= C_I |Y| e^(-0.03 (n - ext)) b0, log10 C_I = {of['CI']/math.log(10):.1f} flat / "
+           f"{ot['CI']/math.log(10):.1f} twisted (mean-shift images dominate: sum r_P |img| = {of['Sm']:.1e}, op {of['So']:.1e}); "
+           f"leftover rate {of['delta']:.3f} per link, r_I {of['rI']:.3f}; Lemma TV at ||Delta|| <= 1/3: worst ratio {tv:.3f} <= 1.75; "
+           f"route with 10% of rho kept for t: flat 10^{rf['logb']:.2f}, twisted 10^{rt['logb']:.2f} (d* {rf['dstar']}, near {rf['dn']})")
+
 if __name__ == "__main__":
-    check_ring(); check_images(); check_route()
+    check_ring(); check_images(); check_route(); check_lemma_I()
     print("\nALL PASS" if not FAIL else f"\n{len(FAIL)} FAIL")
     sys.exit(1 if FAIL else 0)
