@@ -29,6 +29,9 @@ Known before this PR: W <= Q_n (#172), Q_n <= (pi/2)^12 W, so sup_k ||Q̂_n(k)||
 | Lemma F: depth-0 term = (a/16) λ_max of a comb-symbol form; Mg scale invariant | **proved**; equals dense at size 2, flat 5.254 to 5.247 for sizes 1..4 |
 | Prop C: two-level symbol recursion contracts in a weighted norm (T1 <= 1, T2 <= 0.86, κ = 0.8), so R0 <= 19.8 for every size | induction **proved**; constants **checked** on grids |
 | gauge part of the coarse piece <= 4.32 · 19.8 ≈ 86 for every n, k (θ = 1), rho_a,gauge/nu <= 9.3 | **proved given checked constants** (true about 2.4) |
+| Lemma DF: divergence-free coarse piece <= (Σ_i sqrt τ_i)^2 over per-level terms (telescoped shift) | **proved**; split bound 1.54, 2.18, 2.58 at the corner for n = 2..4 |
+| divergence-free coarse piece D itself: 0.74, 1.01, 1.23, 1.38 (corner), 1.01, 1.05, 1.20, 1.32 (k near 0), n = 1..4 | **checked**; uniform bound **open**, convergence a **guess** |
+| plain transverse (Landau) slice of the same quantity grows about 0.27 (corner) and 1.1 (k near 0) per level, i.e. like log L | **checked** obstruction (exact alias-sum formula **proved**) |
 | proof of (R) | **open** (the multiscale core; now two separate bounds) |
 
 None of this is the gap. It is tree level (Gaussian) and only about the step-to-step bookkeeping of #174.
@@ -283,9 +286,61 @@ and the right side is at most 19.8 over a 7^4 grid plus axis lines in k (true R0
 
 Status. Lemma F, the recursion, the induction and Corollary R0 are proved; the inputs c_1, c_2, c_3, T1, T2, the one-level constants and the k-sup of the corollary are checked on grids, not certified (no interval arithmetic). Still open for (R): the divergence-free part of the coarse piece (checked about 1.05), the local pieces (checked 0.55 to 0.73), and certification of the grid constants.
 
+### 5g. The divergence-free part of the coarse piece: level split, and why the gauge slice matters (Dec 16 follow-up)
+
+Sections 5d to 5f bound the gauge part of the coarse piece of (R). This section is about the other part, D(n, k) = sup over divergence-free v (all level residuals zero, Lemma S) of |(C_n(z) - C_n(k)) v|^2 / (nu^2 (W(v) + a'|C_n v|^2)). It is not yet bounded uniformly in n. What is here: one proved reduction, one exact formula, one obstruction, and the measured values.
+
+**Measured (checked, CG to 1e-12, max over the two shift signs).**
+
+| n | k = (0.01,0,0,0) | k = (3,3,3,3) | k = (1.5,-0.7,2.2,0.4) |
+|---|---|---|---|
+| 1 | 1.008 | 0.738 | 0.48 |
+| 2 | 1.049 | 1.010 | |
+| 3 | 1.203 | 1.229 | 0.677 |
+| 4 | 1.320 | 1.380 | |
+
+The increments at the corner are 0.27, 0.22, 0.15. Guess: D converges (to about 1.7 if the increments keep shrinking at that rate), but four sizes cannot rule out slow growth. Size 5 at the corner is running.
+
+**Lemma DF (level split), proved.** Telescope the shifted comb per fine alias:
+
+    C_n(z) - C_n(k) = Σ_{i=0}^{n-1} T_i,   T_i = [Π_{l>i} β(2^l q_z)] (β(2^i q_z) - β(2^i q)) [Π_{l<i} β(2^l q)]
+
+(exact; checked to 1e-14). T_i v depends on v only through its level-i block field y_i = C_i v. For divergence-free v, W(v) >= Q_i(y_i) (definition of Q_i as a minimum) and a'|C_n v|^2 = a'|C^{(n-i)} y_i|^2, so
+
+    D <= (Σ_i sqrt(τ_i))^2,   τ_i = sup_v |T_i v|^2 / (nu^2 (W(v) + a'|C_n v|^2))   over divergence-free v.
+
+Equivalently τ_i is the same sup over fields whose residuals vanish only at levels >= i: the lower-level residuals can be removed by a gauge transformation with χ = 0 on Λ_i (Lemma GF), which changes neither W, nor C_n v, nor y_i. Checked at n = 2 against a dense computation both ways.
+
+Per-level terms (checked, shift sign +; depth d = n - 1 - i):
+
+| | depth 0 | depth 1 | depth 2 | bound (Σ sqrt τ)^2 | true D |
+|---|---|---|---|---|---|
+| n = 2, k near 0 | 0.541 | 0.106 | | 1.125 | 0.916 |
+| n = 3, k near 0 | 0.462 | 0.085 | 0.020 | 1.236 | 1.046 |
+| n = 2, corner | 0.346 | 0.423 | | 1.535 | 0.934 |
+| n = 3, corner | 0.266 | 0.263 | 0.201 | 2.179 | 1.139 |
+| n = 3, random k | 0.289 | 0.114 | 0.077 | 1.324 | 0.603 |
+| n = 4, corner | 0.244 | 0.222 | 0.143, then 0.069 at depth 3 | 2.585 | 1.280 |
+
+Two regularities (checked, not proved). The per-level gauge terms do not depend on n at all (corner: 0.242, 0.349, 0.200, 0.068 at depths 0..3 for every n that has them). The divergence-free depth-d terms decrease as n grows at fixed d (corner depth 0: 0.346, 0.266, 0.244 for n = 2, 3, 4), and the deepest one nearly equals the gauge term at that depth (0.0195 vs 0.0185, 0.201 vs 0.200, 0.077 vs 0.078, 0.069 vs 0.068). If both hold in general, τ_d(n) <= (1 + small) g_d with g_d the size-independent gauge term, and Lemma DF gives a uniform bound as soon as Σ_d sqrt(g_d) converges.
+
+Near k = 0 the depth terms fall about 5x per level, so Lemma DF gives a uniform bound there if that persists. At the corner they barely fall over the first three depths, so the triangle inequality loses a factor that grows with n there. The gauge analogue, Lemma T, is not exact here: the one-step transfer of depth-0 blocks (the right side of Lemma T with divergence-free depth-0 matrices) gives 0.056 near k = 0 against the true depth-1 term 0.106, and 0.434 against 0.423 at the corner. The reason is that the divergence-free subspace of the n-system is not the alias sum of the (n-1)-systems' divergence-free subspaces, and the a' regularization sits at a different level.
+
+**Exact alias-sum formula on plain transverse fields, proved.** On fields t with fine divergence zero at each alias (Σ_μ conj(g_μ(q)) t_μ(q) = 0), W is alias-diagonal. With W_T(q) its restriction to the transverse 3-plane, C_s = sqrt(a') C_n, δC_s = sqrt(a')(C_n(z) - C_n(k)) and S(X, Y) = Σ_q X(q) W_T(q)^+ Y(q)^*, Woodbury gives
+
+    sup_t |δC t|^2/(nu^2 (W(t) + a'|C t|^2)) = λ_max( S(δC_s, δC_s) - S(δC_s, C_s)(I + S(C_s, C_s))^{-1} S(C_s, δC_s) ) / nu^2.
+
+Three 4x4 alias sums. Matches the dense transverse computation to 1e-16 at n = 1, 2 (test 14).
+
+**Obstruction (checked): the plain transverse slice grows like log L.** Call the quantity above D_T. At the corner D_T = 0.522, 0.783, 1.052, 1.321 for n = 1..4 (sign -), increments 0.26 to 0.27; near k = 0 it is 0.94, 2.02, 3.17, 4.36, increments 1.08, 1.14, 1.20. So D_T is linear in n = log_2 L. The hierarchical slice does not grow like that (table above). For n >= 2 a transverse field is not residual-free (its level-1 residual is about 0.5 in norm: the comb block spin does not commute with the divergence), and the two slices differ by a gauge transformation from levels 1 and up. Since C_n(z) - C_n(k) is not gauge invariant, the slice matters, and the hierarchical gauge-fixing energy Σ_j w_j |res_j|^2 is what removes the log. Consequence: (R) cannot be proved by working in Landau (transverse) gauge and dropping the residual terms; an argument has to use the hierarchical gauge.
+
+**What is proved, checked, guessed.** Proved: Lemma DF, the alias-sum formula. Checked: all numbers above, the log growth of D_T. Guess: D converges as n grows.
+
+**Next.** Bound D uniformly. Two routes. (a) Lemma DF plus the two regularities: prove τ_d(n) <= C g_d and Σ_d sqrt(g_d) < ∞ (at the corner g_d falls 0.57x then 0.34x per level from depth 1 to 3). This needs τ_d in terms of the tree-level symbol of Q_i at the 16^{d+1} aliases with the hierarchical constraint. (b) Write the hierarchical slice as transverse plus an explicit gauge correction χ(t) solving the residual equations level by level, and show the correction cancels the log in D_T. This is the free-field part of Bałaban's propagator bounds in his hierarchical (axial-type) gauge (Comm. Math. Phys., mid 1980s, "Propagators and renormalization transformations for lattice gauge theories" I and II); checking whether his bounds apply to this comb block spin as stated is worth doing before re-deriving them.
+
 ## 6. What is not done
 
-- (R) is not proved. Sections 5d to 5f bound the gauge part of the coarse piece uniformly in n and k (θ = 1), given grid-checked constants. Open: the divergence-free part of the coarse piece, the local pieces, and certified constants (c_d, T1, T2, the k-sup in Corollary R0).
+- (R) is not proved. Sections 5d to 5f bound the gauge part of the coarse piece uniformly in n and k (θ = 1), given grid-checked constants. Section 5g reduces the divergence-free part to per-level terms (Lemma DF) and shows the plain transverse slice grows like log L, but does not bound it. Open: the divergence-free part of the coarse piece, the local pieces, and certified constants (c_d, T1, T2, the k-sup in Corollary R0).
 - The earlier analysis: (R) is not proved. For the curl piece it follows from the floor (P) in one line (|Δ_curl ζ| <= c nu/L |ζ|). For the level pieces and the coarse a-piece it does not: their raw commutator norms grow (about 4^n for the a-piece), and the checked rho stays flat only because those commutators are controlled by the energy at their own scale. A proof needs a scale-by-scale version of the floor, which is Bałaban's multiscale Poincaré inequality in this gauge.
 - The floor (P) itself is not proved uniformly in n. Inductive splittings lose a factor per step (c_{n+1} ≈ 4 s c_n with s <= 1/5), and bounding the minimizer extension through (P) is circular.
 - Induction in a relative strip norm does not close as set up. Measuring E_n = sup |N^{-1/2}(Q̂_n(q + zeta) - Q̂_n(q))N^{-1/2}| with N = Q̂_n + lambda gives flat values (1.40, 1.42, 1.42 at n = 0, 1, 2, eta = 0.2, lambda = 0.04), but an induction needs N_n transferred exactly through the one-step map, and then (i) with a gauge term b1 g g^* in N_0 the transfer generates a transverse mass that grows about 4 per step, (ii) without it the transferred N_n is about 1e-3 at large momenta while pure-gauge directions still move at first order in zeta (E about 238 at n = 2). The gauge zero mode is the obstruction; any working norm has to carry the hierarchical gauge fixing, which is what (R) does.
@@ -293,10 +348,11 @@ Status. Lemma F, the recursion, the induction and Corollary R0 are proved; the i
 
 ## Handoff note for Codex Astra 2
 
-- Proved: Lemma GF (hierarchical gauge fixing leaves Q_n unchanged), Lemma SH (Q̂_n = a[(a'Y)^{-1} - 1], no projections), Lemma P (strip perturbation bound from rho), Theorem U (uniform exponential decay of Q_n at rate nu0 > 0 given (R)), Lemma S (sector split), Lemma A (gauge part of the coarse piece is a rank-4 scalar comb variance), Lemma PH (hierarchical Poincaré, uniform in n), Lemma T (exact transfer of depth terms, submultiplicative comb sums), Lemma F and Prop C (size-uniform depth-0 bound, given grid-checked constants).
+- Proved: Lemma GF (hierarchical gauge fixing leaves Q_n unchanged), Lemma SH (Q̂_n = a[(a'Y)^{-1} - 1], no projections), Lemma P (strip perturbation bound from rho), Theorem U (uniform exponential decay of Q_n at rate nu0 > 0 given (R)), Lemma S (sector split), Lemma A (gauge part of the coarse piece is a rank-4 scalar comb variance), Lemma PH (hierarchical Poincaré, uniform in n), Lemma T (exact transfer of depth terms, submultiplicative comb sums), Lemma F and Prop C (size-uniform depth-0 bound, given grid-checked constants), Lemma DF (level split of the divergence-free coarse piece) and the transverse alias-sum formula.
 - Checked: (R) with B ≈ 2.67 for n <= 3 (a = 16, b = 1); tuned a = 256, b = 32 gives B 3.9, 4.0, 4.45 and about 10 times the rate if B stays below 5.6 (Section 5b); floor ≈ 0.85 L^{-2} for n <= 4; strip norms settle for n <= 4.
 - Newest (Section 5d): the coarse piece Δ_a = sqrt(a')(C(z) - C(k)) carries almost all of (R) (2.63, 2.66, 2.68 at n = 2..4, via 4 linear solves since it is rank 4). Its gauge part is proved bounded near k = 0 given the comb number κ_n (checked about 1). Away from k = 0 the comb's transverse detours make κ_n grow about 5x per level, so the proof there must pair each level's detours with that level's datum. Next step: that pairing, then the divergence-free part of Δ_a.
 - Open: prove (R). Lemma S (Section 5c, proved) splits it into a scalar gauge-sector bound (depth-d terms must decay geometrically; checked 5.33, 0.37, 0.055 at theta = 1) and a divergence-free-sector bound (checked 1.03, 1.05). Earlier suggested route: split Δ by scale, bound each level's commutator by that level's energy plus the next coarser level's, and sum with b_j = b 2^{-(n-1-j)}. The a-piece: the block-mean split does not help (Section 5b); the a-piece lives on aliased pure-gauge modes, so the needed estimate is a bound of the dipole comb [x_1/L, C_n] on those modes by the finest-level gauge term, uniformly in n.
-- Newest (Section 5f): R0 has a closed comb-symbol formula (Lemma F) and a size-uniform bound R0 <= 19.8 from a two-level contraction of the symbol recursion (Prop C, constants grid-checked). With Section 5e, the gauge part of the coarse piece is <= 86 at every n and k (θ = 1). Next step: the divergence-free part of the coarse piece, Δ_a on fields with all level residuals zero; the same transfer idea should apply with the curl energy in place of the level energy.
+- Newest (Section 5g): the divergence-free part D of the coarse piece is not yet bounded. Lemma DF (proved): D <= (Σ_i sqrt τ_i)^2 with τ_i the per-level term of the telescoped shift. Checked: D = 1.38 at the corner and 1.32 near k = 0 at n = 4, increments shrinking; per-level gauge terms are size independent and the deepest divergence-free term matches them. Obstruction: in plain transverse gauge the same quantity grows like log L, so a proof must use the hierarchical gauge energy. Next step: prove τ_d(n) <= C g_d with g_d the size-independent gauge per-level term and Σ sqrt(g_d) < ∞, or check whether Bałaban's propagator bounds cover this block spin. Size 5 at the corner (`tfree_cg`-style CG, several hours) would settle convergence numerically.
+- Before that (Section 5f): R0 has a closed comb-symbol formula (Lemma F) and a size-uniform bound R0 <= 19.8 from a two-level contraction of the symbol recursion (Prop C, constants grid-checked). With Section 5e, the gauge part of the coarse piece is <= 86 at every n and k (θ = 1). Next step: the divergence-free part of the coarse piece, Δ_a on fields with all level residuals zero; the same transfer idea should apply with the curl energy in place of the level energy.
 - Before that (Section 5e): Lemma T, the depth-d gauge coarse term is a comb-weighted sum of depth-0 terms of the (n - d)-system, comb sums c_d = 1.977, 0.628, 0.166.
-- Run: `python3 check_fiber_qn_uniform_decay_20261216.py` (numpy, scipy; about 1 to a few minutes depending on load, 13 tests). Test 7 runs the exact strip recursion to n = 3; n = 4 takes about 90 s more with the same `Qrec`.
+- Run: `python3 check_fiber_qn_uniform_decay_20261216.py` (numpy, scipy; about 1 to a few minutes depending on load, 14 tests; test 14 alone about 85 s). Test 7 runs the exact strip recursion to n = 3; n = 4 takes about 90 s more with the same `Qrec`.

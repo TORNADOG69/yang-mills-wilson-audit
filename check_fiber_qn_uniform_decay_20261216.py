@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checker for Fiber-Qn-Uniform-Decay-2026-12-16.md (tree-level Q_n, uniform decay reduction).
 
-numpy + scipy only, self-contained, about 1 to a few minutes (13 tests). Prints PASS/FAIL per test.
+numpy + scipy only, self-contained, about 1 to a few minutes (14 tests). Prints PASS/FAIL per test.
 Conventions: comb block spin with 1/16 path weights (#80, #158); Q_n(x) = min{W(u): C_n u = x} (#172);
 symbols at coarse Bloch momentum k, fine aliases q_l = (k + 2 pi l)/L, L = 2^n.
 """
@@ -366,5 +366,47 @@ for P in Ps13:
 ok13 &= A11 <= 1 + 1e-12 and kap*S1 <= 1 and T1 <= 1 + 1e-12 and T2 < 1
 report('13 R0 symbol formula = dense, flat in size; two-level symbol recursion contracts (kappa = 0.8)', ok13,
        f'Mg scaling err {sc13:.1e}; R0 sizes 1..4: {", ".join(f"{x:.4f}" for x in sym13)} (dense size 2 {dense13:.4f}); one level a11 {A11:.4f}, source {S1:.3f}; two levels T1 {T1:.6f}, T2 {T2:.4f}')
+
+# ---------- 14: divergence-free coarse piece: level split (Lemma DF) and transverse-slice log growth (Sec 5g) ----------
+a14, nu14, b14 = 16.0, 0.05, 1.0
+def pb14(q, lo, hi):
+    B = np.broadcast_to(np.eye(4, dtype=complex), (len(q), 4, 4)).copy()
+    for i in range(lo, hi): B = beta((2**i)*q)@B
+    return B
+def tel14(k, n, sg):
+    K0 = Side(k.astype(complex), n); R = Side(k + 1j*sg*nu14*np.array([1, 0, 0, 0.]), n); s = np.sqrt(a14/2**(4*n))
+    Ts = [pb14(R.q, i + 1, n)@(beta((2**i)*R.q) - beta((2**i)*K0.q))@pb14(K0.q, 0, i)*s for i in range(n)]
+    return Ts, (R.Cn - K0.Cn)*s
+def DT14(k, n, sg):   # Woodbury alias sum on plain transverse fields, energy W + a'|C t|^2
+    H = Hz(k, n, 0.0, a14, b14, 1.0); K0 = Side(k.astype(complex), n); Ts, dC = tel14(k, n, sg); Cs = K0.Cn*np.sqrt(a14/2**(4*n))
+    g = np.exp(1j*K0.q.real) - 1; gn = g/np.linalg.norm(g, axis=1)[:, None]; P = np.eye(4)[None] - np.einsum('li,lj->lij', gn, np.conj(gn))
+    W = (H.W + np.conj(H.W.transpose(0, 2, 1)))/2; Wp = np.linalg.pinv(P@W@P, hermitian=True, rcond=1e-12)
+    S = lambda X, Y: np.einsum('lij,ljk,lmk->im', X, Wp, np.conj(Y))
+    G = S(dC, dC) - S(dC, Cs)@np.linalg.solve(np.eye(4) + S(Cs, Cs), S(Cs, dC)); return np.linalg.eigvalsh((G + G.conj().T)/2)[-1]/nu14**2
+k14c = np.array([3., 3, 3, 3]); k14z = np.array([0.01, 0, 0, 0])
+Ts, dC = tel14(k14c, 3, -1); e14a = np.abs(sum(Ts) - dC).max()/np.abs(dC).max()
+# (b) Lemma DF at n = 2, dense, both test momenta
+ok14 = e14a < 1e-12; info14 = [f'telescope err {e14a:.0e}']
+for k in (k14z, k14c):
+    Hh = Hz(k, 2, 0.0, a14, b14, 1.0); NA = Hh.NA; M = Hh.dense(); M = (M + M.conj().T)/2
+    Bt = scl.null_space(np.array([levres(Hh, e.reshape(NA, 4)) for e in np.eye(4*NA)]).T); Mt = Bt.conj().T@M@Bt; Mt = (Mt + Mt.conj().T)/2
+    Ts, dC = tel14(k, 2, -1)
+    gram = lambda X: (lambda A: np.linalg.eigvalsh(A@np.linalg.solve(Mt, A.conj().T))[-1]/nu14**2)(X.transpose(1, 0, 2).reshape(4, -1)@Bt)
+    D = gram(dC); tau = [gram(T) for T in Ts]; bnd = sum(np.sqrt(tau))**2; ok14 &= D <= bnd*(1 + 1e-12)
+    info14.append(f'k={k[0]:.2f}: D {D:.4f} <= (sum sqrt tau)^2 {bnd:.4f}, tau {tau[0]:.4f} {tau[1]:.4f}')
+# (c) Woodbury alias formula = dense on transverse fields (n = 1, 2), (d) log growth of the transverse slice
+werr = 0
+for n in (1, 2):
+    Hh = Hz(k14c, n, 0.0, a14, b14, 1.0); NA = Hh.NA; Hh.w = [0.0]*n; M0 = Hh.dense(); M0 = (M0 + M0.conj().T)/2
+    g = np.exp(1j*Side(k14c.astype(complex), n).q.real) - 1; Tb = []
+    for l in range(NA):
+        for c in scl.null_space(np.conj(g[l])[None, :]).T:
+            v = np.zeros((NA, 4), complex); v[l] = c; Tb.append(v.reshape(-1))
+    Tb = np.array(Tb).T; Mt = Tb.conj().T@M0@Tb; Mt = (Mt + Mt.conj().T)/2; A = tel14(k14c, n, -1)[1].transpose(1, 0, 2).reshape(4, -1)@Tb
+    dense = np.linalg.eigvalsh(A@np.linalg.solve(Mt, A.conj().T))[-1]/nu14**2; werr = max(werr, abs(dense - DT14(k14c, n, -1))/dense)
+dts = [DT14(k14c, n, -1) for n in (1, 2, 3, 4)]; inc = np.diff(dts)
+ok14 &= werr < 1e-9 and np.all((inc > 0.2) & (inc < 0.3))
+info14 += [f'Woodbury vs dense {werr:.0e}', 'transverse slice at the corner, sizes 1..4: ' + ', '.join(f'{x:.3f}' for x in dts)]
+report('14 Lemma DF (level split) holds; plain-transverse slice grows ~0.27 per level (log L)', ok14, '; '.join(info14))
 
 print(f'{"ALL PASS" if ok_all else "SOME FAIL"}  ({time.time() - t0:.0f} s)')
