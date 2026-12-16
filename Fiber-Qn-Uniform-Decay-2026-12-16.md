@@ -34,6 +34,10 @@ Known before this PR: W <= Q_n (#172), Q_n <= (pi/2)^12 W, so sup_k ||Q̂_n(k)||
 | plain transverse (Landau) slice of the same quantity grows about 0.27 (corner) and 1.1 (k near 0) per level, i.e. like log L | **checked** obstruction (exact alias-sum formula **proved**) |
 | Q_m >= W for all m (comb Stokes factorization, λ_max Σ K K^* <= 16) | **proved given grid-checked** λ_max bound (sharp) |
 | Lemma M: τ_d(n) <= τ*_d (smallest system), so D(n) <= (Σ_d sqrt τ*_d)^2 for every n | **proved** given the above; τ*_d = 0.68, 0.42, 0.20, 0.07 at the corner (**checked**), decay **open** |
+| Lemma RC: exact 8x8 recursion for τ*_d from the 16 children (Gaussian marginalization) | **proved**; equals dense at sizes 1, 2 and CG at 3, 4 |
+| τ*_d at the corner 0.74, 0.45, 0.21, 0.073, 0.022 (d = 0..4), ratios toward 1/4; slow part is the smooth coarse-gauge direction | **checked** |
+| Lemma RS: τ*_d = Schur part + regression part ≤ a_d^2 4^{-d}; Schur part obeys the Lemma T alias recursion plus a remainder R >= 0 | **proved**; reduction to a_* = sup a_d < ∞ is a **sketch** with grid-checked constants |
+| a_d (normalized regression coefficient) 0.4 to 0.69 on grids, d <= 3 | **checked**; uniform bound **open** (plain norm contraction fails, 7.95 at the corner) |
 | proof of (R) | **open** (the multiscale core; now two separate bounds) |
 
 None of this is the gap. It is tree level (Gaussian) and only about the step-to-step bookkeeping of #174.
@@ -381,9 +385,56 @@ At the corner the ratios are 0.62, 0.47, 0.35, so the series converges if this c
 
 **Status.** Proved: Stokes factorization, the reduction Lemma Q ⇒ Corollary Q ⇒ Lemma M ⇒ D(n) <= (Σ sqrt τ*_d)^2. Grid-checked: λ_max S <= 16. Open: decay of τ*_d (a fixed-size finest-level quantity; plausible route: a Lemma F type symbol formula for the finest-level divergence-free term, or a proof that τ*_d <= C g_d plus geometric decay of g_d), uniformly in k.
 
+### 5i. Exact 8x8 recursion for τ*_d, and a reduction of its decay to one bounded sequence (Dec 16 follow-up)
+
+Section 5h reduced the divergence-free coarse piece to the fixed-size sequence τ*_d. This section (1) finds where the slow part lives, (2) gives an exact finite-dimensional recursion that computes τ*_d to depth 4 in two minutes, and (3) reduces geometric decay of τ*_d to a uniform bound on one normalized sequence a_d.
+
+**Where the slow part lives (checked).** Split the numerator direction into u = g(k)/|g(k)| (the coarse gauge direction) and its complement. At the corner, sizes 1 to 3, the g(k) component of the full divergence-free piece is 0.673, 0.933, 1.138; the complement stays near 0.12, and its per-level terms fall 5 to 10x per level (0.0714, 0.0057, 0.0011 at size 3). The maximizer at size 3 sits on the 16 smoothest fine aliases (q about (±0.4)^4). So the slow part is a smooth coarse-gauge mode, not lattice-scale structure. The residual-free harmonic gauge mode alone carries only about 0.02 at the corner (0.06 to 0.19 near k = 0).
+
+**Lemma RC (exact recursion), proved.** Fix depth d and shift s. Let v range over divergence-free fields of the (d+1)-system with energy W + a'_d |C v|^2, a'_d = a/16^{d+1}. Put
+
+    T v = finest-level perturbation (the τ*_d numerator), normalized by sqrt(a'_d),   Y v = C v (top block field),
+
+and Γ_d(k, s) = [T; Y] H^{-1} [T; Y]^* restricted to divergence-free v (an 8x8 Hermitian matrix). Then τ*_d = λ_max(Γ_ww)/s^2, and Γ_{d+1}(k, s) is computed from the 16 children Γ_d(p_m, s/2), p_m = (k + 2πm)/2:
+
+    J_m = Γ_d(p_m)^{-1} - diag(0, (a/16^{d+1}) I),      F = blockdiag(J_m) + a'_{d+1} |Σ_m β(p_m) y_m|^2,
+    Γ_{d+1} = [T; Y] F^{-1} [T; Y]^* on {y : top-level residuals (e^{-ip_m} - 1)·y_m minus their mean vanish},
+    T = (1/4) Σ_m β(p_m^z) w_m,   Y = Σ_m β(p_m) y_m,   p_m^z = p_m + i(s/2) e_0.
+
+Proof: Gaussian marginalization. The children are independent given their block fields; Γ_d^{-1} is the joint precision of (w_m, y_m) in the d-system, and J_m removes the child's own top coupling, which the parent replaces by a'_{d+1}|Y|^2. Divergence-freeness splits into the children's own constraints (already inside Γ_d) plus the top-level residual condition. Checked: recursion equals the dense operator at sizes 1, 2 to machine precision (test 16) and the large CG runs at sizes 3, 4 (corner 0.2008, 0.0694; k near 0 0.1057).
+
+**The sequence to depth 4 (checked, sign + / sign -).**
+
+| d | corner (3,3,3,3) | k = (0.01,0,0,0) | random (1.5,-0.7,2.2,0.4) |
+|---|---|---|---|
+| 0 | 0.6791 / 0.7375 | 0.8890 / 1.0077 | 0.4277 / 0.4785 |
+| 1 | 0.4233 / 0.4511 | 0.1057 / 0.1209 | 0.1754 / 0.1872 |
+| 2 | 0.2008 / 0.2128 | 0.0195 / 0.0227 | 0.0765 / 0.0815 |
+| 3 | 0.0694 / 0.0730 | 0.0045 / 0.0052 | 0.0256 / 0.0271 |
+| 4 | 0.0208 / 0.0218 | 0.0011 / 0.0013 | 0.0076 / 0.0080 |
+
+Corner ratios 0.62, 0.47, 0.35, 0.30, heading toward 1/4. Partial sum Σ_{d<=4} sqrt(τ*_d) at the corner (sign -) is 2.41. Grid sups on 5^4 (same values on 7^4 for d <= 1): sup_k τ*_0 = 1.0078 (at k = 0), sup_k τ*_1 = 0.4528 (at the corner).
+
+**Lemma RS (regression split), proved.** Write Γ_ww = Ξ + A Γ_yy A^* with A = Γ_wy Γ_yy^{-1} and Ξ the Schur complement (conditional covariance of w given y).
+
+1. λ_max(Γ_yy) = 16^{d+1}/a. Reason: Γ_yy^{-1} = (Q̂ + a)/16^{d+1} with Q̂ the blocked action of Section 5h, Q̂ >= W by Corollary Q, and Q̂ g(k) = 0 (a coarse gradient extends to a fine gradient with zero action). Checked to 6e-10.
+2. Define a_d by ‖A_d‖ = a_d |s| sqrt(a/16^{d+1}) 2^{-d}. Then the regression part is ≤ a_d^2 4^{-d} s^2, i.e. it contributes ≤ a_d^2 4^{-d} to τ*_d.
+3. Schur recursion (exact): Ξ_{d+1}(k) = (1/16) Σ_m β(p_m^z) Ξ_d(p_m) β(p_m^z)^* + R_{d+1}, with R_{d+1} = Cov(Σ_m (1/4) β(p_m^z) A_m y_m | Y) >= 0 (law of total covariance). Checked R >= 0 (corner R/Ξ = 0.43, 0.33, 0.20; near k = 0 about 0.001 to 0.011).
+4. A recursion (exact): A_{d+1} = (1/4) Σ_m β(p_m^z) A_m H_m, with H_m = E[y_m | Y] the Q̂-harmonic extension.
+
+**Reduction (sketch; constants checked, not certified).** The first term of 3 is the same alias average that Lemma T controls for the gauge terms, so its three-step norm is at most c_3 = 0.166 times the previous sup. R_{d+1} is a conditional covariance of the regression part of the children, so it is at most c̃_1 K a_d^2 4^{-d} s^2, with K the ratio of the replaced top coupling to the child energy (checked 4.16 corner, 4.02 near 0, 6.29 at a random k; a cruder W-based bound gives 8.0, 4.03, 9.36). Hence
+
+    ξ_{d+3} <= c_3 sup ξ_d + O(a_*^2 4^{-d}),   τ*_d <= ξ_d + a_d^2 4^{-d},
+
+so **τ*_d decays geometrically, uniformly in k, provided a_* = sup_{d,k} a_d < ∞.** With Lemma M and Lemma DF that bounds the divergence-free coarse piece uniformly in n and k.
+
+**The one open input: a_*.** Checked flat: corner 0.50, 0.59, 0.43, 0.38 (d = 0..3); near k = 0, 0.53 to 0.57; grid sups 0.66 (d = 0), 0.69 (d = 1) on 5^4. Near k = 0 the normalized A is the same matrix at every d (diagonal -0.245, first row -0.245, 0.239, 0.239, 0.239; singular values 0.53, 0.245, 0.245, 0.114). The plain norm contraction Σ_m ‖β(p_m^z)‖ ‖H_m‖ fails (7.95 at the corner, 1.025 near 0), so a proof needs a structured norm, in the spirit of Prop C for the gauge part, or the representation A_d = T ∘ Ext_d (finest perturbation applied to the tree minimizer) with a smoothness bound on the tree extension.
+
+**Status.** Proved: Lemma RC, Lemma RS (1 with the one-line argument above, 2 to 4 exactly). Checked: the τ* table, the grid sups, R >= 0, a_d flat. Sketch: the reduction to a_* < ∞ (constants c̃_1, K grid-checked). Open: a_* < ∞, and certification of the grid constants.
+
 ## 6. What is not done
 
-- (R) is not proved. Sections 5d to 5f bound the gauge part of the coarse piece uniformly in n and k (θ = 1), given grid-checked constants. Sections 5g and 5h reduce the divergence-free part to one fixed-size sequence, D(n) <= (Σ_d sqrt τ*_d)^2 (Lemma DF + Lemma M), and show the plain transverse slice grows like log L; the decay of τ*_d is not proved. Open: the divergence-free part of the coarse piece, the local pieces, and certified constants (c_d, T1, T2, the k-sup in Corollary R0).
+- (R) is not proved. Sections 5d to 5f bound the gauge part of the coarse piece uniformly in n and k (θ = 1), given grid-checked constants. Sections 5g and 5h reduce the divergence-free part to one fixed-size sequence, D(n) <= (Σ_d sqrt τ*_d)^2 (Lemma DF + Lemma M), and show the plain transverse slice grows like log L; the decay of τ*_d is not proved. Section 5i reduces that decay to one bounded sequence a_d (checked 0.4 to 0.69); a_* < ∞ is not proved. Open: the divergence-free part of the coarse piece, the local pieces, and certified constants (c_d, T1, T2, the k-sup in Corollary R0).
 - The earlier analysis: (R) is not proved. For the curl piece it follows from the floor (P) in one line (|Δ_curl ζ| <= c nu/L |ζ|). For the level pieces and the coarse a-piece it does not: their raw commutator norms grow (about 4^n for the a-piece), and the checked rho stays flat only because those commutators are controlled by the energy at their own scale. A proof needs a scale-by-scale version of the floor, which is Bałaban's multiscale Poincaré inequality in this gauge.
 - The floor (P) itself is not proved uniformly in n. Inductive splittings lose a factor per step (c_{n+1} ≈ 4 s c_n with s <= 1/5), and bounding the minimizer extension through (P) is circular.
 - Induction in a relative strip norm does not close as set up. Measuring E_n = sup |N^{-1/2}(Q̂_n(q + zeta) - Q̂_n(q))N^{-1/2}| with N = Q̂_n + lambda gives flat values (1.40, 1.42, 1.42 at n = 0, 1, 2, eta = 0.2, lambda = 0.04), but an induction needs N_n transferred exactly through the one-step map, and then (i) with a gauge term b1 g g^* in N_0 the transfer generates a transverse mass that grows about 4 per step, (ii) without it the transferred N_n is about 1e-3 at large momenta while pure-gauge directions still move at first order in zeta (E about 238 at n = 2). The gauge zero mode is the obstruction; any working norm has to carry the hierarchical gauge fixing, which is what (R) does.
@@ -395,8 +446,9 @@ At the corner the ratios are 0.62, 0.47, 0.35, so the series converges if this c
 - Checked: (R) with B ≈ 2.67 for n <= 3 (a = 16, b = 1); tuned a = 256, b = 32 gives B 3.9, 4.0, 4.45 and about 10 times the rate if B stays below 5.6 (Section 5b); floor ≈ 0.85 L^{-2} for n <= 4; strip norms settle for n <= 4.
 - Newest (Section 5d): the coarse piece Δ_a = sqrt(a')(C(z) - C(k)) carries almost all of (R) (2.63, 2.66, 2.68 at n = 2..4, via 4 linear solves since it is rank 4). Its gauge part is proved bounded near k = 0 given the comb number κ_n (checked about 1). Away from k = 0 the comb's transverse detours make κ_n grow about 5x per level, so the proof there must pair each level's detours with that level's datum. Next step: that pairing, then the divergence-free part of Δ_a.
 - Open: prove (R). Lemma S (Section 5c, proved) splits it into a scalar gauge-sector bound (depth-d terms must decay geometrically; checked 5.33, 0.37, 0.055 at theta = 1) and a divergence-free-sector bound (checked 1.03, 1.05). Earlier suggested route: split Δ by scale, bound each level's commutator by that level's energy plus the next coarser level's, and sum with b_j = b 2^{-(n-1-j)}. The a-piece: the block-mean split does not help (Section 5b); the a-piece lives on aliased pure-gauge modes, so the needed estimate is a bound of the dipole comb [x_1/L, C_n] on those modes by the finest-level gauge term, uniformly in n.
-- Newest (Section 5h): the blocked tree-level action dominates W (Q_m >= W, via an exact Stokes factorization of the comb and a sharp grid-checked bound λ_max Σ K K^* <= 16). Hence each per-level divergence-free term is at most its value in the smallest system (Lemma M), and D(n) <= (Σ_d sqrt τ*_d)^2 for every n. Checked τ*_d at the corner 0.68, 0.42, 0.20, 0.07. Next step: prove geometric decay of τ*_d uniformly in k; τ*_d tracks the scalar finest-level gauge term g_d to 2% for d >= 2.
+- Newest (Section 5i): τ*_d satisfies an exact 8x8 recursion over the 16 children (Lemma RC), so depth 4 costs two minutes (corner 0.022). Lemma RS splits it into a Schur part that transfers like Lemma T plus a regression part ≤ a_d^2 4^{-d}; geometric decay of τ*_d, hence a uniform bound on the divergence-free coarse piece, follows if a_* = sup_{d,k} a_d < ∞ (sketch, constants grid-checked). a_d is checked flat (0.4 to 0.69). Next step: prove a_* < ∞. The plain norm contraction fails at the corner (7.95), so use a structured norm like Prop C, or A_d = T ∘ Ext_d with a smoothness bound on the tree extension; near k = 0 the normalized A is the same matrix at every d, which suggests a fixed-point argument. Scratch code: `Gam16` in test 16 is the recursion.
+- Before that (Section 5h): the blocked tree-level action dominates W (Q_m >= W, via an exact Stokes factorization of the comb and a sharp grid-checked bound λ_max Σ K K^* <= 16). Hence each per-level divergence-free term is at most its value in the smallest system (Lemma M), and D(n) <= (Σ_d sqrt τ*_d)^2 for every n. Checked τ*_d at the corner 0.68, 0.42, 0.20, 0.07. Next step: prove geometric decay of τ*_d uniformly in k; τ*_d tracks the scalar finest-level gauge term g_d to 2% for d >= 2.
 - Before that (Section 5g): the divergence-free part D of the coarse piece is not yet bounded. Lemma DF (proved): D <= (Σ_i sqrt τ_i)^2 with τ_i the per-level term of the telescoped shift. Checked: D = 1.38 at the corner and 1.32 near k = 0 at n = 4, increments shrinking; per-level gauge terms are size independent and the deepest divergence-free term matches them. Obstruction: in plain transverse gauge the same quantity grows like log L, so a proof must use the hierarchical gauge energy. Next step: prove τ_d(n) <= C g_d with g_d the size-independent gauge per-level term and Σ sqrt(g_d) < ∞, or check whether Bałaban's propagator bounds cover this block spin. Size 5 at the corner (`tfree_cg`-style CG, several hours) would settle convergence numerically.
 - Before that (Section 5f): R0 has a closed comb-symbol formula (Lemma F) and a size-uniform bound R0 <= 19.8 from a two-level contraction of the symbol recursion (Prop C, constants grid-checked). With Section 5e, the gauge part of the coarse piece is <= 86 at every n and k (θ = 1). Next step: the divergence-free part of the coarse piece, Δ_a on fields with all level residuals zero; the same transfer idea should apply with the curl energy in place of the level energy.
 - Before that (Section 5e): Lemma T, the depth-d gauge coarse term is a comb-weighted sum of depth-0 terms of the (n - d)-system, comb sums c_d = 1.977, 0.628, 0.166.
-- Run: `python3 check_fiber_qn_uniform_decay_20261216.py` (numpy, scipy; about 1 to a few minutes depending on load, 15 tests; tests 14 and 15 about 2 minutes together; pause other heavy jobs first, BLAS oversubscription makes it crawl). Test 7 runs the exact strip recursion to n = 3; n = 4 takes about 90 s more with the same `Qrec`.
+- Run: `python3 check_fiber_qn_uniform_decay_20261216.py` (numpy, scipy; about 1 to a few minutes depending on load, 16 tests; tests 14 and 15 about 2 minutes together, test 16 about a second; pause other heavy jobs first, BLAS oversubscription makes it crawl). Test 7 runs the exact strip recursion to n = 3; n = 4 takes about 90 s more with the same `Qrec`.

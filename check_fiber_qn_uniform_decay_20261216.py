@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checker for Fiber-Qn-Uniform-Decay-2026-12-16.md (tree-level Q_n, uniform decay reduction).
 
-numpy + scipy only, self-contained, about 1 to a few minutes (15 tests). Prints PASS/FAIL per test.
+numpy + scipy only, self-contained, about 1 to a few minutes (16 tests). Prints PASS/FAIL per test.
 Conventions: comb block spin with 1/16 path weights (#80, #158); Q_n(x) = min{W(u): C_n u = x} (#172);
 symbols at coarse Bloch momentum k, fine aliases q_l = (k + 2 pi l)/L, L = 2^n.
 """
@@ -429,16 +429,68 @@ for m in (1, 2):
         Q = Qrec(p, m); W = Wc(p); Q = (Q + Q.conj().T)/2; W = (W + W.conj().T)/2
         ew, U = np.linalg.eigh(W); kp = ew > 1e-9*ew.max(); R = U[:, kp]/np.sqrt(ew[kp]); lo = min(lo, np.linalg.eigvalsh(R.conj().T@Q@R)[0])
     qmin[m] = lo
-mono = []
+mono = []; fin15 = []   # fin15: finest-level (depth-1) term of the size-2 system = tau*_1
 for k in (k14z, k14c):
     tl = []
     for n in (1, 2):
         Hh = Hz(k, n, 0.0, a14, b14, 1.0); NA = Hh.NA; M = Hh.dense(); M = (M + M.conj().T)/2
         Bt = scl.null_space(np.array([levres(Hh, e.reshape(NA, 4)) for e in np.eye(4*NA)]).T); Mt = Bt.conj().T@M@Bt; Mt = (Mt + Mt.conj().T)/2
         A = tel14(k, n, -1)[0][-1].transpose(1, 0, 2).reshape(4, -1)@Bt; tl.append(np.linalg.eigvalsh(A@np.linalg.solve(Mt, A.conj().T))[-1]/nu14**2)
+        if n == 2: A = tel14(k, n, -1)[0][0].transpose(1, 0, 2).reshape(4, -1)@Bt; fin15.append(np.linalg.eigvalsh(A@np.linalg.solve(Mt, A.conj().T))[-1]/nu14**2)
     mono.append(tl)
 ok15 = kerr15 < 1e-12 and abs(s0 - 16) < 1e-6 and smax <= 16*(1 + 1e-9) and min(qmin.values()) >= 1 - 1e-6 and all(t[1] <= t[0] for t in mono)
 report('15 Q_m >= W (Stokes kernel, lambda_max sum K K* <= 16); Lemma M: depth-0 term shrinks from size 1 to 2', ok15,
        f'Stokes err {kerr15:.0e}, sup lambda_max S {smax:.6f} (16 at p = 0); min Q_1/W {qmin[1]:.6f}, Q_2/W {qmin[2]:.6f}; depth-0 term sizes 1, 2: ' + ', '.join(f'{t[0]:.4f} -> {t[1]:.4f}' for t in mono))
+
+# ---------- 16: exact 8x8 recursion for the per-level div-free terms; Schur/regression split (Sec 5i) ----------
+def base16(P, s, a=a14):
+    N = len(P); q = (P[:, None, :] + 2*np.pi*LS)/2; qz = (P[:, None, :] + 1j*s*np.array([1, 0, 0, 0.]) + 2*np.pi*LS)/2
+    Bq = beta(q); Bz = beta(qz); W = Wc(q.astype(complex)); gq = np.exp(-1j*q) - 1
+    Crow = np.zeros((N, 4, 64), complex); Trow = np.zeros((N, 4, 64), complex); M = np.zeros((N, 64, 64), complex); rr = np.zeros((N, 16, 64), complex)
+    for l in range(16):
+        Crow[:, :, 4*l:4*l + 4] = Bq[:, l]; Trow[:, :, 4*l:4*l + 4] = (Bz[:, l] - Bq[:, l])*np.sqrt(a/16)
+        M[:, 4*l:4*l + 4, 4*l:4*l + 4] = W[:, l]; rr[:, l, 4*l:4*l + 4] = gq[:, l]
+    M += a/16*np.conj(np.swapaxes(Crow, 1, 2))@Crow; rr -= rr.mean(1, keepdims=True)
+    return solve16(np.concatenate([Trow, Crow], 1), M, rr)
+def solve16(R, M, rr):   # Gamma = R N (N* M N)^-1 N* R*, N = basis of the residual-free (div-free) fields
+    Nb = np.conj(np.swapaxes(np.linalg.svd(rr, full_matrices=True)[2][:, 15:, :], 1, 2))
+    Mt = np.conj(np.swapaxes(Nb, 1, 2))@M@Nb; Mt = (Mt + np.conj(np.swapaxes(Mt, 1, 2)))/2; R = R@Nb
+    G = R@np.linalg.solve(Mt, np.conj(np.swapaxes(R, 1, 2))); return (G + np.conj(np.swapaxes(G, 1, 2)))/2
+def up16(P, s, Gc, d, a=a14):   # Gc: (N,16,8,8) depth-(d-1) matrices at the children p_m = (P + 2 pi m)/2, shift s/2
+    N = len(P); ps = (P[:, None, :] + 2*np.pi*LS)/2; pz = (P[:, None, :] + 1j*s*np.array([1, 0, 0, 0.]) + 2*np.pi*LS)/2
+    J = np.linalg.inv(Gc); J[:, :, 4:, 4:] -= a/16**d*np.eye(4); Bz = beta(pz); Br = beta(ps); g = np.exp(-1j*ps) - 1
+    F = np.zeros((N, 128, 128), complex); Yr = np.zeros((N, 4, 128), complex); Tr = np.zeros((N, 4, 128), complex); rr = np.zeros((N, 16, 128), complex)
+    for m in range(16):
+        F[:, 8*m:8*m + 8, 8*m:8*m + 8] = J[:, m]; Yr[:, :, 8*m + 4:8*m + 8] = Br[:, m]; Tr[:, :, 8*m:8*m + 4] = Bz[:, m]/4; rr[:, m, 8*m + 4:8*m + 8] = g[:, m]
+    F += a/16**(d + 1)*np.conj(np.swapaxes(Yr, 1, 2))@Yr; rr -= rr.mean(1, keepdims=True)
+    return solve16(np.concatenate([Tr, Yr], 1), F, rr)
+def Gam16(P, d, s):
+    if d == 0: return base16(P, s)
+    ch = ((P[:, None, :] + 2*np.pi*LS)/2).reshape(-1, 4)
+    return up16(P, s, Gam16(ch, d - 1, s/2).reshape(len(P), 16, 8, 8), d)
+def split16(G):
+    A = G[:, :4, 4:]@np.linalg.inv(G[:, 4:, 4:]); return G[:, :4, :4] - A@np.conj(np.swapaxes(G[:, :4, 4:], 1, 2)), A, G[:, 4:, 4:]
+lmax16 = lambda X: np.linalg.eigvalsh((X + np.conj(X.T))/2)[-1]
+rec_err = max(abs(lmax16(Gam16(k[None], d, -nu14)[0][:4, :4])/nu14**2 - x)/x for i, k in enumerate((k14z, k14c)) for d, x in ((0, mono[i][0]), (1, fin15[i])))
+info16 = [f'recursion vs dense (sizes 1, 2) rel err {rec_err:.0e}']
+tau16 = {}; yyerr = 0; rmin = 1e9; qhw = 1e9; ad = []
+for name, k in (('k0', k14z), ('corner', k14c)):
+    tau16[name] = []
+    for d in (0, 1, 2):
+        s = -nu14; G = Gam16(k[None], d, s); Xi, A, Gyy = split16(G)
+        tau16[name].append(lmax16(G[0, :4, :4])/s**2)
+        yyerr = max(yyerr, abs(lmax16(Gyy[0])*a14/16**(d + 1) - 1))
+        ad.append(np.linalg.norm(A[0], 2)*2**d/(abs(s)*np.sqrt(a14/16**(d + 1))))
+        if d >= 1:   # Schur recursion: Xi_d(k) - (1/16) sum beta^z Xi_{d-1}(p_m) beta^z* >= 0
+            ps = (k[None] + 2*np.pi*LS)/2; pz = (k[None] + 1j*s*np.array([1, 0, 0, 0.]) + 2*np.pi*LS)/2
+            Gc = Gam16(ps, d - 1, s/2); Xc, _, Yc = split16(Gc); Bz = beta(pz)
+            Rm = Xi[0] - sum(Bz[m]@Xc[m]@np.conj(Bz[m].T) for m in range(16))/16
+            rmin = min(rmin, np.linalg.eigvalsh((Rm + np.conj(Rm.T))/2)[0]/lmax16(Xi[0]))
+            for m in range(16):   # Q-hat_m = 16^d Gyy^-1 - a >= W(p_m)  (Corollary Q)
+                Qh = 16**d*np.linalg.inv(Yc[m]) - a14*np.eye(4) - Wc(ps[m].astype(complex)); qhw = min(qhw, np.linalg.eigvalsh((Qh + np.conj(Qh.T))/2)[0])
+ok16 = rec_err < 1e-8 and yyerr < 1e-8 and rmin > -1e-9 and qhw > -1e-6 and max(ad) < 1 and all(np.all(np.diff(t) < 0) for t in tau16.values())
+info16 += [f'lambda_max(Gamma_yy) = 16^(d+1)/a to {yyerr:.0e}', f'Schur remainder R >= 0 (min eig/lambda_max Xi {rmin:.1e})', f'min eig(Qhat - W) {qhw:.0e}',
+           'tau*_d d=0..2: ' + '; '.join(f'{n} ' + ', '.join(f'{x:.4f}' for x in t) for n, t in tau16.items()), 'normalized a_d ' + ', '.join(f'{x:.3f}' for x in ad)]
+report('16 exact 8x8 recursion for tau*_d; Gamma_ww = Xi + A Gamma_yy A*, Xi recursion with R >= 0, lambda_max Gamma_yy = 16^(d+1)/a', ok16, '; '.join(info16))
 
 print(f'{"ALL PASS" if ok_all else "SOME FAIL"}  ({time.time() - t0:.0f} s)')
