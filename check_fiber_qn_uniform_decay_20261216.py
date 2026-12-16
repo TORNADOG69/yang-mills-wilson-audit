@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checker for Fiber-Qn-Uniform-Decay-2026-12-16.md (tree-level Q_n, uniform decay reduction).
 
-numpy + scipy only, self-contained, about 1 to a few minutes (14 tests). Prints PASS/FAIL per test.
+numpy + scipy only, self-contained, about 1 to a few minutes (15 tests). Prints PASS/FAIL per test.
 Conventions: comb block spin with 1/16 path weights (#80, #158); Q_n(x) = min{W(u): C_n u = x} (#172);
 symbols at coarse Bloch momentum k, fine aliases q_l = (k + 2 pi l)/L, L = 2^n.
 """
@@ -408,5 +408,37 @@ dts = [DT14(k14c, n, -1) for n in (1, 2, 3, 4)]; inc = np.diff(dts)
 ok14 &= werr < 1e-9 and np.all((inc > 0.2) & (inc < 0.3))
 info14 += [f'Woodbury vs dense {werr:.0e}', 'transverse slice at the corner, sizes 1..4: ' + ', '.join(f'{x:.3f}' for x in dts)]
 report('14 Lemma DF (level split) holds; plain-transverse slice grows ~0.27 per level (log L)', ok14, '; '.join(info14))
+
+# ---------- 15: Q_m >= W (Stokes factorization + Schur bound), Lemma M: per-level terms shrink with size (Sec 5h) ----------
+def stokesS(p):
+    q = (p[None, :] + 2*np.pi*LS)/2; Cp = Cop(p); S = np.zeros((Cp.shape[0],)*2, complex); kerr = 0
+    for l in range(16):
+        Cf = Cop(q[l]); B = beta(q[l][None, :])[0]; K = Cp@B@np.linalg.pinv(Cf, rcond=1e-10)
+        kerr = max(kerr, np.abs(K@Cf - Cp@B).max()); S += K@K.conj().T
+    return S, kerr
+P15 = np.vstack([np.array(list(itertools.product(np.linspace(0.02, np.pi, 6), repeat=4))), rng.uniform(-np.pi, np.pi, (200, 4))])
+smax = 0; kerr15 = 0
+for p in P15:
+    S, ke = stokesS(p); smax = max(smax, np.linalg.eigvalsh(S)[-1]); kerr15 = max(kerr15, ke)
+s0 = np.linalg.eigvalsh(stokesS(np.array([1e-4, 2e-4, -1e-4, 3e-4]))[0])[-1]
+qmin = {}
+P15b = np.vstack([np.array(list(itertools.product(np.linspace(0.1, np.pi - 0.01, 4), repeat=4))), rng.uniform(-np.pi, np.pi, (40, 4)), 0.02*rng.normal(size=(10, 4))])
+for m in (1, 2):
+    lo = 1e9
+    for p in P15b:
+        Q = Qrec(p, m); W = Wc(p); Q = (Q + Q.conj().T)/2; W = (W + W.conj().T)/2
+        ew, U = np.linalg.eigh(W); kp = ew > 1e-9*ew.max(); R = U[:, kp]/np.sqrt(ew[kp]); lo = min(lo, np.linalg.eigvalsh(R.conj().T@Q@R)[0])
+    qmin[m] = lo
+mono = []
+for k in (k14z, k14c):
+    tl = []
+    for n in (1, 2):
+        Hh = Hz(k, n, 0.0, a14, b14, 1.0); NA = Hh.NA; M = Hh.dense(); M = (M + M.conj().T)/2
+        Bt = scl.null_space(np.array([levres(Hh, e.reshape(NA, 4)) for e in np.eye(4*NA)]).T); Mt = Bt.conj().T@M@Bt; Mt = (Mt + Mt.conj().T)/2
+        A = tel14(k, n, -1)[0][-1].transpose(1, 0, 2).reshape(4, -1)@Bt; tl.append(np.linalg.eigvalsh(A@np.linalg.solve(Mt, A.conj().T))[-1]/nu14**2)
+    mono.append(tl)
+ok15 = kerr15 < 1e-12 and abs(s0 - 16) < 1e-6 and smax <= 16*(1 + 1e-9) and min(qmin.values()) >= 1 - 1e-6 and all(t[1] <= t[0] for t in mono)
+report('15 Q_m >= W (Stokes kernel, lambda_max sum K K* <= 16); Lemma M: depth-0 term shrinks from size 1 to 2', ok15,
+       f'Stokes err {kerr15:.0e}, sup lambda_max S {smax:.6f} (16 at p = 0); min Q_1/W {qmin[1]:.6f}, Q_2/W {qmin[2]:.6f}; depth-0 term sizes 1, 2: ' + ', '.join(f'{t[0]:.4f} -> {t[1]:.4f}' for t in mono))
 
 print(f'{"ALL PASS" if ok_all else "SOME FAIL"}  ({time.time() - t0:.0f} s)')

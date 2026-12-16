@@ -32,6 +32,8 @@ Known before this PR: W <= Q_n (#172), Q_n <= (pi/2)^12 W, so sup_k ||Q̂_n(k)||
 | Lemma DF: divergence-free coarse piece <= (Σ_i sqrt τ_i)^2 over per-level terms (telescoped shift) | **proved**; split bound 1.54, 2.18, 2.58 at the corner for n = 2..4 |
 | divergence-free coarse piece D itself: 0.74, 1.01, 1.23, 1.38 (corner), 1.01, 1.05, 1.20, 1.32 (k near 0), n = 1..4 | **checked**; uniform bound **open**, convergence a **guess** |
 | plain transverse (Landau) slice of the same quantity grows about 0.27 (corner) and 1.1 (k near 0) per level, i.e. like log L | **checked** obstruction (exact alias-sum formula **proved**) |
+| Q_m >= W for all m (comb Stokes factorization, λ_max Σ K K^* <= 16) | **proved given grid-checked** λ_max bound (sharp) |
+| Lemma M: τ_d(n) <= τ*_d (smallest system), so D(n) <= (Σ_d sqrt τ*_d)^2 for every n | **proved** given the above; τ*_d = 0.68, 0.42, 0.20, 0.07 at the corner (**checked**), decay **open** |
 | proof of (R) | **open** (the multiscale core; now two separate bounds) |
 
 None of this is the gap. It is tree level (Gaussian) and only about the step-to-step bookkeeping of #174.
@@ -338,9 +340,50 @@ Three 4x4 alias sums. Matches the dense transverse computation to 1e-16 at n = 1
 
 **Next.** Bound D uniformly. Two routes. (a) Lemma DF plus the two regularities: prove τ_d(n) <= C g_d and Σ_d sqrt(g_d) < ∞ (at the corner g_d falls 0.57x then 0.34x per level from depth 1 to 3). This needs τ_d in terms of the tree-level symbol of Q_i at the 16^{d+1} aliases with the hierarchical constraint. (b) Write the hierarchical slice as transverse plus an explicit gauge correction χ(t) solving the residual equations level by level, and show the correction cancels the log in D_T. This is the free-field part of Bałaban's propagator bounds in his hierarchical (axial-type) gauge (Comm. Math. Phys., mid 1980s, "Propagators and renormalization transformations for lattice gauge theories" I and II); checking whether his bounds apply to this comb block spin as stated is worth doing before re-deriving them.
 
+### 5h. The blocked action dominates W, so per-level terms shrink with size (Dec 16 follow-up)
+
+Section 5g left the per-level terms τ_d(n) (depth d = n - 1 - i) of Lemma DF depending on n. This section removes the n-dependence: each is at most its value in the smallest system that has it.
+
+**Lemma Q (one step), proved given one grid-checked constant.** The comb satisfies an exact Stokes factorization: for each fine alias q_l of a coarse momentum p there is K_l(p) with
+
+    Cop(p) β(q_l) = K_l(p) Cop(q_l)
+
+(Cop is the plaquette curl symbol). It exists because the kernel of Cop(q_l) is the gradients and β maps fine gradients to coarse gradients (test 1). Take K_l = Cop(p) β(q_l) Cop(q_l)^+ (checked to 3e-15). For x = C u, Cauchy-Schwarz over the 16 aliases gives |Cop(p) x|^2 <= λ_max(S(p)) Σ_l |Cop(q_l) u_l|^2 with S(p) = Σ_l K_l K_l^*, so with the recursion's normalization (16 at p = 0)
+
+    Q̂_1(p) >= (16 / λ_max S(p)) W(p) >= W(p),   since λ_max S(p) <= 16.
+
+Checked: λ_max S <= 15.9976 on a 6^4 grid plus 200 random points, = 16 at p = 0. The bound is sharp: the true min of Q̂_1/W equals 16/λ_max S to 6 digits on 63 test points. (A real-space proof would show the Stokes kernel is nonnegative with row and column sums 4; not done.)
+
+**Corollary Q (all m), proved given Lemma Q.** The one-step map Q ↦ Q' (minimize the finer action at fixed block field) is monotone, so Q_{m-1} >= W implies Q_m >= Q_1 >= W. Checked directly: min Q̂_m/W = 1.00002 (m = 1, 2) on grids, approached at small momentum; at the corner Q̂_1/W = 4 (#172).
+
+**Lemma M (size monotonicity), proved given Corollary Q.** In the n-system the level-i field y = C_i v of a divergence-free v ranges over fields that are divergence-free at levels >= i, and minimizing W over the finer levels gives the energy 16^{-i} Σ_P y_P^* Q̂_i(P) y_P (Lemma SH normalization, a' = a/16^n). Multiplying numerator and denominator of τ_i by 16^i turns it into the finest-level term of the (d+1)-system with W replaced by Q̂_i. By Corollary Q the denominator only grows, so
+
+    τ_d(n) <= τ*_d := τ_d(d + 1)   (the finest-level divergence-free term of the (d+1)-system),
+
+and with Lemma DF
+
+    D(n) <= ( Σ_{d=0}^{n-1} sqrt(τ*_d) )^2   for every n.
+
+Checked: τ_d(n) decreases in n in every case computed (corner depth 0: 0.679, 0.346, 0.266, 0.244; depth 1: 0.423, 0.263, 0.222; k near 0 depth 0: 0.889, 0.541, 0.462), and test 15 checks the size 1 to 2 step at two momenta.
+
+So uniformity of the divergence-free coarse piece is now a statement about one fixed-size sequence: Σ_d sqrt(τ*_d) < ∞ uniformly in k. This is the same shape as Lemma T for the gauge part.
+
+**The sequence (checked, sign +).**
+
+| d | τ*_d corner | τ*_d k near 0 | τ*_d random k | gauge analogue g_d corner | g_d k near 0 |
+|---|---|---|---|---|---|
+| 0 | 0.679 | 0.889 | 0.428 | 0.242 | 4.72 |
+| 1 | 0.423 | 0.106 | | 0.349 | 0.296 |
+| 2 | 0.201 | 0.020 | 0.077 | 0.200 | 0.0185 |
+| 3 | 0.069 | | | 0.068 | |
+
+At the corner the ratios are 0.62, 0.47, 0.35, so the series converges if this continues; the partial bound through d = 3 is (2.19)^2 = 4.8 (true D at n = 4 is 1.28). For d >= 2 τ*_d is within 2% of the finest-level gauge term g_d, which is a scalar problem and cheap (g_3 = 0.068 at the corner took under 3 minutes).
+
+**Status.** Proved: Stokes factorization, the reduction Lemma Q ⇒ Corollary Q ⇒ Lemma M ⇒ D(n) <= (Σ sqrt τ*_d)^2. Grid-checked: λ_max S <= 16. Open: decay of τ*_d (a fixed-size finest-level quantity; plausible route: a Lemma F type symbol formula for the finest-level divergence-free term, or a proof that τ*_d <= C g_d plus geometric decay of g_d), uniformly in k.
+
 ## 6. What is not done
 
-- (R) is not proved. Sections 5d to 5f bound the gauge part of the coarse piece uniformly in n and k (θ = 1), given grid-checked constants. Section 5g reduces the divergence-free part to per-level terms (Lemma DF) and shows the plain transverse slice grows like log L, but does not bound it. Open: the divergence-free part of the coarse piece, the local pieces, and certified constants (c_d, T1, T2, the k-sup in Corollary R0).
+- (R) is not proved. Sections 5d to 5f bound the gauge part of the coarse piece uniformly in n and k (θ = 1), given grid-checked constants. Sections 5g and 5h reduce the divergence-free part to one fixed-size sequence, D(n) <= (Σ_d sqrt τ*_d)^2 (Lemma DF + Lemma M), and show the plain transverse slice grows like log L; the decay of τ*_d is not proved. Open: the divergence-free part of the coarse piece, the local pieces, and certified constants (c_d, T1, T2, the k-sup in Corollary R0).
 - The earlier analysis: (R) is not proved. For the curl piece it follows from the floor (P) in one line (|Δ_curl ζ| <= c nu/L |ζ|). For the level pieces and the coarse a-piece it does not: their raw commutator norms grow (about 4^n for the a-piece), and the checked rho stays flat only because those commutators are controlled by the energy at their own scale. A proof needs a scale-by-scale version of the floor, which is Bałaban's multiscale Poincaré inequality in this gauge.
 - The floor (P) itself is not proved uniformly in n. Inductive splittings lose a factor per step (c_{n+1} ≈ 4 s c_n with s <= 1/5), and bounding the minimizer extension through (P) is circular.
 - Induction in a relative strip norm does not close as set up. Measuring E_n = sup |N^{-1/2}(Q̂_n(q + zeta) - Q̂_n(q))N^{-1/2}| with N = Q̂_n + lambda gives flat values (1.40, 1.42, 1.42 at n = 0, 1, 2, eta = 0.2, lambda = 0.04), but an induction needs N_n transferred exactly through the one-step map, and then (i) with a gauge term b1 g g^* in N_0 the transfer generates a transverse mass that grows about 4 per step, (ii) without it the transferred N_n is about 1e-3 at large momenta while pure-gauge directions still move at first order in zeta (E about 238 at n = 2). The gauge zero mode is the obstruction; any working norm has to carry the hierarchical gauge fixing, which is what (R) does.
@@ -348,11 +391,12 @@ Three 4x4 alias sums. Matches the dense transverse computation to 1e-16 at n = 1
 
 ## Handoff note for Codex Astra 2
 
-- Proved: Lemma GF (hierarchical gauge fixing leaves Q_n unchanged), Lemma SH (Q̂_n = a[(a'Y)^{-1} - 1], no projections), Lemma P (strip perturbation bound from rho), Theorem U (uniform exponential decay of Q_n at rate nu0 > 0 given (R)), Lemma S (sector split), Lemma A (gauge part of the coarse piece is a rank-4 scalar comb variance), Lemma PH (hierarchical Poincaré, uniform in n), Lemma T (exact transfer of depth terms, submultiplicative comb sums), Lemma F and Prop C (size-uniform depth-0 bound, given grid-checked constants), Lemma DF (level split of the divergence-free coarse piece) and the transverse alias-sum formula.
+- Proved: Lemma GF (hierarchical gauge fixing leaves Q_n unchanged), Lemma SH (Q̂_n = a[(a'Y)^{-1} - 1], no projections), Lemma P (strip perturbation bound from rho), Theorem U (uniform exponential decay of Q_n at rate nu0 > 0 given (R)), Lemma S (sector split), Lemma A (gauge part of the coarse piece is a rank-4 scalar comb variance), Lemma PH (hierarchical Poincaré, uniform in n), Lemma T (exact transfer of depth terms, submultiplicative comb sums), Lemma F and Prop C (size-uniform depth-0 bound, given grid-checked constants), Lemma DF (level split of the divergence-free coarse piece), the transverse alias-sum formula, the Stokes factorization and Lemma M (given the grid-checked λ_max S <= 16).
 - Checked: (R) with B ≈ 2.67 for n <= 3 (a = 16, b = 1); tuned a = 256, b = 32 gives B 3.9, 4.0, 4.45 and about 10 times the rate if B stays below 5.6 (Section 5b); floor ≈ 0.85 L^{-2} for n <= 4; strip norms settle for n <= 4.
 - Newest (Section 5d): the coarse piece Δ_a = sqrt(a')(C(z) - C(k)) carries almost all of (R) (2.63, 2.66, 2.68 at n = 2..4, via 4 linear solves since it is rank 4). Its gauge part is proved bounded near k = 0 given the comb number κ_n (checked about 1). Away from k = 0 the comb's transverse detours make κ_n grow about 5x per level, so the proof there must pair each level's detours with that level's datum. Next step: that pairing, then the divergence-free part of Δ_a.
 - Open: prove (R). Lemma S (Section 5c, proved) splits it into a scalar gauge-sector bound (depth-d terms must decay geometrically; checked 5.33, 0.37, 0.055 at theta = 1) and a divergence-free-sector bound (checked 1.03, 1.05). Earlier suggested route: split Δ by scale, bound each level's commutator by that level's energy plus the next coarser level's, and sum with b_j = b 2^{-(n-1-j)}. The a-piece: the block-mean split does not help (Section 5b); the a-piece lives on aliased pure-gauge modes, so the needed estimate is a bound of the dipole comb [x_1/L, C_n] on those modes by the finest-level gauge term, uniformly in n.
-- Newest (Section 5g): the divergence-free part D of the coarse piece is not yet bounded. Lemma DF (proved): D <= (Σ_i sqrt τ_i)^2 with τ_i the per-level term of the telescoped shift. Checked: D = 1.38 at the corner and 1.32 near k = 0 at n = 4, increments shrinking; per-level gauge terms are size independent and the deepest divergence-free term matches them. Obstruction: in plain transverse gauge the same quantity grows like log L, so a proof must use the hierarchical gauge energy. Next step: prove τ_d(n) <= C g_d with g_d the size-independent gauge per-level term and Σ sqrt(g_d) < ∞, or check whether Bałaban's propagator bounds cover this block spin. Size 5 at the corner (`tfree_cg`-style CG, several hours) would settle convergence numerically.
+- Newest (Section 5h): the blocked tree-level action dominates W (Q_m >= W, via an exact Stokes factorization of the comb and a sharp grid-checked bound λ_max Σ K K^* <= 16). Hence each per-level divergence-free term is at most its value in the smallest system (Lemma M), and D(n) <= (Σ_d sqrt τ*_d)^2 for every n. Checked τ*_d at the corner 0.68, 0.42, 0.20, 0.07. Next step: prove geometric decay of τ*_d uniformly in k; τ*_d tracks the scalar finest-level gauge term g_d to 2% for d >= 2.
+- Before that (Section 5g): the divergence-free part D of the coarse piece is not yet bounded. Lemma DF (proved): D <= (Σ_i sqrt τ_i)^2 with τ_i the per-level term of the telescoped shift. Checked: D = 1.38 at the corner and 1.32 near k = 0 at n = 4, increments shrinking; per-level gauge terms are size independent and the deepest divergence-free term matches them. Obstruction: in plain transverse gauge the same quantity grows like log L, so a proof must use the hierarchical gauge energy. Next step: prove τ_d(n) <= C g_d with g_d the size-independent gauge per-level term and Σ sqrt(g_d) < ∞, or check whether Bałaban's propagator bounds cover this block spin. Size 5 at the corner (`tfree_cg`-style CG, several hours) would settle convergence numerically.
 - Before that (Section 5f): R0 has a closed comb-symbol formula (Lemma F) and a size-uniform bound R0 <= 19.8 from a two-level contraction of the symbol recursion (Prop C, constants grid-checked). With Section 5e, the gauge part of the coarse piece is <= 86 at every n and k (θ = 1). Next step: the divergence-free part of the coarse piece, Δ_a on fields with all level residuals zero; the same transfer idea should apply with the curl energy in place of the level energy.
 - Before that (Section 5e): Lemma T, the depth-d gauge coarse term is a comb-weighted sum of depth-0 terms of the (n - d)-system, comb sums c_d = 1.977, 0.628, 0.166.
-- Run: `python3 check_fiber_qn_uniform_decay_20261216.py` (numpy, scipy; about 1 to a few minutes depending on load, 14 tests; test 14 alone about 85 s). Test 7 runs the exact strip recursion to n = 3; n = 4 takes about 90 s more with the same `Qrec`.
+- Run: `python3 check_fiber_qn_uniform_decay_20261216.py` (numpy, scipy; about 1 to a few minutes depending on load, 15 tests; tests 14 and 15 about 2 minutes together; pause other heavy jobs first, BLAS oversubscription makes it crawl). Test 7 runs the exact strip recursion to n = 3; n = 4 takes about 90 s more with the same `Qrec`.
