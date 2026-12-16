@@ -1,0 +1,33 @@
+# The unique low-momentum quadratic subtraction on the flat Wilson comb
+Dec 16, 2026. Follow-up to [#180](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/180). This identifies the flat running-coupling projection, not its value in the interacting Wilson action.
+
+**Statement.** Let K be a real symmetric, translation-invariant Hessian on oriented link perturbations at the **untwisted identity background**, with an exponentially summable infinite-volume kernel. Assume it has the Ward null direction (annihilates gradients) and is covariant under all signed permutations of the four spatial/Euclidean axes. Allow depth or a perturbation parameter in K; assume the weighted bounds uniform when uniform conclusions are wanted. Then the entire degree-two low-momentum term is one multiple of the Wilson Hessian. Subtract that multiple and the remainder is O(|k|⁴), or O(|k|²) relative to the Wilson quadratic form near k=0. At fourth order there are two independent permitted tensors; symmetry does not make the full kernel a scalar multiple of Wilson. This statement can be applied to K equal to the correction after subtracting the exact tree-level form Q_(n+1), if the actual correction has the stated symmetry, Ward identity and locality.
+
+## Which symmetry and which variables
+
+Use midpoint Fourier phases for oriented links: the Fourier transform uses link centers x+e_i/2. A reflection of link orientation carries the corresponding minus sign, so for every signed permutation R, K_mid(Rk)=R K_mid(k) R^T; a common translation phase cancels. The Ward vector is i q with q_i=2 sin(k_i/2); hence K_mid(q) q=0. The change k_i=2 arcsin(q_i/2) is real analytic near zero and intertwines the signed permutations there. The exponential kernel bound gives uniform Taylor bounds; no complex momentum continuation of the physical measure is assumed. By inversion R=-I the midpoint symbol is even. Reality of the original kernel then makes it real for real k; self-adjointness makes it symmetric. Lie-algebra color, if retained, is a scalar copy per color by global adjoint SU(2) invariance.
+
+For the linearized straight comb in [#173](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/173), the hypercubic action can be seen directly without assuming the pivot chart is equivariant. Lift a coarse axis reflection x_j→-x_j to the fine reflection y_j→1-y_j. The fine anchor offsets 0 and 1 interchange in that coordinate. If the reflection reverses the path direction, use the other coarse endpoint as the positive-link start and reverse the fine path. Thus the full uniform straight-path average intertwines signed permutations (coarse translations lift by 2), including under composition. This argument concerns the *linearized* map, modulo gradients. For an interacting coefficient, verify the symmetry of the actual pushed measure or of a complete perturbative coefficient. For example, the exact affine integral with invariant input and equivariant coarse map inherits covariance on the gauge quotient by changing fine variables there; a cutoff singled out by a pivot need not inherit it. Nontrivial torus holonomies or anisotropic boxes can break the symmetry, so they are not used to extract this coefficient.
+
+## Exact tensor restriction
+
+Write K_m for the homogeneous taylor term of degree m in q. Reflections force diagonal terms even in each q_i, and off-diagonal ij terms odd in q_i,q_j and even in the others. Permutations identify coefficients. Each K_m separately annihilates q. A constant term is a scalar matrix and therefore zero. At degree two, the diagonal must be A q_i²+B sum_(j≠i) q_j², and the off-diagonal C q_i q_j. The Ward constraint says A=0 and C=-B. Thus
+```
+K_2(q) = κ W(q),     W(q) = |q|² I - qq^T,
+κ = (1/2) ∂²_(k1) K_mid,22(0)
+  = lim_(t→0) K_mid,22(t e1)/(4 sin²(t/2)).
+```
+The same coefficient is -½ of the second displacement moment of the 22 link kernel in coordinate 1; the midpoint convention does not change that diagonal entry. Subtract the **lattice** symbol κ W (not merely its continuum expression in k) so the residual is exactly transverse. Its operator norm is O(|q|⁴), uniformly if the exponential envelope is uniform. Since W is |q|² on the transverse complement and both matrices vanish on q, its quadratic forms obey ±(K−κW) ≤ C |q|² W for real small q. This is a relative long-wavelength estimate, not a contraction at all coarse momenta.
+
+For completeness, the degree-four form on a polarization A is exactly
+```
+sum_(i<j) [b(q_i²+q_j²) + c sum_(l≠i,j)q_l²] |q_i A_j−q_j A_i|².
+```
+To see completeness, the diagonal ansatz has four coefficients on q_i⁴, q_i² sum_(j≠i)q_j², sum_(j≠i)q_j⁴, and sum_(j<l; j,l≠i)q_j²q_l². The off-diagonal ansatz is q_iq_j times two coefficients on q_i²+q_j² and sum_(l≠i,j)q_l². Matching the four monomial types in (K_4 q)_i makes the first diagonal coefficient zero, identifies the second and third as minus the first off-diagonal coefficient, and makes the fourth minus twice the other. The two displayed tensors are independent. For example the b tensor at q=(1,2,0,0) has generalized eigenvalues 5 and 17/5 on the transverse directions (2,-1,0,0) and e3, so need not be proportional to W even at one momentum.
+
+## Concrete calculation to hand off
+
+For the actual Wilson first feedback, in a *single fixed chart* expand the entire fluctuation exponent, including the measure factors, as H/2+g P₁+g² P₂+… with g=β^-1/2, and keep the tree-level centered lift in the external variable. The order-g² connected correction of the interior formal expansion is E₀ P₂−½ Cov₀(P₁,P₁) (plus any explicit coarse-only terms not in P₂). Here P₁ must include every order-g contribution, and P₂ every order-g² contribution, not just the cubic and quartic of the bare plaquette exponent. After differentiating twice in the external coarse field, verify the Ward/signed-permutation identities on the combined coefficient, then extract κ using the one axis and one transverse polarization above. This avoids needing the full tensor kernel just to isolate the leading subtraction. Haar factors, pivot Jacobian, chart expansion, and cutoff effects cannot simply be discarded or counted twice. No sign or value of κ for the actual Wilson remainder was computed here.
+
+**Checker.** Integer comb path covariance and exact rank of the degree-two and degree-four Ward restrictions are checked by the companion program. This is not an interacting Monte Carlo estimate. A running-parameter recursion still needs size/sign or cancellation of κ, an all-momentum norm for the irrelevant remainder, and control of nonlinear/large-field and physical shear terms. [#64 Eq. (6)](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/64) remains open.
+
