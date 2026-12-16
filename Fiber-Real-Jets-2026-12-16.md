@@ -78,6 +78,16 @@ bound V reaches 0.73 at r = 0.03 and 1 at r = 0.04. Two levers left:
    length is the honest first-order constant; only randomness, not structure, keeps the true row sums small);
 2. #169's other lead: charge Case A blocks to several plaquettes, which cuts the remaining 1440 = 144 x 10.
 
+**Lever 2 is worth at most about half a decade (checked, not proved).** #93's swap identity bounds a block link by a
+weighted sum of about 12 plaquette chords, so a Case A block could charge the sum of squares (Cauchy-Schwarz) instead
+of the largest plaquette. But the plaquettes below eps1 belong to Case B, so a fraction f of their action has to be
+moved to Case A, and Case B's constant grows by 1/(1 - f). Route scan (C_A = 48/f with the chord factor, an optimistic
+sum of squared weights 12, Case B constant / (1 - f)): best 10^31.84 at f = 0.1 with Case B cap 0.5, against 10^32.30
+now; f = 0.2 gives 10^31.99. Even a free cut of C_A (no Case B penalty) gives only 10^32.08 / 10^31.96 / 10^31.70 /
+10^31.57 at C_A = 720 / 720 / 360 / 240 (caps 0.1 / 0.5 / 0.5 / 0.5), because Case B's kept share then binds and
+C_bad climbs to the grid's top (10). Not written up as a proof. The constants of this single step now sit within
+about one decade of what this route can give; further work on them does not touch the multi-step problem or the gap.
+
 ## Checker
 
 `python3 check_fiber_real_jets_20261216.py` (about 95 s): ALL PASS.
