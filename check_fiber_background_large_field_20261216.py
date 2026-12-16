@@ -9,7 +9,8 @@
    field; its fine plaquettes agree with T x to second order.
 5. F4 at x (proved): the cubic remainder of the action around u*(x) is within 1 + 4e-5 of the flat one (majorant tails).
 6. F5 at x (proved constants): local convexity radius, minimizer curvature omega, tier-2 ratio eps2/omega >= 88.2.
-7. Tier-1 cost per bad block from local convexity, and the one-step threshold rerun with it.
+7. Tier-1 action bound per bad block from local convexity, and the one-step threshold rerun with it (assumes the
+   bound enters #96 as #93's did, which is open: note section 4.4).
 Run: python3 check_fiber_background_large_field_20261216.py   (numpy/scipy, about 5 minutes, about 9 GB RAM)."""
 import sys, os, math, time, itertools
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sla

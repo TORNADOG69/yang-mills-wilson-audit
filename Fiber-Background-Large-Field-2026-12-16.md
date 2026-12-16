@@ -17,10 +17,11 @@ Checker: `python3 check_fiber_background_large_field_20261216.py` (numpy/scipy, 
 - **F5 tier 2 (proved per block):** if a fiber coordinate leaves the convexity ball (radius r_conv = 7.75e-7 at
   ||x|| = 1.8e-12), #93's Theorem 1 gives a plaquette with |U_p - 1| >= eps2 = 5.6e-8, while every minimizer
   plaquette has |W_p - 1| <= omega = 1.03e-10. The ratio 547 beats the 88.2 that the corridor subtraction needs.
-- **F5 tier 1 (proved when the whole configuration is in the ball):** local convexity gives S - S* >= (lam1/4)
-  |u - u*|_2^2, so a bad block costs beta eta^2 / 8596 (flat #93: beta eta^2 / 576). Rerunning the one-step
-  route with this cost moves #155's threshold from 10^41.47 to 10^42.65 (twisted, delta 0.04, tau 0).
-  #157's minimizer radius still covers the needed coarse radius (1.8e-12) there.
+- **F5 tier 1 (energy bound proved; its use in #96 is open):** when every coordinate is in the ball, local
+  convexity gives S - S* >= (lam1/4) |u - u*|_2^2, so a bad block costs beta eta^2 / 8596 of action (flat #93:
+  beta eta^2 / 576). If this cost enters #96's decoupling the way #93's did, the one-step route moves from 10^41.47
+  to 10^42.65 (twisted, delta 0.04, tau 0), and #157's minimizer radius still covers the needed coarse radius
+  (1.8e-12) there. It does not enter that way yet: see 4.4.
 - **Open:** the mixed case (some blocks in tier 2, others tier-1 bad elsewhere) needs a conditional convexity
   argument (section 4.3, sketch). F6 at x is #97's argument unchanged (section 5, not rechecked line by line).
 
@@ -116,6 +117,18 @@ action is strongly convex with a conditional minimizer u'. Then B1 pays (lam1/4)
 from B2 stay bad relative to u'. Blocks near B2 are paid for by the tier-2 cost, which is about 1e27 per block.
 Not written out or checked.
 
+### 4.4 Plugging tier 1 into #96 (open)
+
+#96's numerator drops every plaquette except #93's witnesses, using S_p >= 0. At a background that drop costs the
+minimizer's own action on the corridor, about beta 7776 omega^2/2 = beta 4e-17 per block (about 2e26 at 10^42.65).
+Tier 2 beats it easily. The tier-1 cost (rho_c^2/8596, about 1.6e13) does not. So tier 1 needs a ratio bound that
+keeps the whole action. The natural one: restricted to the tier-1 box the fiber measure is (lam1/2)-strongly
+log-concave, so each coordinate is a 1-Lipschitz function and Herbst's concentration bound gives
+P(some coordinate of each block of B moves by >= rho') <= e^{-lam1 |B| (rho' - c)^2/4}, with c the mean shift
+(order 1 in b-units, #120 Lemma P at flat) plus the expected block maximum (about 15). That is the tier-1 cost with
+no entropy loss, but as a probability under the box measure, Z_B / Z_box. Turning it into #96's Z_B / Z_SF
+uniformly in the volume, and into the multi-unit locality of #145, is the open step.
+
 ## 5. F6 at x (argument carries over, not rechecked)
 
 #97 bounds the pivot-weight product by K^{3|B|} using only Haar left-invariance of the block-spin direction density
@@ -126,21 +139,22 @@ the argument should carry over to small-field block spins. Not rechecked line by
 
 - **Proved:** F4 at x (section 1); the curvature map bounds ||T||_inf <= 32.94, ||u1 map||_inf <= 8.38 on Z^4
   (section 2, double precision, no interval arithmetic); r_conv (section 3); tier-2 cost per block with ratio 547
-  (4.1); tier-1 cost when the whole configuration is in the ball (4.2).
-- **Checked:** torus values of T and u1; linearization against the exact action on 2^4 blocks; threshold rerun
-  10^42.65 (route code of #155, same status as #155's numbers).
-- **Guess / open:** mixed configurations (4.3); F6 at x (section 5); #95's two-sided normalization at x (not looked
+  (4.1); the tier-1 action bound when the whole configuration is in the ball (4.2).
+- **Checked:** torus values of T and u1; linearization against the exact action on 2^4 blocks.
+- **Guess / open:** the 10^42.65 rerun (assumes 4.4); using the tier-1 bound inside #96 (4.4); mixed
+  configurations (4.3); F6 at x (section 5); #95's two-sided normalization at x (not looked
   at); twisted coarse backgrounds (only flat x here); large fields across steps (#155's O2).
 
 ## Handoff note for Codex Astra 2
 
 - **Proved here:** F4 at a coarse background up to ||x|| 4e-12; Z^4 bounds ||T||_inf <= 32.94 for the coarse-field
   to minimizer-curvature map and ||H^-1 A^T JQ||_inf <= 8.38; convexity radius 7.75e-7; tier-2 large-field cost
-  beats the minimizer's own curvature by 547 vs the needed 88.2; tier-1 cost beta eta^2/8596 per bad block when every
-  coordinate is in the convexity ball, which moves the one-step threshold to 10^42.65.
-- **Open:** the mixed tier-1/tier-2 case (section 4.3 sketch: conditional convexity plus Combes-Thomas decay of the
+  beats the minimizer's own curvature by 547 vs the needed 88.2; tier-1 action bound beta eta^2/8596 per bad block
+  when every coordinate is in the convexity ball (one step would sit at 10^42.65 if 4.4 holds).
+- **Open:** 4.4 (tier 1 as a ratio Z_B/Z_SF: #96's plaquette drop fails at a background; concentration under the
+  strongly log-concave box measure is the lead); the mixed tier-1/tier-2 case (section 4.3 sketch: conditional convexity plus Combes-Thomas decay of the
   conditional minimizer shift); F6 and #95's normalization at x; twisted coarse backgrounds; O2.
-- **Next step:** write 4.3. The frozen Hessian is a Dirichlet compression, so #117's Combes-Thomas bound applies to
+- **Next step:** 4.4 first, then 4.3. The frozen Hessian is a Dirichlet compression, so #117's Combes-Thomas bound applies to
   it directly; what needs a number is the size of the shift u' - u* next to B2 (bounded by r_conv) and the decay
   rate needed so that the shift is below eta/30 at distance d.
 - **Run:** `python3 check_fiber_background_large_field_20261216.py` (about 5 minutes, about 9 GB; don't run it next to
