@@ -10,9 +10,15 @@ Also a slip: the linear branch charged sum |U_p - W_p| <= 312 delta_ch against #
 the chord cost is delta_ch^2/1440.024 (#160 section 6). Fixed here; it does not move #167's threshold (the Taylor branch
 binds there).
 
+Section 3 (the main point): #159's linear branch bounded the kept terms of one bad block with every outside coordinate
+<= eta. A neighbouring bad block breaks that. The repair uses the exact cancellation of large coordinates in the linear
+term (u* is critical), Young's inequality for bad coordinates below d0, and a 1% slice of the positive terms for
+|U_p - W_p|. #167's 10^33.47 survives the repair (share 0.916); with the split and free theta the step is 10^33.41.
+
 Lines:
-  1. The split at #167's threshold: old share (with and without the 576 -> 1440 fix) and the new one.
-  2. #167's route with the split share and #160's theta chosen per threshold (theta in 1e-4 ... 0.1; #160 fixed 1e-4):
+  1. The split at #167's threshold (isolated block, #159's assumption): 0.950 -> 0.274.
+  1b. The repaired share at the same point (any neighbours): 0.916.
+  2. #167's route with the repaired share and #160's theta chosen per threshold (theta in 1e-4 ... 0.1; #160 fixed 1e-4):
      background step thresholds, flat and twisted, Case B caps 1% / 10% / 50%.
   3. What binds at the new threshold.
 Run: python3 check_fiber_case_a_split_20261216.py   (about 4 minutes, under 2 GB)
@@ -31,7 +37,8 @@ def report(ok, msg):
 
 P1 = 3e-9                                        # largest coarse size p the route may use (#167: 3e-10)
 CHORD_A = 1440.024                               # Case A chord cost delta_ch^2/(144.0024*10) (#160 section 6)
-D0S = (0.003, 0.005, 0.0075, 0.009, 0.01, 0.011, 0.0125, 0.015)
+D0S = (0.003, 0.005, 0.0075, 0.009, 0.01, 0.011, 0.0125, 0.015, 0.0175, 0.02)
+S_POS = 0.01                                     # fraction of the K_L positive terms spent on |U_p - W_p| (section 3)
 
 def constants(p):
     """#159/#160 majorant constants at |x| = 18 p, plus the Taylor row sums c_q2(d0) on a longer d0 grid.
@@ -75,6 +82,29 @@ THETAS = (1e-4, 1e-3, 3e-3, 1e-2, 3e-2, 0.1)
 CGRID = (6.42, 6.5, 6.6, 6.8, 7.2, 8.0, 10.0)        # C_bad values fed to the KP route (Ceff must not exceed it)
 RB = (1e-6, 1e-5, 1e-4, 1e-3)                    # Case B Taylor radii (deviations <= 12.0001 eps1)
 
+def kept_fix(K, om, eta, e1):
+    """Section 3: the Case A kept share with neighbouring bad blocks of any size (repairs #159's linear branch).
+    L = coordinates with |Delta_l| > d0, K_L = plaquettes depending on L, K_S = the other kept plaquettes.
+    K_S: Taylor, every coordinate charged to its own block (block part vs delta^2/C_A, good part vs eps1^2/10).
+    K_L: R_p = (U_p - W_p) - dU_p(u*) Delta.
+      <w, U_p - W_p> >= -(s/2)|U_p - W_p|^2 - omega^2/(2s): costs scale by 1/(1 - s); omega^2 part per large block 179 x.
+      sum_{K_L} <w, dU Delta> has zero coefficient on every L-coordinate (u* critical, all their plaquettes in K_L);
+      the rest: good coordinates (<= eta) and bad coordinates <= d0, by Young with a = d0 sqrt(nB/n_all):
+      omega c1 |Delta_l| <= omega c1 (Delta_l^2/(2a) + a/2), first part to l's own block, second to the large block.
+    Returns (share, d0, a, parts)."""
+    s = S_POS; CAp = CA.CA/(1 - s); nB, nall, nk = K['nB'], K['nB'] + K['nout'], K['nk']
+    k = CAp*om*K['c1']; best = None
+    for d0, c2 in K['tab2'].items():
+        Ld = (1/(1 - d0**2/24))**2
+        tay_b = CAp*0.5*om*c2*2*nB*Ld
+        tay_o = 10/(1 - s)*0.5*om*c2*K['nout']*Ld*eta**2/e1**2
+        a = d0*math.sqrt(nB/nall)
+        young = k*(nB/(2*a) + nall*a/(2*d0**2))
+        good = k*nall*eta/d0**2 + CAp*nk*om**2/(2*s*d0**2)
+        tot = tay_b + tay_o + young + good
+        if best is None or tot < best[0]: best = (tot, d0, a, dict(tay_b=tay_b, tay_o=tay_o, young=young, good=good))
+    return best
+
 def costs_t(K, xi, om, ust, eta, shareG, theta):
     """#162's costs (CA.costs) with #160's theta free and the split Case A share.
     theta enters #160 only through Lemma N's remainder: d T Gamma <= theta eta <= theta delta (Case B), which fixes eps1 by
@@ -85,12 +115,14 @@ def costs_t(K, xi, om, ust, eta, shareG, theta):
     e1 = (-b + math.sqrt(b*b + 4*a*theta*eta))/(2*a); T = mu + 12.0001*e1
     rB = next((r for r in RB if r >= 12.0001*e1), None)
     if rB is None or 12.0001*e1 > 1/6: return None
-    CB0 = CA.CW*(1 + 1e-6)/(math.cos(T) - theta)**2
-    cB, kB = LC.delta_neg(CB0, K, om, {12.0001*e1: K['tabB'][rB]}, BR.NC_96); dBB = cB + kB[0]; CB = CB0/(1 - dBB)
-    kA = kept_split(K, om, eta, e1)
+    kA = kept_fix(K, om, eta, e1)
+    CB0 = CA.CW*(1 + 1e-6)/(math.cos(T) - theta)**2/(1 - S_POS)
+    cB, kB = LC.delta_neg(CB0, K, om, {12.0001*e1: K['tabB'][rB]}, BR.NC_96)
+    adjB = CB0*om*K['c1']*K['nB']/(2*kA[2])            # Case B block next to a large block: its Young part (section 3)
+    dBB = cB + kB[0] + adjB; CB = CB0/(1 - dBB)
     corr_abs = 0.5*om*K['c20']*BR.NC_96
     netA = (1 - kA[0])*e1**2/10 - corr_abs*eta**2
-    return dict(nl=nl, mu=mu, e1=e1, CB=CB, dBB=dBB, keptA=kA[0], kA=kA, netA=netA, Ceff=CB/(1 - shareG), theta=theta)
+    return dict(nl=nl, mu=mu, e1=e1, CB=CB, dBB=dBB, adjB=adjB, keptA=kA[0], kA=kA, netA=netA, Ceff=CB/(1 - shareG), theta=theta)
 
 # ---------------- 1. the split at #167's threshold ----------------
 def check_split(K):
@@ -102,7 +134,12 @@ def check_split(K):
            f"Case A kept share at #167's 10^33.47 (omega {q['om']:.2e}, eta {eta:.2e}, eps1 {c['e1']/eta:.2f} eta): #167 "
            f"{o[0]:.3f} (Taylor binds at d0 {o[1]}); with the chord fix 576 -> 1440 still {o2[0]:.3f} (linear branch "
            f"{o2[3]:.3f} at that d0, was {o[3]:.3f}); split: block {n[2]:.3f} + outside {n[3]:.1e} (Taylor) vs linear "
-           f"{n[4]:.3f}, best {n[0]:.3f} at d0 {n[1]}")
+           f"{n[4]:.3f}, best {n[0]:.3f} at d0 {n[1]} (isolated bad block, as #159 assumed)")
+    f = kept_fix(K, q['om'], eta, c['e1']); P = f[3]
+    report(f[0] < 1,
+           f"repaired share at the same point, neighbouring bad blocks of any size (section 3): Taylor block {P['tay_b']:.3f} + "
+           f"good {P['tay_o']:.1e} + Young {P['young']:.3f} + eta/omega^2 terms {P['good']:.1e} = {f[0]:.3f} at d0 {f[1]} "
+           f"(a = {f[2]:.1e}); below 1, so #167's 10^33.47 survives the repair (not by much)")
     return n
 
 # ---------------- 2. route ----------------
@@ -152,8 +189,8 @@ def check_route(K, KD):
     f = lambda k: out[k][1]
     good = all(o for o, _ in out.values())
     t = f((1.0, 0.1, 'twisted')); t1 = f((1.0, 0.01, 'twisted'))
-    report(good and t['lb'] < 33.47 - 0.5 and t1['lb'] < 33.51 + 0.05 and t['dBB'] < 0.05,
-           f"#167's route with the split Case A share (Lemma G constant {ga:.2e}, p up to {P1:.0e}): " + "; ".join(
+    report(good and t['lb'] < 33.47 and t1['lb'] < 33.51 + 0.1 and t['dBB'] < 0.05,
+           f"#167's route with the repaired Case A share and free theta (Lemma G constant {ga:.2e}, p up to {P1:.0e}): " + "; ".join(
            f"p <= {pf:.1f} eta, Case B cap {cb}: 10^{f((pf, cb, 'flat'))['lb']:.2f} flat / 10^{f((pf, cb, 'twisted'))['lb']:.2f} twisted "
            f"(KP 10^{f((pf, cb, 'twisted'))['lr']:.2f}, Case A kept {f((pf, cb, 'twisted'))['kA']:.3f}, Case B {f((pf, cb, 'twisted'))['dBB']:.3f}, "
            f"Lemma G {f((pf, cb, 'twisted'))['sG']:.1e}, theta {f((pf, cb, 'twisted'))['th']:.0e}, eps1 {f((pf, cb, 'twisted'))['e1']:.0f} eta, eta {f((pf, cb, 'twisted'))['eta']:.1e})"
