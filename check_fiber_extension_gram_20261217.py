@@ -21,8 +21,10 @@ Tests
      the plain one-step variance (Q_1 >= W).
  10. Lemma V1: Fourier facts behind certify_fiber_one_step_variance_20261217.py (degree <= 3, real coefficients),
      the penalty inequality on samples, and a short certificate near k = 0 (the full run takes about an hour).
+ 11. Stable recursion through Lemma AU (no 16^{d+1} rescaling): agrees with the old one, and the supersolution margin
+     near k = 0 scales like |k|^2 at depths 2 and 3 (Section 5l has the depth-4 sample).
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
-Runtime: about 5 to 8 minutes on 4 cores (OMP_NUM_THREADS=1 makes test 10 faster).
+Runtime: about 4 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
 import os, sys, time, itertools
 import numpy as np
@@ -295,6 +297,41 @@ ok10, tot10, lm10 = cv.certify(0.2, 4, lo=(0, -0.4, -0.4, -0.4), hi=(0.4,)*4, ve
 report('T10 Lemma V1 (one-step variance certificate, local part)', np.abs(nF).max() <= 3 and np.abs(ccF.imag).max() < 1e-12 and recF < 1e-10 and pen_ok and ok10,
        '%d Fourier terms, degree <= 3, real, reconstruction %.1e, penalty <= restricted on samples, box near k = 0 certified >= 0.2 (%d boxes, min centre %.4f); full run: certify_fiber_one_step_variance_20261217.py (%.0fs)'
        % (len(nF), recF, tot10, lm10, time.time()-t0))
+
+# 11: Stable (scale-free) recursion via Lemma AU. Qhat_parent = 16 sum_m H_m^* Qhat_m H_m with H the Qhat-harmonic extension,
+#     no 16^{d+1} rescaling. Agrees with Qh(Gam) at moderate k; the supersolution margin near k = 0 scales like |k|^2.
+def ext_au(K, Qc):
+    N = len(K); ps = (K[:, None, :] + 2*np.pi*LS)/2; Br = beta(ps); g = np.exp(-1j*ps) - 1
+    P = np.zeros((N, 64, 64), complex); Y = np.zeros((N, 4, 64), complex); rr = np.zeros((N, 16, 64), complex)
+    for m in range(16):
+        P[:, 4*m:4*m+4, 4*m:4*m+4] = Qc[:, m]; Y[:, :, 4*m:4*m+4] = Br[:, m]; rr[:, m, 4*m:4*m+4] = g[:, m]
+    Nb = resid_basis(rr); A = herm(Hc(Nb) @ (P + Hc(Y) @ Y) @ Nb)
+    Ci = Nb @ np.linalg.solve(A, Hc(Nb)); E = Ci @ Hc(Y) @ np.linalg.inv(Y @ Ci @ Hc(Y))
+    H = np.stack([E[:, 4*m:4*m+4, :] for m in range(16)], 1)
+    return H, herm(16*np.einsum('nmji,nmjk,nmkl->nil', np.conj(H), Qc, H))
+def Qhat_au(K, d, CH=256):
+    if d == 0: return herm(Qh(Gam(K, 0, s), 0))
+    out = np.zeros((len(K), 4, 4), complex)
+    for i in range(0, len(K), CH):
+        Kb = K[i:i+CH]; ps = ((Kb[:, None, :] + 2*np.pi*LS)/2).reshape(-1, 4)
+        out[i:i+CH] = ext_au(Kb, Qhat_au(ps, d-1, CH).reshape(len(Kb), 16, 4, 4))[1]
+    return out
+def super_au(K, d):
+    N = len(K); ps = (K[:, None, :] + 2*np.pi*LS)/2
+    Qc = Qhat_au(ps.reshape(-1, 4), d-1).reshape(N, 16, 4, 4); H, Qp = ext_au(K, Qc)
+    Pk = V(K); Pc = V(ps); Hh = np.linalg.solve(Pc, H) @ Pk[:, None]
+    Fp = Fv(K, Pk, Qp); Fc = Fv(ps, Pc, Qc)
+    Dm = herm(4*np.einsum('nmji,nmjk,nmkl->nil', np.conj(Hh), Fc, Hh)) - Fp
+    w, U = np.linalg.eigh(Fp); Lm = U @ (w[:, :, None]**-0.5*Hc(U)); return np.linalg.eigvalsh(herm(Lm @ Dm @ Lm))[:, -1]
+t0 = time.time()
+K11 = np.array([[0.7, 0.3, -0.2, 0.1], [3., 3, 3, 3], [0.3, 0.1, 0, 0], [1.5, -0.7, 2.2, 0.4]])
+e11 = max(np.abs(Qh(Gam(K11, d, s), d) - Qhat_au(K11, d)).max()/np.abs(Qh(Gam(K11, d, s), d)).max() for d in (1, 2))
+u11 = np.array([0.4, 0.8, -0.4, 0.2]); u11 /= np.linalg.norm(u11); rad = np.array([0.003, 0.03, 0.3])
+c2 = super_au(rad[:, None]*u11, 2)/rad**2; c3 = super_au(rad[:2, None]*u11, 3)/rad[:2]**2
+ok11 = e11 < 1e-8 and (c2 < 0).all() and (c3 < 0).all() and abs(c2[0] - c2[1]) < 0.01 and abs(c3[0] - c3[1]) < 0.01
+report('T11 stable recursion (Lemma AU) and |k|^2 margin near k = 0', ok11,
+       'new vs old Qhat %.1e; margin/|k|^2 at |k| = 0.003, 0.03, 0.3: d=2 %s, d=3 %s (%.0fs)'
+       % (e11, np.round(c2, 3), np.round(c3, 3), time.time()-t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
