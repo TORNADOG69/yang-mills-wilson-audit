@@ -30,6 +30,8 @@ Tests
      P phi <= phi/2 for phi = sum sin^2(k_mu/2)/4, and the base ratio c_0/phi <= 1.54. Also Lemma SS (free scalar field,
      all depths): the two closed-form sums and the inequality on random (N, t, r).
  15. Lemma ML constants at depth 1: gamma, kappa, C_Q and P phi^2 <= phi^2/4.
+ 16. Lemma LR (Gamma_d = Qhat_d^+ obeys a linear recursion), Lemma SC (share comparison with kappa) and the
+     Wilson-start share bound at d = 1, 2.
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 4 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -469,6 +471,41 @@ Pp2 = (np.linalg.eigvalsh(herm(Hc(Lq) @ np.einsum('nm,nmij->nij', ph15**2, S15) 
 L15 = CQ15 + np.sqrt(kap15/(4*gam15))
 report('T15 Lemma ML constants at depth 1', gam15 > 0.8 and kap15 < 3.05 and CQ15 < 0.2 and Pp2 <= 0.25 + 1e-6,
        'gamma %.4f, kappa %.4f, C_Q %.4f, max P phi^2/phi^2 %.5f, L (A\' -> 0) %.3f on %d momenta (%.0fs)' % (gam15, kap15, CQ15, Pp2, L15, N15, time.time()-t0))
+
+# 16: Lemma LR (propagator recursion is linear), Lemma SC (share comparison) and the Wilson-start share bound.
+t0 = time.time(); rng16 = np.random.default_rng(16); LSi16 = LS.astype(int)
+def _PT(q):
+    gb = np.conj(np.exp(-1j*q) - 1); n2 = np.sum(np.abs(gb)**2, -1)
+    return np.eye(4) - gb[..., :, None]*np.conj(gb[..., None, :])/n2[..., None, None], n2
+def _Tstep(K, Gc):
+    ps = (K[:, None, :] + 2*np.pi*LS)/2; Br = beta(ps); P, _ = _PT(K)
+    return herm(P[:, None] @ np.einsum('nmab,nmbc,nmdc->nmad', Br, Gc, np.conj(Br)) @ P[:, None])/16
+def _GW(q, d):
+    if d == 0:
+        P, n2 = _PT(q); return P/n2[..., None, None]
+    ps = ((q[:, None, :] + 2*np.pi*LS)/2).reshape(-1, 4)
+    return _Tstep(q, _GW(ps, d-1).reshape(len(q), 16, 4, 4)).sum(1)
+def _share(K, X):
+    tot = X.sum(1); w_, U_ = np.linalg.eigh(tot); L_ = U_*np.where(w_ > 1e-9*w_[:, -1:], 1/np.sqrt(np.abs(w_) + 1e-300), 0)[:, None, :]
+    return np.array([np.linalg.eigvalsh(herm(Hc(L_) @ X[:, LSi16[:, mu] == 1].sum(1) @ L_))[:, -1]/np.sin(K[:, mu]/4)**2 for mu in range(4)]).T
+pinv = lambda A: np.linalg.pinv(A, rcond=1e-9, hermitian=True)
+K16 = rng16.uniform(-np.pi, np.pi, (40, 4)); K16[:10, 0] = np.exp(rng16.uniform(np.log(1e-3), 0, 10))
+ps16 = ((K16[:, None, :] + 2*np.pi*LS)/2).reshape(-1, 4)
+lr = 0
+for d in (1, 2):
+    Gc = pinv(Qhat_au(ps16, d-1)).reshape(len(K16), 16, 4, 4); Gp = pinv(Qhat_au(K16, d))
+    lr = max(lr, np.abs(_Tstep(K16, Gc).sum(1) - Gp).max()/np.abs(Gp).max())
+    if d == 1: Xt1 = _Tstep(K16, Gc); Gc1 = Gc
+gb16 = np.conj(np.exp(-1j*ps16) - 1).reshape(len(K16), 16, 4); P16, _ = _PT(K16)
+gauge = np.abs(np.einsum('nab,nmbc,nmc->nma', P16, beta((K16[:, None, :] + 2*np.pi*LS)/2), gb16)).max()
+GW0 = _GW(ps16, 0).reshape(len(K16), 16, 4, 4); XW1 = _Tstep(K16, GW0)
+w_, U_ = np.linalg.eigh(GW0); R_ = U_*np.where(w_ > 1e-9*w_[..., -1:], np.sqrt(np.abs(w_)), 0)[..., None, :]
+ev = np.linalg.eigvalsh(herm(Hc(R_) @ pinv(Gc1) @ R_))[..., 1:]; kap0 = ev.max()/ev.min()
+tT, tW = _share(K16, Xt1), _share(K16, XW1); sc = (tT - kap0*tW).max()
+tW2 = _share(K16[:20], _Tstep(K16[:20], _GW(ps16[:320], 1).reshape(20, 16, 4, 4)))
+report('T16 Lemmas LR, SC and the Wilson-start share bound', lr < 1e-10 and gauge < 1e-12 and sc <= 1e-9 and tW.max() <= 1 and tW2.max() <= 1,
+       'linear recursion vs Lemma AU rel err %.1e (d = 1, 2), P beta gbar %.1e, kappa_0 on these children %.3f, max(t - kappa_0 t^W) %.2e, '
+       'Wilson-start share/sin^2 max %.4f (d = 1), %.4f (d = 2) (%.0fs)' % (lr, gauge, kap0, sc, tW.max(), tW2.max(), time.time()-t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
