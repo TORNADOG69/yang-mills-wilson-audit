@@ -532,15 +532,23 @@ What this does not do: the divergence-free part of the coarse piece (a_* < ∞, 
 
 Section 5i noted that bounded G̃ is the floor (P) restricted to extension fields. This section makes the converse precise, shows that the recursion for G̃ is autonomous, and gives a checked supersolution that bounds G̃_d at depths 1 to 3. It also records two more failed routes to a_*.
 
-**Lemma FG (floor from the Gram matrix), proved as an identity; the constants are a sketch.** Let x_0 be the finest field (Gaussian, hierarchical gauge) and x_j = C^j x_0 its level-j block field. Each x_{j'} with j' > j is a function of x_j, so the chain x_0, x_1, ..., x_n is Markov in the coarse direction, and the law of total covariance gives exactly
+**Lemma FG (floor from the Gram matrix), proved as an identity; units checked at n <= 2.** Let x_0 be the finest field (Gaussian, hierarchical gauge) and x_j = C^j x_0 its level-j block field. Each x_{j'} with j' > j is a function of x_j, so the chain x_0, x_1, ..., x_n is Markov in the coarse direction, and the law of total covariance gives exactly
 
     Var(x_0 | x_n) = Σ_{j<n} Ext_{0←j} Var(x_j | x_{j+1}) Ext_{0←j}^*,
 
-with Ext_{0←j} = E[x_0 | x_j] the tree extension (checked on a random nested chain to 1e-15, test T3). Hence λ_max Var(x_0 | x_n) <= Σ_j ‖Ext_{0←j}‖² v_j, where v_j is the one-step conditional variance at level j. By Corollary Q (Q̂_j >= W) v_j is at most the one-step fiber bound of W, which #151 puts at 1/0.1047 per unit. In the normalization of 5i (G̃ = 1 on constant fields) each term is λ_max G̃_j times a fixed power of 2 per level, the same power that makes the floor scale like L^{-2}, so
+with Ext_{0←j} = E[x_0 | x_j] the tree extension (checked on a random nested chain to 1e-15, test T3, and on the full hierarchical operator H_n at n = 2 to 1e-14, test T8). The floor needs the full variance, Var(x_0) = H_n^{-1}, so add the top term Ext_{0←n} Var(x_n) Ext_{0←n}^*.
 
-    λ_max Var(x_0 | x_n) <= C L² sup_d λ_max G̃_d,
+**Units (checked, Dec 17).** Three facts fix the bookkeeping.
 
-which is the floor (P) in variance form, uniform in n, **provided sup_d λ_max G̃_d < ∞**. The identity is exact; the unit bookkeeping (the factor C, and that #151's fiber is the same block geometry as v_j) is not yet checked numerically.
+1. The extension is the same object as in 5i. E[x_0 | x_j] minimizes the quadratic form subject to C_j x_0 = x_j. The a' term and the level terms at levels >= j are functions of x_j, and the lower level terms vanish at the minimizer (that is why Q_n does not depend on a, b, theta, test 2 of the base checker). So Ext_{0←j} is the residual-free harmonic extension of 5i, and g_j := 4^j ‖Ext_{0←j}‖² = sup over level-j momenta of G̃_{j-1}, with g_0 = 1. Checked: the top extension at the corner gives 1.9926 (n = 1) and 3.265 (n = 2), the G̃_0 and G̃_1 corner values of 5i.
+2. The top variance is exact: λ_max Var(x_n) = L^4/a, attained on the coarse gauge direction g(k) where the blocked action vanishes (checked to 1e-8). So the top term is at most G̃_{n-1}(k)/a times L².
+3. The per-level variance, in level units v~_j = λ_max Var(x_j | x_{j+1}) / 16^j, is set by the gauge penalty, not by W. At θ = 1 its maximum is 2.3232/b at k -> 0 (6^4 grid plus a radial scan; the maximizer is a pure fine gauge mode with zero W energy, and the value halves when b doubles). The physical directions sit at 0.25. At n = 2 the level-1 value matches the n = 1 value, 2.32. For θ < 1 the gauge penalty at level j is b θ^{n-1-j}, so v~_j grows like θ^{-(n-1-j)}; the sum below still converges for θ > 1/4.
+
+Putting these together (θ = 1):
+
+    λ_max Var(x_0) / L² <= G̃_{n-1}(k)/a + Σ_{j<n} 4^{j-n} g_j v~_j <= sup_d λ_max G̃_d · (1/a + 2.3232/(3b)).
+
+Checked at n = 1, 2 on four momenta each (test T8): the true value is at most the middle expression everywhere. The ratio true/bound is 0.64 near k = 0 at n = 1 and 0.44 to 0.46 at n = 2 (k = (0.35, 0, 0, 0): true 1.123, bound 2.43); at the corner it is 0.11 and 0.024, where the floor is far from binding. With a = b = 1 and the checked sup G̃ <= 61 this gives the floor (P) >= 1/108 = 0.0092, uniformly in n, against the true 0.85. The loss is the sup over d of G̃ (61 against the true 4.8) and the 2.3232 gauge factor. Earlier drafts of this lemma used #151's fiber floor for v_j; that is the wrong object (the maximizer is a gauge mode, which #151's fiber does not see), and it is not needed. What is still a guess is that v~_j <= 2.3232/b at every level and every n; it is checked at n <= 2, and a proof should follow from the level-by-level scaling of the gauge penalty plus Corollary Q for the physical part, but that argument is not written.
 
 **Lemma AU (autonomy), proved.** H_m = E[y_m | Y] is the Q̂-harmonic extension of the parent field: it minimizes Σ_m y_m^* Q̂_m y_m over residual-free children with Σ_m β(p_m) y_m = Y. So H at depth d depends only on the 16 child matrices Q̂_{d-1}(p_m). Proof: Gaussian marginalization of Lemma RC; the child's own w-variables integrate out and leave exactly the child's Q̂ on y. (Q̂ has a gauge zero mode, so the numerics add Y^*Y, which is constant on the constraint set and does not move the minimizer.) Checked against the full recursion to 1.5e-12 (d = 1) and 2.3e-10 (d = 2), test T2. With the exact contraction 16 Σ_m H_m^* Q̂_m H_m = Q̂ (5i, test T1), the pair (Q̂_d, G̃_d) evolves by one fixed map:
 
@@ -574,7 +582,7 @@ The depth-0 start satisfies G̃_0 <= λ F_0 with λ = 1.0569 on 20,081 points (1
 
 **Two more failed routes to a_* (checked obstructions).** (i) The Haagerup row-column bound for the a_* transfer A ↦ Σ_m β(p_m^z) A_m H_m is worse than the plain bound at the corner (7.8 against 7.3). (ii) Pairing two levels before taking norms grows with depth (7.3 at one level, 15.8 at two). Bounded G̃ does not give a_* by itself: Cauchy-Schwarz through the extension loses (5i).
 
-**Status.** Proved: Lemma FG as an identity, Lemma AU, the frame's first-order cancellation (explicit formula). Checked: the supersolution at d = 1, 2 on fresh points and at d = 3 down to |k| = 3e-3, the depth-0 ratio, Q̂ convergence. Sketch: the unit bookkeeping in Lemma FG. Open: (a) a certificate of T_d F <= F at each depth (branch and bound as in 5k, with a second-order expansion at k = 0), (b) a tail argument for all d using the geometric convergence of Q̂_d and the margin, (c) the unit bookkeeping. With (a) to (c), (P) holds uniformly in n at tree level. a_* < ∞ stays open.
+**Status.** Proved: Lemma FG as an identity, Lemma AU, the frame's first-order cancellation (explicit formula). Checked: the supersolution at d = 1, 2 on fresh points and at d = 3 down to |k| = 3e-3, the depth-0 ratio, Q̂ convergence. Checked: the unit bookkeeping in Lemma FG at n <= 2 (floor >= 1/(sup G̃ (1/a + 0.7744/b))); open there: a proof that the per-level gauge variance stays at 2.3232/b for all n. Open: (a) a certificate of T_d F <= F at each depth (branch and bound as in 5k, with a second-order expansion at k = 0), (b) a tail argument for all d using the geometric convergence of Q̂_d and the margin, (c) the per-level gauge variance bound for all n. With (a) to (c), (P) holds uniformly in n at tree level. a_* < ∞ stays open.
 
 ## 6. What is not done
 

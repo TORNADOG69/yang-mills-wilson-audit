@@ -14,6 +14,9 @@ Tests
      d = 1 and d = 2 (checked, not certified).
   6. Depth-0 start: G~_0 <= lambda F_0 with lambda about 1.07.
   7. Qhat_d converges with depth (relative change per level).
+  8. Units of Lemma FG on the full hierarchical operator H_n at n = 1, 2: the total-covariance identity, the top term
+     (Var(x_n) = L^4/a exactly, extension norm = G~), the per-level variance (max 2.3232/b, a pure gauge mode), and
+     lam_max Var(x_0)/L^2 <= G~_{n-1}/a + sum_j 4^{j-n} g_j v~_j at sampled momenta.
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 3 to 5 minutes on 4 cores (set OMP_NUM_THREADS=1 if BLAS oversubscribes).
 """
@@ -226,6 +229,41 @@ for e in range(4):
     if prev is not None: ch.append(float((np.abs(Q - prev).max(axis=(1, 2))/np.abs(Q).max(axis=(1, 2))).max()))
     prev = Q
 report('T7 Qhat converges', ch[-1] < ch[0] and ch[-1] < 0.1, 'max rel change per level %s (%.0fs)' % (np.round(ch, 4), time.time()-t0))
+
+# 8: units of Lemma FG on the full hierarchical operator H_n (a = b = theta = 1), n = 1, 2.
+#    lam_max Var(x0)/L^2 <= G~_{n-1}(k)/a + sum_{j<n} 4^{j-n} g_j v~_j,  g_j = 4^j ||Ext_{0<-j}||^2, v~_j = lam_max Var(x_j|x_{j+1})/16^j.
+_src = open(os.path.join(HERE, 'check_fiber_qn_uniform_decay_20261216.py')).read()
+exec(_src[_src.index('# ---------- full hierarchical'):_src.index('class Delta')])
+def blockmaps(k, n):
+    Lq = 2**n; ls = np.array(list(itertools.product(range(Lq), repeat=4))); q = (k + 2*np.pi*ls)/Lq
+    Cj = np.broadcast_to(np.eye(4, dtype=complex), (len(q), 4, 4)).copy(); maps = []
+    for j in range(n + 1):
+        P = 2**(n - j); mid = np.ravel_multi_index((ls % P).T, (P,)*4); Mj = np.zeros((4*P**4, 4*len(q)), complex)
+        for l in range(len(q)): Mj[4*mid[l]:4*mid[l]+4, 4*l:4*l+4] = Cj[l]
+        maps.append(Mj); Cj = beta((2**j)*q) @ Cj
+    return maps
+def fg_units(k, n, bb=1.0):
+    M = herm(Hz(k, n, 0.0, 1.0, bb, 1.0).dense()); Cov = herm(np.linalg.inv(M)); mp = blockmaps(k, n); Lq = 2**n
+    def cv(A, B):
+        SAB = A @ Cov @ Hc(B); return A @ Cov @ Hc(A) - SAB @ np.linalg.solve(B @ Cov @ Hc(B), Hc(SAB))
+    ext = lambda j: Cov @ Hc(mp[j]) @ np.linalg.inv(mp[j] @ Cov @ Hc(mp[j]))
+    lhs = cv(mp[0], mp[n]); rhs = sum(ext(j) @ cv(mp[j], mp[j+1]) @ Hc(ext(j)) for j in range(n))
+    g = [4**j*np.linalg.norm(ext(j), 2)**2 for j in range(n + 1)]
+    vt = [np.linalg.eigvalsh(herm(cv(mp[j], mp[j+1])))[-1]/16**j for j in range(n)]
+    true = np.linalg.eigvalsh(Cov)[-1]/Lq**2; bound = g[n] + sum(4.0**(j - n)*g[j]*vt[j] for j in range(n))
+    vn = np.linalg.eigvalsh(herm(mp[n] @ Cov @ Hc(mp[n])))[-1]/Lq**4
+    return np.abs(lhs - rhs).max()/np.abs(lhs).max(), g, vt, true, bound, vn
+t0 = time.time(); ok8 = True; worst_ratio = 0; vmax = 0; idmax = 0; vnerr = 0
+for n in (1, 2):
+    for kk in ([0.35, 0, 0, 0], [3, 3, 3, 3], [1.5, -0.7, 2.2, 0.4], [0.05, 0, 0, 0]):
+        kq = np.array(kk, float) + 1e-4*np.array([1, 2, 3, 4]); ie, g, vt, true, bound, vn = fg_units(kq, n)
+        idmax = max(idmax, ie); vmax = max(vmax, max(vt)); worst_ratio = max(worst_ratio, true/bound); vnerr = max(vnerr, abs(vn - 1))
+gc1 = fg_units(np.array([3., 3, 3, 3]) + 1e-4*np.array([1, 2, 3, 4]), 1)[1][1]
+v_b1 = fg_units(np.array([1e-5, 2e-5, 3e-5, 4e-5]), 1, 1.0)[2][0]; v_b2 = fg_units(np.array([1e-5, 2e-5, 3e-5, 4e-5]), 1, 2.0)[2][0]
+report('T8 Lemma FG units', idmax < 1e-10 and worst_ratio <= 1 and vmax <= 2.3233 and vnerr < 1e-8 and abs(gc1 - 1.9926) < 1e-3
+       and abs(v_b1 - 2.3232) < 1e-3 and abs(v_b1 - 2*v_b2) < 1e-6,
+       'identity %.1e, lam_max Var(x_n) = L^4/a to %.0e, top g at corner %.4f (= G~_0), max v~ %.4f, v~(k->0) %.4f/b (b = 1, 2: %.4f, %.4f), max true/bound %.3f (%.0fs)'
+       % (idmax, vnerr, gc1, vmax, v_b1, v_b1, v_b2, worst_ratio, time.time()-t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
