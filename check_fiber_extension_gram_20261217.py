@@ -27,7 +27,8 @@ Tests
      is <= -0.30 |v|^2 in every direction v (adaptive cover of the 3-sphere's cube faces with a Lipschitz bound).
  13. Lemma PB: the parent Qhat map is sandwiched between the two linearizations at the two minimizers, and Qhat_d increases.
  14. Lemma SH: the share bound (S_1) (children shifted by pi in direction mu carry at most sin^2(k_mu/4) of Qhat_1),
-     P phi <= phi/2 for phi = sum sin^2(k_mu/2)/4, and the base ratio c_0/phi <= 1.54.
+     P phi <= phi/2 for phi = sum sin^2(k_mu/2)/4, and the base ratio c_0/phi <= 1.54. Also Lemma SS (free scalar field,
+     all depths): the two closed-form sums and the inequality on random (N, t, r).
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 4 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -412,9 +413,16 @@ phi = lambda q: (np.sin(q/2)**2).sum(-1)/4
 Pphi = np.linalg.eigvalsh(herm(Hc(L14) @ np.einsum('nm,nmij->nij', phi(ps14).reshape(len(K14), 16), S14) @ L14))[:, -1]/phi(K14)
 Q0 = Qhat_au(K14, 0); w0, U0 = np.linalg.eigh(Q0); L0 = U0*np.where(w0 > 1e-3*w0[:, -1:], 1/np.sqrt(np.abs(w0) + 1e-300), 0)[:, None, :]
 c0 = np.linalg.eigvalsh(herm(Hc(L0) @ (Q14 - Q0) @ L0))[:, -1]/phi(K14)
-report('T14 share bound (S_1), P phi <= phi/2, base ratio c_0/phi', sh14 <= 1 + 1e-6 and Pphi.max() <= 0.5 + 1e-6 and c0.max() <= 1.54,
-       'max high share / sin^2(k_mu/4) %.5f, max P phi/phi %.5f, max c_0/phi %.4f on %d momenta (%.0fs)'
-       % (sh14, Pphi.max(), c0.max(), len(K14), time.time()-t0))
+# Lemma SS (scalar share bound): closed-form sums and the inequality on random (N, t, r)
+ss = 0; se = 0
+for N_, t_, r_ in zip(2**rng14.integers(1, 7, 300), rng14.uniform(1e-3, np.pi, 300), np.concatenate([10**rng14.uniform(-4, 2, 299), [0.]])):
+    th = (t_ + 2*np.pi*np.arange(N_))/N_; sg = np.sin(th/2)**2; al = np.arccosh(1 + r_/2)
+    se = max(se, abs((1/sg).sum()*np.sin(t_/2)**2/N_**2 - 1))
+    if r_ > 0: se = max(se, abs((1/(r_ + 4*sg)).sum()/(N_*np.sinh(N_*al)/(2*np.sinh(al)*(np.cosh(N_*al) - np.cos(t_)))) - 1))
+    w_ = 1/(sg*(4*sg + r_)); ss = max(ss, w_[1::2].sum()/w_[::2].sum()/np.tan(t_/4)**2)
+report('T14 share bound (S_1), P phi <= phi/2, base ratio c_0/phi, scalar Lemma SS', se < 1e-9 and ss <= 1 + 1e-9 and sh14 <= 1 + 1e-6 and Pphi.max() <= 0.5 + 1e-6 and c0.max() <= 1.54,
+       'max high share / sin^2(k_mu/4) %.5f, max P phi/phi %.5f, max c_0/phi %.4f on %d momenta; scalar: sums %.1e, max ratio %.6f (%.0fs)'
+       % (sh14, Pphi.max(), c0.max(), len(K14), se, ss, time.time()-t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
