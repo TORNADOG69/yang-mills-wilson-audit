@@ -44,6 +44,9 @@ Tests
  21. Theorem GU: Lemma LI (one step maps the Landau part onto the Landau part exactly), G~_0 = G~^L_0 + 4c kappa^* kappa,
      kappa(ghat) = 1/(c|g|), Lemma CG (c|g|^2/4 >= 1, so the pure gauge weight Psi_d <= 1), the Landau share bound
      t^L <= sin^2(k_mu/4) at depths 1 to 4 (explicit diagonal sums with s-hat^2), sigma = sup 4c mu/phi, and the bound.
+ 22. Lemma HK: the decimated sequence nu(q) = sum_k Skellam_s(k) hat_M(qM - k) is a Polya frequency sequence (Toeplitz
+     minors of orders 2 to 4 on samples), so U(x) = sin^2 x sum_j exp(-4s sin^2 phi_j)/sin^2 phi_j decreases on (0, pi/2],
+     and the heat share h(t) and the four share differences (SS, WS, Landau m != mu, m = mu) are >= 0 on random parameters.
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 5 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -718,6 +721,54 @@ report('T21 Theorem GU (depth-uniform bound on G~)',
        'Lemma LI rel err %.1e; kappa(ghat) c|g| = 1 to %.1e (d = 0), %.1e (d = 1); G~_0 - G~^L_0 - 4c kappa*kappa %.1e; min c|g|^2/4 %.6f on %d momenta; '
        'max Psi_j (j <= 3) %.6f; max t^L/sin^2(k_mu/4) at d = 1..4: %s; closed forms G_A, G_B %.1e, max relative step along alpha (50 digits) G_A %.1e, G_B %.1e; sigma = sup 4c mu/phi %.3f; bound sup_d lam_max G~_d <= %.0f (%.0fs)'
        % (eLI, eK, eK1, eB, cgmin, len(Kc), psimax, np.round(tLs, 5), ecf, incA, incB, sig, B21, time.time()-t0))
+
+# ---------------- T22: Lemma HK (heat-kernel share bound) ----------------
+import mpmath as mp
+_t0=time.time()
+# T22: Lemma HK. (i) nu = decimated Skellam * hat is PF: Toeplitz minors up to order 4 nonnegative.
+mp.mp.dps=50
+def _nu(M,s,Q):
+    out={}
+    for q in range(-Q,Q+1):
+        tot=mp.mpf(0)
+        for k in range(q*M-M+1,q*M+M):
+            tot+=mp.besseli(k,2*s)*(1-mp.mpf(abs(q*M-k))/M)
+        out[q]=tot*mp.e**(-2*s)
+    return out
+_minmin=mp.inf; _rng=np.random.default_rng(22)
+for M,s in [(2,0.3),(3,1.0),(4,2.5),(5,6.0)]:
+    Q=8; v=_nu(M,s,Q)
+    for o in (2,3,4):
+        for _ in range(150):
+            rows=sorted(_rng.choice(np.arange(-4,5),o,replace=False)); cols=sorted(_rng.choice(np.arange(-4,5),o,replace=False))
+            A=mp.matrix(o,o)
+            for a,i in enumerate(rows):
+                for b,j in enumerate(cols):
+                    A[a,b]=v.get(int(i-j),mp.mpf(0))
+            d=mp.det(A); scale=mp.mpf(1)
+            for a,i in enumerate(rows): scale*=max(abs(A[a,b]) for b in range(o)) or 1
+            _minmin=min(_minmin,d/scale)
+# (ii) consequence: U(x)=sin^2x sum_j exp(-4s sin^2 phi_j)/sin^2 phi_j decreasing on (0,pi/2]
+_inc=-1.0
+for M in [1,2,3,4,8,16,64]:
+    x=np.linspace(1e-6,np.pi/2,4001); j=np.arange(M)[:,None]; ph=(x[None,:]+np.pi*j)/M
+    for s in [0,0.1,1,10,100]:
+        U=np.sin(x)**2*(np.exp(-4*s*np.sin(ph)**2)/np.sin(ph)**2).sum(0)
+        _inc=max(_inc,np.nanmax(np.diff(U)/np.abs(U[:-1])))
+# (iii) heat share h(t) >= 0 and the four share differences (SS, WS, Landau m != mu, m = mu) on random parameters
+_hmin=np.inf; _smin=np.inf
+for _ in range(400):
+    M=int(2**_rng.integers(0,6)); t0=_rng.uniform(1e-3,np.pi); N=2*M; n=np.arange(N)
+    sg=np.sin((t0+2*np.pi*n)/(2*N))**2; tau=np.tan(t0/4)**2; ev=n%2==0
+    for tt in np.exp(_rng.uniform(-4,6,5)):
+        f=np.exp(-4*sg*tt)/sg; h=tau*f[ev].sum()-f[~ev].sum(); _hmin=min(_hmin,h/f.sum())
+    r=np.exp(_rng.uniform(-6,4))
+    for w in (1/(sg*(4*sg+r)),1/(sg**2*(4*sg+r)),1/(sg*(4*sg+r)**2),1/(sg**2*(4*sg+r)**2)):
+        _smin=min(_smin,(tau*w[ev].sum()-w[~ev].sum())/w.sum())
+report('T22 Lemma HK (heat-kernel share bound)',
+       (_minmin > -1e-30) and (_inc < 1e-12) and (_hmin > -1e-12) and (_smin > -1e-12),
+       'Toeplitz minors of nu (decimated Skellam*hat), orders 2 to 4, min normalized %.2e; U(x) max relative increase on (0, pi/2] %.1e; '
+       'h(t) min %.1e; SS, WS, Landau m != mu and m = mu share differences min %.1e (%.0f s)' % (float(_minmin), _inc, _hmin, _smin, time.time()-_t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
