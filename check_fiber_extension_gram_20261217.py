@@ -41,6 +41,9 @@ Tests
  20. Lemma GX: the one-step extension H is explicit (Landau conditional expectation of the free Wilson field plus one
      residual-free gauge mode), G~_d = G~^L_d + G~^g_d with G~^L_d = 4^(d+1) (P Delta P)^+ P Delta2 P (P Delta P)^+ explicit and
      G~^g_d >= 0; G~^L is monotone in depth and below its continuum limit on samples (corner 4.466); sup G~^g on samples.
+ 21. Theorem GU: Lemma LI (one step maps the Landau part onto the Landau part exactly), G~_0 = G~^L_0 + 4c kappa^* kappa,
+     kappa(ghat) = 1/(c|g|), Lemma CG (c|g|^2/4 >= 1, so the pure gauge weight Psi_d <= 1), the Landau share bound
+     t^L <= sin^2(k_mu/4) at depths 1 to 4 (explicit diagonal sums with s-hat^2), sigma = sup 4c mu/phi, and the bound.
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 5 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -652,6 +655,69 @@ report('T20 Lemma GX (explicit extension; G~ = explicit Landau part + gauge part
        'H explicit vs Lemma AU %.1e, G~_0 vs baseG %.1e, gauge-mode fit %.1e, min eig G~^g %.1e, sup lam_max G~ %s = Landau %s + gauge <= %s; '
        'Landau part monotone in depth %s, max(finite - continuum) %.4f, continuum corner %.3f (%.0fs)'
        % (eH, eG0, max(res20), gneg, np.round(gtot, 3), np.round(gL, 3), np.round(gg, 3), mono, gap, corner, time.time()-t0))
+
+# 21: Theorem GU: depth-uniform bound on G~. (a) Lemma LI: one step maps the Landau part onto the Landau part exactly;
+# (b) G~_0 = G~^L_0 + 4 c kappa^* kappa with kappa(ghat) = 1/(c|g|); (c) Lemma CG: c(k)|g(k)|^2/4 >= 1, so the pure gauge weight Psi_d <= 1;
+# (d) Landau share bound t^L_mu <= sin^2(k_mu/4) (explicit diagonal sums with s-hat^2, d = 1..4; checked); (e) sigma = sup 4 c mu / phi.
+t0 = time.time(); rng21 = np.random.default_rng(21)
+def _T1(K, d, Fc):
+    N = len(K); H, _ = _Hx(K, d); C = Fc(((K[:, None, :] + 2*np.pi*LS)/2).reshape(-1, 4)).reshape(N, 16, 4, 4)
+    return herm(4*np.einsum('nmji,nmjk,nmkl->nil', np.conj(H), C, H))
+K21 = np.vstack([rng21.uniform(-np.pi, np.pi, (6, 4)), [[3., 3, 3, 3], [0.03, 0.01, 0, 0]]])
+eLI = max(np.abs(_T1(K21, d, lambda p: _GtL(p, d-1)) - _GtL(K21, d)).max()/np.abs(_GtL(K21, d)).max() for d in (1, 2))
+def _kap(K, d):   # kappa from H: ghat_m^* H_m = kappa/|g_m| for every child m (use m = 0)
+    H, _ = _Hx(K, d); p0 = K/2; gb = np.conj(np.exp(-1j*p0) - 1); n0 = np.sum(np.abs(gb)**2, -1)
+    return np.sqrt(n0)[:, None]*np.einsum('na,nab->nb', np.conj(gb/np.sqrt(n0)[:, None]), H[:, 0])
+n2f21 = lambda q: 4*np.sum(np.sin(q/2)**2, -1)
+def _c21(K): return (1/n2f21((K[..., None, :] + 2*np.pi*LS)/2)).sum(-1)
+Kb = np.vstack([rng21.uniform(-np.pi, np.pi, (40, 4)), rng21.normal(size=(10, 4))*0.05])
+kb = _kap(Kb, 0); c_b = _c21(Kb); gk = np.conj(np.exp(-1j*Kb) - 1); nk = np.sum(np.abs(gk)**2, -1)
+eK = np.abs(np.abs(np.einsum('na,na->n', kb, gk/np.sqrt(nk)[:, None]))*c_b*np.sqrt(nk) - 1).max()
+eB = np.abs(_Gt(Kb, 0) - _GtL(Kb, 0) - 4*c_b[:, None, None]*np.conj(kb)[:, :, None]*kb[:, None, :]).max()
+eK1 = np.abs(np.abs(np.einsum('na,na->n', _kap(Kb[:10], 1), (gk/np.sqrt(nk)[:, None])[:10]))*c_b[:10]*np.sqrt(nk[:10]) - 1).max()
+Kc = np.vstack([rng21.uniform(-np.pi, np.pi, (200000, 4)), rng21.normal(size=(20000, 4))*np.exp(rng21.uniform(-8, 0, (20000, 1)))])
+cgmin = (_c21(Kc)*n2f21(Kc)/4).min()
+def _Psi(K, j):
+    p = (K[..., None, :] + 2*np.pi*LS)/2; n2p = n2f21(p); c = (1/n2p).sum(-1); nk_ = n2f21(K)
+    return 4/(c*nk_) if j == 0 else 4*(_Psi(p, j-1)/n2p).sum(-1)/(c**2*nk_)
+psimax = max(_Psi(rng21.uniform(-np.pi, np.pi, (n_, 4))*s_, j).max() for j, n_ in ((0, 4000), (1, 1000), (2, 200), (3, 20)) for s_ in (1.0, 0.02))
+def _Delta2(k, d, hi=None):
+    N = 2**d; n = np.array(list(itertools.product(range(N), repeat=4))); q = (k[:, None, :] + 2*np.pi*n)/N
+    s2 = np.sin(q/2)**2; w = (np.prod(np.sin(k/2)**2, -1)[:, None]/np.prod(N**2*s2, -1)/(4*s2.sum(-1))**2)[..., None]*(np.sin(k/2)**2)[:, None, :]/s2
+    if hi is not None: w = w*(n[:, hi] % 2 == 1)[None, :, None]
+    return w.sum(1)
+tLs = []
+for d, n_ in ((1, 400), (2, 200), (3, 60), (4, 8)):
+    Kd = rng21.uniform(-np.pi, np.pi, (n_, 4)); Kd[:n_//4, 0] = np.pi - np.exp(rng21.uniform(-6, 0, n_//4)); Kd[n_//4:n_//2, 0] = np.exp(rng21.uniform(-6, 0, n_//2 - n_//4))
+    Dl = _Delta2(Kd, d); tLs.append(max((_Delta2(Kd, d, hi=mu)/Dl).max(1).__truediv__(np.sin(Kd[:, mu]/4)**2).max() for mu in range(4)))
+def _sig(K, d):
+    kp = _kap(K, d); Pk, _ = _PT(K); kP = np.einsum('na,nab->nb', kp, Pk)
+    mu = np.einsum('na,nab,nb->n', kP, _pinvh(_GtL(K, d)), np.conj(kP)).real; return 4*_c21(K)*mu/((np.sin(K/2)**2).sum(-1)/4)
+Ks = np.vstack([rng21.uniform(-np.pi, np.pi, (1500, 4)), rng21.normal(size=(300, 4))*0.5, rng21.normal(size=(100, 4))*0.05])
+sig = max(_sig(Ks, 0).max(), _sig(Ks[::6], 1).max())
+# Landau share bound: closed forms of G_A (entries m != mu, proved monotone) and G_B (entry m = mu, monotone checked in 50 digits)
+import mpmath as _mp
+def _GAB(M, t, al, lib=np):
+    s = lib.sin(t/4)**2; c = lib.cos(t/4)**2; y = c - s; r = 2*lib.cosh(al) - 2; X = lib.cosh(M*al); C = M*lib.sinh(M*al)/(2*lib.sinh(al))
+    GA = 4*C*y*(X - 1)/(r*c*(X**2 - y**2)); return GA, (y*M**4/(c**2*s) - 4*GA)/r, r
+ecf = 0
+for _ in range(200):
+    M = int(2**rng21.integers(0, 5)); t_ = rng21.uniform(0.01, np.pi - 0.01); al = np.exp(rng21.uniform(-3, 2)); n = np.arange(2*M)
+    GA, GB, r = _GAB(M, t_, al); sg = np.sin((t_ + 2*np.pi*n)/(4*M))**2; tau = np.tan(t_/4)**2
+    w1 = 1/(sg*(4*sg + r)); w2 = 1/(sg**2*(4*sg + r))
+    ecf = max(ecf, abs(tau*w1[n % 2 == 0].sum() - w1[n % 2 == 1].sum() - GA)/w1.sum(), abs(tau*w2[n % 2 == 0].sum() - w2[n % 2 == 1].sum() - GB)/w2.sum())
+_mp.mp.dps = 50; incA = incB = -1.0
+for M in (1, 2, 8, 64, 1024):
+    for t_ in (1e-3, 0.1, 1.0, 2.0, 3.0, np.pi - 1e-3):
+        v = [_GAB(M, _mp.mpf(t_), _mp.mpf(10)**(_mp.mpf(k)/20), _mp) for k in range(-120, 81, 2)]
+        incA = max(incA, max(float((v[i+1][0] - v[i][0])/abs(v[i][0])) for i in range(len(v) - 1)))
+        incB = max(incB, max(float((v[i+1][1] - v[i][1])/abs(v[i][1])) for i in range(len(v) - 1)))
+Lam = 4.47; M21 = np.sqrt(sig*Lam)/(1 - 2**-0.5); B21 = np.linalg.eigvalsh(np.array([[Lam + M21**2, M21], [M21, 1.0]]))[-1]
+report('T21 Theorem GU (depth-uniform bound on G~)',
+       eLI < 1e-10 and eK < 1e-10 and eK1 < 1e-10 and eB < 1e-10 and cgmin >= 1 - 1e-12 and psimax <= 1 + 1e-12 and max(tLs) <= 1 + 1e-9 and sig < 4.05 and ecf < 1e-10 and incA < 0 and incB < 0,
+       'Lemma LI rel err %.1e; kappa(ghat) c|g| = 1 to %.1e (d = 0), %.1e (d = 1); G~_0 - G~^L_0 - 4c kappa*kappa %.1e; min c|g|^2/4 %.6f on %d momenta; '
+       'max Psi_j (j <= 3) %.6f; max t^L/sin^2(k_mu/4) at d = 1..4: %s; closed forms G_A, G_B %.1e, max relative step along alpha (50 digits) G_A %.1e, G_B %.1e; sigma = sup 4c mu/phi %.3f; bound sup_d lam_max G~_d <= %.0f (%.0fs)'
+       % (eLI, eK, eK1, eB, cgmin, len(Kc), psimax, np.round(tLs, 5), ecf, incA, incB, sig, B21, time.time()-t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
