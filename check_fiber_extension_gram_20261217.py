@@ -52,6 +52,11 @@ Tests
      Theorem GU holds with no checked input (sup_d G~_d <= 3.5e7).
 24. Lemma DR: Delta_{d+1}(k) = sum_a c_a(k) Delta_d(p_a) exactly, so e_d = 16 Delta_d - Delta_{d+1} obeys the same recursion with
      sum_a c_a <= 4; with e_0 <= 6 and phi Delta_{d+1} >= 16^{d+1} (2/pi)^10/(4 pi^2) this proves A_d <= 338.5 * 4^-d (A_0 certified).
+ 25. Lemma YP: Y_d (s -> 0 limit of the normalized a_d) is L o Ext_d; exact Landau formula, the bound chain (<= 118.8),
+     the pure gauge identity and |P L Phi| <= 3 ||Phi||, so the transverse output is bounded at every depth.
+ 26. Lemma GO: row splitting ghat(k)^* beta(p) = (|g(k)|/|g(p)|) ghat(p)^* + rho^*, the exact Markov formula for gamma_d,
+     R <= 2, omega <= 1, S_d <= 2 + 24 sum E|g(k_j)|, the Lyapunov certificate V on the fundamental domain (grid pi/40;
+     FULL26=1 for pi/160, about 6 extra minutes), the eta recursion, and the supersolution W at d <= 2.
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 5 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -924,6 +929,91 @@ report('T25 Lemma YP (a_d explicit; transverse output bounded at every depth)', 
        'sum |D_top,0|^2/4^d max %.3f (<= 16); gauge leaves parallel to gbar %.0e, |P L Phi|/||Phi|| max %.3f (<= 3); '
        'bound chain max %.3f, %.3f, %.3f (d = 0, 1, 2; proved <= %.1f), true sup %.3f (%.0f s)'
        % (lim25, fe25, idg, epsr, dsum, gr, gl, cmax[0], cmax[1], cmax[2], Bprov, trueP, time.time() - t0))
+
+# ---------------- T26: Lemma GO (gauge output of a_d; a_d bounded at every depth, s -> 0 limit) ----------------
+t0 = time.time()
+V26 = [16.430587, 212.66254, 36.889047, 317.476672, 5.584742, 48.443139, -479.626535, -1.24378, -0.044691, -88.657411, -1000.0, -149.343412, 467.986861, -7.834625, -19.69423, 605.019237, 1.963228, -0.096968, 20.509021]   # Lyapunov function of the gauge Markov chain (19 features, featsV26)
+W26 = [0.011422, 0.595122, -21.614889, 63.687864, -72.047017, -161.961098, 583.87759, 42.204752, 14.738885, 659.308557, -18.089727, 100.991566, 1.998078, -3.70059, 60.450024, -130.912991, 51.498629, 24.126231, -388.748032, -38.223578, -5.283901, -172.76308, 14.760169, -6.263001]   # supersolution of the Landau transfer (24 features, featsW26)
+def _gb26(q): return np.exp(1j*q) - 1          # gbar(q)
+def _s26(x): return np.sin(x/2)**2
+def _base26(s):
+    p1 = s.sum(-1); p2 = (s**2).sum(-1); p3 = (s**3).sum(-1); p4 = (s**4).sum(-1)
+    return [np.ones_like(p1), p1, p2, p1**2, p3, p1*p2, p1**3, p4, p2**2, p1**4], p1
+def featsV26(x):
+    B, p1 = _base26(_s26(x)); g = 2*np.sqrt(p1); return np.stack([g*b for b in B] + [p1*b for b in B[1:]], -1), g
+def featsW26(x):
+    s = _s26(x); B, p1 = _base26(s); B = B + [(s**5).sum(-1), p1**5]; g = 2*np.sqrt(p1); return np.stack(B + [g*b for b in B], -1), g
+def _ch26(x):   # children and gauge Markov weights Lambda_l = 1/(c |g(p_l)|^2)
+    p = (x[:, None, :] + 2*np.pi*LS)/2; w = 1/(4*_s26(p).sum(-1)); return p, w/w.sum(1, keepdims=True), w.sum(1)
+def _TV26(x):
+    p, w, _ = _ch26(x); Fp, _ = featsV26(p.reshape(-1, 4)); return (w[:, :, None]*Fp.reshape(len(x), 16, -1)).sum(1)
+def _TW26(K, d):   # Landau transfer: m_l = (|g(k)|/|g(p_l)|) ||XL_l|| at depth d
+    H, XL = _Hx25(K, d); p, _, _ = _ch26(K); gk = np.linalg.norm(_gb26(K), axis=1); gl = np.linalg.norm(_gb26(p), axis=-1)
+    m = gk[:, None]/gl*np.linalg.norm(XL, ord=2, axis=(2, 3)); Fp, _ = featsW26(p.reshape(-1, 4))
+    return np.einsum('nl,nlf->nf', m, Fp.reshape(len(K), 16, -1)), m, XL, H
+def _tree26(k, d):   # path probabilities P(q) of the gauge chain and rows u(q) = ghat(k)^* beta(k_1)...beta(k_d)
+    Kc = k[None]; Pp = np.ones(1); g = _gb26(Kc); U = np.conj(g)/np.linalg.norm(g); E = []
+    for lev in range(d + 1):
+        E.append((Pp*np.linalg.norm(_gb26(Kc), axis=1)).sum())
+        p, w, _ = _ch26(Kc); Pp = (Pp[:, None]*w).reshape(-1); pf = p.reshape(-1, 4); U = np.repeat(U, 16, axis=0)
+        if lev < d: U = np.einsum('na,nab->nb', U, beta(pf))
+        Kc = pf
+    return Kc, Pp, U, E
+rng26 = np.random.default_rng(26)
+# (a) row splitting: ghat(k)^* beta(p) = (|g(k)|/|g(p)|) ghat(p)^* + rho^*, rho transverse at p, |rho| <= 3|g(p)|; transverse rows stay transverse
+ka = rng26.uniform(-np.pi, np.pi, (300, 4)); p, _, _ = _ch26(ka); gk = _gb26(ka); gp = _gb26(p); ngk = np.linalg.norm(gk, axis=1); ngp = np.linalg.norm(gp, axis=-1)
+row = np.einsum('na,nlab->nlb', np.conj(gk)/ngk[:, None], beta(p)); gcoef = np.einsum('nlb,nlb->nl', row, gp)/ngp
+rho = row - gcoef[..., None]*np.conj(gp)/ngp[..., None]
+ra = np.abs(gcoef - ngk[:, None]/ngp).max(); rr = (np.linalg.norm(rho, axis=-1)/ngp).max()
+Pk = _PT(ka)[0]; tr = np.einsum('nab,nlbc,nlc->nla', Pk, beta(p), gp); tl = np.abs(tr).max()
+# (c) one-line bounds: R <= 2, E|g(p)|^2 <= 4|g|^2, omega <= 1
+kc = np.vstack([rng26.uniform(-np.pi, np.pi, (20000, 4)), rng26.normal(size=(5000, 4))*np.exp(-rng26.uniform(0, 8, (5000, 1)))])
+p, w, c = _ch26(kc); gk = np.linalg.norm(_gb26(kc), axis=1); gp = np.linalg.norm(_gb26(p), axis=-1)
+Rm = ((w*gp).sum(1)/gk).max(); E2 = ((w*gp**2).sum(1)/gk**2).max(); om = ((w*np.abs(_av25(p)).max(-1)*gp).sum(1)/gk).max()
+cg = (c*gk**2).min()
+# (b) gamma_d identity, (d) S_d <= 2 + 24 sum E|g(k_j)| and |gamma_d| <= 1/4 + 1.5 S_d
+KB = np.vstack([rng26.uniform(-np.pi, np.pi, (8, 4)), [[np.pi]*4, [3, 3, 3, 3], [1.1]*4, [0.05, 0.01, 0, 0]]])
+gid = 0; sl1 = np.inf; sl2 = np.inf; gmx = []
+for d in (0, 1, 2):
+    KK = KB if d < 2 else KB[::3]; Yv = _Y25(KK, d); gK = _gb26(KK); gh = gK/np.linalg.norm(gK, axis=1)[:, None]
+    gam = np.einsum('na,nab,nb->n', np.conj(gh), Yv, gh); gmx.append(np.abs(gam).max())
+    for i, k in enumerate(KK):
+        q, Pq, U, E = _tree26(k, d); e = (1 + np.exp(1j*q))/2; eps = np.exp(1j*q[:, 0]) - e[:, 0]*np.prod(e, -1); ngk = np.linalg.norm(_gb26(k))
+        gf = -0.25*(Pq*np.exp(1j*q[:, 0])).sum() - (Pq*np.exp(1j*q[:, 0])*eps*U[:, 0]).sum()/ngk
+        if d < 2: gid = max(gid, abs(gf - gam[i]))
+        S = (Pq*np.linalg.norm(_gb26(q), axis=1)*np.linalg.norm(U, axis=1)).sum()/ngk
+        sl1 = min(sl1, 0.25 + 1.5*S - abs(gam[i])); sl2 = min(sl2, 2 + 24*sum(E[:d]) - S)
+# (e) Lyapunov certificate V - T V >= delta |g| on the fundamental domain 0 <= k_1 <= ... <= k_4 <= pi (T is invariant under sign flips and permutations)
+m26 = 160 if os.environ.get('FULL26') else 40; h26 = np.pi/m26; ax = np.arange(m26 + 1)*h26
+G = ax[np.array(list(itertools.combinations_with_replacement(range(m26 + 1), 4)))]; G = G[G.max(1) > 0]
+vmn = np.inf; vmx = 0; vg = np.inf; V26a = np.array(V26)
+for i in range(0, len(G), 300000):
+    Z = G[i:i + 300000]; Fz, gz = featsV26(Z); Vz = Fz@V26a; vmn = min(vmn, ((Vz - _TV26(Z)@V26a)/gz).min()); vmx = max(vmx, Vz.max()); vg = min(vg, (Vz/gz).min())
+# (f) eta recursion at d = 1, kappa bound, K1
+KF = np.vstack([rng26.uniform(-np.pi, np.pi, (10, 4)), [[np.pi]*4, [0.05, 0.02, 0, 0]]])
+def _parts26(K, d):
+    Yv = _Y25(K, d); g = _gb26(K); gh = g/np.linalg.norm(g, axis=1)[:, None]; P = _PT(K)[0]; rw = np.einsum('na,nab->nb', np.conj(gh), Yv)
+    return np.linalg.norm(np.einsum('na,nab->nb', rw, P), axis=1), np.abs(np.einsum('na,na->n', rw, gh)), np.linalg.norm(P@Yv, ord=2, axis=(1, 2))
+_, m1, XL, H = _TW26(KF, 1); p, _, c = _ch26(KF); pf = p.reshape(-1, 4); gk = np.linalg.norm(_gb26(KF), axis=1); gl = np.linalg.norm(_gb26(p), axis=-1)
+e1, g1, P1 = [x.reshape(len(KF), 16) for x in _parts26(pf, 0)]; e, _, _ = _parts26(KF, 1); Pk = _PT(KF)[0]
+kap = np.array([np.linalg.norm((H - XL)[i, 0]@Pk[i])*gl[i, 0] for i in range(len(KF))]); nXL = np.linalg.norm(XL, ord=2, axis=(2, 3))
+bnd = (m1*e1).sum(1) + gk*(g1/gl**2).sum(1)*kap + (3*gl*P1*(nXL + kap[:, None]/gl)).sum(1)
+esl = (bnd - e).min(); kr = (kap*c/(3*(np.pi/2)**6)).max(); K1 = ((gl*nXL).sum(1)/gk).max()
+# (g) supersolution W - T_d W >= delta' |g| at depths 0, 1, 2 on fresh points; base eta_0/W
+W26a = np.array(W26); wmn = []
+for d, n in ((0, 300), (1, 100), (2, 8)):
+    Z = np.vstack([rng26.uniform(-np.pi, np.pi, (n, 4)), np.pi*np.sign(rng26.normal(size=(2, 4))) + rng26.normal(0, 0.1, (2, 4)), rng26.normal(size=(2, 4))*1e-3])
+    Fz, gz = featsW26(Z); wmn.append(((Fz@W26a - _TW26(Z, d)[0]@W26a)/gz).min())
+Z = np.vstack([rng26.uniform(-np.pi, np.pi, (300, 4)), rng26.normal(size=(50, 4))*np.exp(-rng26.uniform(0, 9, (50, 1)))])
+e0, _, _ = _parts26(Z, 0); Fz, gz = featsW26(Z); Wz = Fz@W26a; eW = (e0/Wz).max()
+ok26 = (ra < 1e-10 and rr <= 3 and tl < 1e-10 and Rm <= 2 and E2 <= 4 + 1e-9 and om <= 1 + 1e-9 and cg >= 4 - 1e-9 and gid < 1e-10 and sl1 > 0 and sl2 > 0
+        and vmn > 0.9 and vg > 0 and esl > 0 and kr <= 1 and K1 <= 2.5 and min(wmn) > 0.9 and Wz.min() > 0)
+report('T26 Lemma GO (gauge output of a_d; a_d bounded at every depth in the s -> 0 limit)', ok26,
+       'row split %.0e, max |rho|/|g(p)| %.3f (<= 3), transverse leak %.0e; max R %.3f (<= 2), E|g|^2/|g|^2 %.3f (<= 4), omega %.4f (<= 1), min c|g|^2 %.4f; '
+       'gamma identity %.1e, |gamma_d| max %.3f, %.3f, %.3f (d = 0..2), slack of |gamma| <= 1/4 + 1.5 S %.3f, of S <= 2 + 24 sum E|g| %.3f; '
+       'V grid m = %d: min (V - TV)/|g| %.4f, max V %.3f, min V/|g| %.3f; eta recursion slack %.3f, kappa c/(3 (pi/2)^6) %.4f, K1 %.3f; '
+       'W drift min %.4f, %.4f, %.4f (d = 0, 1, 2), min W %.4f, max eta_0/W %.3f (%.0f s)'
+       % (ra, rr, tl, Rm, E2, om, cg, gid, gmx[0], gmx[1], gmx[2], sl1, sl2, m26, vmn, vmx, vg, esl, kr, K1, wmn[0], wmn[1], wmn[2], Wz.min(), eW, time.time() - t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
