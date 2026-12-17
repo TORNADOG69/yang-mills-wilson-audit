@@ -38,6 +38,9 @@ Tests
      the three closed-form sums and G >= 0, the sinh inequality, and t^W <= sin^2(k_mu/4) at depths 1 to 4.
  19. Lemma EX: Gamma_0 = Gamma^W_1 and Gamma_1 = Gamma^W_2 (so Qhat_d is the comb-blocked Wilson form, explicit), and the explicit
      diagonal increment bounds max_m D_d/D_{d+1} - 1 <= A phi at d = 1, 2 on samples.
+ 20. Lemma GX: the one-step extension H is explicit (Landau conditional expectation of the free Wilson field plus one
+     residual-free gauge mode), G~_d = G~^L_d + G~^g_d with G~^L_d = 4^(d+1) (P Delta P)^+ P Delta2 P (P Delta P)^+ explicit and
+     G~^g_d >= 0; G~^L is monotone in depth and below its continuum limit on samples (corner 4.466); sup G~^g on samples.
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 5 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -593,6 +596,62 @@ r01 = ((Dd[1]/Dd[2]).max(1) - 1)/ph19; r12 = ((Dd[2]/Dd[3]).max(1) - 1)/ph19
 report('T19 Lemma EX (Qhat_d is the blocked Wilson form, explicit)', e19a < 1e-10 and e19b < 1e-10 and r01.max() < 2.5 and r12.max() < 0.55 and min(r01.min(), r12.min()) > -1e-9,
        'Gamma_0 vs Gamma^W_1 rel err %.1e, Gamma_1 vs Gamma^W_2 %.1e; explicit increment bounds max_m D_d/D_{d+1} - 1 over phi: sup %.3f (d = 1), %.3f (d = 2) on %d momenta (%.0fs)'
        % (e19a, e19b, r01.max(), r12.max(), len(Kr), time.time()-t0))
+
+# 20: Lemma GX: explicit extension and the split of G~ into a Landau part (explicit diagonal sums) and a gauge part.
+t0 = time.time(); rng20 = np.random.default_rng(20)
+def _GWp(q, d, pw):
+    if d == 0:
+        P, n2 = _PT(q); return P/n2[..., None, None]**pw
+    ps = ((q[:, None, :] + 2*np.pi*LS)/2).reshape(-1, 4)
+    return _Tstep(q, _GWp(ps, d-1, pw).reshape(len(q), 16, 4, 4)).sum(1)
+def _pinvh(X): return np.linalg.pinv(herm(X), hermitian=True, rcond=1e-10)
+def _Hx(K, d):   # one-step extension at depth d (d = 0: from the fine Wilson field), children carry Gamma^W_d
+    N = len(K); p = (K[:, None, :] + 2*np.pi*LS)/2; B = beta(p); Pk, _ = _PT(K); _, n2 = _PT(p)
+    Gc = _GWp(p.reshape(-1, 4), d, 1).reshape(N, 16, 4, 4); gb = np.conj(np.exp(-1j*p) - 1)
+    Mp = Pk @ _pinvh(Pk @ np.einsum('nlab,nlbc,nldc->nad', B, Gc, np.conj(B)) @ Pk) @ Pk
+    XL = np.einsum('nlab,nlcb,ncd->nlad', Gc, np.conj(B), Mp)
+    v = np.einsum('nlab,nlb->na', B, gb/n2[..., None]); R = np.eye(4)[None] - np.einsum('nlab,nlbc->nac', B, XL)
+    kap = np.einsum('na,nab->nb', np.conj(v), R)/np.sum(np.abs(v)**2, -1)[:, None]
+    return XL + (gb/n2[..., None])[..., None]*kap[:, None, None, :], np.abs(R - v[:, :, None]*kap[:, None, :]).max()
+def _Gt(K, d):
+    H, r = _Hx(K, d); res20.append(r)
+    if d == 0: return herm(4*np.einsum('nmji,nmjk->nik', np.conj(H), H))
+    N = len(K); Gc = _Gt(((K[:, None, :] + 2*np.pi*LS)/2).reshape(-1, 4), d-1).reshape(N, 16, 4, 4)
+    return herm(4*np.einsum('nmji,nmjk,nmkl->nil', np.conj(H), Gc, H))
+def _GtL(K, d):
+    W = _pinvh(_GWp(K, d+1, 1)); return herm(W @ _GWp(K, d+1, 2) @ W)/4**(d+1)
+res20 = []; K20 = np.vstack([rng20.uniform(-np.pi, np.pi, (12, 4)), [[3., 3, 3, 3], [0.03, 0.01, 0, 0], [np.pi, 0, 0, 0]]])
+eH = 0
+for d in (1, 2):
+    Kd = K20[:6]; ps = ((Kd[:, None, :] + 2*np.pi*LS)/2).reshape(-1, 4)
+    Ha, _ = ext_au(Kd, Qhat_au(ps, d-1).reshape(len(Kd), 16, 4, 4)); eH = max(eH, np.abs(_Hx(Kd, d)[0] - Ha).max()/np.abs(Ha).max())
+eG0 = np.abs(_Gt(K20, 0) - herm(baseG(K20))).max()
+gneg = 0; gL = []; gg = []; gtot = []
+for d in (0, 1, 2):
+    G = _Gt(K20, d); GL = _GtL(K20, d); Gg = herm(G - GL)
+    gneg = min(gneg, np.linalg.eigvalsh(Gg)[:, 0].min()); gL.append(np.linalg.eigvalsh(GL)[:, -1].max())
+    gg.append(np.linalg.eigvalsh(Gg)[:, -1].max()); gtot.append(np.linalg.eigvalsh(G)[:, -1].max())
+def _Dv(k, n, pw):
+    N = 2**n; g = np.array(list(itertools.product(range(N), repeat=4))); q = (k + 2*np.pi*g)/N; s2 = np.sin(q/2)**2
+    w = (np.prod(np.sin(k/2)**2)/np.prod(N**2*s2, -1))[:, None]*np.sin(k/2)**2/s2; return (w/(4*s2.sum(-1))[:, None]**pw).sum(0)
+_r = np.arange(-8, 8); _Z = np.stack(np.meshgrid(_r, _r, _r, _r, indexing='ij'), -1).reshape(-1, 4)
+def _Di(k, pw):
+    q = k + 2*np.pi*_Z; w = np.prod(np.sin(k/2)**2/(q/2)**2, -1)[:, None]*np.sin(k/2)**2/(q/2)**2; return (w/((q**2).sum(-1))[:, None]**pw).sum(0)
+def _gl(k, D, D2, sc):
+    gb = np.conj(np.exp(-1j*k) - 1); P = np.eye(4) - np.outer(gb, gb.conj())/np.vdot(gb, gb).real
+    A = np.linalg.pinv(P @ np.diag(D) @ P, hermitian=True, rcond=1e-10); X = sc*A @ P @ np.diag(D2) @ P @ A
+    return np.linalg.eigvalsh((X + X.conj().T)/2)[-1]
+mono = True; gap = -1; eD = 0
+for k in np.vstack([rng20.uniform(0, np.pi, (15, 4)), [[np.pi - 1e-9]*4, [3.1, 3.1, 0.5, 0.2]]]):
+    vals = [_gl(k, _Dv(k, n, 1), _Dv(k, n, 2), 4**n) for n in (1, 2, 3)]
+    mono = mono and bool(np.all(np.diff(vals) >= -1e-12)); gap = max(gap, max(vals) - _gl(k, _Di(k, 1), _Di(k, 2), 1.0))
+eD = abs(_gl(K20[0], _Dv(K20[0], 2, 1), _Dv(K20[0], 2, 2), 16) - np.linalg.eigvalsh(_GtL(K20[:1], 1))[0, -1])
+corner = _gl(np.array([np.pi - 1e-9]*4), _Di(np.array([np.pi - 1e-9]*4), 1), _Di(np.array([np.pi - 1e-9]*4), 2), 1.0)
+report('T20 Lemma GX (explicit extension; G~ = explicit Landau part + gauge part)',
+       eH < 1e-10 and eG0 < 1e-10 and max(res20) < 1e-10 and gneg > -1e-10 and eD < 1e-10 and mono and gap <= 0 and max(gg) < 1.3,
+       'H explicit vs Lemma AU %.1e, G~_0 vs baseG %.1e, gauge-mode fit %.1e, min eig G~^g %.1e, sup lam_max G~ %s = Landau %s + gauge <= %s; '
+       'Landau part monotone in depth %s, max(finite - continuum) %.4f, continuum corner %.3f (%.0fs)'
+       % (eH, eG0, max(res20), gneg, np.round(gtot, 3), np.round(gL, 3), np.round(gg, 3), mono, gap, corner, time.time()-t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
