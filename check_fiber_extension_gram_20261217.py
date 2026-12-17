@@ -32,8 +32,10 @@ Tests
  15. Lemma ML constants at depth 1: gamma, kappa, C_Q and P phi^2 <= phi^2/4.
  16. Lemma LR (Gamma_d = Qhat_d^+ obeys a linear recursion), Lemma SC (share comparison with kappa) and the
      Wilson-start share bound at d = 1, 2.
+ 17. Lemma BS (bootstrap): T(eps_0 Gamma_1) >= Gamma_1 - Gamma_2 and t_2 <= (1 + max eps_0) t_1 pointwise, A_2 = sup eps_2/phi
+     and tau_3 = sup share/sin^2 at depth 3 on a few momenta, and the bootstrap arithmetic.
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
-Runtime: about 4 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
+Runtime: about 5 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
 import os, sys, time, itertools
 import numpy as np
@@ -506,6 +508,38 @@ tW2 = _share(K16[:20], _Tstep(K16[:20], _GW(ps16[:320], 1).reshape(20, 16, 4, 4)
 report('T16 Lemmas LR, SC and the Wilson-start share bound', lr < 1e-10 and gauge < 1e-12 and sc <= 1e-9 and tW.max() <= 1 and tW2.max() <= 1,
        'linear recursion vs Lemma AU rel err %.1e (d = 1, 2), P beta gbar %.1e, kappa_0 on these children %.3f, max(t - kappa_0 t^W) %.2e, '
        'Wilson-start share/sin^2 max %.4f (d = 1), %.4f (d = 2) (%.0fs)' % (lr, gauge, kap0, sc, tW.max(), tW2.max(), time.time()-t0))
+
+# 17: Lemma BS (bootstrap): one LR step contracts eps/phi by lambda(C) and moves the shares by at most (1 + sup eps).
+t0 = time.time(); rng17 = np.random.default_rng(17)
+def _eps(K, d):   # smallest eps(k) with Gamma_d <= (1 + eps) Gamma_{d+1}, i.e. Qhat_{d+1} <= (1 + eps) Qhat_d
+    Qa, Qb = Qhat_au(K, d), Qhat_au(K, d+1); w_, U_ = np.linalg.eigh(Qa)
+    L_ = U_*np.where(w_ > 1e-9*w_[:, -1:], 1/np.sqrt(np.abs(w_) + 1e-300), 0)[:, None, :]
+    return np.linalg.eigvalsh(herm(Hc(L_) @ Qb @ L_))[:, -1] - 1
+_phi = lambda q: (np.sin(q/2)**2).sum(-1)/4
+# (a) the one-step inequalities at depth 1 -> 2, pointwise in k
+K17 = rng17.uniform(-np.pi, np.pi, (12, 4)); ps17 = ((K17[:, None, :] + 2*np.pi*LS)/2).reshape(-1, 4)
+e0c = _eps(ps17, 0).reshape(12, 16)
+G1c = pinv(Qhat_au(ps17, 1)).reshape(12, 16, 4, 4); G0c = pinv(Qhat_au(ps17, 0)).reshape(12, 16, 4, 4)
+X2 = _Tstep(K17, G1c); X1 = _Tstep(K17, G0c); G1, G2 = X1.sum(1), X2.sum(1)
+D = np.einsum('nm,nmab->nab', e0c, X2) - (G1 - G2)          # T(eps_0 Gamma_1) - (Gamma_1 - Gamma_2) >= 0 (Lemma LR + T positive)
+w_, U_ = np.linalg.eigh(G2); L_ = U_*np.where(w_ > 1e-9*w_[:, -1:], 1/np.sqrt(np.abs(w_) + 1e-300), 0)[:, None, :]
+dmin = np.linalg.eigvalsh(herm(Hc(L_) @ D @ L_)).min()
+t1, t2 = _share(K17, X1), _share(K17, X2); scb = (t2 - (1 + e0c.max(1))[:, None]*t1).max()
+# (b) the two finite-depth inputs: A_2 = sup eps_2/phi (attained at the corner) and tau_3 = sup t/sin^2 at depth 3
+Kc = np.vstack([np.pi*np.ones(4), np.pi - 0.05*np.ones(4), rng17.uniform(-np.pi, np.pi, (4, 4))])
+A2 = (_eps(Kc, 2)/_phi(Kc)).max()
+K3 = rng17.uniform(-np.pi, np.pi, (3, 4)); K3[0, 0] = np.pi - 0.02; K3[1, 0] = 0.05
+ps3 = ((K3[:, None, :] + 2*np.pi*LS)/2).reshape(-1, 4)
+tau3 = _share(K3, _Tstep(K3, pinv(Qhat_au(ps3, 2)).reshape(3, 16, 4, 4))).max()
+# (c) the bootstrap arithmetic with the measured sup values (A_2 0.0956 on 196 momenta, tau_3 0.9997 on 45, both checked, not certified)
+A2s, tau3s = max(A2, 0.0956), max(tau3, 0.9997); C17 = 2.0
+for _ in range(60):
+    lam17 = max(0.5, (1 + C17)/4); C17 = tau3s*np.exp(A2s/(1 - lam17))
+tail17 = lam17*A2s/(1 - lam17); Ap = np.exp(tail17) - 1
+L17 = 0.1798 + np.sqrt(3.0018*(1 + 0.928*Ap*3.0018)/(4*0.9146))   # Lemma ML constants at depth 3 (checked Dec 17)
+report('T17 Lemma BS (bootstrap from one finite depth)', dmin > -1e-10 and scb <= 1e-9 and A2 < 0.177 and tau3 <= 1 + 1e-9 and C17 < 3 and Ap*L17 < 0.28,
+       'T(eps_0 Gamma_1) - (Gamma_1 - Gamma_2) min eig %.1e, max(t_2 - (1 + max eps_0) t_1) %.2e; A_2 here %.4f, tau_3 here %.4f; '
+       'fixed point C %.3f, lambda %.3f, tail sum of eps from depth 3 %.3f phi, A\'L %.3f < 0.28 (%.0fs)' % (dmin, scb, A2, tau3, C17, lam17, tail17, Ap*L17, time.time()-t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
