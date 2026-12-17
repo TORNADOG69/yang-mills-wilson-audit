@@ -34,6 +34,8 @@ Tests
      Wilson-start share bound at d = 1, 2.
  17. Lemma BS (bootstrap): T(eps_0 Gamma_1) >= Gamma_1 - Gamma_2 and t_2 <= (1 + max eps_0) t_1 pointwise, A_2 = sup eps_2/phi
      and tau_3 = sup share/sin^2 at depth 3 on a few momenta, and the bootstrap arithmetic.
+ 18. Lemma WS: P(k) beta(p) = P(k) diag(a(p)), diag(a) gbar(p) = prod(e) gbar(k), Gamma^W_d = 16^-d P Delta_d P (Dirichlet sums),
+     the three closed-form sums and G >= 0, the sinh inequality, and t^W <= sin^2(k_mu/4) at depths 1 to 4.
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 5 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -540,6 +542,42 @@ L17 = 0.1798 + np.sqrt(3.0018*(1 + 0.928*Ap*3.0018)/(4*0.9146))   # Lemma ML con
 report('T17 Lemma BS (bootstrap from one finite depth)', dmin > -1e-10 and scb <= 1e-9 and A2 < 0.177 and tau3 <= 1 + 1e-9 and C17 < 3 and Ap*L17 < 0.28,
        'T(eps_0 Gamma_1) - (Gamma_1 - Gamma_2) min eig %.1e, max(t_2 - (1 + max eps_0) t_1) %.2e; A_2 here %.4f, tau_3 here %.4f; '
        'fixed point C %.3f, lambda %.3f, tail sum of eps from depth 3 %.3f phi, A\'L %.3f < 0.28 (%.0fs)' % (dmin, scb, A2, tau3, C17, lam17, tail17, Ap*L17, time.time()-t0))
+
+# 18: Lemma WS (Wilson-start share bound at every depth): the comb's transverse part is diagonal, Gamma^W = 16^-d P Delta P,
+# and the m = mu Dirichlet inequality via three classical sums.
+t0 = time.time(); rng18 = np.random.default_rng(18)
+def _amat(p):
+    e = (1 + np.exp(1j*p))/2; return 2*e*np.prod(e, -1, keepdims=True)
+K18 = rng18.uniform(-np.pi, np.pi, (100, 4)); pp18 = (K18[:, None, :] + 2*np.pi*LS)/2; P18, _ = _PT(K18)
+ea = np.abs(P18[:, None] @ beta(pp18) - P18[:, None] @ (_amat(pp18)[..., :, None]*np.eye(4))).max()
+gk18 = np.conj(np.exp(-1j*K18) - 1); gp18 = np.conj(np.exp(-1j*pp18) - 1)
+eb = np.abs(_amat(pp18)*gp18 - np.prod((1 + np.exp(1j*pp18))/2, -1)[..., None]*gk18[:, None]).max()
+def _Delta(k, d, hi=None):
+    N = 2**d; n = np.array(list(itertools.product(range(N), repeat=4))); q = (k[:, None, :] + 2*np.pi*n)/N
+    s2 = np.sin(q/2)**2; w = (np.prod(np.sin(k/2)**2, -1)[:, None]/np.prod(N**2*s2, -1)/(4*s2.sum(-1)))[..., None]*(np.sin(k/2)**2)[:, None, :]/s2
+    if hi is not None: w = w*(n[:, hi] % 2 == 1)[None, :, None]
+    return w.sum(1)
+ed = 0
+for d in (1, 2):
+    Kd = K18[:20]; M = _PT(Kd)[0] @ (_Delta(Kd, d)[..., :, None]*np.eye(4)) @ _PT(Kd)[0]
+    ed = max(ed, np.abs(_GW(Kd, d) - M/16**d).max()/np.abs(_GW(Kd, d)).max())
+tws = []
+for d, n_ in ((1, 400), (2, 200), (3, 60), (4, 8)):
+    Kd = rng18.uniform(-np.pi, np.pi, (n_, 4)); Kd[:n_//4, 0] = np.pi - np.exp(rng18.uniform(-6, 0, n_//4)); Kd[n_//4:n_//2, 0] = np.exp(rng18.uniform(-6, 0, n_//2 - n_//4))
+    Dl = _Delta(Kd, d); tws.append(max((_Delta(Kd, d, hi=mu)/Dl).max(1).__truediv__(np.sin(Kd[:, mu]/4)**2).max() for mu in range(4)))
+cs, gmin = 0, np.inf
+for _ in range(3000):
+    Np = 2**rng18.integers(0, 6); t = rng18.uniform(0, np.pi); r = np.exp(rng18.uniform(-3, 4)); n = np.arange(2*Np)
+    sg = np.sin((t + 2*np.pi*n)/(4*Np))**2; w = 1/(sg**2*(4*sg + r))
+    s_, c_ = np.sin(t/4)**2, np.cos(t/4)**2; y = c_ - s_; al = np.arccosh(1 + r/2); X = np.cosh(Np*al); C = Np*np.sinh(Np*al)/(2*np.sinh(al))
+    ev = (r*Np**4/s_**2 - (2/3)*r*(Np**4 - Np**2)/s_ - 4*Np**2/s_ + 16*C/(X - y))/r**2
+    od = (r*Np**4/c_**2 - (2/3)*r*(Np**4 - Np**2)/c_ - 4*Np**2/c_ + 16*C/(X + y))/r**2
+    cs = max(cs, abs(ev - w[n % 2 == 0].sum())/ev, abs(od - w[n % 2 == 1].sum())/od)
+    gmin = min(gmin, (r*Np**4*(X**2 - y**2) - 4*C*(X - 1)*(1 - y**2))/(r*Np**4*X**2))
+b = np.exp(np.linspace(-6, 3, 4001)); sh = ((b**3*np.cosh(b)**2 - 2*np.sinh(b)*(np.cosh(b) - 1))/(b**3*np.cosh(b)**2)).min()
+report('T18 Lemma WS (Wilson-start share bound, every depth)', ea < 1e-12 and eb < 1e-12 and ed < 1e-12 and cs < 1e-9 and gmin >= 0 and sh >= 0 and max(tws) <= 1,
+       'P beta = P diag(a) %.1e, diag(a) gbar(p) = prod(e) gbar(k) %.1e, Gamma^W = 16^-d P Delta P %.1e, closed-form sums %.1e, min G/scale %.1e, '
+       'min sinh margin %.1e, max t^W/sin^2(k_mu/4) at d = 1..4: %s (%.0fs)' % (ea, eb, ed, cs, gmin, sh, np.round(tws, 5), time.time()-t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
