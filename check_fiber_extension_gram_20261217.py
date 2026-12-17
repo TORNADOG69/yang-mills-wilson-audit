@@ -36,6 +36,8 @@ Tests
      and tau_3 = sup share/sin^2 at depth 3 on a few momenta, and the bootstrap arithmetic.
  18. Lemma WS: P(k) beta(p) = P(k) diag(a(p)), diag(a) gbar(p) = prod(e) gbar(k), Gamma^W_d = 16^-d P Delta_d P (Dirichlet sums),
      the three closed-form sums and G >= 0, the sinh inequality, and t^W <= sin^2(k_mu/4) at depths 1 to 4.
+ 19. Lemma EX: Gamma_0 = Gamma^W_1 and Gamma_1 = Gamma^W_2 (so Qhat_d is the comb-blocked Wilson form, explicit), and the explicit
+     diagonal increment bounds max_m D_d/D_{d+1} - 1 <= A phi at d = 1, 2 on samples.
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 5 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -578,6 +580,19 @@ b = np.exp(np.linspace(-6, 3, 4001)); sh = ((b**3*np.cosh(b)**2 - 2*np.sinh(b)*(
 report('T18 Lemma WS (Wilson-start share bound, every depth)', ea < 1e-12 and eb < 1e-12 and ed < 1e-12 and cs < 1e-9 and gmin >= 0 and sh >= 0 and max(tws) <= 1,
        'P beta = P diag(a) %.1e, diag(a) gbar(p) = prod(e) gbar(k) %.1e, Gamma^W = 16^-d P Delta P %.1e, closed-form sums %.1e, min G/scale %.1e, '
        'min sinh margin %.1e, max t^W/sin^2(k_mu/4) at d = 1..4: %s (%.0fs)' % (ea, eb, ed, cs, gmin, sh, np.round(tws, 5), time.time()-t0))
+
+# 19: Lemma EX: Gamma_0 = Gamma^W_1 exactly, so Gamma_d = Gamma^W_{d+1} = 16^-(d+1) P Delta_{d+1} P for every d (explicit Dirichlet sums),
+# the true shares are Wilson-start shares (Lemma WS applies at every depth), and the increments are explicit diagonal ratios.
+t0 = time.time(); rng19 = np.random.default_rng(19)
+K19 = rng19.uniform(-np.pi, np.pi, (60, 4)); K19[:10] *= 1e-2
+e19a = np.abs(pinv(Qhat_au(K19, 0)) - _GW(K19, 1)).max()/np.abs(_GW(K19, 1)).max()
+e19b = np.abs(pinv(Qhat_au(K19[:20], 1)) - _GW(K19[:20], 2)).max()/np.abs(_GW(K19[:20], 2)).max()
+Kr = rng19.uniform(-np.pi, np.pi, (3000, 4)); Kr[:600] *= np.exp(rng19.uniform(-7, 0, (600, 1))); ph19 = (np.sin(Kr/2)**2).sum(-1)/4
+Dd = {d: _Delta(Kr, d)/16**d for d in (1, 2, 3)}
+r01 = ((Dd[1]/Dd[2]).max(1) - 1)/ph19; r12 = ((Dd[2]/Dd[3]).max(1) - 1)/ph19
+report('T19 Lemma EX (Qhat_d is the blocked Wilson form, explicit)', e19a < 1e-10 and e19b < 1e-10 and r01.max() < 2.5 and r12.max() < 0.55 and min(r01.min(), r12.min()) > -1e-9,
+       'Gamma_0 vs Gamma^W_1 rel err %.1e, Gamma_1 vs Gamma^W_2 %.1e; explicit increment bounds max_m D_d/D_{d+1} - 1 over phi: sup %.3f (d = 1), %.3f (d = 2) on %d momenta (%.0fs)'
+       % (e19a, e19b, r01.max(), r12.max(), len(Kr), time.time()-t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
