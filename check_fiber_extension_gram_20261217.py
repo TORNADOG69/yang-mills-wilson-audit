@@ -26,6 +26,8 @@ Tests
  12. Second-order coefficient of F^{-1/2}(T F - F)F^{-1/2} at k = 0: the same at depths 1 and 2, and its top eigenvalue
      is <= -0.30 |v|^2 in every direction v (adaptive cover of the 3-sphere's cube faces with a Lipschitz bound).
  13. Lemma PB: the parent Qhat map is sandwiched between the two linearizations at the two minimizers, and Qhat_d increases.
+ 14. Lemma SH: the share bound (S_1) (children shifted by pi in direction mu carry at most sin^2(k_mu/4) of Qhat_1),
+     P phi <= phi/2 for phi = sum sin^2(k_mu/2)/4, and the base ratio c_0/phi <= 1.54.
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 4 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -391,6 +393,28 @@ v13 = min((np.linalg.eigvalsh(D13 - lo13)[:, 0]/sc13).min(), (np.linalg.eigvalsh
 m13 = min(np.linalg.eigvalsh(Qa - Qb).min(), np.linalg.eigvalsh(D13).min())
 report('T13 Lemma PB (two-sided perturbation of the Qhat map) and monotone Qhat_d', v13 > -1e-9 and m13 > -1e-10,
        'sandwich violation %.1e (relative), min eig of increments %.1e (%.0fs)' % (-v13, m13, time.time()-t0))
+
+# 14: Lemma SH. With shares S_m = 16 H_m^* Qhat_{d-1}(p_m) H_m (sum = Qhat_d), the share bound (S_1): the children with
+#     l_mu = 1 carry at most sin^2(k_mu/4) of Qhat_1, for each mu. By Lemma SH this gives P phi <= phi/2 for
+#     phi = sum_mu sin^2(k_mu/2)/4, so the relative increments c_d <= c_0-ratio * 2^-d * phi. Also the base ratio c_0/phi.
+t0 = time.time(); rng14 = np.random.default_rng(14)
+K14 = np.vstack([rng14.uniform(-np.pi, np.pi, (400, 4)), 0.1*rng14.normal(size=(80, 4))])
+K14 = K14[np.linalg.norm(K14, axis=1) > 0.02]
+ps14 = ((K14[:, None, :] + 2*np.pi*LS)/2).reshape(-1, 4)
+Qc14 = Qhat_au(ps14, 0).reshape(len(K14), 16, 4, 4); H14, Q14 = ext_au(K14, Qc14)
+S14 = 16*np.einsum('nmji,nmjk,nmkl->nmil', np.conj(H14), Qc14, H14)
+w14, U14 = np.linalg.eigh(Q14); L14 = U14*np.where(w14 > 1e-3*w14[:, -1:], 1/np.sqrt(np.abs(w14) + 1e-300), 0)[:, None, :]
+li14 = LS.astype(int); sh14 = 0
+for mu in range(4):
+    x = np.linalg.eigvalsh(herm(Hc(L14) @ S14[:, li14[:, mu] == 1].sum(1) @ L14))[:, -1]
+    ok = np.abs(K14[:, mu]) > 0.05; sh14 = max(sh14, (x[ok]/np.sin(K14[ok, mu]/4)**2).max())
+phi = lambda q: (np.sin(q/2)**2).sum(-1)/4
+Pphi = np.linalg.eigvalsh(herm(Hc(L14) @ np.einsum('nm,nmij->nij', phi(ps14).reshape(len(K14), 16), S14) @ L14))[:, -1]/phi(K14)
+Q0 = Qhat_au(K14, 0); w0, U0 = np.linalg.eigh(Q0); L0 = U0*np.where(w0 > 1e-3*w0[:, -1:], 1/np.sqrt(np.abs(w0) + 1e-300), 0)[:, None, :]
+c0 = np.linalg.eigvalsh(herm(Hc(L0) @ (Q14 - Q0) @ L0))[:, -1]/phi(K14)
+report('T14 share bound (S_1), P phi <= phi/2, base ratio c_0/phi', sh14 <= 1 + 1e-6 and Pphi.max() <= 0.5 + 1e-6 and c0.max() <= 1.54,
+       'max high share / sin^2(k_mu/4) %.5f, max P phi/phi %.5f, max c_0/phi %.4f on %d momenta (%.0fs)'
+       % (sh14, Pphi.max(), c0.max(), len(K14), time.time()-t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
