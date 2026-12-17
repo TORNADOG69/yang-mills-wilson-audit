@@ -19,8 +19,10 @@ Tests
      lam_max Var(x_0)/L^2 <= G~_{n-1}/a + sum_j 4^{j-n} g_j v~_j at sampled momenta.
   9. Lemma LV: the level-1 conditional variance at n = 2 equals the one-step variance with W replaced by Q_1, and is at most
      the plain one-step variance (Q_1 >= W).
+ 10. Lemma V1: Fourier facts behind certify_fiber_one_step_variance_20261217.py (degree <= 3, real coefficients),
+     the penalty inequality on samples, and a short certificate near k = 0 (the full run takes about an hour).
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
-Runtime: about 3 to 5 minutes on 4 cores (set OMP_NUM_THREADS=1 if BLAS oversubscribes).
+Runtime: about 5 to 8 minutes on 4 cores (OMP_NUM_THREADS=1 makes test 10 faster).
 """
 import os, sys, time, itertools
 import numpy as np
@@ -279,6 +281,20 @@ for kk in ([0.35, 0, 0, 0], [3, 3, 3, 3], [1.5, -0.7, 2.2, 0.4]):
     kq = np.array(kk, float) + 1e-4*np.array([1, 2, 3, 4]); vt1 = fg_units(kq, 2)[2][1]
     vq = v_one(kq, lambda q: Qrec(q, 1)); vw = v_one(kq); e9 = max(e9, abs(vt1 - vq)/vq); mono &= vq <= vw + 1e-12
 report('T9 Lemma LV (level-j variance = one-step variance of Q_j <= that of W)', e9 < 1e-8 and mono, 'rel err %.1e, monotone %s (%.0fs)' % (e9, mono, time.time()-t0))
+
+# 10: Lemma V1. The one-step variance is certified (double precision) by certify_fiber_one_step_variance_20261217.py:
+#     lambda_min(A + C^*C/8) >= 0.2 for all k, so sup v_1 <= 5 at b = 1. Here: the Fourier facts it uses, the penalty
+#     inequality on samples, and a short certification of the box around k = 0 where the minimum sits.
+t0 = time.time()
+sys.path.insert(0, HERE)
+import certify_fiber_one_step_variance_20261217 as cv
+nF, ccF = cv.setup(); rng10 = np.random.default_rng(7); Kr = rng10.uniform(-np.pi, np.pi, (40, 4))
+recF = np.abs(np.einsum('bn,nij->bij', np.exp(0.5j*Kr @ nF.T), ccF) - cv.Mmat(Kr)[0]).max()
+pen_ok = (np.linalg.eigvalsh(cv.Mmat(Kr)[0])[:, 0] <= cv.restricted_min(Kr) + 1e-12).all()
+ok10, tot10, lm10 = cv.certify(0.2, 4, lo=(0, -0.4, -0.4, -0.4), hi=(0.4,)*4, verbose=False)
+report('T10 Lemma V1 (one-step variance certificate, local part)', np.abs(nF).max() <= 3 and np.abs(ccF.imag).max() < 1e-12 and recF < 1e-10 and pen_ok and ok10,
+       '%d Fourier terms, degree <= 3, real, reconstruction %.1e, penalty <= restricted on samples, box near k = 0 certified >= 0.2 (%d boxes, min centre %.4f); full run: certify_fiber_one_step_variance_20261217.py (%.0fs)'
+       % (len(nF), recF, tot10, lm10, time.time()-t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
