@@ -63,6 +63,9 @@ Tests
  28. Lemma FW and Theorem RS': the hand constants (||D beta(0)||, second-order constant, sigma-bar, K_W <= 1450, Q, xi_0 <= 3747)
      from the comb's exact coefficients; sampled K_W, sigma_0, |g_0|^2/|k|^2, the two hand inequalities on S, the remainder R
      against its bound at d = 0, and the closed recursion constants 0.1719 and 3793.
+ 29. Lemma YF: exact telescoping of the finite-shift tree into the s -> 0 tree plus insertion fields (d <= 2, s = +-0.05);
+     L_1, L_00 from the comb's coefficients; insertion sizes, transverse output (truncated Gram Cauchy-Schwarz) and
+     gauge-input response against their bounds; truncated Gram sizes; M_H; the bootstrap constants and nu_0 = 1.8e-11.
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 5 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -1124,6 +1127,68 @@ report("T28 Lemma FW and Theorem RS' (the Lemma RS reduction, rigorous given a_*
        'hand inequalities |kappa|^2 c / 36E max %.3f, sum|t|^2 / (0.5 + m)E max %.3f; min |g_0|^2/|k|^2 %.4f (>= 0.2026); '
        'R / bound max %.3f; Q %.3f, xi_0 <= %.0f (sampled %.3f); X_{d+3} <= %.4f X_d + %.0f a_*^2 4^-d (%.0f s)'
        % (nD, L2, r28, sb28, sig0, m28, Kbar, kw.max(), worst1, worst2, g0r, rmx, Q28, X0b, xmx, c3_28, rho28, time.time() - t0))
+
+# ---------- T29: Lemma YF (finite shift: telescoping, insertion sizes, truncated Gram, carried bounds, bootstrap) ----------
+t0 = time.time(); rng29 = np.random.default_rng(29)
+_TD29 = np.array(TD); _TC29 = np.array(TC); _x29 = np.abs(_TD29[:, 0]); nu29 = 0.05
+def _schur29(w):
+    M = np.zeros((4, 4))
+    for t in range(len(_TC29)): M[TM[t], TI[t]] += abs(_TC29[t])*w[t]
+    return np.sqrt(M.sum(1).max()*M.sum(0).max())
+L1_29 = _schur29(_x29*np.exp(nu29*_x29/2)); L00_29 = _schur29(_x29**2*np.exp(nu29*_x29/2))
+def _ch29(K): return (K[:, None, :] + 2*np.pi*LS)/2
+def _T29(K, d, i, Ff):   # real tree on the top i levels applied to a field at level i
+    if i == 0: return Ff(K, d)
+    N = len(K); H, _ = _Hx25(K, d); p = _ch29(K)
+    return np.einsum('nlab,nlbc,nlcd->nad', beta(p), _T29(p.reshape(-1, 4), d-1, i-1, Ff).reshape(N, 16, 4, 4), H)
+def _E29(s, i):
+    sg = s/2**i
+    def F(q, dr):
+        N = len(q); H, _ = _Hx25(q, dr); p = _ch29(q); pz = p + 0.5j*sg*_E27
+        return np.einsum('nlab,nlbc,nlcd->nad', beta(pz) - beta(p), _Ys27(p.reshape(-1, 4), dr-1, sg/2).reshape(N, 16, 4, 4), H)
+    return F
+def _D29(s, d):
+    sg = s/2**d
+    def F(q, dr):
+        H, _ = _Hx25(q, dr); p = _ch29(q); pz = p + 0.5j*sg*_E27
+        return np.einsum('nlab,nlbc->nac', (beta(pz) - beta(p))/sg - 0.5j*_db25(p), H)
+    return F
+def _Gtr29(K, d, i):
+    if i == 0: return np.broadcast_to(np.eye(4), (len(K), 4, 4)).astype(complex)
+    N = len(K); H, _ = _Hx25(K, d); p = _ch29(K).reshape(-1, 4)
+    return herm(4*np.einsum('nlba,nlbc,nlcd->nad', np.conj(H), _Gtr29(p, d-1, i-1).reshape(N, 16, 4, 4), H))
+def _lev29(K, j): return K if j == 0 else _lev29(_ch29(K).reshape(-1, 4), j-1)
+K29 = np.vstack([rng29.uniform(-np.pi, np.pi, (2, 4)), [[np.pi]*4, [0.03, 0.01, 0, 0.02]]])
+tel = 0.; rat = 0.; d29 = 2
+for s in (0.05, -0.05):
+    for d in (1, 2):
+        Y = _Ys27(K29, d, s); tot = _Y25(K29, d) + _T29(K29, d, d, _D29(s, d)) + sum(_T29(K29, d, i, _E29(s, i)) for i in range(d))
+        tel = max(tel, np.abs(tot - Y).max())
+# insertion sizes and the three carried bounds at d = 2, s = 0.05 (A = 0.7 as a sampled stand-in for sup ||Y||, checked below)
+s = 0.05; Amax = max(np.linalg.norm(_Ys27(K29, d, s/2**j), 2, axis=(1, 2)).max() for d in (0, 1) for j in (1, 2, 3))
+Pk = _PT(K29)[0]; gk = _gb26(K29); gh = gk/np.linalg.norm(gk, axis=1)[:, None]; MH = 0.; tg = 0.
+for i in range(d29 + 1):
+    F = _E29(s, i) if i < d29 else _D29(s, d29); sg = s/2**i; Q = _lev29(K29, i); FQ = F(Q, d29 - i)
+    phi = np.linalg.norm(FQ, 2, axis=(1, 2)).max(); psi = (np.linalg.norm(np.einsum('nab,nb->na', FQ, _gb26(Q)), axis=1)/np.linalg.norm(_gb26(Q), axis=1)).max()
+    phib, psib = ((sg/2)*L1_29*2.83*Amax, sg*L1_29*Amax) if i < d29 else ((sg/8)*L00_29*2.83, (sg/4)*L00_29)
+    TF = _T29(K29, d29, i, F); Gt = _Gtr29(K29, d29, i)
+    tr = (np.linalg.norm(Pk@TF, 2, axis=(1, 2))/(2*np.sqrt(np.linalg.eigvalsh(Gt)[:, -1])*phi)).max()
+    gi = (np.linalg.norm(np.einsum('nab,nb->na', TF, gh), axis=1)/psi).max()
+    rat = max(rat, phi/phib, psi/psib, tr, gi/3704)
+# truncated Gram sizes and M_H
+for d in (1, 2):
+    for i in range(1, d + 2): tg = max(tg, np.linalg.eigvalsh(_Gtr29(K29, d, i))[:, -1].max())
+KM = np.vstack([rng29.uniform(-np.pi, np.pi, (300, 4)), [[np.pi]*4], 1e-3*rng29.normal(size=(3, 4))])
+for d in (0, 1): MH = max(MH, np.linalg.norm(_Hx25(KM, d)[0], 2, axis=(-2, -1)).sum(1).max())
+# bootstrap arithmetic
+GU29 = 3.47e7; Sb = 2 + 24*154.2; Pi29 = 2*np.sqrt(GU29); pi6 = (np.pi/2)**6
+cphi = Pi29 + (64.1/0.98)*3*Pi29*(2.06 + 48*pi6); cpsi = (1 + Sb) + (64.1/0.98)*3*pi6*(1 + Sb)
+KE = 2*(cphi*0.5*L1_29*2.83 + cpsi*L1_29); KD = cphi*L00_29*2.83/8 + cpsi*L00_29/4; nu0 = 1.8e-11; A0 = 2.6e9
+ok29 = (tel < 1e-12 and rat <= 1 and tg < 10 and MH <= 2.83 and cphi <= 1.672e9 and cpsi <= 1.093e7 and KE*nu0 < 0.5 and A0 + KD*nu0 + KE*nu0*(2*A0 + 1) <= 2*A0 + 1)
+report("T29 Lemma YF (finite shift: A_* < infinity for |s| <= 1.8e-11)", ok29,
+       'telescoping residual %.1e; L_1 %.4f, L_00 %.4f; worst sample/bound over insertion sizes and carried bounds %.3f; truncated Gram max %.3f; M_H sampled %.3f; '
+       'B = %.4g phi + %.4g psi; A_D <= A_0 + %.3g nu + %.4g nu A_{D-1}; factor at nu_0 = 1.8e-11: %.4f (%.0f s)'
+       % (tel, L1_29, L00_29, rat, tg, MH, cphi, cpsi, KD, KE, KE*nu0, time.time() - t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
