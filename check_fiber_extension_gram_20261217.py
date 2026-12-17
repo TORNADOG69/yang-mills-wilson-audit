@@ -420,9 +420,23 @@ for N_, t_, r_ in zip(2**rng14.integers(1, 7, 300), rng14.uniform(1e-3, np.pi, 3
     se = max(se, abs((1/sg).sum()*np.sin(t_/2)**2/N_**2 - 1))
     if r_ > 0: se = max(se, abs((1/(r_ + 4*sg)).sum()/(N_*np.sinh(N_*al)/(2*np.sinh(al)*(np.cosh(N_*al) - np.cos(t_)))) - 1))
     w_ = 1/(sg*(4*sg + r_)); ss = max(ss, w_[1::2].sum()/w_[::2].sum()/np.tan(t_/4)**2)
-report('T14 share bound (S_1), P phi <= phi/2, base ratio c_0/phi, scalar Lemma SS', se < 1e-9 and ss <= 1 + 1e-9 and sh14 <= 1 + 1e-6 and Pphi.max() <= 0.5 + 1e-6 and c0.max() <= 1.54,
-       'max high share / sin^2(k_mu/4) %.5f, max P phi/phi %.5f, max c_0/phi %.4f on %d momenta; scalar: sums %.1e, max ratio %.6f (%.0fs)'
-       % (sh14, Pphi.max(), c0.max(), len(K14), se, ss, time.time()-t0))
+# curl part of the composed comb kernel splits by tan^2(k_mu/4) as an inequality (probe of the gauge case)
+import itertools as _it
+ck = 0
+for D_ in (1, 2):
+    Lg_ = np.array(list(_it.product(range(2**D_), repeat=4)))
+    for _ in range(20):
+        k_ = rng14.uniform(-np.pi, np.pi, 4); q_ = (k_[None, :] + 2*np.pi*Lg_)/2**D_
+        B_ = np.broadcast_to(np.eye(4, dtype=complex), (len(q_), 4, 4)).copy()
+        for i_ in range(D_): B_ = beta((2**i_)*q_) @ B_
+        CB_ = Cop(k_[None, :].astype(complex))[0][None] @ B_; BB_ = CB_ @ Hc(CB_)
+        for mu in range(4):
+            KE_ = BB_[Lg_[:, mu] % 2 == 0].sum(0); KO_ = BB_[Lg_[:, mu] % 2 == 1].sum(0)
+            w_, U_ = np.linalg.eigh(KE_); kp = w_ > 1e-9*w_[-1]; Li_ = U_[:, kp]/np.sqrt(w_[kp])
+            ck = max(ck, np.linalg.eigvalsh(Hc(Li_) @ KO_ @ Li_)[-1]/np.tan(k_[mu]/4)**2)
+report('T14 share bound (S_1), P phi <= phi/2, base ratio c_0/phi, scalar Lemma SS', se < 1e-9 and ss <= 1 + 1e-9 and ck <= 1 + 1e-6 and sh14 <= 1 + 1e-6 and Pphi.max() <= 0.5 + 1e-6 and c0.max() <= 1.54,
+       'max high share / sin^2(k_mu/4) %.5f, max P phi/phi %.5f, max c_0/phi %.4f on %d momenta; scalar: sums %.1e, max ratio %.6f; curl comb kernel odd/even / tan^2 <= %.6f (%.0fs)'
+       % (sh14, Pphi.max(), c0.max(), len(K14), se, ss, ck, time.time()-t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
