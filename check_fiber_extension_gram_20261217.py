@@ -47,6 +47,9 @@ Tests
  22. Lemma HK: the decimated sequence nu(q) = sum_k Skellam_s(k) hat_M(qM - k) is a Polya frequency sequence (Toeplitz
      minors of orders 2 to 4 on samples), so U(x) = sin^2 x sum_j exp(-4s sin^2 phi_j)/sin^2 phi_j decreases on (0, pi/2],
      and the heat share h(t) and the four share differences (SS, WS, Landau m != mu, m = mu) are >= 0 on random parameters.
+ 23. Lemma XB: explicit depth-uniform bounds 1 <= G~^L_d <= (pi/2)^10 on range P, P/|g|^2 >= Gamma^W_d and 16 Gamma^W_{d+1} >= 16 (2/pi)^12 P/|g|^2,
+     the comb closed form beta = diag(a) - gbar(k) f^T, rho <= 9, the Cauchy-Schwarz bound on kappa_P and sigma <= 144 (pi/2)^12, so
+     Theorem GU holds with no checked input (sup_d G~_d <= 3.5e7).
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 5 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -769,6 +772,49 @@ report('T22 Lemma HK (heat-kernel share bound)',
        (_minmin > -1e-30) and (_inc < 1e-12) and (_hmin > -1e-12) and (_smin > -1e-12),
        'Toeplitz minors of nu (decimated Skellam*hat), orders 2 to 4, min normalized %.2e; U(x) max relative increase on (0, pi/2] %.1e; '
        'h(t) min %.1e; SS, WS, Landau m != mu and m = mu share differences min %.1e (%.0f s)' % (float(_minmin), _inc, _hmin, _smin, time.time()-_t0))
+
+# ---------------- T23: Lemma XB (explicit depth-uniform bounds; Theorem GU with no checked input) ----------------
+t0 = time.time(); rng23 = np.random.default_rng(23)
+K23 = np.vstack([rng23.uniform(-np.pi, np.pi, (240, 4)), rng23.normal(size=(40, 4))*0.05, [[np.pi - 1e-7]*4, [np.pi - 1e-7, 0.01, 0.003, 0.02]]])
+def _sums23(k, N):
+    n = np.array(list(itertools.product(range(N), repeat=4))); q = (k[:, None, :] + 2*np.pi*n)/N; s2 = np.sin(q/2)**2
+    w = (np.prod(np.sin(k/2)**2, -1)[:, None]/np.prod(N**2*s2, -1))[..., None]*(np.sin(k/2)**2)[:, None, :]/s2; X = (4*s2.sum(-1))[..., None]
+    return (w/X).sum(1), (w/X**2).sum(1), w.sum(1)
+eS4 = 0; gLlo = 9.0; gLhi = 0.0
+for d in (0, 1, 2, 3):
+    N = 2**(d+1); Kd = K23 if d < 3 else K23[::6]; D, D2, Wd = _sums23(Kd, N); Pk, _ = _PT(Kd)
+    eS4 = max(eS4, np.abs(Wd - (N**2 - (2/3)*(N**2 - 1)*np.sin(Kd/2)**2)).max()/N**2)
+    for i in range(len(Kd)):
+        A = _pinvh(Pk[i] @ np.diag(D[i]) @ Pk[i]); ev = np.linalg.eigvalsh(herm(N**2*A @ Pk[i] @ np.diag(D2[i]) @ Pk[i] @ A))
+        gLlo = min(gLlo, ev[1]); gLhi = max(gLhi, ev[-1])
+e23f = 0; up23 = lo23 = 9.0
+pp23 = K23/2; ee = (1 + np.exp(1j*pp23))/2; aa = 2*ee*np.prod(ee, -1, keepdims=True); ff = np.stack([0.5*np.prod(ee[:, :i], -1) for i in range(4)], -1)
+e23f = np.abs(beta(pp23) - (aa[:, :, None]*np.eye(4) - (np.exp(1j*K23) - 1)[:, :, None]*ff[:, None, :])).max()
+for d in (0, 1, 2):
+    G = _GWp(K23, d, 1); S = 16*_GWp(K23, d+1, 1); P, n2 = _PT(K23)
+    up23 = min(up23, min(np.linalg.eigvalsh(n2[i]*(P[i]/n2[i] - G[i]))[0] for i in range(len(K23))))
+    lo23 = min(lo23, min(np.linalg.eigvalsh(n2[i]*(S[i] - 16*(2/np.pi)**12*P[i]/n2[i]))[0] for i in range(len(K23))))
+pr = np.vstack([rng23.uniform(-np.pi, np.pi, (100000, 4)), rng23.normal(size=(10000, 4))*np.exp(rng23.uniform(-8, 0, (10000, 1)))])
+g2 = np.exp(2j*pr) - 1; vv = np.einsum('nab,na->nb', np.conj(beta(pr)), g2); Pr, n2r = _PT(pr)
+rho23 = (np.abs(np.einsum('nab,nb->na', Pr, vv))**2).sum(-1)/(n2r*(np.abs(g2)**2).sum(-1))
+# the Cauchy-Schwarz bound on kappa_P and the final sigma at depths 0, 1
+sCS = 0; sTrue = 0; cs_ok = True
+for d in (0, 1):
+    Kd = K23[:120] if d == 1 else K23; N_ = len(Kd); p = (Kd[:, None, :] + 2*np.pi*LS)/2; gk = np.exp(1j*Kd) - 1; nk = np.sum(np.abs(gk)**2, -1)
+    tau = np.einsum('na,nmab->nmb', np.conj(gk), beta(p)); Gd = _GWp(p.reshape(-1, 4), d, 1).reshape(N_, 16, 4, 4)
+    F1 = np.einsum('nma,nmab,nmb->n', tau, Gd, np.conj(tau)).real; S = 16*_GWp(Kd, d+1, 1)
+    lam = np.array([np.linalg.eigvalsh(_pinvh(S[i]))[-1] for i in range(N_)]); c = _c21(Kd); ph = (np.sin(Kd/2)**2).sum(-1)/4
+    kp = _kap(Kd, d); Pk, _ = _PT(Kd); kP = np.einsum('na,nab->nb', kp, Pk); k2 = (np.abs(kP)**2).sum(-1)
+    cs_ok = cs_ok and bool(np.all(k2 <= F1*lam/(c*nk)**2*(1 + 1e-9)))
+    sCS = max(sCS, (4*c*F1*lam/(c*nk)**2/ph).max()); sTrue = max(sTrue, (4*c*k2/ph).max())
+LamP = (np.pi/2)**10; sigP = 144*(np.pi/2)**12; M23 = np.sqrt(sigP*LamP)/(1 - 2**-0.5)
+B23 = np.linalg.eigvalsh(np.array([[LamP + M23**2, M23], [M23, 1.0]]))[-1]
+report('T23 Lemma XB (explicit depth-uniform bounds: Theorem GU with no checked input)',
+       eS4 < 1e-12 and gLlo >= 1 - 1e-9 and gLhi <= LamP and e23f < 1e-12 and up23 > -1e-9 and lo23 > -1e-9 and rho23.max() <= 9 and cs_ok and sCS <= sigP,
+       'S4 closed form %.1e; G~^L_d eigenvalues on range P in [%.4f, %.3f] (d <= 3; proved [1, (pi/2)^10 = %.1f]); comb closed form %.1e; '
+       '|g|^2 Gamma^W_d <= P (min eig margin %.1e) and |g|^2 16 Gamma^W_{d+1} >= 16 (2/pi)^12 P (%.1e); rho max %.4f (proved <= 9); '
+       'kappa_P Cauchy-Schwarz bound holds %s; sigma: true %.3f, Cauchy-Schwarz %.2f, proved <= %.0f; sup_d G~_d <= %.3g (%.0f s)'
+       % (eS4, gLlo, gLhi, LamP, e23f, up23, lo23, rho23.max(), cs_ok, sTrue, sCS, sigP, B23, time.time() - t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
