@@ -23,6 +23,8 @@ Tests
      the penalty inequality on samples, and a short certificate near k = 0 (the full run takes about an hour).
  11. Stable recursion through Lemma AU (no 16^{d+1} rescaling): agrees with the old one, and the supersolution margin
      near k = 0 scales like |k|^2 at depths 2 and 3 (Section 5l has the depth-4 sample).
+ 12. Second-order coefficient of F^{-1/2}(T F - F)F^{-1/2} at k = 0: the same at depths 1 and 2, and its top eigenvalue
+     is <= -0.30 |v|^2 in every direction v (adaptive cover of the 3-sphere's cube faces with a Lipschitz bound).
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 4 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -332,6 +334,49 @@ ok11 = e11 < 1e-8 and (c2 < 0).all() and (c3 < 0).all() and abs(c2[0] - c2[1]) <
 report('T11 stable recursion (Lemma AU) and |k|^2 margin near k = 0', ok11,
        'new vs old Qhat %.1e; margin/|k|^2 at |k| = 0.003, 0.03, 0.3: d=2 %s, d=3 %s (%.0fs)'
        % (e11, np.round(c2, 3), np.round(c3, 3), time.time()-t0))
+
+# 12: Second-order structure at k = 0. Write M(k) = F^{-1/2}(T F - F)F^{-1/2} at depth d. Its even part is
+#     sum_{mu,nu} k_mu k_nu M_mu,nu + O(|k|^4); the coefficients agree at depths 1 and 2, and
+#     lam_max(sum v_mu v_nu M_mu,nu) <= -0.30 |v|^2 for every v (adaptive cube-face cover with a Lipschitz bound).
+def M_au(K, d):
+    N = len(K); ps = (K[:, None, :] + 2*np.pi*LS)/2
+    Qc = Qhat_au(ps.reshape(-1, 4), d-1).reshape(N, 16, 4, 4); H, Qp = ext_au(K, Qc)
+    Pk = V(K); Pc = V(ps); Hh = np.linalg.solve(Pc, H) @ Pk[:, None]
+    Fp = Fv(K, Pk, Qp); Fc = Fv(ps, Pc, Qc)
+    Dm = herm(4*np.einsum('nmji,nmjk,nmkl->nil', np.conj(Hh), Fc, Hh)) - Fp
+    w, U = np.linalg.eigh(Fp); Lm = U @ (w[:, :, None]**-0.5*Hc(U)); return herm(Lm @ Dm @ Lm)
+def quad_coef(h, d):
+    I4 = np.eye(4); prs = list(itertools.combinations(range(4), 2))
+    pts = [h*I4[m] for m in range(4)] + [h*(I4[m] + I4[n]) for m, n in prs]; pts += [-q for q in pts]
+    Ms = M_au(np.array(pts), d); n2 = len(pts)//2; Ms = (Ms[:n2] + Ms[n2:])/2/h**2
+    Mc = np.zeros((4, 4, 4, 4), complex)
+    for m in range(4): Mc[m, m] = Ms[m]
+    for j, (m, n) in enumerate(prs): Mc[m, n] = Mc[n, m] = (Ms[4+j] - Ms[m] - Ms[n])/2
+    return Mc
+def cover_quadratic(Mc, a, EPS=1e-4, n0=16):
+    nrm = np.array([[np.linalg.norm(Mc[m, n], 2) for n in range(4)] for m in range(4)])
+    f = lambda W: np.linalg.eigvalsh(np.einsum('nm,nl,mlij->nij', W, W, Mc))[:, -1] + a*(W*W).sum(1)
+    tot = 0; worst = -9.0; sh = np.array([[i, j, k] for i in (-1, 1) for j in (-1, 1) for k in (-1, 1)])
+    for face in range(8):
+        ax = face//2; sg = 1 - 2*(face % 2); free = [i for i in range(4) if i != ax]
+        g = (np.arange(n0) + 0.5)/n0*2 - 1; C = np.array(np.meshgrid(g, g, g, indexing='ij')).reshape(3, -1).T; dl = 1.0/n0
+        for dep in range(15):
+            if not len(C): break
+            W = np.zeros((len(C), 4)); W[:, ax] = sg; W[:, free] = C; D = np.zeros((len(C), 4)); D[:, free] = dl; A = np.abs(W)
+            E = D[:, :, None]*(A[:, None, :] + D[:, None, :]) + A[:, :, None]*D[:, None, :]
+            val = f(W); worst = max(worst, val.max()); tot += len(C)
+            if val.max() >= 0: return False, tot, worst
+            C = C[val + np.einsum('nml,ml->n', E, nrm) + a*(2*A*D + D*D).sum(1) + EPS >= 0]; dl /= 2
+            C = (C[:, None, :] + dl*sh[None]).reshape(-1, 3)
+        if len(C): return False, tot, worst
+    return True, tot, worst
+t0 = time.time()
+M12 = [(4*quad_coef(2e-3, d) - quad_coef(4e-3, d))/3 for d in (1, 2)]
+dd12 = np.abs(M12[0] - M12[1]).max()
+ok12, tot12, w12 = cover_quadratic(M12[1], 0.30)
+report('T12 second-order coefficient at k = 0 (depth-independent, negative definite)', ok12 and dd12 < 1e-6,
+       'depth 1 vs 2 coefficients differ by %.1e; lam_max(M2(v)) <= -0.30|v|^2 on all directions (%d boxes, worst centre %.4f) (%.0fs)'
+       % (dd12, tot12, w12 - 0.30, time.time()-t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
