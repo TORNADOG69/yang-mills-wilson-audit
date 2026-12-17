@@ -50,6 +50,8 @@ Tests
  23. Lemma XB: explicit depth-uniform bounds 1 <= G~^L_d <= (pi/2)^10 on range P, P/|g|^2 >= Gamma^W_d and 16 Gamma^W_{d+1} >= 16 (2/pi)^12 P/|g|^2,
      the comb closed form beta = diag(a) - gbar(k) f^T, rho <= 9, the Cauchy-Schwarz bound on kappa_P and sigma <= 144 (pi/2)^12, so
      Theorem GU holds with no checked input (sup_d G~_d <= 3.5e7).
+24. Lemma DR: Delta_{d+1}(k) = sum_a c_a(k) Delta_d(p_a) exactly, so e_d = 16 Delta_d - Delta_{d+1} obeys the same recursion with
+     sum_a c_a <= 4; with e_0 <= 6 and phi Delta_{d+1} >= 16^{d+1} (2/pi)^10/(4 pi^2) this proves A_d <= 338.5 * 4^-d (A_0 certified).
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 5 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -815,6 +817,38 @@ report('T23 Lemma XB (explicit depth-uniform bounds: Theorem GU with no checked 
        '|g|^2 Gamma^W_d <= P (min eig margin %.1e) and |g|^2 16 Gamma^W_{d+1} >= 16 (2/pi)^12 P (%.1e); rho max %.4f (proved <= 9); '
        'kappa_P Cauchy-Schwarz bound holds %s; sigma: true %.3f, Cauchy-Schwarz %.2f, proved <= %.0f; sup_d G~_d <= %.3g (%.0f s)'
        % (eS4, gLlo, gLhi, LamP, e23f, up23, lo23, rho23.max(), cs_ok, sTrue, sCS, sigP, B23, time.time() - t0))
+
+# 24: Lemma DR: the Dirichlet sums obey an exact one-step recursion, so the explicit increment e_d = 16 Delta_d - Delta_{d+1}
+# satisfies e_d(k) = sum_a c_a(k) e_{d-1}(p_a) with sum_a c_a <= 4; with e_0 <= 6 (elementary) and phi Delta_{d+1} >= 16^{d+1} (2/pi)^10/(4 pi^2)
+# (one Fejer term), A_d <= 338.5 * 4^-d. This certifies A_0 (no numerical input) and gives geometric convergence at rate 1/4.
+t0 = time.time(); rng24 = np.random.default_rng(24)
+AA24 = np.array(list(itertools.product(range(2), repeat=4)))
+def _c24(k):
+    p = (k[:, None, :] + 2*np.pi*AA24)/2; return p, 4*np.cos(p/2)**2*np.prod(np.cos(p/2)**2, -1, keepdims=True)
+K24 = rng24.uniform(-np.pi, np.pi, (400, 4)); K24[:100] *= np.exp(rng24.uniform(-7, 0, (100, 1))); K24[100:140, 0] = np.pi - np.exp(rng24.uniform(-7, 0, 40))
+K24[140] = np.pi; K24[141] = np.pi - 1e-6
+ph24 = (np.sin(K24/2)**2).sum(-1)/4
+D24 = {d: _Delta(K24, d) for d in range(4)}
+rec24 = max(np.abs(np.abs((_c24(K24)[1]*_Delta(_c24(K24)[0].reshape(-1, 4), d).reshape(len(K24), 16, 4)).sum(1))/D24[d+1] - 1).max() for d in (0, 1, 2))
+e24rec = 0
+for d in (1, 2):
+    p, c = _c24(K24); pr_ = p.reshape(-1, 4)
+    rhs = (c*(16*_Delta(pr_, d-1) - _Delta(pr_, d)).reshape(len(K24), 16, 4)).sum(1)
+    e24rec = max(e24rec, (np.abs(rhs - (16*D24[d] - D24[d+1]))/(16*D24[d])).max())
+csum = np.abs(_c24(K24)[1].sum(1) - 4*(np.cos(K24/4)**4 + np.sin(K24/4)**4)).max()
+# e_0 <= 6 on a large sample, including the algebraic one-term bound
+Pz = np.vstack([rng24.uniform(-np.pi, np.pi, (100000, 4)), rng24.normal(size=(20000, 4))*np.exp(rng24.uniform(-8, 0, (20000, 1)))])
+e0 = 16*_Delta(Pz, 0) - _Delta(Pz, 1); u = np.sin(Pz/4)**2
+one = 1/(u*(1 - u)).sum(-1, keepdims=True) - (1 - u)*np.prod(1 - u, -1, keepdims=True)/u.sum(-1, keepdims=True)
+e0ok = bool(np.all(e0 - one <= 1e-12*16*_Delta(Pz, 0))) and one.max() <= 6
+lb24 = min((ph24[:, None]*D24[d+1]).min()/16**(d+1) for d in range(3)); LB = (2/np.pi)**10/(4*np.pi**2)
+Ad = [((16*D24[d+1]/D24[d+2]).max(1) - 1).__truediv__(ph24).max() for d in (0, 1)]
+Aprov = 6*4/(16*LB*16)   # = sup e_1 / (16^2 LB) = 338.5
+report('T24 Lemma DR (Dirichlet-sum recursion: A_0 proved, A_d <= 338.5 * 4^-d)',
+       rec24 < 1e-12 and e24rec < 1e-12 and csum < 1e-12 and e0ok and lb24 >= LB and Ad[0] <= Aprov and Ad[1] <= Aprov/4 and min(e0.min(), (16*D24[1] - D24[2]).min()) > 0,
+       'recursion rel err %.1e, increment recursion %.1e, sum c_a closed form %.1e; e_0 in [%.3f, %.3f] (one-term bound max %.3f, proved <= 6); '
+       'min phi Delta_{d+1}/16^{d+1} %.4f (proved >= %.2e); explicit ratio sup %.3f (d = 0), %.3f (d = 1), proved <= %.1f, %.1f (%.0f s)'
+       % (rec24, e24rec, csum, e0.min(), e0.max(), one.max(), lb24, LB, Ad[0], Ad[1], Aprov, Aprov/4, time.time() - t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
