@@ -1,0 +1,231 @@
+"""Checker for Section 5l of Fiber-Qn-Uniform-Decay-2026-12-16.md (Dec 17 follow-up).
+
+Tree-extension Gram matrix G~_d and the multiscale floor (P).
+
+Tests
+  1. Exact contraction 16 sum_m H_m^* Qhat_m H_m = Qhat_parent (d = 1, 2).
+  2. Autonomy: H_m is the Qhat-harmonic extension computed from the child Qhat alone
+     (min sum_m y_m^* Qhat_m y_m on residual-free y with sum_m beta(p_m) y_m = Y).
+  3. Law of total covariance for a nested block-average chain (random Gaussian, exact).
+  4. The damped periodic frame V(k) = exp(-(i/4) w(k) sum_mu sin(k_mu) A_mu), w = prod cos^2(k/2):
+     Hermitian, positive, 2 pi periodic, condition number <= e^{2 rho*} = 2.1975 (rho* = 0.39366 at cos k = 0.8), and it removes the
+     imaginary O(k) part of T(I) - I.
+  5. Supersolution: with F = sum_j c_j B_j in the frame, T F - F <= 0 on fresh points,
+     d = 1 and d = 2 (checked, not certified).
+  6. Depth-0 start: G~_0 <= lambda F_0 with lambda about 1.07.
+  7. Qhat_d converges with depth (relative change per level).
+Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
+Runtime: about 3 to 5 minutes on 4 cores (set OMP_NUM_THREADS=1 if BLAS oversubscribes).
+"""
+import os, sys, time, itertools
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+exec(open(os.path.join(HERE, 'check_fiber_qn_uniform_decay_20261216.py')).read().split('# ---------- one-step')[0])
+
+LS = np.array(list(itertools.product(range(2), repeat=4)))
+a = 16.0; nu = 0.05; E0 = np.array([1, 0, 0, 0.])
+Hc = lambda X: np.conj(np.swapaxes(X, -1, -2))
+herm = lambda X: (X + Hc(X)) / 2
+cj = lambda P, X: Hc(P) @ X @ P
+
+
+def resid_basis(rr):
+    rr = rr - rr.mean(1, keepdims=True)
+    return Hc(np.linalg.svd(rr, full_matrices=True)[2][:, 15:, :])
+
+
+def base(P, s):
+    """Depth-0 8x8 matrix [T; Y] H^-1 [T; Y]^* on divergence-free fields (Lemma RC)."""
+    N = len(P); q = (P[:, None, :] + 2*np.pi*LS)/2; qz = (P[:, None, :] + 1j*s*E0 + 2*np.pi*LS)/2
+    Bq = beta(q); Bz = beta(qz); W = Wc(q.astype(complex))
+    Crow = np.zeros((N, 4, 64), complex); Trow = np.zeros((N, 4, 64), complex); M = np.zeros((N, 64, 64), complex)
+    rr = np.zeros((N, 16, 64), complex); gq = np.exp(-1j*q) - 1
+    for l in range(16):
+        Crow[:, :, 4*l:4*l+4] = Bq[:, l]; Trow[:, :, 4*l:4*l+4] = (Bz[:, l] - Bq[:, l])*np.sqrt(a/16)
+        M[:, 4*l:4*l+4, 4*l:4*l+4] = W[:, l]; rr[:, l, 4*l:4*l+4] = gq[:, l]
+    M += a/16*Hc(Crow) @ Crow
+    Nb = resid_basis(rr); Mt = herm(Hc(Nb) @ M @ Nb)
+    R = np.concatenate([Trow, Crow], 1) @ Nb
+    return herm(R @ np.linalg.solve(Mt, Hc(R))), (M, rr, Crow)
+
+
+def up_full(P, s, Gc, d):
+    """One step of Lemma RC; also returns H_m = E[y_m | Y] (the tree extension)."""
+    N = len(P); ps = (P[:, None, :] + 2*np.pi*LS)/2; pz = (P[:, None, :] + 1j*s*E0 + 2*np.pi*LS)/2
+    J = np.linalg.inv(Gc); J[:, :, 4:, 4:] -= a/16**d*np.eye(4); J = herm(J)
+    Bz = beta(pz); Br = beta(ps); F = np.zeros((N, 128, 128), complex)
+    Yr = np.zeros((N, 4, 128), complex); Tr = np.zeros((N, 4, 128), complex); Rc = np.zeros((N, 16, 128), complex)
+    g = np.exp(-1j*ps) - 1
+    for m in range(16):
+        F[:, 8*m:8*m+8, 8*m:8*m+8] = J[:, m]; Yr[:, :, 8*m+4:8*m+8] = Br[:, m]; Tr[:, :, 8*m:8*m+4] = Bz[:, m]/4
+        Rc[:, m, 8*m+4:8*m+8] = g[:, m]
+    F += a/16**(d+1)*Hc(Yr) @ Yr
+    Nb = resid_basis(Rc); Fc = herm(Hc(Nb) @ F @ Nb)
+    Cov = Nb @ np.linalg.solve(Fc, Hc(Nb)); R = np.concatenate([Tr, Yr], 1)
+    G = herm(R @ Cov @ Hc(R))
+    CY = Cov @ Hc(Yr) @ np.linalg.inv(G[:, 4:, 4:])
+    H = np.stack([CY[:, 8*m+4:8*m+8, :] for m in range(16)], 1)
+    return G, H, Br
+
+
+def Gam(P, d, s, CH=4096):
+    if d == 0:
+        return np.concatenate([base(P[i:i+CH], s)[0] for i in range(0, len(P), CH)])
+    N = len(P); out = np.zeros((N, 8, 8), complex); step = max(1, CH//16**min(d, 3))
+    for i in range(0, N, step):
+        Pc = P[i:i+step]; ch = ((Pc[:, None, :] + 2*np.pi*LS)/2).reshape(-1, 4)
+        out[i:i+step] = up_full(Pc, s, Gam(ch, d-1, s/2, CH).reshape(len(Pc), 16, 8, 8), d)[0]
+    return out
+
+
+Qh = lambda X, e: 16**(e+1)*np.linalg.inv(X[..., 4:, 4:]) - a*np.eye(4)
+sig = lambda q: np.sum(np.sin(q/2)**2, -1)
+cw = lambda q, p: np.prod(np.cos(q/2)**p, -1)
+I4 = np.eye(4)
+def gg(q): v = np.exp(-1j*q) - 1; return v[..., :, None]*np.conj(v[..., None, :])
+
+_A = []
+for mu in range(4):
+    e = np.zeros(4); e[mu] = 1; f = 1 - e; _A.append(np.outer(e, f) - np.outer(f, e))
+_A = np.array(_A)
+def V(k):
+    """Damped periodic frame V(k) = exp(-(i/4) w(k) sum_mu sin(k_mu) A_mu), w = prod cos^2(k/2)."""
+    k = np.asarray(k, float); sh = k.shape[:-1]; kk = k.reshape(-1, 4)
+    wgt = np.prod(np.cos(kk/2)**2, -1)
+    B = -0.25j*np.einsum('nm,mab->nab', np.sin(kk)*wgt[:, None], _A)
+    w, U = np.linalg.eigh(B)
+    return (U @ (np.exp(w)[:, :, None]*Hc(U))).reshape(sh + (4, 4))
+
+NAMES = ['I', 'Q', 'Qc', 'ggc', 'ggc4', 'ggc8', 'sIc']
+COEF = np.array([1.0, 0.327831503, 0.599835332, 1.56330570, -3.55214334, 2.71847414, -1.72635626e-03])
+def basisval(nm, q, P, Q):
+    sh = q.shape[:-1]
+    if nm == 'I': return np.broadcast_to(I4, sh + (4, 4))
+    if nm == 'Q': return herm(cj(P, Q))
+    if nm == 'Qc': return herm(cj(P, Q))*cw(q, 2)[..., None, None]
+    if nm == 'ggc': return cj(P, gg(q))*cw(q, 2)[..., None, None]
+    if nm == 'ggc4': return cj(P, gg(q))*cw(q, 4)[..., None, None]
+    if nm == 'ggc8': return cj(P, gg(q))*cw(q, 8)[..., None, None]
+    if nm == 'sIc': return (sig(q)*cw(q, 2))[..., None, None]*I4
+    raise ValueError(nm)
+Fv = lambda q, P, Q: herm(sum(c*basisval(nm, q, P, Q) for c, nm in zip(COEF, NAMES)))
+
+
+def sample(nn, rng):
+    U = rng.normal(size=(nn, 4)); kind = rng.integers(0, 4, nn)
+    K = rng.uniform(-np.pi, np.pi, (nn, 4))
+    msk = rng.random((nn, 4)) < 0.35
+    K = np.where(msk & (kind[:, None] == 1), rng.normal(scale=0.05, size=(nn, 4)), K)
+    K = np.where(msk & (kind[:, None] == 2), np.pi - np.abs(rng.normal(scale=0.08, size=(nn, 4))), K)
+    n3 = int((kind == 3).sum())
+    K[kind == 3] = U[kind == 3]/np.linalg.norm(U[kind == 3], axis=1, keepdims=True)*np.exp(rng.uniform(np.log(1e-3), np.log(2.5), (n3, 1)))
+    return np.mod(K + np.pi, 2*np.pi) - np.pi
+
+
+RES = []
+def report(name, ok, msg):
+    RES.append(ok); print(('PASS ' if ok else 'FAIL ') + name + ': ' + msg, flush=True)
+
+s = nu
+rng = np.random.default_rng(2026_12_17)
+Kfix = np.array([[1.5, -0.7, 2.2, 0.4], [2.356, -2.356, 2.356, -2.356], [0.3, 0.1, 0, 0], [3.0, 3.0, 3.0, 3.0]])
+
+# 1 and 2: contraction identity and autonomy
+t0 = time.time(); e1 = 0; e2 = 0
+for d in (1, 2):
+    N = len(Kfix); ps = (Kfix[:, None, :] + 2*np.pi*LS)/2
+    Gc = Gam(ps.reshape(-1, 4), d-1, s/2).reshape(N, 16, 8, 8)
+    G, H, Br = up_full(Kfix, s, Gc, d)
+    Qc = Qh(Gc, d-1); Qp = Qh(G, d)
+    e1 = max(e1, np.abs(16*np.einsum('nmji,nmjk,nmkl->nil', np.conj(H), Qc, H) - Qp).max()/np.abs(Qp).max())
+    P = np.zeros((N, 64, 64), complex); Y = np.zeros((N, 4, 64), complex); rr = np.zeros((N, 16, 64), complex)
+    g = np.exp(-1j*ps) - 1
+    for m in range(16):
+        P[:, 4*m:4*m+4, 4*m:4*m+4] = Qc[:, m]; Y[:, :, 4*m:4*m+4] = Br[:, m]; rr[:, m, 4*m:4*m+4] = g[:, m]
+    Nb = resid_basis(rr)
+    A = Hc(Nb) @ (P + Hc(Y) @ Y) @ Nb   # + Y^*Y is constant on {Y y = Y}; it only lifts the gauge zero modes
+    Ci = Nb @ np.linalg.solve(A, Hc(Nb)); E = Ci @ Hc(Y) @ np.linalg.inv(Y @ Ci @ Hc(Y))
+    H2 = np.stack([E[:, 4*m:4*m+4, :] for m in range(16)], 1)
+    e2 = max(e2, np.abs(H - H2).max())
+report('T1 contraction 16 sum H^* Qhat H = Qhat', e1 < 1e-7, 'max rel err %.1e (d = 1, 2)' % e1)
+report('T2 autonomy (H = Qhat-harmonic extension)', e2 < 1e-7, 'max |H - H(child Qhat)| %.1e  (%.0fs)' % (e2, time.time()-t0))
+
+# 3: law of total covariance on a nested chain x0 -> x1 = C1 x0 -> x2 = C2 x1
+n0, n1, n2 = 24, 8, 3
+M = rng.normal(size=(n0, n0)); Prec = M @ M.T + n0*np.eye(n0); S = np.linalg.inv(Prec)
+C1 = rng.normal(size=(n1, n0)); C2 = rng.normal(size=(n2, n1)); C21 = C2 @ C1
+def cond(S, Cmap):   # Var(x | C x) and the regression E[x | Cx] = Ext C x
+    Ext = S @ Cmap.T @ np.linalg.inv(Cmap @ S @ Cmap.T); return S - Ext @ Cmap @ S, Ext
+V02, _ = cond(S, C21); V01, E01 = cond(S, C1); S1 = C1 @ S @ C1.T; V12, _ = cond(S1, C2)
+e3 = np.abs(V02 - (V01 + E01 @ V12 @ E01.T)).max()/np.abs(V02).max()
+report('T3 total covariance Var(x0|x2) = Var(x0|x1) + Ext Var(x1|x2) Ext^*', e3 < 1e-10, 'rel err %.1e' % e3)
+
+# 4: frame
+G7 = np.array(list(itertools.product(np.linspace(-np.pi, np.pi, 9), repeat=4)))
+G7 = np.concatenate([G7, np.array([[-1, 1, -1, 1], [1, -1, 1, -1]])*np.arccos(0.8)])
+# exact spectral radius of the generator: (w/4) sqrt(4|s|^2 - (sum s)^2), s = sin k
+sk = np.sin(G7); rho = np.prod(np.cos(G7/2)**2, -1)/4*np.sqrt(np.maximum(4*np.sum(sk**2, -1) - np.sum(sk, -1)**2, 0))
+Vg = V(G7); sv = np.linalg.svd(Vg, compute_uv=False)
+herr = np.abs(Vg - Hc(Vg)).max(); per = np.abs(V(G7 + 2*np.pi*np.array([1, 0, -1, 0])) - Vg).max()
+cond_max = (sv[:, 0]/sv[:, -1]).max(); nrm = sv[:, 0].max(); pd = sv[:, -1].min() > 0
+rho_err = np.abs(np.log(sv[:, 0]) - rho).max()
+dirs = rng.normal(size=(6, 4)); dirs /= np.linalg.norm(dirs, axis=1, keepdims=True); kk = 1e-3*dirs
+ps = (kk[:, None, :] + 2*np.pi*LS)/2
+Gc = Gam(ps.reshape(-1, 4), 0, s/2).reshape(len(kk), 16, 8, 8); G, H, Br = up_full(kk, s, Gc, 1)
+Pk = V(kk); Pc = V(ps); Hh = np.linalg.solve(Pc, H) @ Pk[:, None]
+Tf = 4*np.einsum('nmji,nmjk->nik', np.conj(Hh), Hh); Tn = 4*np.einsum('nmji,nmjk->nik', np.conj(H), H)
+im_f = np.abs(Tf.imag).max()/1e-3; im_n = np.abs(Tn.imag).max()/1e-3
+report('T4 frame', rho_err < 1e-7 and herr < 1e-12 and per < 1e-12 and pd and cond_max <= 2.1975 and nrm <= 1.4824 and im_f < 1e-3 and im_n > 0.1,
+       'log|V| = rho formula err %.0e, Hermitian err %.0e, periodic err %.0e, cond <= %.3f, |V| <= %.3f; |Im T(I)|/|k| at |k|=1e-3: %.1e in frame vs %.2f without'
+       % (rho_err, herr, per, cond_max, nrm, im_f, im_n))
+
+# 5: supersolution T F - F <= 0, fresh points
+def check_super(d, K):
+    worst = -1e9; wk = None; bmax = 0; fmin = 1e9
+    for i0 in range(0, len(K), 64):
+        Kb = K[i0:i0+64]; N = len(Kb); ps = (Kb[:, None, :] + 2*np.pi*LS)/2
+        Gc = Gam(ps.reshape(-1, 4), d-1, s/2).reshape(N, 16, 8, 8); G, H, Br = up_full(Kb, s, Gc, d)
+        Pk = V(Kb); Pc = V(ps); Hh = np.linalg.solve(Pc, H) @ Pk[:, None]
+        Fp = Fv(Kb, Pk, Qh(G, d)); Fc = Fv(ps, Pc, Qh(Gc, d-1))
+        Dm = herm(4*np.einsum('nmji,nmjk,nmkl->nil', np.conj(Hh), Fc, Hh)) - Fp
+        w, U = np.linalg.eigh(Fp); L = U @ (w[:, :, None]**-0.5*Hc(U))
+        r = np.linalg.eigvalsh(herm(L @ Dm @ L))[:, -1]
+        if r.max() > worst: worst = r.max(); wk = Kb[r.argmax()]
+        Pi = np.linalg.inv(Pk); bmax = max(bmax, np.linalg.eigvalsh(herm(Hc(Pi) @ Fp @ Pi))[:, -1].max())
+        fmin = min(fmin, w[:, 0].min())
+    return worst, wk, bmax, fmin
+corners = np.pi*np.array(list(itertools.product([-1, 0, 1], repeat=4)))*0.9999 + 1e-4
+vals = np.array([0, np.pi/2, -np.pi/2, np.pi])
+mixed = vals[rng.integers(0, 4, (500, 4))] + rng.uniform(-0.5, 0.5, (500, 4))
+for d, nn in ((1, 1500), (2, 120)):
+    t0 = time.time(); K = np.concatenate([sample(nn, rng), corners if d == 1 else corners[:9], mixed if d == 1 else mixed[:30]])
+    K = np.mod(K + np.pi, 2*np.pi) - np.pi
+    w, wk, b, fmin = check_super(d, K)
+    report('T5 supersolution d=%d' % d, w <= 1e-6 and fmin > 0,
+           'N %d, max rel eig(T F - F) %.2e at %s, min eig F %.3f, sup lam_max(V^-* F V^-1) %.1f (%.0fs)'
+           % (len(K), w, np.round(wk, 3), fmin, b, time.time()-t0))
+
+# 6: depth-0 start. G~_0 = 4 Ext_0^* Ext_0 for the one-step tree extension of the Wilson fiber.
+def baseG(P):
+    _, (M, rr, Crow) = base(P, -nu); Nb = resid_basis(rr); Mt = herm(Hc(Nb) @ M @ Nb)
+    Rz = Crow @ Nb; X = np.linalg.solve(Mt, Hc(Rz)); E = Nb @ X @ np.linalg.inv(Rz @ X)
+    return 4*Hc(E) @ E
+t0 = time.time(); K = np.concatenate([sample(4000, rng), corners]); lam = 0; gmax = 0
+for i0 in range(0, len(K), 512):
+    Kb = K[i0:i0+512]; Pk = V(Kb); Fp = Fv(Kb, Pk, Qh(Gam(Kb, 0, s), 0)); Gt = herm(baseG(Kb))
+    w, U = np.linalg.eigh(Fp); L = U @ (w[:, :, None]**-0.5*Hc(U))
+    lam = max(lam, np.linalg.eigvalsh(herm(L @ cj(Pk, Gt) @ L))[:, -1].max()); gmax = max(gmax, np.linalg.eigvalsh(Gt)[:, -1].max())
+report('T6 depth-0 start', lam < 1.08, 'lambda = sup lam_max(F0^-1/2 V^* G~_0 V F0^-1/2) %.4f, sup lam_max G~_0 %.3f, N %d (%.0fs)'
+       % (lam, gmax, len(K), time.time()-t0))
+
+# 7: Qhat converges with depth
+t0 = time.time(); prev = None; ch = []
+for e in range(4):
+    Q = Qh(Gam(Kfix, e, nu), e)
+    if prev is not None: ch.append(float((np.abs(Q - prev).max(axis=(1, 2))/np.abs(Q).max(axis=(1, 2))).max()))
+    prev = Q
+report('T7 Qhat converges', ch[-1] < ch[0] and ch[-1] < 0.1, 'max rel change per level %s (%.0fs)' % (np.round(ch, 4), time.time()-t0))
+
+print('%d/%d PASS' % (sum(RES), len(RES)))
+sys.exit(0 if all(RES) else 1)
