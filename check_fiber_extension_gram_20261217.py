@@ -60,6 +60,9 @@ Tests
  27. Lemma YS: the finite-shift normalized A_d equals the same tree with complex-shifted combs beta(p^z) and a leaf
      difference quotient (vs Gam16, d <= 1); complex gauge covariance, sum_l prod |cos|^2 = cosh(Im p), complex row splitting;
      a_d(s)/a_d(0) at |s| = 0.05; small-|k| deviation linear in s; naive perturbation constant M > 2.
+ 28. Lemma FW and Theorem RS': the hand constants (||D beta(0)||, second-order constant, sigma-bar, K_W <= 1450, Q, xi_0 <= 3747)
+     from the comb's exact coefficients; sampled K_W, sigma_0, |g_0|^2/|k|^2, the two hand inequalities on S, the remainder R
+     against its bound at d = 0, and the closed recursion constants 0.1719 and 3793.
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 5 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -1056,5 +1059,71 @@ report('T27 Lemma YS (finite shift s: complex-comb tree identity, exact transfer
        'identity vs Gam16 %.1e (d <= 1, s = +-0.05); complex covariance %.0e, sum prod|cos|^2 - cosh %.0e, complex row split %.0e, max |rho|/|g(p^z)| %.3f (<= 3); '
        'a_d(s)/a_d(0) in [%.4f, %.4f] (d <= 1, |s| = 0.05); small-k deviation/s %.3f (s = 0.05), %.3f (s = 0.005); naive M %.2f (> 2) (%.0f s)'
        % (yid, cov, csum, rsp, rr27, rlo, rhi, dv[0], dv[1], M27, time.time() - t0))
+# ---------------- T28: Lemma FW + Theorem RS' (the Lemma RS reduction made rigorous, given a_* < infinity) ----------------
+t0 = time.time()
+nu28, c1_28, c2_28, c3_28 = 0.05, 2.1081, 0.6513, 0.1719          # nu and the certified comb sums of Lemma CC
+def _cons28(K):   # children q_l, constraint rows (Y: sum_l beta(q_l) y_l; residual: gbar(q_l)^* y_l minus the mean) and block Wilson forms
+    N = len(K); q = (K[:, None, :] + 2*np.pi*LS)/2; W = Wc(q.astype(complex)); Bq = beta(q); g = np.exp(-1j*q) - 1
+    Mw = np.zeros((N, 64, 64), complex); C = np.zeros((N, 20, 64), complex)
+    for l in range(16):
+        Mw[:, 4*l:4*l + 4, 4*l:4*l + 4] = W[:, l]; C[:, :4, 4*l:4*l + 4] = Bq[:, l]; C[:, 4 + l, 4*l:4*l + 4] = g[:, l]
+    C[:, 4:] -= C[:, 4:].mean(1, keepdims=True); return q, Mw, C
+def _KW28(K):   # K_W(k) = a / lambda_min of the block Wilson form on S(k) = ker C
+    _, Mw, C = _cons28(K); out = []
+    for n in range(len(K)):
+        _, S, Vh = np.linalg.svd(C[n]); Nb = np.conj(Vh[(S > 1e-10*S[0]).sum():].T); Mt = np.conj(Nb.T)@Mw[n]@Nb
+        out.append(a14/np.linalg.eigvalsh((Mt + np.conj(Mt.T))/2)[0])
+    return np.array(out)
+# (a) constants from the comb's exact trigonometric coefficients
+Dm = np.zeros((4, 4, 4), complex); S2 = np.zeros((4, 4))
+for t in range(len(TERMS)):
+    Dm[:, TM[t], TI[t]] += 1j*TD[t]*TC[t]; S2[TM[t], TI[t]] += abs(TC[t])*np.sum(TD[t]**2)
+nD = np.sqrt(sum(np.linalg.norm(Dm[m], 2)**2 for m in range(4))); L2 = np.sqrt(S2.sum(0).max()*S2.sum(1).max())
+B2 = 64*c1_28; rr = np.linspace(0.05, 0.6, 1101); sg = 2*np.cos(rr/4)**2 - nD*rr/2 - L2*rr**2/8
+mm = np.maximum(1/(0.2026*rr**2), np.where(sg > 0, B2/(2*np.maximum(sg, 1e-9)**2), np.inf)); i28 = mm.argmin(); r28, sb28, m28 = rr[i28], sg[i28], mm[i28]
+Kbar = a14*(36.5 + m28)
+Q28 = 0.
+for i in range(4):
+    for j in range(4):
+        cls = {}
+        for t in range(len(TERMS)):
+            if TM[t] == i and TI[t] == j:
+                key = tuple(np.mod(np.round(TD[t]).astype(int), 2)); cls[key] = cls.get(key, 0) + abs(TC[t])*abs(TD[t][0])/2*np.exp(nu28*abs(TD[t][0])/2)
+        Q28 += 16*sum(v**2 for v in cls.values())
+X0b = (a14/16)*Q28*(6 + np.sqrt(0.5 + m28))**2
+# (b) samples: K_W <= Kbar; sigma_0 >= sigma-bar on |k| <= r; |g_0|^2 >= 0.2026 |k|^2; the two hand inequalities on random v in S
+rng28 = np.random.default_rng(28)
+KS = np.vstack([rng28.uniform(-np.pi, np.pi, (150, 4)), [[np.pi]*4, [np.pi, 0, 0, 0], [1e-3, 0, 0, 0], [0.454, -0.281, -3.085, 0.121]]]); kw = _KW28(KS)
+Kr = rng28.normal(size=(4000, 4)); Kr *= r28*rng28.uniform(0, 1, (4000, 1))**0.25/np.linalg.norm(Kr, axis=1)[:, None]
+PTk = _PT(Kr)[0]; PT0 = _PT(Kr/2)[0]; sig0 = np.linalg.svd(PTk@beta(Kr/2)@PT0, compute_uv=False)[:, 2].min()
+Kg = rng28.uniform(-np.pi, np.pi, (4000, 4)); g0r = (4*np.sum(np.sin(Kg/4)**2, 1)/np.sum(Kg**2, 1)).min()
+worst1 = worst2 = 0.
+for n, k in enumerate(KS[:40]):
+    q, Mw, C = _cons28(k[None]); _, S, Vh = np.linalg.svd(C[0]); Nb = np.conj(Vh[(S > 1e-10*S[0]).sum():].T)
+    gb = _gb26(q[0]); gn = np.linalg.norm(gb, axis=1); cc = np.sum(1/gn**2); gk = np.linalg.norm(_gb26(k))
+    s0 = np.linalg.svd(_PT(k[None])[0][0]@beta(q[0, :1])[0]@_PT(q[0, :1])[0][0], compute_uv=False)[2]
+    mk = min(1/gn[0]**2, B2/(2*s0**2))
+    for _ in range(20):
+        v = (Nb@(rng28.normal(size=Nb.shape[1]) + 1j*rng28.normal(size=Nb.shape[1]))).reshape(16, 4); E = np.real(np.einsum('la,lab,lb->', np.conj(v), Mw[0].reshape(16, 4, 16, 4)[np.arange(16), :, np.arange(16), :], v))
+        cl = np.einsum('la,la->l', np.conj(gb/gn[:, None]), v); t = v - cl[:, None]*gb/gn[:, None]; kap = cl*gn
+        worst1 = max(worst1, np.abs(kap[0])**2*cc/E/36); worst2 = max(worst2, np.sum(np.abs(t)**2)/E/(0.5 + mk))
+# (c) the R bound at d = 0 (Lemma RS 3) and the depth-0 Schur bound, pointwise
+KC = np.vstack([[[np.pi]*4, [0.01, 0, 0, 0]], rng28.uniform(-np.pi, np.pi, (4, 4))]); kwc = _KW28(KC); rmx = 0.; xmx = 0.
+for s in (nu28, -nu28):
+    ch = ((KC[:, None, :] + 2*np.pi*LS)/2).reshape(-1, 4); Gc = Gam16(ch, 0, s/2); Xc, Ac, _ = split16(Gc)
+    Xp, _, _ = split16(up16(KC, s, Gc.reshape(len(KC), 16, 8, 8), 1)); pz = (KC[:, None, :] + 1j*s*np.array([1, 0, 0, 0.]) + 2*np.pi*LS)/2; Bz = beta(pz)
+    R = Xp - np.einsum('nmab,nmbc,nmdc->nad', Bz, Xc.reshape(len(KC), 16, 4, 4), np.conj(Bz))/16
+    bnd = (16*kwc/a14)*(np.linalg.norm(Bz, 2, axis=(2, 3))**2*np.linalg.norm(Ac.reshape(len(KC), 16, 4, 4), 2, axis=(2, 3))**2).sum(1)/16
+    rmx = max(rmx, (np.linalg.eigvalsh(R)[:, -1]/bnd).max())
+    X0, _, _ = split16(base16(KC, s)); xmx = max(xmx, (np.linalg.eigvalsh(X0)[:, -1]/s**2).max())
+# (d) the closed recursion X_{d+3} <= c_3 X_d + Kbar c_1 (c_2 + c_1/4 + 1/16) a_*^2 4^-d
+rho28 = Kbar*c1_28*(c2_28 + c1_28/4 + 1/16)
+ok28 = (Kbar < 2000 and kw.max() <= Kbar and sig0 >= sb28 and g0r >= 0.2026 and worst1 <= 1 and worst2 <= 1 and rmx <= 1 and xmx <= X0b and Q28 < 25)
+report("T28 Lemma FW and Theorem RS' (the Lemma RS reduction, rigorous given a_*)", ok28,
+       '||D beta(0)|| <= %.3f, second-order const %.2f; r = %.3f, sigma-bar %.3f (sampled min %.3f), m <= %.2f; K_W <= %.0f (sampled max %.2f); '
+       'hand inequalities |kappa|^2 c / 36E max %.3f, sum|t|^2 / (0.5 + m)E max %.3f; min |g_0|^2/|k|^2 %.4f (>= 0.2026); '
+       'R / bound max %.3f; Q %.3f, xi_0 <= %.0f (sampled %.3f); X_{d+3} <= %.4f X_d + %.0f a_*^2 4^-d (%.0f s)'
+       % (nD, L2, r28, sb28, sig0, m28, Kbar, kw.max(), worst1, worst2, g0r, rmx, Q28, X0b, xmx, c3_28, rho28, time.time() - t0))
+
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
