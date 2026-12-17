@@ -29,6 +29,7 @@ Tests
  14. Lemma SH: the share bound (S_1) (children shifted by pi in direction mu carry at most sin^2(k_mu/4) of Qhat_1),
      P phi <= phi/2 for phi = sum sin^2(k_mu/2)/4, and the base ratio c_0/phi <= 1.54. Also Lemma SS (free scalar field,
      all depths): the two closed-form sums and the inequality on random (N, t, r).
+ 15. Lemma ML constants at depth 1: gamma, kappa, C_Q and P phi^2 <= phi^2/4.
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 4 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -437,6 +438,37 @@ for D_ in (1, 2):
 report('T14 share bound (S_1), P phi <= phi/2, base ratio c_0/phi, scalar Lemma SS', se < 1e-9 and ss <= 1 + 1e-9 and ck <= 1 + 1e-6 and sh14 <= 1 + 1e-6 and Pphi.max() <= 0.5 + 1e-6 and c0.max() <= 1.54,
        'max high share / sin^2(k_mu/4) %.5f, max P phi/phi %.5f, max c_0/phi %.4f on %d momenta; scalar: sums %.1e, max ratio %.6f; curl comb kernel odd/even / tan^2 <= %.6f (%.0fs)'
        % (sh14, Pphi.max(), c0.max(), len(K14), se, ss, ck, time.time()-t0))
+
+# 15: Lemma ML constants at depth 1: gamma (Q-energy over F-norm on the constraint-difference space), kappa, C_Q, P phi^2 <= phi^2/4.
+t0 = time.time(); rng15 = np.random.default_rng(15)
+u15 = [np.array(u)/np.linalg.norm(u) for u in ([1, 0, 0, 0], [1, 1, 0, 0], [1, 2, -1, .5])]
+K15 = np.vstack([rng15.uniform(-np.pi, np.pi, (120, 4)), np.array([r*u for r in (0.01, 0.1, 1.0) for u in u15]), [[np.pi]*4, [0, 0, np.pi, np.pi]]])
+N15 = len(K15); ps15 = (K15[:, None, :] + 2*np.pi*LS)/2
+Qc15 = Qhat_au(ps15.reshape(-1, 4), 0).reshape(N15, 16, 4, 4); H15, Qp15 = ext_au(K15, Qc15)
+Pc15 = V(ps15); Pk15 = V(K15); Fc15 = Fv(ps15, Pc15, Qc15); Fp15 = Fv(K15, Pk15, Qp15)
+Ft15 = np.linalg.inv(Hc(Pc15)) @ Fc15 @ np.linalg.inv(Pc15)
+Br15 = beta(ps15); g15 = np.exp(-1j*ps15) - 1
+P15 = np.zeros((N15, 64, 64), complex); F15 = np.zeros((N15, 64, 64), complex); Y15 = np.zeros((N15, 4, 64), complex); rr15 = np.zeros((N15, 16, 64), complex)
+for m in range(16):
+    sl = slice(4*m, 4*m + 4); P15[:, sl, sl] = Qc15[:, m]; F15[:, sl, sl] = Ft15[:, m]; Y15[:, :, sl] = Br15[:, m]; rr15[:, m, sl] = g15[:, m]
+Nb15 = resid_basis(rr15); Z15 = Nb15 @ Hc(np.linalg.svd(Y15 @ Nb15, full_matrices=True)[2][:, 4:, :])
+w_, U_ = np.linalg.eigh(herm(Hc(Z15) @ F15 @ Z15)); L_ = U_/np.sqrt(w_)[:, None, :]
+gam15 = np.linalg.eigvalsh(herm(Hc(L_) @ Hc(Z15) @ P15 @ Z15 @ L_))[:, 0].min()
+def _kap(Pf, Q_, F_):
+    w_, U_ = np.linalg.eigh(F_); L_ = U_/np.sqrt(w_)[..., None, :]
+    return np.linalg.eigvalsh(herm(Hc(L_) @ Hc(Pf) @ Q_ @ Pf @ L_))[..., -1].max()
+kap15 = max(_kap(Pk15, Qp15, Fp15), _kap(Pc15, Qc15, Fc15))
+Hh15 = np.linalg.solve(Pc15, H15) @ Pk15[:, None]
+G15 = (COEF[NAMES.index('Q')] + COEF[NAMES.index('Qc')]*cw(ps15, 2))[..., None, None]*herm(Hc(Pc15) @ Qc15 @ Pc15)
+ph15 = (np.sin(ps15/2)**2).sum(-1)/4; phk = (np.sin(K15/2)**2).sum(-1)/4
+w_, U_ = np.linalg.eigh(Fp15); Lp = U_/np.sqrt(w_)[:, None, :]
+CQ15 = (np.linalg.eigvalsh(herm(Hc(Lp) @ (4*np.einsum('nm,nmji,nmjk,nmkl->nil', ph15, np.conj(Hh15), G15, Hh15)) @ Lp))[:, -1]/phk).max()
+S15 = 16*np.einsum('nmji,nmjk,nmkl->nmil', np.conj(H15), Qc15, H15)
+w_, U_ = np.linalg.eigh(Qp15); Lq = U_*np.where(w_ > 1e-3*w_[:, -1:], 1/np.sqrt(np.abs(w_) + 1e-300), 0)[:, None, :]
+Pp2 = (np.linalg.eigvalsh(herm(Hc(Lq) @ np.einsum('nm,nmij->nij', ph15**2, S15) @ Lq))[:, -1]/phk**2).max()
+L15 = CQ15 + np.sqrt(kap15/(4*gam15))
+report('T15 Lemma ML constants at depth 1', gam15 > 0.8 and kap15 < 3.05 and CQ15 < 0.2 and Pp2 <= 0.25 + 1e-6,
+       'gamma %.4f, kappa %.4f, C_Q %.4f, max P phi^2/phi^2 %.5f, L (A\' -> 0) %.3f on %d momenta (%.0fs)' % (gam15, kap15, CQ15, Pp2, L15, N15, time.time()-t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
