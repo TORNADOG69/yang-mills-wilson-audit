@@ -57,6 +57,9 @@ Tests
  26. Lemma GO: row splitting ghat(k)^* beta(p) = (|g(k)|/|g(p)|) ghat(p)^* + rho^*, the exact Markov formula for gamma_d,
      R <= 2, omega <= 1, S_d <= 2 + 24 sum E|g(k_j)|, the Lyapunov certificate V on the fundamental domain (grid pi/40;
      FULL26=1 for pi/160, about 6 extra minutes), the eta recursion, and the supersolution W at d <= 2.
+ 27. Lemma YS: the finite-shift normalized A_d equals the same tree with complex-shifted combs beta(p^z) and a leaf
+     difference quotient (vs Gam16, d <= 1); complex gauge covariance, sum_l prod |cos|^2 = cosh(Im p), complex row splitting;
+     a_d(s)/a_d(0) at |s| = 0.05; small-|k| deviation linear in s; naive perturbation constant M > 2.
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 5 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -1015,5 +1018,43 @@ report('T26 Lemma GO (gauge output of a_d; a_d bounded at every depth in the s -
        'W drift min %.4f, %.4f, %.4f (d = 0, 1, 2), min W %.4f, max eta_0/W %.3f (%.0f s)'
        % (ra, rr, tl, Rm, E2, om, cg, gid, gmx[0], gmx[1], gmx[2], sl1, sl2, m26, vmn, vmx, vg, esl, kr, K1, wmn[0], wmn[1], wmn[2], Wz.min(), eW, time.time() - t0))
 
+# ---------------- T27: Lemma YS (finite shift s: the same tree with complex-shifted combs) ----------------
+t0 = time.time()
+_E27 = np.array([1., 0, 0, 0])
+def _Ys27(K, d, s):   # finite-s normalized A_d: complex combs beta(p^z), p^z = (K + i s e_1 + 2 pi l)/2, leaf difference quotient, H independent of s
+    N = len(K); H, _ = _Hx25(K, d); p = (K[:, None, :] + 2*np.pi*LS)/2; pz = p + 0.5j*s*_E27
+    if d == 0: return np.einsum('nlab,nlbc->nac', (beta(pz) - beta(p))/s, H)
+    Yc = _Ys27(p.reshape(-1, 4), d-1, s/2).reshape(N, 16, 4, 4); return np.einsum('nlab,nlbc,nlcd->nad', beta(pz), Yc, H)
+rng27 = np.random.default_rng(27)
+# (i) exact identity against the direct finite-s computation (Gam16 regression)
+K27 = np.vstack([rng27.uniform(-np.pi, np.pi, (2, 4)), [[3., 3, 3, 3], [0.01, 0, 0, 0]]]); yid = 0
+for d in (0, 1):
+    for s in (-0.05, 0.05):
+        An = split16(Gam16(K27, d, s))[1]*2**d/(abs(s)*np.sqrt(a14/16**(d+1))); yid = max(yid, np.abs(np.abs(An) - np.abs(_Ys27(K27, d, s))).max())
+# (ii) complex gauge covariance beta(p^z) gbar(p^z) = gbar(k^z); sum_l prod |cos(p_l^z/2)|^2 = cosh(Im p); complex row splitting
+kc = rng27.uniform(-np.pi, np.pi, (300, 4)) + 0.025j*_E27; p = (kc[:, None, :] + 2*np.pi*LS)/2; B = beta(p); gp = _gb26(p); gk = _gb26(kc)
+cov = np.abs(np.einsum('nlab,nlb->nla', B, gp) - gk[:, None]).max()
+csum = np.abs(np.prod(np.abs(np.cos(p/2))**2, -1).sum(1) - np.cosh(0.0125)).max()
+ngk = np.linalg.norm(gk, axis=1); ngp = np.linalg.norm(gp, axis=-1); row = np.einsum('na,nlab->nlb', np.conj(gk)/ngk[:, None], B)
+gco = np.einsum('nlb,nlb->nl', row, gp)/ngp; rho = row - gco[..., None]*np.conj(gp)/ngp[..., None]
+rsp = np.abs(gco - ngk[:, None]/ngp).max(); rr27 = (np.linalg.norm(rho, axis=-1)/ngp).max()
+# (iii) size of the shift effect: a_d(s)/a_d(0) at |s| = 0.05, and the small-|k| scaling (deviation linear in s, uniform in |k|/s)
+KR = np.vstack([rng27.uniform(-np.pi, np.pi, (10, 4)), [[np.pi]*4], rng27.normal(size=(3, 4))*1e-4, rng27.normal(size=(3, 4))*0.03]); rlo, rhi = np.inf, 0
+for d in (0, 1):
+    a0 = np.linalg.norm(_Y25(KR, d), 2, axis=(1, 2))
+    for s in (-0.05, 0.05):
+        r = np.linalg.norm(_Ys27(KR, d, s), 2, axis=(1, 2))/a0; rlo = min(rlo, r.min()); rhi = max(rhi, r.max())
+u27 = np.array([[0.6, -0.3, 0.5, 0.55]])/np.linalg.norm([0.6, -0.3, 0.5, 0.55]); dv = []
+for s in (0.05, 0.005):
+    a0 = np.linalg.norm(_Y25(1e-6*u27, 1), 2, axis=(1, 2))[0]
+    dv.append(max(abs(np.linalg.norm(_Ys27(t*s*u27, 1, s), 2, axis=(1, 2))[0] - a0) for t in (1e-3, 1, 10))/s)
+# (iv) naive operator perturbation constant M = sup sum_l ||beta(p_l)|| ||H_l|| (> 2, so Delta-insertion at level j summed with 2^-j does not converge naively)
+KM = np.vstack([rng27.uniform(-np.pi, np.pi, (200, 4)), [[2.737, 3.003, -2.752, 3.117]]]); p = (KM[:, None, :] + 2*np.pi*LS)/2
+H, _ = _Hx25(KM, 0); M27 = (np.linalg.norm(beta(p), 2, axis=(2, 3))*np.linalg.norm(H, 2, axis=(2, 3))).sum(1).max()
+ok27 = (yid < 1e-8 and cov < 1e-12 and csum < 1e-12 and rsp < 1e-10 and rr27 <= 3 and 0.9 < rlo and rhi < 1.1 and dv[1] < 1.5*dv[0] + 0.05)
+report('T27 Lemma YS (finite shift s: complex-comb tree identity, exact transfers, size of the shift)', ok27,
+       'identity vs Gam16 %.1e (d <= 1, s = +-0.05); complex covariance %.0e, sum prod|cos|^2 - cosh %.0e, complex row split %.0e, max |rho|/|g(p^z)| %.3f (<= 3); '
+       'a_d(s)/a_d(0) in [%.4f, %.4f] (d <= 1, |s| = 0.05); small-k deviation/s %.3f (s = 0.05), %.3f (s = 0.005); naive M %.2f (> 2) (%.0f s)'
+       % (yid, cov, csum, rsp, rr27, rlo, rhi, dv[0], dv[1], M27, time.time() - t0))
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
