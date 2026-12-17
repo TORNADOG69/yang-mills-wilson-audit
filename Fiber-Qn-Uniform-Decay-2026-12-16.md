@@ -26,11 +26,15 @@ Known before this PR: W <= Q_n (#172), Q_n <= (pi/2)^12 W, so sup_k ||Q̂_n(k)||
 | Lemma T: depth-d gauge coarse term = comb-weighted sum of depth-0 terms of the (n - d)-system; c_{d+e} <= c_d c_e | **proved**; d = 1 exact to 7e-14, d = 2 checked |
 | c_1, c_2, c_3 = 1.977, 0.628, 0.166, so gauge coarse piece <= 4.32 R0 at every k, n (θ = 1) | **checked** on grids |
 | Lemma CC: c_1 <= 2.108, c_2 <= 0.651, c_3 <= 0.172, so gauge coarse piece <= 4.54 R0 (θ = 1) | **proved** (Section 5j: maximum principle in the shift, exact trigonometric degree, grid + derivative bound; double precision) |
-| Lemma CR: Corollary R0 k-sup <= 200 jointly in k (box search, 5.05M boxes), so R0 <= 51.3 and gauge coarse piece <= 233 (θ = 1) | **proved given** Prop C's checked T1, T2, shift factor (Section 5j; double precision) |
+| Lemma CR: Corollary R0 k-sup <= 200 jointly in k (box search, 5.05M boxes), so R0 <= 51.3 before the complex-momentum factor | **proved** (Section 5j; double precision); Prop C inputs certified in Section 5k |
 | R0 (depth-0 gauge coarse term) 5.255, 5.253, 5.249 for m = 1..3 | **checked**; uniform-in-m proof **open** |
 | Lemma F: depth-0 term = (a/16) λ_max of a comb-symbol form; Mg scale invariant | **proved**; equals dense at size 2, flat 5.254 to 5.247 for sizes 1..4 |
-| Prop C: two-level symbol recursion contracts in a weighted norm (T1 <= 1, T2 <= 0.86, κ = 0.8), so R0 <= 19.8 for every size | induction **proved**; constants **checked** on grids |
-| gauge part of the coarse piece <= 4.32 · 19.8 ≈ 86 for every n, k (θ = 1), rho_a,gauge/nu <= 9.3 | **proved given checked constants** (true about 2.4) |
+| Prop C: two-level symbol recursion contracts in a weighted norm (T1 <= 1, T2 <= 0.86, κ = 0.8), so R0 <= 19.8 for every size | induction **proved**; constants **proved** in Section 5k (T2 <= 1 certified, 0.86 checked); 19.8 is a grid value |
+| Lemma HX: closed form of the harmonic weight h; Σ_l h = 1 and Σ_paths h h = 1 exactly | **proved** (Section 5k) |
+| Lemma TC: T1, T2, A11 <= 1 and κ S1 <= 1 for every real P (near-0 expansion + box search) | **proved** (Section 5k; double precision) |
+| Lemma CZ: complex momenta cost N <= 1.2265 in a weighted norm (λ = 4.02), factor 1.906 on R0 | **proved** (Section 5k) |
+| certified: R0 <= 97.7 and gauge coarse piece <= 444 (rho_a,gauge/nu <= 21.1) for every n, real k, |s| <= nu (θ = 1) | **proved** (Lemmas CC, CR, HX, TC, CZ; double precision, no interval arithmetic) |
+| gauge part of the coarse piece <= 4.32 · 19.8 ≈ 86 for every n, k (θ = 1), rho_a,gauge/nu <= 9.3 | **checked** constants (true about 2.4); the certified version is 444 |
 | Lemma DF: divergence-free coarse piece <= (Σ_i sqrt τ_i)^2 over per-level terms (telescoped shift) | **proved**; split bound 1.54, 2.18, 2.58 at the corner for n = 2..4 |
 | divergence-free coarse piece D itself: 0.74, 1.01, 1.23, 1.38 (corner), 1.01, 1.05, 1.20, 1.32 (k near 0), n = 1..4 | **checked**; uniform bound **open**, convergence a **guess** |
 | plain transverse (Landau) slice of the same quantity grows about 0.27 (corner) and 1.1 (k near 0) per level, i.e. like log L | **checked** obstruction (exact alias-sum formula **proved**) |
@@ -39,7 +43,7 @@ Known before this PR: W <= Q_n (#172), Q_n <= (pi/2)^12 W, so sup_k ||Q̂_n(k)||
 | Lemma RC: exact 8x8 recursion for τ*_d from the 16 children (Gaussian marginalization) | **proved**; equals dense at sizes 1, 2 and CG at 3, 4 |
 | τ*_d at the corner 0.74, 0.45, 0.21, 0.073, 0.022 (d = 0..4), ratios toward 1/4; slow part is the smooth coarse-gauge direction | **checked** |
 | Lemma RS: τ*_d = Schur part + regression part ≤ a_d^2 4^{-d}; Schur part obeys the Lemma T alias recursion plus a remainder R >= 0 | **proved**; reduction to a_* = sup a_d < ∞ is a **sketch** with grid-checked constants |
-| a_d (normalized regression coefficient) 0.4 to 0.69 on grids, d <= 3 | **checked**; uniform bound **open** (plain norm contraction fails, 7.95 at the corner) |
+| a_d (normalized regression coefficient) 0.4 to 0.70 on grids, d <= 3 (5^4 grid sups 0.659, 0.686, 0.697, 0.573) | **checked**; uniform bound **open** (plain norm contraction fails, 7.95 at the corner) |
 | proof of (R) | **open** (the multiscale core; now two separate bounds) |
 
 None of this is the gap. It is tree level (Gaussian) and only about the step-to-step bookkeeping of #174.
@@ -468,11 +472,65 @@ So the k-sup in Corollary R0 is no longer a grid value; what remains a grid valu
 
 Run: `python3 certify_fiber_comb_sums_20261216.py` (numpy only, about 4 minutes, prints Lemma CC, Lemma CR and PASS).
 
-**Status.** Proved: Lemma CC (c_1, c_2, c_3, hence Σ c_d <= 4.54), c0 >= 0.4304, Lemma CR (Corollary R0 k-sup <= 200, so R0 <= 51.3 and gauge coarse piece <= 233, given Prop C's constants). Checked: λ_min Mg^{(1)} = λ_min D^2. Still grid values: T1 <= 1, T2 <= 0.86 and the e^{O(nu)} shift factor in Prop C.
+**Status.** Proved: Lemma CC (c_1, c_2, c_3, hence Σ c_d <= 4.54), c0 >= 0.4304, Lemma CR (Corollary R0 k-sup <= 200, so R0 <= 51.3 and gauge coarse piece <= 233, given Prop C's constants). Checked: λ_min Mg^{(1)} = λ_min D^2. Still grid values here: T1 <= 1, T2 <= 0.86 and the e^{O(nu)} shift factor in Prop C. Section 5k certifies all three.
+
+### 5k. Prop C certified: the closed form of h, the two-level constants, and the shift factor (Dec 16 follow-up)
+
+Section 5f proved the induction of Prop C but took three inputs from grids: T1 <= 1, T2 <= 0.86, and an e^{O(nu)} factor for complex momenta. This section proves all three (double precision, no interval arithmetic), so Lemma CR's chain has no grid constant left.
+
+**Lemma HX (closed form of the harmonic weight), proved.** The 2-cell harmonic extension weight is
+
+    h(q) = [1/(8 - 2 Σ_μ cos q_μ)] / Σ_{σ ∈ {±1}^4} 1/(8 - 2 Σ_μ σ_μ cos q_μ).
+
+So h is real, even, in (0, 1], and h(0) = 1. For every P,
+
+    Σ_{l ∈ {0,1}^4} h((P + 2π l)/2) = 1,   Σ_{256 paths} h(q_l) h(2 q_l) = 1   (q_l = (P + 2π l)/4).
+
+Proof. On the 2-cell the Dirichlet operator is M = 8 - Σ_μ A_μ with A_μ = [[0, 1 + e^{-iP_μ}], [1 + e^{iP_μ}, 0]], P = 2q. Each A_μ has eigenvectors u_± = (1, ±sgn(cos q_μ) e^{i q_μ})/√2 with eigenvalues ±2|cos q_μ|. The tensor-product eigenbasis diagonalizes M with eigenvalues 8 - 2 Σ σ_μ |cos q_μ|. The Fourier pairing with (1, e^{i q_μ}) in each direction meets only the eigenvector whose signed eigenvalue is 2 cos q_μ, which gives the numerator, and (M^{-1})_{00} = (1/16) Σ_σ 1/(8 - 2 Σ σ cos q) gives the normalization. For the 16 points q_l = (P + 2π l)/2, cos q_{l,μ} = ±cos(P_μ/2) with the sign set by l_μ, so the 16 numerators run over the 16 terms of one shared denominator, and the first sum is 1. The second follows by grouping the 256 paths by l mod 2. ∎
+
+Checked against the Dirichlet solve to 8e-17 and the two sums to 2e-16. Consequences: the two-level weights w = h(q) h(2q)/4 sum to W2 = 1/4 exactly, the one-level weights h/2 to W1 = 1/2. Also T(-P) = T(P) (real coefficients, path l ↔ -l, h even), so a search over P_0 >= 0 covers the torus.
+
+**Lemma TC (Prop C's constants), proved.** For every real P, with κ = 0.8,
+
+    T1(P) <= 1,   T2(P) <= 1,   A11(P) <= 1,   κ S1(P) <= 1,
+
+where A11 = Σ_16 (h/2)|β_11| and S1 = Σ_16 (h/2)|β_⊥1|/s(P) are the one-level quantities of the base step. (The true sup of T2 is 0.86; 1 is all the induction needs.)
+
+Proof. Near P = 0 by explicit expansion: the main path (l = 0) is bounded by a second-order Taylor bound with third and fourth moment remainders of the exact coefficient tables, h by an interval bound on its closed form, and every off path (l ≠ 0) vanishes at P = 0 (its coefficient sum is exactly 0) and is bounded by its first moment times |P| plus the second moment. This covers T1 for |P| <= 0.3 (worst (bound - 1)/|P|^2 = -0.226; on [0, 1e-3] the leading term 0.537 |P|^2 beats the remainder 0.345 |P|^3), A11 for |P| <= 0.7, T2 <= 0.987 for |P| <= 0.1 and κ S1 <= 0.549 for |P| <= 0.3. Away from 0 by branch and bound on boxes P_c ± r (sup norm): every entry of β(2q)β(q) is bounded on the box by |a| plus the first-order slope (exact derivative tables) plus E2 r^2 (exact second moments of the coefficient table), h and s(q) by interval bounds on their closed forms, ||B_⊥⊥|| by its centre value plus the gradient norm times r plus the second-moment term, and s(P) from below exactly. A box passes when every bound it still needs is below target; boxes inside a near-0 ball are done. Start from 8^4 boxes with P_0 > 0, split failures in 16. All 1,867,504 boxes pass (four quarters by the signs of P_1, P_2; seven splits, smallest r = 0.0031). Before the last split every unresolved box was a T2 box within about 13 r of P = 0, which is why the near-0 bound is needed. Worst passing box bounds: T1 0.99998, T2 0.9999996, A11 0.9988, κ S1 0.972. ∎
+
+**Lemma CZ (complex momenta), proved.** With complex momenta the symbols are evaluated at q^z = q + i η e_1, with η_j = s/2^{m-j} at level j. Use the weighted norm
+
+    N_j = sup_P max(|a_j(P)|, κ |f_⊥,j(P)| / (s(P) + λ |η_j|)),   λ = 4.02.
+
+Write ρ_j = 4 ε_j/ε_{j+2} <= e^{1.5|η_j|} (AM-GM), and |C^z - C| <= |η| D entrywise with D = Δ(η_max)/η_max, Δ(η) = Σ_y |CY_y| (e^{|η| y_1} - 1) (increasing in η). Using |s(q^z)| <= 2 and Lemma TC, one two-level step gives
+
+    |a_{j+2}| <= N_j e^{K|η_j|},   K = 1.5 + W2 (D_11 + 2||D_1⊥||/κ) + λ (U + W2 ||D_1⊥|| η_max)/κ,
+
+and the f_⊥ bound closes with the same factor once
+
+    λ = W2 (κ ||D_⊥1|| + 2||D_⊥⊥||) / (4 - V - W2 ||D_⊥⊥|| η_max).
+
+Here V = sup Σ w ||C_⊥⊥|| <= 1.985 and U = sup Σ w |C_1⊥| <= 0.691 (certified on 16^4 boxes with the same box bounds), D_11 = 18.48, ||D_1⊥|| = 16.70, ||D_⊥1|| = 3.48, ||D_⊥⊥|| = 14.63, so λ = 4.0216, K = 20.16. The one-level base step has K_b = 0.5 + W1 D^β_11 = 1.889 and closes because κ W1 ||D^β_⊥1|| = 0 <= 2λ. With nu = 0.05 the two-level shifts sum to at most nu/6 (η_max = nu/8), the base shift is at most nu/4, and the level-0 phase e^{i q_1^z} adds e^{nu/4}. So for every size m and every j,
+
+    N_{m-1} <= exp(nu/4 + K nu/6 + K_b nu/4) = 1.2265.
+
+In Corollary R0 the weight s(P) + λ|η| enters as (1 + x^2) → 1 + (x + y)^2 <= (1 + y)^2 (1 + x^2) with y = λ nu/(2κ) (the difference is 2y(1 + x^2 - x) + y^2 x^2 >= 0), a factor 1.2671. ∎ (Condensed: each step is the triangle inequality on the recursion with the bounds named; the constants are recomputed by the script.)
+
+This corrects Section 5f's e^{0.05} remark: the honest factor on R0 is N^2 (1 + y)^2 = 1.906, not about 1.1.
+
+**Corollary (certified gauge coarse bound).** With Lemma CR,
+
+    R0 <= (a/16) · 0.25634 · 200 · 1.2265^2 · 1.2671 = 97.7,   gauge coarse piece <= 4.540 · 97.7 = 444
+
+for every n, every real k and |s| <= nu (θ = 1, a = 16), so rho_a,gauge/nu <= 21.1. No grid constant is left in this chain. The checked values are 19.8 (R0 bound on grids) and about 2.4 (true gauge coarse piece), so the certified constant is loose by about 185x, but it is uniform in n, which is what Theorem U needs.
+
+Run: `python3 certify_fiber_prop_c_20261216.py` (numpy only; prints Lemma HX, Lemma TC, the covering, Lemma CZ and PASS; about 40 minutes on 4 cores; the box search is 37 of them. Division warnings come from boxes touching P = 0, whose bound is inf or NaN and so fails and splits).
+
+What this does not do: the divergence-free part of the coarse piece (a_* < ∞, Section 5i) and the local pieces are still open, so (R) is not proved.
 
 ## 6. What is not done
 
-- (R) is not proved. Sections 5d to 5f bound the gauge part of the coarse piece uniformly in n and k (θ = 1), given grid-checked constants. Sections 5g and 5h reduce the divergence-free part to one fixed-size sequence, D(n) <= (Σ_d sqrt τ*_d)^2 (Lemma DF + Lemma M), and show the plain transverse slice grows like log L; the decay of τ*_d is not proved. Section 5i reduces that decay to one bounded sequence a_d (checked 0.4 to 0.69); a_* < ∞ is not proved. Open: the divergence-free part of the coarse piece, the local pieces, and certified constants (T1, T2 and the shift factor of Prop C; c_1..c_3 and the Corollary R0 k-sup are certified in Section 5j).
+- (R) is not proved. Sections 5d to 5f and 5j, 5k bound the gauge part of the coarse piece uniformly in n and k (θ = 1), with certified constants (at most 444). Sections 5g and 5h reduce the divergence-free part to one fixed-size sequence, D(n) <= (Σ_d sqrt τ*_d)^2 (Lemma DF + Lemma M), and show the plain transverse slice grows like log L; the decay of τ*_d is not proved. Section 5i reduces that decay to one bounded sequence a_d (checked 0.4 to 0.70); a_* < ∞ is not proved. Open: the divergence-free part of the coarse piece and the local pieces. The certified gauge bound 444 compares with 86 on grids and about 2.4 true.
 - The earlier analysis: (R) is not proved. For the curl piece it follows from the floor (P) in one line (|Δ_curl ζ| <= c nu/L |ζ|). For the level pieces and the coarse a-piece it does not: their raw commutator norms grow (about 4^n for the a-piece), and the checked rho stays flat only because those commutators are controlled by the energy at their own scale. A proof needs a scale-by-scale version of the floor, which is Bałaban's multiscale Poincaré inequality in this gauge.
 - The floor (P) itself is not proved uniformly in n. Inductive splittings lose a factor per step (c_{n+1} ≈ 4 s c_n with s <= 1/5), and bounding the minimizer extension through (P) is circular.
 - Induction in a relative strip norm does not close as set up. Measuring E_n = sup |N^{-1/2}(Q̂_n(q + zeta) - Q̂_n(q))N^{-1/2}| with N = Q̂_n + lambda gives flat values (1.40, 1.42, 1.42 at n = 0, 1, 2, eta = 0.2, lambda = 0.04), but an induction needs N_n transferred exactly through the one-step map, and then (i) with a gauge term b1 g g^* in N_0 the transfer generates a transverse mass that grows about 4 per step, (ii) without it the transferred N_n is about 1e-3 at large momenta while pure-gauge directions still move at first order in zeta (E about 238 at n = 2). The gauge zero mode is the obstruction; any working norm has to carry the hierarchical gauge fixing, which is what (R) does.
@@ -480,11 +538,12 @@ Run: `python3 certify_fiber_comb_sums_20261216.py` (numpy only, about 4 minutes,
 
 ## Handoff note for Codex Astra 2
 
-- Proved: Lemma GF (hierarchical gauge fixing leaves Q_n unchanged), Lemma SH (Q̂_n = a[(a'Y)^{-1} - 1], no projections), Lemma P (strip perturbation bound from rho), Theorem U (uniform exponential decay of Q_n at rate nu0 > 0 given (R)), Lemma S (sector split), Lemma A (gauge part of the coarse piece is a rank-4 scalar comb variance), Lemma PH (hierarchical Poincaré, uniform in n), Lemma T (exact transfer of depth terms, submultiplicative comb sums), Lemma F and Prop C (size-uniform depth-0 bound, given grid-checked constants), Lemma DF (level split of the divergence-free coarse piece), the transverse alias-sum formula, the Stokes factorization, Corollary Q (Q_m >= W, by #172 Lemma S) and Lemma M; Lemma RC and Lemma RS (Section 5i); Lemma CC (certified c_1, c_2, c_3, Section 5j); Lemma CR (joint k-sup of Corollary R0, given Prop C's constants, Section 5j).
+- Proved: Lemma GF (hierarchical gauge fixing leaves Q_n unchanged), Lemma SH (Q̂_n = a[(a'Y)^{-1} - 1], no projections), Lemma P (strip perturbation bound from rho), Theorem U (uniform exponential decay of Q_n at rate nu0 > 0 given (R)), Lemma S (sector split), Lemma A (gauge part of the coarse piece is a rank-4 scalar comb variance), Lemma PH (hierarchical Poincaré, uniform in n), Lemma T (exact transfer of depth terms, submultiplicative comb sums), Lemma F and Prop C (size-uniform depth-0 bound, given grid-checked constants), Lemma DF (level split of the divergence-free coarse piece), the transverse alias-sum formula, the Stokes factorization, Corollary Q (Q_m >= W, by #172 Lemma S) and Lemma M; Lemma RC and Lemma RS (Section 5i); Lemma CC (certified c_1, c_2, c_3, Section 5j); Lemma CR (joint k-sup of Corollary R0, Section 5j); Lemma HX, Lemma TC and Lemma CZ (Prop C's constants and the complex-momentum factor, Section 5k), so the gauge coarse piece is certified at most 444.
 - Checked: (R) with B ≈ 2.67 for n <= 3 (a = 16, b = 1); tuned a = 256, b = 32 gives B 3.9, 4.0, 4.45 and about 10 times the rate if B stays below 5.6 (Section 5b); floor ≈ 0.85 L^{-2} for n <= 4; strip norms settle for n <= 4.
 - Newest (Section 5d): the coarse piece Δ_a = sqrt(a')(C(z) - C(k)) carries almost all of (R) (2.63, 2.66, 2.68 at n = 2..4, via 4 linear solves since it is rank 4). Its gauge part is proved bounded near k = 0 given the comb number κ_n (checked about 1). Away from k = 0 the comb's transverse detours make κ_n grow about 5x per level, so the proof there must pair each level's detours with that level's datum. Next step: that pairing, then the divergence-free part of Δ_a.
 - Open: prove (R). Lemma S (Section 5c, proved) splits it into a scalar gauge-sector bound (depth-d terms must decay geometrically; checked 5.33, 0.37, 0.055 at theta = 1) and a divergence-free-sector bound (checked 1.03, 1.05). Earlier suggested route: split Δ by scale, bound each level's commutator by that level's energy plus the next coarser level's, and sum with b_j = b 2^{-(n-1-j)}. The a-piece: the block-mean split does not help (Section 5b); the a-piece lives on aliased pure-gauge modes, so the needed estimate is a bound of the dipole comb [x_1/L, C_n] on those modes by the finest-level gauge term, uniformly in n.
-- Newest (Section 5j): the comb sums are certified, c_1 <= 2.108, c_2 <= 0.651, c_3 <= 0.172 (Lemma CC: maximum principle in the shift, exact trigonometric degree, grid plus derivative bound), so the gauge coarse piece is <= 4.54 R0 with no grid constant on the comb side; c0 >= 0.4304 by exact Cholesky. Run `python3 certify_fiber_comb_sums_20261216.py`. Lemma CR bounds the Corollary R0 k-sup jointly by box search (5.05M boxes): R0 <= 51.3, gauge coarse piece <= 233, given Prop C. Still grid values: T1, T2 and the e^{O(nu)} shift factor of Prop C. Next step on that side: a second-order expansion of T1 at P = 0 with explicit remainder, plus the same branch-and-bound away from 0.
+- Newest (Section 5k): Prop C's inputs are proved. Lemma HX gives h in closed form, and the alias sums are exactly 1 (W2 = 1/4). Lemma TC proves T1, T2, A11 <= 1 and κ S1 <= 1 for every P, by an explicit second-order expansion near P = 0 and a box search elsewhere. Lemma CZ handles complex momenta in a weighted norm (λ = 4.02): factor 1.906 on R0. Result: R0 <= 97.7 and gauge coarse piece <= 444 for every n and real k (θ = 1), no grid constant left. Run `python3 certify_fiber_prop_c_20261216.py`. Next step: the divergence-free coarse piece (a_* < ∞) or the local pieces.
+- Before that (Section 5j): the comb sums are certified, c_1 <= 2.108, c_2 <= 0.651, c_3 <= 0.172 (Lemma CC: maximum principle in the shift, exact trigonometric degree, grid plus derivative bound), so the gauge coarse piece is <= 4.54 R0 with no grid constant on the comb side; c0 >= 0.4304 by exact Cholesky. Run `python3 certify_fiber_comb_sums_20261216.py`. Lemma CR bounds the Corollary R0 k-sup jointly by box search (5.05M boxes): R0 <= 51.3, gauge coarse piece <= 233, given Prop C. Still grid values: T1, T2 and the e^{O(nu)} shift factor of Prop C. Next step on that side: a second-order expansion of T1 at P = 0 with explicit remainder, plus the same branch-and-bound away from 0.
 - Before that (Section 5i): τ*_d satisfies an exact 8x8 recursion over the 16 children (Lemma RC), so depth 4 costs two minutes (corner 0.022). Lemma RS splits it into a Schur part that transfers like Lemma T plus a regression part ≤ a_d^2 4^{-d}; geometric decay of τ*_d, hence a uniform bound on the divergence-free coarse piece, follows if a_* = sup_{d,k} a_d < ∞ (sketch, constants grid-checked). a_d is checked flat (0.4 to 0.69). Next step: prove a_* < ∞. The plain norm contraction fails at the corner (7.95), so use a structured norm like Prop C, or A_d = T ∘ Ext_d with a smoothness bound on the tree extension; near k = 0 the normalized A is the same matrix at every d, which suggests a fixed-point argument. Scratch code: `Gam16` in test 16 is the recursion.
 - Before that (Section 5h): the blocked tree-level action dominates W (Q_m >= W, via an exact Stokes factorization of the comb and a sharp grid-checked bound λ_max Σ K K^* <= 16). Hence each per-level divergence-free term is at most its value in the smallest system (Lemma M), and D(n) <= (Σ_d sqrt τ*_d)^2 for every n. Checked τ*_d at the corner 0.68, 0.42, 0.20, 0.07. Next step: prove geometric decay of τ*_d uniformly in k; τ*_d tracks the scalar finest-level gauge term g_d to 2% for d >= 2.
 - Before that (Section 5g): the divergence-free part D of the coarse piece is not yet bounded. Lemma DF (proved): D <= (Σ_i sqrt τ_i)^2 with τ_i the per-level term of the telescoped shift. Checked: D = 1.38 at the corner and 1.32 near k = 0 at n = 4, increments shrinking; per-level gauge terms are size independent and the deepest divergence-free term matches them. Obstruction: in plain transverse gauge the same quantity grows like log L, so a proof must use the hierarchical gauge energy. Next step: prove τ_d(n) <= C g_d with g_d the size-independent gauge per-level term and Σ sqrt(g_d) < ∞, or check whether Bałaban's propagator bounds cover this block spin. Size 5 at the corner (`tfree_cg`-style CG, several hours) would settle convergence numerically.
