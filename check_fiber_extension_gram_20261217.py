@@ -850,5 +850,80 @@ report('T24 Lemma DR (Dirichlet-sum recursion: A_0 proved, A_d <= 338.5 * 4^-d)'
        'min phi Delta_{d+1}/16^{d+1} %.4f (proved >= %.2e); explicit ratio sup %.3f (d = 0), %.3f (d = 1), proved <= %.1f, %.1f (%.0f s)'
        % (rec24, e24rec, csum, e0.min(), e0.max(), one.max(), lb24, LB, Ad[0], Ad[1], Aprov, Aprov/4, time.time() - t0))
 
+
+# ---------------- T25: Lemma YP (explicit a_d; transverse output bounded at every depth) ----------------
+# A_d / s -> Y_d = L o Ext_d as s -> 0 (normalized as a_d), L(q) = (i/2) C_top(q) d_0 beta(q).  Landau part:
+# P Y^L P = P F P (P Delta P)^+ exactly, F = sum_q (i/2) D_top d_0 beta(q) A(q)^* / |g(q)|^2.  Pure gauge leaves:
+# L(q) gbar(q) = -e^{i q_0} eps(q) C_top(q) e_0 - (1/4) e^{i q_0} gbar(k), |eps| <= 1.5 |g(q)|, sum_q |D_top,0|^2 <= 16 4^d.
+t0 = time.time()
+_s25 = open(os.path.join(HERE, 'check_fiber_qn_uniform_decay_20261216.py')).read(); a14 = 16.0
+exec(_s25[_s25.index('def base16'):_s25.index('lmax16 = ')])
+def _Hx25(K, d):   # as _Hx, but also returns the Landau piece XL (Lemma GX)
+    N = len(K); p = (K[:, None, :] + 2*np.pi*LS)/2; B = beta(p); Pk, _ = _PT(K); _, n2 = _PT(p)
+    Gc = _GWp(p.reshape(-1, 4), d, 1).reshape(N, 16, 4, 4); gb = np.conj(np.exp(-1j*p) - 1)
+    Mp = Pk @ _pinvh(Pk @ np.einsum('nlab,nlbc,nldc->nad', B, Gc, np.conj(B)) @ Pk) @ Pk
+    XL = np.einsum('nlab,nlcb,ncd->nlad', Gc, np.conj(B), Mp)
+    v = np.einsum('nlab,nlb->na', B, gb/n2[..., None]); R = np.eye(4)[None] - np.einsum('nlab,nlbc->nac', B, XL)
+    kap = np.einsum('na,nab->nb', np.conj(v), R)/np.sum(np.abs(v)**2, -1)[:, None]
+    return XL + (gb/n2[..., None])[..., None]*kap[:, None, None, :], XL
+def _db25(q):   # d/dq_0 beta(q)
+    ph = 1j*TD[:, 0]*np.exp(1j*q@TD.T)*TC; B = np.zeros(q.shape[:-1] + (4, 4), complex)
+    for t in range(len(TERMS)): B[..., TM[t], TI[t]] += ph[..., t]
+    return B
+def _Y25(K, d, part='full'):   # s -> 0 limit of the normalized A_d, built down the explicit tree (Lemma GX)
+    N = len(K); H, HL = _Hx25(K, d); H = H if part == 'full' else HL; p = (K[:, None, :] + 2*np.pi*LS)/2
+    if d == 0: return 0.5j*np.einsum('nlab,nlbc->nac', _db25(p), H)
+    Yc = _Y25(p.reshape(-1, 4), d-1, part).reshape(N, 16, 4, 4); return np.einsum('nlab,nlbc,nlcd->nad', beta(p), Yc, H)
+def _av25(p):
+    e = (1 + np.exp(1j*p))/2; return 2*e*np.prod(e, -1, keepdims=True)
+def _lv25(k, d):
+    N = 2**(d+1); return (k + 2*np.pi*np.array(list(itertools.product(range(N), repeat=4))))/N
+def _ex25(k, d):   # explicit Landau formula and the bound chain of Lemma YP
+    q = _lv25(k, d); A = np.ones(q.shape, complex)
+    for j in range(d+1): A *= _av25(2**j*q)
+    Dt = A/_av25(q); g2 = _PT(q)[1]; Pk = _PT(k[None])[0][0]
+    F = 0.5j*np.einsum('na,nab,nb->ab', Dt, _db25(q), np.conj(A)/g2[:, None]); Dl = (np.abs(A)**2/g2[:, None]).sum(0)
+    dl = np.exp(1j*q[:, 0])/(1 + np.exp(1j*q[:, 0])); dl = np.abs(dl)[:, None]*(1 + (np.arange(4) == 0))
+    E = (np.abs(A)**2*dl**2/(4*g2[:, None])).sum(0); Er = (np.abs(Dt[:, 0])**2/g2).sum()
+    ev = np.linalg.eigvalsh(Pk@np.diag(Dl)@Pk)[1:]; th = np.sqrt(E/Dl).max()
+    return Pk@F@Pk@_pinvh(Pk@np.diag(Dl)@Pk), th, ev[-1]/ev[0], np.sqrt(Er/ev[0]), (np.abs(Dt[:, 0])**2).sum()/4**d
+K25 = np.array([[3., 3, 3, 3], [0.01, 0, 0, 0], [1.5, -0.7, 2.2, 0.4]])
+lim25 = 0
+for d in (0, 1, 2):   # (a) Y_d is the s -> 0 limit of the normalized A_d (entry moduli; the phase convention differs)
+    for s in (-1e-3,):
+        An = split16(Gam16(K25, d, s))[1]*2**d/(abs(s)*np.sqrt(a14/16**(d+1))); lim25 = max(lim25, np.abs(np.abs(An) - np.abs(_Y25(K25, d))).max())
+rng25 = np.random.default_rng(25); KR = np.vstack([rng25.uniform(-np.pi, np.pi, (30, 4)), np.pi*rng25.integers(0, 2, (10, 4)) + rng25.normal(0, 1e-2, (10, 4)),
+                                                  rng25.normal(0, 1e-3, (4, 4)), [[np.pi]*4, [3, 3, 3, 3]]])
+fe25 = 0; chain = []; dsum = 0; trueP = 0
+for d in (0, 1, 2):   # (b) exact Landau formula, (c) the bound chain
+    for i, k in enumerate(KR if d < 2 else KR[::3]):
+        Ye, th, cd, r1, ds = _ex25(k, d); dsum = max(dsum, ds); trueP = max(trueP, np.linalg.norm(Ye, 2))
+        if i < 6:
+            Pk = _PT(k[None])[0][0]; fe25 = max(fe25, np.abs(Ye - Pk@_Y25(k[None], d, 'L')[0]@Pk).max())
+        chain.append((d, th, cd, r1, th*np.sqrt(cd) + r1))
+chain = np.array(chain); cmax = [chain[chain[:, 0] == d, 4].max() for d in (0, 1, 2)]
+qg = rng25.uniform(-np.pi, np.pi, (2000, 4)); gq = np.exp(1j*qg) - 1; e = (1 + np.exp(1j*qg))/2   # (d) pure gauge identity
+lhs = np.einsum('nab,nb->na', _db25(qg), gq); g2q = np.exp(2j*qg) - 1
+ep = np.exp(1j*qg[:, 0]) - e[:, 0]*np.prod(e, -1)
+rhs = 2j*(np.exp(1j*qg[:, 0])*ep)[:, None]*(np.arange(4) == 0) + 0.5j*np.exp(1j*qg[:, 0])[:, None]*g2q
+idg = np.abs(lhs - rhs).max(); epsr = (np.abs(ep)/np.linalg.norm(gq, axis=1)).max()
+gl = 0; gr = 0
+for k in K25[[0, 2]]:   # (e) |P(k) L Phi| <= 3 ||Phi|| on the actual gauge leaves of Ext_1 (two levels composed by hand)
+    k1 = k[None]; Pk = _PT(k1)[0][0]; H, HL = _Hx25(k1, 1); p = (k1[:, None, :] + 2*np.pi*LS)/2
+    H0, HL0 = _Hx25(p.reshape(-1, 4), 0); q = ((p.reshape(-1, 4)[:, None, :] + 2*np.pi*LS)/2)
+    for v in np.eye(4):
+        full = np.einsum('mlab,mb->mla', H0, H[0]@v); land = np.einsum('mlab,mb->mla', HL0, HL[0]@v); Phi = (full - land).reshape(-1, 4)
+        qq = q.reshape(-1, 4); gqq = np.conj(np.exp(-1j*qq) - 1)
+        par = np.abs(Phi - gqq*(np.einsum('na,na->n', np.conj(gqq), Phi)/np.einsum('na,na->n', np.conj(gqq), gqq))[:, None]).max()
+        Lq = 0.5j*np.einsum('nab,nbc->nac', beta(2*qq), _db25(qq)); out = Pk@np.einsum('nab,nb->a', Lq, Phi)
+        nPhi = np.sqrt(4**2*(np.abs(Phi)**2).sum()); gl = max(gl, np.linalg.norm(out)/max(nPhi, 1e-300)); gr = max(gr, par/np.abs(Phi).max())
+Bprov = (np.pi/2)**10/np.sqrt(2) + 4*np.sqrt(2)*(np.pi/2)**5
+ok25 = lim25 < 2e-3 and fe25 < 1e-10 and idg < 1e-12 and epsr <= 1.5 and dsum <= 16 + 1e-9 and gl <= 3 and gr < 1e-8 and max(cmax) <= Bprov and trueP < max(cmax)
+report('T25 Lemma YP (a_d explicit; transverse output bounded at every depth)', ok25,
+       'Y_d vs normalized A_d at s = -1e-3: %.1e (O(s)); Landau formula %.1e; pure gauge identity %.1e, max |eps|/|g| %.3f (<= 1.5), '
+       'sum |D_top,0|^2/4^d max %.3f (<= 16); gauge leaves parallel to gbar %.0e, |P L Phi|/||Phi|| max %.3f (<= 3); '
+       'bound chain max %.3f, %.3f, %.3f (d = 0, 1, 2; proved <= %.1f), true sup %.3f (%.0f s)'
+       % (lim25, fe25, idg, epsr, dsum, gr, gl, cmax[0], cmax[1], cmax[2], Bprov, trueP, time.time() - t0))
+
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
