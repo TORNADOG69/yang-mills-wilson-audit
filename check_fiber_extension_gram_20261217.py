@@ -25,6 +25,7 @@ Tests
      near k = 0 scales like |k|^2 at depths 2 and 3 (Section 5l has the depth-4 sample).
  12. Second-order coefficient of F^{-1/2}(T F - F)F^{-1/2} at k = 0: the same at depths 1 and 2, and its top eigenvalue
      is <= -0.30 |v|^2 in every direction v (adaptive cover of the 3-sphere's cube faces with a Lipschitz bound).
+ 13. Lemma PB: the parent Qhat map is sandwiched between the two linearizations at the two minimizers, and Qhat_d increases.
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 4 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -377,6 +378,19 @@ ok12, tot12, w12 = cover_quadratic(M12[1], 0.30)
 report('T12 second-order coefficient at k = 0 (depth-independent, negative definite)', ok12 and dd12 < 1e-6,
        'depth 1 vs 2 coefficients differ by %.1e; lam_max(M2(v)) <= -0.30|v|^2 on all directions (%d boxes, worst centre %.4f) (%.0fs)'
        % (dd12, tot12, w12 - 0.30, time.time()-t0))
+
+# 13: Lemma PB. Phi(Q) - Phi(Q') lies between 16 sum H(Q)^*(Q - Q')H(Q) and 16 sum H(Q')^*(Q - Q')H(Q'), and Qhat_d increases with d.
+t0 = time.time(); rng13 = np.random.default_rng(9)
+K13 = np.vstack([rng13.uniform(-np.pi, np.pi, (40, 4)), 0.05*rng13.normal(size=(10, 4))])
+ps13 = ((K13[:, None, :] + 2*np.pi*LS)/2).reshape(-1, 4)
+Qa = Qhat_au(ps13, 1).reshape(len(K13), 16, 4, 4); Qb = Qhat_au(ps13, 0).reshape(len(K13), 16, 4, 4)
+Ha, Pa = ext_au(K13, Qa); Hb, Pb = ext_au(K13, Qb); D13 = Pa - Pb
+lo13 = herm(16*np.einsum('nmji,nmjk,nmkl->nil', np.conj(Ha), Qa - Qb, Ha)); hi13 = herm(16*np.einsum('nmji,nmjk,nmkl->nil', np.conj(Hb), Qa - Qb, Hb))
+sc13 = np.abs(D13).max(axis=(1, 2)) + 1e-30
+v13 = min((np.linalg.eigvalsh(D13 - lo13)[:, 0]/sc13).min(), (np.linalg.eigvalsh(hi13 - D13)[:, 0]/sc13).min())
+m13 = min(np.linalg.eigvalsh(Qa - Qb).min(), np.linalg.eigvalsh(D13).min())
+report('T13 Lemma PB (two-sided perturbation of the Qhat map) and monotone Qhat_d', v13 > -1e-9 and m13 > -1e-10,
+       'sandwich violation %.1e (relative), min eig of increments %.1e (%.0fs)' % (-v13, m13, time.time()-t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
