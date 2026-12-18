@@ -1288,11 +1288,14 @@ sbK131, sbX31 = WC31.smallball_k1x(); sbMH31, sbR31 = WC31.smallball_mh()
 e031 = WC31.e0cert(); oke031 = all(e031[i][0] > 0 for i in e031)
 Fs31, _ = WC31.smallball(); wb31 = WC31.wbounds(0.95, 300.1)
 # (e) the downstream constants of Lemmas GO and YF with the certified W
-p631 = (np.pi/2)**6; K131 = WC31.K1T; MH31 = WC31.MHT; L131 = 5.544; L0031 = 9.904; Pi31 = 1.78e4; tr31 = 2*np.sqrt(3.47e7)   # (g): K_1 <= K1T = 3.5, M_H <= MHT = 40 (sharper kappa bound |kappa_P| <= 3 K_1/c)
+p631 = (np.pi/2)**6; K131 = WC31.K1T; MH31 = WC31.MHT; L131 = 5.544; L0031 = 9.904
+# sharper kappa downstream (Dec 18): |kappa_P| c <= 3 K_1 replaces 3 (pi/2)^6 in Theorem GU (sigma <= 144 K_1^2), Lemma YP (e), Lemma GO (f)
+Lam31 = (np.pi/2)**10; sig31 = 144*K131**2; M31_ = np.sqrt(sig31*Lam31)/(1 - 2**-0.5)
+GU31 = np.linalg.eigvalsh(np.array([[Lam31 + M31_**2, M31_], [M31_, 1.0]]))[-1]; Pi31 = 118.8 + 3*np.sqrt(GU31); tr31 = 2*np.sqrt(GU31)   # (g): K_1 <= K1T = 3.5, M_H <= MHT = 40 (sharper kappa bound |kappa_P| <= 3 K_1/c)
 del31 = min(WC31.TGT, Fs31); Wmx31 = 300.1; Wmn31 = 0.95
-Sb31 = 2 + 24*82.96/0.75; Gm31 = 0.25 + 1.5*Sb31; Cc31 = 3*p631*Gm31 + 3*Pi31*(K131 + 48*p631)
+Sb31 = 2 + 24*82.96/0.75; Gm31 = 0.25 + 1.5*Sb31; Cc31 = 3*K131*(Gm31 + 49*Pi31)
 A31 = max(Cc31/del31, (L131/2)*MH31/Wmn31); A031 = Pi31 + A31*Wmx31 + Gm31
-f31 = Wmx31/del31; b131 = tr31 + f31*3*tr31*(K131 + 48*p631); b231 = (1 + Sb31) + f31*3*p631*(1 + Sb31)
+f31 = Wmx31/del31; b131 = tr31*(1 + 147*f31*K131); b231 = (1 + Sb31)*(1 + 3*f31*K131)
 c231 = 2*L131*(b131*MH31/2 + b231); c131 = b131*L0031*MH31/8 + b231*L0031/4; nu31 = 0.4745/c231
 boot31 = A031 + c131*nu31 + c231*nu31*(2*A031 + 1) <= 2*A031 + 1
 ok31 = (dom31 >= -1e-9 and slack31 >= 0 and okbb31 and okkx31 and sbK131 <= WC31.K1T and sbMH31 <= WC31.MHT and oke031 and Fs31 >= 0.70 and wb31['lower'][0] >= 0.95
@@ -1300,12 +1303,12 @@ ok31 = (dom31 >= -1e-9 and slack31 >= 0 and okbb31 and okkx31 and sbK131 <= WC31
 report('T31 Lemma WC (Landau supersolution W certified at every depth: W - T_d W >= 0.70|g|, 0.95 <= W <= 300.1; K_1 <= 3.5, M_H <= 40)', ok31,
        'configs below true Phi_d at points: min gap %.2e (median %s); box soundness slack %.2e; branch and bound on %s (%d cells): %s; '
        'K_1 / M_H branch and bound %s; small ball K_1 <= %.4f, X <= %.4f, M_H <= %.4f; e_0 >= 0 off |p| <= 1 (min lb %.1e); small ball F >= %.4f; W in [%.4f, %.3f]; delta %.2f, eta_d <= %.3g, a_d <= %.3g, '
-       'strip nu_0 = %.3g, A_* <= %.3g (%.0f s)'
+       'sup Gtilde <= %.3g, Pi <= %.4g, C = %.3g, strip nu_0 = %.3g, A_* <= %.3g (%.0f s)'
        % (dom31, ', '.join('%.3f' % t for t in tight31), slack31, 'every cell' if full31 else 'a 0.03% sample', ncell31,
           {c: (round(float(bb31[c][0]), 4), bb31[c][1], bb31[c][2]) for c in bb31},
           {w: ('all' if kx31[w][0] else 'sample', {c: (round(float(v[0]), 3), v[2]) for c, v in kx31[w][1].items()}) for w in kx31},
           sbK131, sbX31, sbMH31, min(e031[i][0] for i in e031), Fs31,
-          wb31['lower'][0], wb31['upper'][0], del31, A31*Wmx31, A031, nu31, 2*A031 + 1, time.time() - t0))
+          wb31['lower'][0], wb31['upper'][0], del31, A31*Wmx31, A031, GU31, Pi31, Cc31, nu31, 2*A031 + 1, time.time() - t0))
 
 
 # ---------------- T32: local pieces of (R) at theta = 1 grow like sqrt(n) on the top extension mode (Section 5m) ----------------
