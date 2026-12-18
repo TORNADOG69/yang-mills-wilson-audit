@@ -66,6 +66,9 @@ Tests
  29. Lemma YF: exact telescoping of the finite-shift tree into the s -> 0 tree plus insertion fields (d <= 2, s = +-0.05);
      L_1, L_00 from the comb's coefficients; insertion sizes, transverse output (truncated Gram Cauchy-Schwarz) and
      gauge-input response against their bounds; truncated Gram sizes; M_H; the bootstrap constants and nu_0 = 1.8e-11.
+ 30. Lemma VC: the well-conditioned Lyapunov V (cosine basis) certified by interval branch and bound
+     (certify_fiber_lyapunov_v_20261217.py): point agreement, enclosure soundness, symmetry, and the certificate on a
+     random 3% of the cells (FULL30=1 for all of them, about 8 extra minutes).
 Needs numpy, scipy and check_fiber_qn_uniform_decay_20261216.py in the same folder.
 Runtime: about 5 minutes on 4 cores with OMP_NUM_THREADS=1 (multithreaded BLAS can make test 10 much slower).
 """
@@ -1189,6 +1192,45 @@ report("T29 Lemma YF (finite shift: A_* < infinity for |s| <= 1.8e-11)", ok29,
        'telescoping residual %.1e; L_1 %.4f, L_00 %.4f; worst sample/bound over insertion sizes and carried bounds %.3f; truncated Gram max %.3f; M_H sampled %.3f; '
        'B = %.4g phi + %.4g psi; A_D <= A_0 + %.3g nu + %.4g nu A_{D-1}; factor at nu_0 = 1.8e-11: %.4f (%.0f s)'
        % (tel, L1_29, L00_29, rat, tg, MH, cphi, cpsi, KD, KE, KE*nu0, time.time() - t0))
+
+# ---------------- T30: Lemma VC (the Lyapunov V of Lemma GO (e), certified in interval arithmetic) ----------------
+t0 = time.time()
+import importlib.util
+_sp30 = importlib.util.spec_from_file_location('certify_fiber_lyapunov_v_20261217', os.path.join(HERE, 'certify_fiber_lyapunov_v_20261217.py'))
+VC30 = importlib.util.module_from_spec(_sp30); sys.modules['certify_fiber_lyapunov_v_20261217'] = VC30; _sp30.loader.exec_module(VC30)
+AL30 = VC30.parts(3); na30 = len(AL30); C30 = VC30.COEF
+def _M30(K, a):
+    O = np.array(VC30.orbit(a)); return np.mean([np.prod(np.cos(o[None, :]*K), 1) for o in O], 0)
+def _V30(K):   # V = |g| A + (|g|^2/4) B, plain floating point
+    g = np.linalg.norm(_gb26(K), axis=1); M = np.stack([_M30(K, a) for a in AL30], -1)
+    return g*(M @ C30[:na30]) + g**2/4*(M @ C30[na30:]), g
+def _F30(K):   # (V - TV)/|g| with the gauge chain of Lemma GO
+    V, g = _V30(K); p, w, _ = _ch26(K); Vp, _ = _V30(p.reshape(-1, 4)); return (V - (w*Vp.reshape(len(K), 16)).sum(1))/g
+rng30 = np.random.default_rng(30)
+# (a) the 0/0-free interval formula agrees with the direct formula at points
+Kp = np.sort(rng30.uniform(0, np.pi, (500, 4)), 1)
+with np.errstate(all='ignore'): Fp = VC30.Fbox(Kp, Kp, C30)
+agree30 = np.abs(Fp.lo - _F30(Kp)).max()
+# (b) soundness: random boxes of four sizes, 20 interior points each, value inside the enclosure and above the lower bound
+slack30 = np.inf
+for w in (0.3, 0.05, 0.01, 1e-3):
+    c = np.sort(rng30.uniform(0, np.pi, (300, 4)), 1); kl = np.clip(c - w/2, 0, np.pi); kh = np.clip(c + w/2, 0, np.pi)
+    with np.errstate(all='ignore'):
+        lb, Fn, _ = VC30.lower(kl, kh, C30)
+    P = kl[:, None, :] + rng30.uniform(0, 1, (300, 20, 4))*(kh - kl)[:, None, :]; v = _F30(P.reshape(-1, 4)).reshape(300, 20)
+    fin = np.isfinite(Fn.hi); slack30 = min(slack30, (v - lb[:, None]).min(), (Fn.hi[:, None] - v)[fin].min())
+# symmetry of T under sign flips and permutations
+Ks = rng30.uniform(-np.pi, np.pi, (200, 4)); sym30 = np.abs(_F30(Ks) - _F30(np.sort(np.abs(Ks), 1))).max()
+# (c) the branch and bound: a random 3% of the pi/64 cells by default, every cell with FULL30=1 (about 8 min on 4 cores)
+frac30 = 1.0 if os.environ.get('FULL30') else 0.03
+ok30, mlb30, mvg30, mV30, nb30 = VC30.certify(frac=frac30, seed=30, verbose=False)
+Kg = np.sort(rng30.uniform(0, np.pi, (20000, 4)), 1); smin30 = _F30(Kg).min()
+chain30 = 82.96/0.75
+ok30all = (agree30 < 1e-9 and slack30 >= 0 and sym30 < 1e-9 and ok30 and mlb30 >= 0.75 and mvg30 > 0 and mV30 <= 82.96 and chain30 <= 154.2)
+report('T30 Lemma VC (Lyapunov V certified: V - TV >= 0.75|g|, 0 <= V <= 82.96, interval branch and bound)', ok30all,
+       'point agreement %.1e; enclosure slack on 1200 boxes x 20 points %.2e (>= 0); symmetry %.1e; branch and bound on %s of the cells: '
+       '%s, %d boxes, (V-TV)/|g| >= %.4f, V/|g| >= %.2f, V <= %.3f; sampled min (V-TV)/|g| %.4f; chain sum <= %.1f (GO used 154.2) (%.0f s)'
+       % (agree30, slack30, sym30, 'all' if frac30 == 1 else '3%', 'certified' if ok30 else 'NOT certified', nb30, mlb30, mvg30, mV30, smin30, chain30, time.time() - t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
