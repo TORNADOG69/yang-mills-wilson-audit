@@ -363,19 +363,14 @@ def aggregate(outdir):
             out[c][0] = min(out[c][0], float(z[c + '_min'])); out[c][1] += int(z[c + '_nev']); out[c][2] += len(z[c + '_fail'])
     return dict(chunks=len(have), of=nch, cells=nc, cpu_secs=secs, **{c: tuple(out[c]) for c in out})
 
-if __name__ == '__main__':
-    a = sys.argv[1:] or ['aux']
-    if a[0] == 'run': run(int(a[1]), int(a[2]), outdir=a[3] if len(a) > 3 else 'landau_w_out')
-    elif a[0] == 'aggregate':
-        r = aggregate(a[1]); print(r)
-        ok = r['chunks'] == r['of'] and all(r[c][2] == 0 and r[c][0] >= 0 for c in ('0', '1', 'B'))
-        print('Phi_c >= 0 on |k| >= R0 for c = 0, 1, B:', 'CERTIFIED' if ok else 'NOT (yet) certified')
-    elif a[0] == 'sample':
-        r, n = sample(float(a[1]), int(a[2])); print(n, 'cells', {c: (float(r[c][0]), r[c][1], len(r[c][2])) for c in r})
-    else:
-        t = time.time(); e0 = e0cert(); print('e_0 >= 0 off the ball |p| <= 1:', e0, '%.0f s' % (time.time() - t))
-        F, info = smallball(); print('small ball |k| <= %.2f: F >= %.4f' % (R0, F))
-        print('W bounds:', wbounds(0.95, 300.1))
+
+def smallball_mh(r0=R0):
+    """Small-ball bound on the gauge-injection majorant M_H(k) <= X + R (1 + 3 |g(k)| K_1), 0 < |k| <= r0, every depth.
+    R = (sum_l a_l)/(c |g(k)|), a_l = 1/|g(p_l)|, c = sum_l a_l^2 >= a_0^2. For |k_mu| <= r0: |g(p_l)|^2 >= 4 cos^2(r0/4) for l != 0,
+    |g(k)| >= 2 cos(r0/4) |g(k/2)| and |g(k/2)| <= r0/2, so R <= (1 + 7.5 |g(k/2)|/cos(r0/4))/(2 cos(r0/4)); |g(k)| <= r0."""
+    K1, X = smallball_k1x(r0); cs = np.cos(r0/4)
+    R = (1 + 7.5*(r0/2)/cs)/(2*cs)
+    return X + R*(1 + 3*r0*K1), R
 
 def smallball_k1x(r0=R0):
     """Small-ball bounds on K_1(k) = sum_l |g(p_l)| ||XL_l|| / |g(k)| and X(k) = sum_l ||XL_l||, 0 < |k| <= r0, every depth.
@@ -389,3 +384,18 @@ def smallball_k1x(r0=R0):
         al_ = 2*(r0/(4*np.sqrt(j)))**j; U = 1/(4*j*c1**2); T = (1 - r0**2/48)**2/(r0**2/4); f = al_*U/(4*c1**4*T)
         n = [4, 6, 4, 1][j-1]; X += n*f*On; K1 += n*np.sqrt(4*j + r0**2/4)*f*On/(r0*glo)
     return K1, X
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:] or ['aux']
+    if a[0] == 'run': run(int(a[1]), int(a[2]), outdir=a[3] if len(a) > 3 else 'landau_w_out')
+    elif a[0] == 'aggregate':
+        r = aggregate(a[1]); print(r)
+        ok = r['chunks'] == r['of'] and all(r[c][2] == 0 and r[c][0] >= 0 for c in ('0', '1', 'B'))
+        print('Phi_c >= 0 on |k| >= R0 for c = 0, 1, B:', 'CERTIFIED' if ok else 'NOT (yet) certified')
+    elif a[0] == 'sample':
+        r, n = sample(float(a[1]), int(a[2])); print(n, 'cells', {c: (float(r[c][0]), r[c][1], len(r[c][2])) for c in r})
+    else:
+        t = time.time(); e0 = e0cert(); print('e_0 >= 0 off the ball |p| <= 1:', e0, '%.0f s' % (time.time() - t))
+        F, info = smallball(); print('small ball |k| <= %.2f: F >= %.4f' % (R0, F))
+        print('W bounds:', wbounds(0.95, 300.1))

@@ -1273,9 +1273,9 @@ if os.environ.get('FULL31'):
 else:
     r31, ncell31 = WC31.sample(0.0003, 31); bb31 = {c: (r31[c][0], r31[c][1], len(r31[c][2])) for c in r31}; full31 = False
 okbb31 = all(bb31[c][2] == 0 and bb31[c][0] >= 0 for c in bb31)
-# (c') the same branch and bound for K_1 <= 3.5 and X = sum_l ||XL_l|| <= 5.0 (Lemma WC (g)); FULL31K1 / FULL31XL = <dir>
+# (c') the same branch and bound for K_1 <= 3.5 and M_H <= X + R(1 + 3|g|K_1) <= 40 (Lemma WC (g)); FULL31K1 / FULL31MH = <dir>
 kx31 = {}
-for w31 in ('K1', 'XL'):
+for w31 in ('K1', 'MH'):
     WC31.WHAT = w31
     if os.environ.get('FULL31' + w31):
         ag = WC31.aggregate(os.environ['FULL31' + w31]); kx31[w31] = (ag['chunks'] == ag['of'], {c: ag[c] for c in ('0', '1', 'B')})
@@ -1283,29 +1283,64 @@ for w31 in ('K1', 'XL'):
         r, _ = WC31.sample(0.0003, 32); kx31[w31] = (False, {c: (r[c][0], r[c][1], len(r[c][2])) for c in r})
 WC31.WHAT = 'phi'
 okkx31 = all(v[2] == 0 and v[0] >= 0 for w31 in kx31 for v in kx31[w31][1].values())
-sbK131, sbX31 = WC31.smallball_k1x()
+sbK131, sbX31 = WC31.smallball_k1x(); sbMH31, sbR31 = WC31.smallball_mh()
 # (d) e_0 >= 0 (hat Delta_0 >= hat Delta_1) off the analytic ball, the small ball, two-sided W bounds
 e031 = WC31.e0cert(); oke031 = all(e031[i][0] > 0 for i in e031)
 Fs31, _ = WC31.smallball(); wb31 = WC31.wbounds(0.95, 300.1)
 # (e) the downstream constants of Lemmas GO and YF with the certified W
-p631 = (np.pi/2)**6; K131 = WC31.K1T; MH31 = WC31.XLT + 24*p631 + 2; L131 = 5.544; L0031 = 9.904; Pi31 = 1.78e4; tr31 = 2*np.sqrt(3.47e7)   # (g): K_1 <= K1T = 3.5, M_H <= X + 24 (pi/2)^6 + 2 with X <= XLT = 5.0
+p631 = (np.pi/2)**6; K131 = WC31.K1T; MH31 = WC31.MHT; L131 = 5.544; L0031 = 9.904; Pi31 = 1.78e4; tr31 = 2*np.sqrt(3.47e7)   # (g): K_1 <= K1T = 3.5, M_H <= MHT = 40 (sharper kappa bound |kappa_P| <= 3 K_1/c)
 del31 = min(WC31.TGT, Fs31); Wmx31 = 300.1; Wmn31 = 0.95
 Sb31 = 2 + 24*82.96/0.75; Gm31 = 0.25 + 1.5*Sb31; Cc31 = 3*p631*Gm31 + 3*Pi31*(K131 + 48*p631)
 A31 = max(Cc31/del31, (L131/2)*MH31/Wmn31); A031 = Pi31 + A31*Wmx31 + Gm31
 f31 = Wmx31/del31; b131 = tr31 + f31*3*tr31*(K131 + 48*p631); b231 = (1 + Sb31) + f31*3*p631*(1 + Sb31)
 c231 = 2*L131*(b131*MH31/2 + b231); c131 = b131*L0031*MH31/8 + b231*L0031/4; nu31 = 0.4745/c231
 boot31 = A031 + c131*nu31 + c231*nu31*(2*A031 + 1) <= 2*A031 + 1
-ok31 = (dom31 >= -1e-9 and slack31 >= 0 and okbb31 and okkx31 and sbK131 <= WC31.K1T and sbX31 <= WC31.XLT and oke031 and Fs31 >= 0.70 and wb31['lower'][0] >= 0.95
+ok31 = (dom31 >= -1e-9 and slack31 >= 0 and okbb31 and okkx31 and sbK131 <= WC31.K1T and sbMH31 <= WC31.MHT and oke031 and Fs31 >= 0.70 and wb31['lower'][0] >= 0.95
         and wb31['upper'][0] <= 300.1 and boot31)
-report('T31 Lemma WC (Landau supersolution W certified at every depth: W - T_d W >= 0.70|g|, 0.95 <= W <= 300.1; K_1 <= 3.5, M_H <= 367.5)', ok31,
+report('T31 Lemma WC (Landau supersolution W certified at every depth: W - T_d W >= 0.70|g|, 0.95 <= W <= 300.1; K_1 <= 3.5, M_H <= 40)', ok31,
        'configs below true Phi_d at points: min gap %.2e (median %s); box soundness slack %.2e; branch and bound on %s (%d cells): %s; '
-       'K_1 / X branch and bound %s; small ball K_1 <= %.4f, X <= %.4f; e_0 >= 0 off |p| <= 1 (min lb %.1e); small ball F >= %.4f; W in [%.4f, %.3f]; delta %.2f, eta_d <= %.3g, a_d <= %.3g, '
+       'K_1 / M_H branch and bound %s; small ball K_1 <= %.4f, X <= %.4f, M_H <= %.4f; e_0 >= 0 off |p| <= 1 (min lb %.1e); small ball F >= %.4f; W in [%.4f, %.3f]; delta %.2f, eta_d <= %.3g, a_d <= %.3g, '
        'strip nu_0 = %.3g, A_* <= %.3g (%.0f s)'
        % (dom31, ', '.join('%.3f' % t for t in tight31), slack31, 'every cell' if full31 else 'a 0.03% sample', ncell31,
           {c: (round(float(bb31[c][0]), 4), bb31[c][1], bb31[c][2]) for c in bb31},
           {w: ('all' if kx31[w][0] else 'sample', {c: (round(float(v[0]), 3), v[2]) for c, v in kx31[w][1].items()}) for w in kx31},
-          sbK131, sbX31, min(e031[i][0] for i in e031), Fs31,
+          sbK131, sbX31, sbMH31, min(e031[i][0] for i in e031), Fs31,
           wb31['lower'][0], wb31['upper'][0], del31, A31*Wmx31, A031, nu31, 2*A031 + 1, time.time() - t0))
+
+
+# ---------------- T32: local pieces of (R) at theta = 1 grow like sqrt(n) on the top extension mode (Section 5m) ----------------
+t0 = time.time()
+_s32 = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'check_fiber_qn_uniform_decay_20261216.py')).read()
+_N32 = {}; exec(_s32[:_s32.index('ok_all = True')], _N32)
+import scipy.sparse.linalg as _spl32, scipy.linalg as scl
+def _top32(k, n, th, nu=0.05):
+    """local-piece ratios on the 4-dim top-extension subspace u = H^-1 C_n^* y (energy y^* S^-1 y, S = C_n H^-1 C_n^*)."""
+    H = _N32['Hz'](k, n, 0.0, 16.0, 1.0, th); N = 4*H.NA
+    op = _spl32.LinearOperator((N, N), matvec=H.mv, dtype=complex)
+    Cs = H.Csharp(); Cr = H.Crow()
+    Z = np.stack([_spl32.cg(op, Cs[:, c].copy(), rtol=1e-11, maxiter=20000)[0] for c in range(4)], 1)
+    S = Cr@Z; S = (S + S.conj().T)/2
+    D = _N32['Delta'](k, n, nu, 16.0, 1.0, th); out = []; tot = np.zeros((4, 4), complex)
+    for j in range(n):
+        j_, mid, NM, cid, NC = D.lev[j]; G = np.zeros((4, 4), complex); Y = []
+        for c in range(4):
+            U = Z[:, c].reshape(H.NA, 4); zz = np.zeros(NM, complex); np.add.at(zz, mid, np.einsum('li,li->l', D.dT[j], U))
+            zc = np.zeros(NC, complex); np.add.at(zc, cid, zz); Y.append(zz - zc[cid]/16)
+        Y = np.stack(Y, 1); G = Y.conj().T@Y; tot += G
+        out.append(np.sqrt(scl.eigh((G + G.conj().T)/2, S, eigvals_only=True)[-1])/nu)
+    Yc = np.einsum('lri,lic->lrc', D.dC, Z.reshape(H.NA, 4, 4)).reshape(-1, 4); tot += Yc.conj().T@Yc
+    loc = np.sqrt(scl.eigh((tot + tot.conj().T)/2, S, eigvals_only=True)[-1])/nu
+    return out, loc
+k32 = np.array([0.01, 0, 0, 0]); r32 = {n: _top32(k32, n, 1.0) for n in (1, 2, 3)}
+lev32 = [v for n in r32 for v in r32[n][0]]
+ok32 = max(lev32)/min(lev32) < 1.02                                  # every level, every n: the same value
+sl32 = [r32[n][1]**2 for n in (1, 2, 3)]; inc32 = np.diff(sl32)
+ok32 &= abs(inc32[1]/inc32[0] - 1) < 0.05 and inc32.min() > 0.05      # loc^2 grows by a fixed amount per level
+r32b = _top32(k32, 3, 0.7)[0]; ratio32 = [r32b[i]/r32b[i + 1] for i in range(2)]
+ok32 &= all(abs(q - np.sqrt(0.7)) < 0.02 for q in ratio32)          # theta < 1: level j weighted by theta^((n-1-j)/2)
+report('T32 Section 5m (theta = 1: top extension mode gives r_loc^2 growing linearly in n; theta < 1 weights it geometrically)', ok32,
+       'per-level top-mode ratios %.4f..%.4f (n <= 3, theta = 1); r_loc^2 = %s, increments %s; theta = 0.7 level ratios %s vs sqrt(0.7) = %.4f (%.0f s)'
+       % (min(lev32), max(lev32), np.round(sl32, 4), np.round(inc32, 4), np.round(ratio32, 4), np.sqrt(0.7), time.time() - t0))
 
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
