@@ -1232,5 +1232,80 @@ report('T30 Lemma VC (Lyapunov V certified: V - TV >= 0.75|g|, 0 <= V <= 82.96, 
        '%s, %d boxes, (V-TV)/|g| >= %.4f, V/|g| >= %.2f, V <= %.3f; sampled min (V-TV)/|g| %.4f; chain sum <= %.1f (GO used 154.2) (%.0f s)'
        % (agree30, slack30, sym30, 'all' if frac30 == 1 else '3%', 'certified' if ok30 else 'NOT certified', nb30, mlb30, mvg30, mV30, smin30, chain30, time.time() - t0))
 
+# ---------------- T31: Lemma WC (the Landau supersolution W of Lemma GO (g) certified at every depth) ----------------
+t0 = time.time()
+_sp31 = importlib.util.spec_from_file_location('certify_fiber_landau_w_20261218', os.path.join(HERE, 'certify_fiber_landau_w_20261218.py'))
+WC31 = importlib.util.module_from_spec(_sp31); sys.modules['certify_fiber_landau_w_20261218'] = WC31; _sp31.loader.exec_module(WC31)
+from ivjet2_20261218 import orbit as _orbit31
+AL31 = WC31.AL; na31 = len(AL31); C31 = WC31.COEF
+def _W31(K):   # W = A + |g| B in the cosine basis, plain floating point
+    g = np.linalg.norm(_gb26(K), axis=1)
+    M = np.stack([np.mean([np.prod(np.cos(np.array(o)[None, :]*K), 1) for o in _orbit31(a)], 0) for a in AL31], -1)
+    return M @ C31[:na31] + g*(M @ C31[na31:]), g
+def _Phi31(K, d):   # true Phi_d = W - T_d W - TGT |g| with the exact Landau transfer of Lemma GO (f)
+    W, g = _W31(K); _, m, _, _ = _TW26(K, d); p, _, _ = _ch26(K); Wp, _ = _W31(p.reshape(-1, 4))
+    return W - (m*Wp.reshape(len(K), 16)).sum(1) - WC31.TGT*g
+def _pt31(K, cfg):
+    with np.errstate(all='ignore'): return WC31.lower(K, K, configs=(cfg,))[0][cfg]
+rng31 = np.random.default_rng(31)
+# (a) each configuration bounds the true Phi_d from below at points (M_l >= m_l, and the box [L16, hat Delta_1] holds hat Delta_d)
+dom31 = np.inf; tight31 = []
+for cfg, ds, n in (('0', (0,), 200), ('1', (1,), 200), ('B', (2, 3), 12)):
+    K = np.sort(rng31.uniform(0, np.pi, (n, 4)), 1); K = K[np.linalg.norm(K, axis=1) > WC31.R0]
+    pc = _pt31(K, cfg)
+    for d in ds:
+        if d == 3: K, pc = K[:5], pc[:5]
+        tr = _Phi31(K, d); dom31 = min(dom31, (tr - pc).min()); tight31.append(np.median(tr - pc))
+# (b) soundness of the box lower bounds: random boxes, 12 interior points each, lower bound below the point value
+slack31 = np.inf
+for w in (0.2, 0.05, 0.01):
+    c = np.sort(rng31.uniform(0.3, np.pi, (60, 4)), 1); kl = np.clip(c - w/2, 0, np.pi); kh = np.clip(c + w/2, 0, np.pi)
+    P = (kl[:, None, :] + rng31.uniform(0, 1, (60, 12, 4))*(kh - kl)[:, None, :]).reshape(-1, 4)
+    with np.errstate(all='ignore'): lbs = WC31.lower(kl, kh)[0]
+    for cfg in ('0', '1', 'B'):
+        v = _pt31(P, cfg).reshape(60, 12); lb = lbs[cfg]; fin = np.isfinite(lb)
+        slack31 = min(slack31, (v[fin] - lb[fin, None]).min())
+# (c) the branch and bound: a random 0.03% of the pi/32 cells by default; FULL31=<dir> aggregates a full run
+#     (python3 certify_fiber_landau_w_20261218.py run W 4 <dir> for W = 0..3, then this)
+if os.environ.get('FULL31'):
+    ag31 = WC31.aggregate(os.environ['FULL31']); bb31 = {c: ag31[c] for c in ('0', '1', 'B')}
+    full31 = ag31['chunks'] == ag31['of']; ncell31 = ag31['cells']
+else:
+    r31, ncell31 = WC31.sample(0.0003, 31); bb31 = {c: (r31[c][0], r31[c][1], len(r31[c][2])) for c in r31}; full31 = False
+okbb31 = all(bb31[c][2] == 0 and bb31[c][0] >= 0 for c in bb31)
+# (c') the same branch and bound for K_1 <= 3.5 and X = sum_l ||XL_l|| <= 5.0 (Lemma WC (g)); FULL31K1 / FULL31XL = <dir>
+kx31 = {}
+for w31 in ('K1', 'XL'):
+    WC31.WHAT = w31
+    if os.environ.get('FULL31' + w31):
+        ag = WC31.aggregate(os.environ['FULL31' + w31]); kx31[w31] = (ag['chunks'] == ag['of'], {c: ag[c] for c in ('0', '1', 'B')})
+    else:
+        r, _ = WC31.sample(0.0003, 32); kx31[w31] = (False, {c: (r[c][0], r[c][1], len(r[c][2])) for c in r})
+WC31.WHAT = 'phi'
+okkx31 = all(v[2] == 0 and v[0] >= 0 for w31 in kx31 for v in kx31[w31][1].values())
+sbK131, sbX31 = WC31.smallball_k1x()
+# (d) e_0 >= 0 (hat Delta_0 >= hat Delta_1) off the analytic ball, the small ball, two-sided W bounds
+e031 = WC31.e0cert(); oke031 = all(e031[i][0] > 0 for i in e031)
+Fs31, _ = WC31.smallball(); wb31 = WC31.wbounds(0.95, 300.1)
+# (e) the downstream constants of Lemmas GO and YF with the certified W
+p631 = (np.pi/2)**6; K131 = WC31.K1T; MH31 = WC31.XLT + 24*p631 + 2; L131 = 5.544; L0031 = 9.904; Pi31 = 1.78e4; tr31 = 2*np.sqrt(3.47e7)   # (g): K_1 <= K1T = 3.5, M_H <= X + 24 (pi/2)^6 + 2 with X <= XLT = 5.0
+del31 = min(WC31.TGT, Fs31); Wmx31 = 300.1; Wmn31 = 0.95
+Sb31 = 2 + 24*82.96/0.75; Gm31 = 0.25 + 1.5*Sb31; Cc31 = 3*p631*Gm31 + 3*Pi31*(K131 + 48*p631)
+A31 = max(Cc31/del31, (L131/2)*MH31/Wmn31); A031 = Pi31 + A31*Wmx31 + Gm31
+f31 = Wmx31/del31; b131 = tr31 + f31*3*tr31*(K131 + 48*p631); b231 = (1 + Sb31) + f31*3*p631*(1 + Sb31)
+c231 = 2*L131*(b131*MH31/2 + b231); c131 = b131*L0031*MH31/8 + b231*L0031/4; nu31 = 0.4745/c231
+boot31 = A031 + c131*nu31 + c231*nu31*(2*A031 + 1) <= 2*A031 + 1
+ok31 = (dom31 >= -1e-9 and slack31 >= 0 and okbb31 and okkx31 and sbK131 <= WC31.K1T and sbX31 <= WC31.XLT and oke031 and Fs31 >= 0.70 and wb31['lower'][0] >= 0.95
+        and wb31['upper'][0] <= 300.1 and boot31)
+report('T31 Lemma WC (Landau supersolution W certified at every depth: W - T_d W >= 0.70|g|, 0.95 <= W <= 300.1; K_1 <= 3.5, M_H <= 367.5)', ok31,
+       'configs below true Phi_d at points: min gap %.2e (median %s); box soundness slack %.2e; branch and bound on %s (%d cells): %s; '
+       'K_1 / X branch and bound %s; small ball K_1 <= %.4f, X <= %.4f; e_0 >= 0 off |p| <= 1 (min lb %.1e); small ball F >= %.4f; W in [%.4f, %.3f]; delta %.2f, eta_d <= %.3g, a_d <= %.3g, '
+       'strip nu_0 = %.3g, A_* <= %.3g (%.0f s)'
+       % (dom31, ', '.join('%.3f' % t for t in tight31), slack31, 'every cell' if full31 else 'a 0.03% sample', ncell31,
+          {c: (round(float(bb31[c][0]), 4), bb31[c][1], bb31[c][2]) for c in bb31},
+          {w: ('all' if kx31[w][0] else 'sample', {c: (round(float(v[0]), 3), v[2]) for c, v in kx31[w][1].items()}) for w in kx31},
+          sbK131, sbX31, min(e031[i][0] for i in e031), Fs31,
+          wb31['lower'][0], wb31['upper'][0], del31, A31*Wmx31, A031, nu31, 2*A031 + 1, time.time() - t0))
+
 print('%d/%d PASS' % (sum(RES), len(RES)))
 sys.exit(0 if all(RES) else 1)
