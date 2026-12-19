@@ -173,6 +173,22 @@ Theorem SQ, Theorem SC) are ways to verify it at a given cutoff and period, not 
   the toy MP line is corrected. Caveats are now written in: Prop EQ uses #210; Theorem RS lists (A_θ) and the cited #64
   facts; the free-fermion chain claim is relabelled; the #229/#230 reductions are cited, not proved here.
 
+## 5d. Follow-up 11: nonabelian inputs and a vortex test
+- **Map (Nonabelian-Inputs-Map-2026-12-20.md).** Each candidate input that fails for U(1) is judged against one landing
+  lemma: clustering at rate m, then a gap of ν, then F(H)/B(H) ≥ 2(e^{mb} − 1). Ranked first is asymptotic freedom across
+  scales, ending in a Bakry–Émery bound. Ric(SU(2)) > 0, while U(1) is flat. Shen–Zhu–Zhu (CMP 2023, arXiv:2204.12737)
+  prove a gap for SU(N) at |β| < 1/(16(d−1)) = 1/48 in d = 4. That is far wider than our cluster-expansion Theorem SC′
+  (β ≤ 1.2e−4). It still needs a check that their bound holds uniformly on the isotropic torus. The multiscale part
+  (a Bakry–Émery bound for the block measure at a fixed physical scale, uniform in mesh) is OPEN, and is the Millennium
+  problem in a specific form. Second is a small-to-large volume bootstrap from Lüscher (1983); third is center vortices.
+  All-β vortex decay (Tomboulis 0707.2179) is contested (Ito–Seiler), and would give an area law, not a gap. Correlation
+  inequalities, Elitzur, finite groups, 2D and large N all hold for U(1) too, so none of them can do it alone.
+  Citations are marked checked [v] or from memory [m].
+- **Vortex toy (Vortex-Free-Energy-Toy-2026-12-20.md).** Prop VT (PROVED, even P): vortex (temporal-twist) free energies bound
+  only the flux-sector part of ω, ω^flux ≤ 2(cosh bδ − 1)‖S‖²·¼Σ_{k≠0}(1 − e^{−F_k})/F(H). CHECKED on 1334 exact Z2 rows:
+  on girth-2 tori the vortex free energy looks confining while ω → 0.986 to 1, and on 3x3 above β ≈ 0.7 it looks deconfined
+  while ω is tiny. The sector-0 part is invisible to F_v. GUESS: vortex free energy is not a route to the shear gap.
+
 ## 6. Status
 Proved: Prop SW, Lemma MP. Proved given the standard (TM): Theorem SC′ (strong coupling only, β <= 1.73e−7 / 4.26e−7; Follow-ups 2, 3, 5). Proved: Prop FF1/FF2 (free field). Open: a lower bound on F(H)/B(H)
 (or on 1 − ω_δ) for the actual Wilson measure at β ~ 1, uniform under #64's ordered limits. That is the gap.
