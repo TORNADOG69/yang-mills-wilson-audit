@@ -29,7 +29,7 @@ and decreasing in D. Then F_small(0) ≤ 2(cosh bδ − 1) Σρ = 2(cosh bδ −
 So the whole target reduces to a **lower bound on one same-period ratio** F(H)/B(H) = 2(B(H−b)/B(H) − 1), uniform in
 the ordered quantifiers. (Found by the strong-coupling track; independently re-derived.)
 
-## 3. Strong coupling (Theorem SC). PROVED|CE
+## 3. Strong coupling (Theorem SC). PROVED given the standard (TM); first drafted given (CE), see Follow-ups 2 and 3
 SU(2) Wilson action, spatial torus with every side L_i ≥ 3, girth g = min(4, min L_i), plaquette shear source
 S = Σ_x f(x) ½tr U_{p(x)}, f(x) = sin(2π(x_1+s)/L_1). Characters a_j = I_{2j+1}(β)/I_1(β), u = a_{1/2}, γ = Σ d_j² a_j.
 (CE) [STANDARD, Osterwalder–Seiler 1978 / Kotecký–Preiss]: clusters through a source plaquette with ≥ n plaquettes have
@@ -54,9 +54,14 @@ The constant entering ε is K_2 = R⁻² e^δ coth(δ/2)³ K_s = 1.5e4 (δ = 1),
 2gτ_1 > m_up holds for β < 3.6e−9 (g = 3) and β < 4.7e−6 (g = 4), and the assembly still closes (ε = 7.3e5 against
 cosh(m_g) − 1 ≥ 1.4e12; at g = 4, b = 1, β = β_0: q ≤ 0.214). The slab and lift lemmas were re-checked and are correct
 (the lift remainder (iii) is empty); identifying C_∞ with the cylinder cluster sum uses the standard transfer-matrix limit.
-**Still open in Theorem SC:** the non-degeneracy (N). Its sketch misses clusters made of repeated copies of the cube
-polymer and asserts C_∞(0) ≤ L³ without proof. GUESS: with the corrected constants (N) binds near β ≈ 1e−15.
-So Theorem SC is PROVED given (N) for β below about 1e−15, and every other input is now proved.
+**(N) proved (Follow-up 3, Strong-Coupling-N-2026-12-20.md).** C_∞(0) ≈ L³/8 and C_∞(1) ≈ L³u⁴/8, so (N) holds as
+stated, together with C_∞(0) ≤ L³. Clusters with only 4 non-source plaquettes are repeated copies of the time-like
+cube and sum exactly to log(1 + w_Q). Every other cluster has ≥ 7 non-source plaquettes (exhaustive search, 300 tori:
+no Γ-set of 5 to 8 plaquettes other than the 4 cubes). The diagonal x = y term is bounded separately, Var(O_x) ≥ e^{−12β}/4.
+β_N = 1.71e−7 (sides ≥ 3), 3.56e−7 (sides ≥ 4).
+**Theorem SC is now PROVED** for SU(2), given only the standard transfer-matrix limit (TM) (Osterwalder–Seiler 1978,
+cited, not re-derived): uniform q < 1 for all volumes with every side ≥ 3 and all even P ≥ 4, for β < 3.6e−9 (girth 3,
+the rate condition binds) and β < 3.56e−7 (girth 4, (N) binds). At b = 1, sup ω ≤ 1.4e−2 throughout.
 CHECKED (check_strong_coupling_z2_20261220.py, exact transfer matrix of 2+1D Z2 gauge theory):
 `3 3 0.1,0.3 1,3 24 8`: every row OK, sup ω ≤ 1.8e−15 at b = 3, flat in P.
 The volume condition matters: `4 2 0.5 1 40 12` (one side 2): sup ω = 1.4e−2, 8.0e−2, 3.5e−1 at P = 16, 28, 40
@@ -87,5 +92,5 @@ sites (max deviation 1.1e−16 for 1, 2, 3 sites). In that case the thermal cont
   exists is a GUESS. The second is circular. All these families are gapless in the limit, as they must be (#210).
 
 ## 6. Status
-Proved: Prop SW, Lemma MP. Proved given (N): Theorem SC (strong coupling only; (CE) now proved, Follow-up 2). Open: a lower bound on F(H)/B(H)
+Proved: Prop SW, Lemma MP. Proved given the standard (TM): Theorem SC (strong coupling only, β < 3.6e−9 / 3.56e−7; Follow-ups 2 and 3). Open: a lower bound on F(H)/B(H)
 (or on 1 − ω_δ) for the actual Wilson measure at β ~ 1, uniform under #64's ordered limits. That is the gap.
