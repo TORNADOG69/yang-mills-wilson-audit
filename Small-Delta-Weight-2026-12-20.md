@@ -115,7 +115,7 @@ signal and wrap-around error both scale as M² (no volume factor); (CE) redone f
 spatial and temporal windings each cost ≥ 4 plaquettes per free slab. (N_q): the cylinder covariance has leading term
 c̃β^{k_1} at some gap γ_1 with k_1 < 8γ_1. Proved: k_1 ≥ 4γ_1, c̃ > 0, P-independence. Settling k_1 needs the explicit
 polynomial P_q, which lives in the outside YM/Source/Local.lean construction #64 relies on and is not in this repo.
-GUESS: β_* ≈ 1e−25 or smaller, p_0 6 to 16, q_* ≈ 2e^{−2τb}. Fixed mesh and strong coupling only.
+GUESS: with guessed source sizes ℓ = 64 to 256 links the script gives β_* between 6e−69 and 2e−119, p_0 = 16; any argument of this cluster-rate type tops out at β ≈ 6.9e−5. Fixed mesh and strong coupling only.
 
 ## 4. A gap alone does not give q < 1 at a given period. CHECKED
 Example 3L (check_small_delta_weight_20261220.py): E = (0, 1, 1+10⁻³), S couples 0–1 with η and 1–2 with 1.
