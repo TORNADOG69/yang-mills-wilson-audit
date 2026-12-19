@@ -177,7 +177,7 @@ Theorem SQ, Theorem SC) are ways to verify it at a given cutoff and period, not 
 - **Map (Nonabelian-Inputs-Map-2026-12-20.md).** Each candidate input that fails for U(1) is judged against one landing
   lemma: clustering at rate m, then a gap of ν, then F(H)/B(H) ≥ 2(e^{mb} − 1). Ranked first is asymptotic freedom across
   scales, ending in a Bakry–Émery bound. Ric(SU(2)) > 0, while U(1) is flat. Shen–Zhu–Zhu (CMP 2023, arXiv:2204.12737)
-  prove a gap for SU(N) at |β| < 1/(16(d−1)) = 1/48 in d = 4. That is far wider than our cluster-expansion Theorem SC′
+  prove clustering for SU(N) at |β_SZZ| < 1/(16(d−1)) = 1/48 in d = 4 in their convention Nβ_SZZ Re Tr; in this repo's SU(2) convention that is β < 1/12 (corrected in Follow-up 12). That is far wider than our cluster-expansion Theorem SC′
   (β ≤ 1.2e−4). It still needs a check that their bound holds uniformly on the isotropic torus. The multiscale part
   (a Bakry–Émery bound for the block measure at a fixed physical scale, uniform in mesh) is OPEN, and is the Millennium
   problem in a specific form. Second is a small-to-large volume bootstrap from Lüscher (1983); third is center vortices.
@@ -188,6 +188,16 @@ Theorem SQ, Theorem SC) are ways to verify it at a given cutoff and period, not 
   only the flux-sector part of ω, ω^flux ≤ 2(cosh bδ − 1)‖S‖²·¼Σ_{k≠0}(1 − e^{−F_k})/F(H). CHECKED on 1334 exact Z2 rows:
   on girth-2 tori the vortex free energy looks confining while ω → 0.986 to 1, and on 3x3 above β ≈ 0.7 it looks deconfined
   while ω is tiny. The sector-0 part is invisible to F_v. GUESS: vortex free energy is not a route to the shear gap.
+
+## 5e. Follow-up 12: Shen–Zhu–Zhu and the shear target (Shen-Zhu-Zhu-Shear-2026-12-20.md)
+STANDARD (arXiv:2204.12737, Cor 1.6, Cor 4.4, proof of Cor 4.11): for SU(N), any d, periodic tori with all sides L,
+|β_SZZ| < 1/(16(d−1)) (β < 1/12 here), a log-Sobolev inequality and exponential clustering of smooth cylinder functions with
+L-independent constants; the rate is not explicit. Clustering is an upper bound, so it cannot by itself give q < 1.
+Theorem SZZ-shear (conditional): q = (1 + sech(m₀b/2))/2, uniform in p and the watchpoint. PROVED: a transfer gap ≥ m₀
+at every spatial size, assuming SZZ's proof carries over to tori with unequal sides (checked only at the level of lemma
+statements), and an exact vacuum/thermal split with thermal part ≤ M²·Tr(QK^{p−2W}). STILL NEEDED: a thermal-trace bound
+(FS), signal non-degeneracy (ND), which SZZ cannot give and which fails at β = 0, and a rate condition 2m_g > m*.
+Fixed-mesh strong coupling only; not #64's ordered limit and not a mass gap.
 
 ## 6. Status
 Proved: Prop SW, Lemma MP. Proved given the standard (TM): Theorem SC′ (strong coupling only, β <= 1.73e−7 / 4.26e−7; Follow-ups 2, 3, 5). Proved: Prop FF1/FF2 (free field). Open: a lower bound on F(H)/B(H)

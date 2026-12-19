@@ -107,7 +107,7 @@ correlation inequality that is false for U(1) (e.g. a Ginibre-type inequality th
 
 ## 4. Rigorous gaps for nonabelian (or relevant) lattice theories beyond the textbook strong-coupling regime
 - **Bakry–Émery / Ricci curvature** [v]: H. Shen, R. Zhu, X. Zhu, "A stochastic analysis approach to lattice Yang–Mills
-  at strong coupling", Commun. Math. Phys. (2023), arXiv:2204.12737. SU(N): |β| < 1/(16(d−1)) (= 1/48 for d = 4, uniform in
+  at strong coupling", Commun. Math. Phys. (2023), arXiv:2204.12737. SU(N): |β| < 1/(16(d−1)) (= 1/48 for d = 4 in their convention, β < 1/12 in this repo's SU(2) convention per Follow-up 12, uniform in
   N); SO(N) similar. Log-Sobolev + Poincaré for the Langevin dynamics, unique infinite-volume limit, **exponential decay of
   correlations for a large class of local observables (mass gap)**. Mechanism: Ric(SU(N)) is a positive constant; Hessian
   of the action ≲ 8(d−1)N|β|; curvature minus Hessian > 0. Follow-up with Higgs: arXiv:2401.13299. **PROVED-lit.**
