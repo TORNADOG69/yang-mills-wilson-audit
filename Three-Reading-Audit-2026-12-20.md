@@ -37,3 +37,13 @@ Under (H1)-(H3):
 ## Status
 
 Proved: Lemma TR (a)-(d) and items 1-3, under (H1)-(H3) at fixed cutoff and period. Checked: the counterexamples and the random-model checks. Open: the target itself (a uniform q < 1 at the ordered late watchpoints), which by item 2 needs a source-calibrated upper bound on the C-weight of small transition energies at the D0 scale. The four-corner test is audited separately.
+
+# Audit of the four-corner (+,−,−,+) test
+
+Setting as above, on one half [0, H] of a valid even ring with cuts at times 0 and H, K the reversible transfer, S the self-adjoint slab operator of span w. Place the same slab at α, α+k, α+m, α+k+m with signs +, −, −, +, all inside [0, H], and let Q be the signed sum of the four path observables. Put γ = H − α − k − m − w >= 0.
+
+**Lemma FC (proved).** (a) E[Q | x_0, x_H] = (K^α [[S, K^k], K^m] K^γ)(x_0, x_H) / K^H(x_0, x_H). Proof: given the two cuts, the Markov property reduces each placement a to (K^a S K^{H−a−w})(x_0, x_H)/K^H(x_0, x_H); the signed sum is K^α(S K^{k+m} − K^k S K^m − K^m S K^k + K^{k+m} S)K^γ, and since powers of K commute this is K^α[[S, K^k], K^m]K^γ. All four placements must lie in the same half; otherwise the other half's kernel enters and the formula changes. (b) For every cut-measurable B, E[(E[Q|C])²] >= |E[QB]|²/E[B²] (Cauchy–Schwarz for the projection onto cut-measurable functions; all expectations in the same ring). (c) The alternating sum is (1 − τ^k)(1 − τ^m) applied to one placement and the all-plus sum is (1 + τ^k)(1 + τ^m); for two such sums placed on opposite sides of a reflection cut, each spectral mode of K with eigenvalue λ contributes (1 − λ^{2k})(1 − λ^{2m}) >= 0 times a nonnegative weight, so the overlap is nonnegative.
+
+Checked: (a) to 3e-14 by brute force over all 3^12 paths of a ring of period 12 (slab span 1, α = 0, k = 1, m = 2), (b) with a random pilot. Script: check_four_corner_audit_20261220.py.
+
+What is not audited here: the spec's statement that the macroscopic square of the positive drop sum appears at the later center u + m + r0 + s0. That needs the definitions of r0 and s0, which are not in the repo; it is the step that would connect (b) to a lower bound, and it is open. The unknown is, as the spec says, a uniform source-normalized lower bound for |E[QB]|²/E[B²] at late physical watchpoints, which (b) only rewrites.
