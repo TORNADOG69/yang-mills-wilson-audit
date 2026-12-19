@@ -1,0 +1,20 @@
+[Part 1] zeta=0.0179715 a=0.0756055 R=0.0156506 K_s=0.134864 C9=R^-2 K_s=550.594  tau = log(1/gamma) - 4.09458
+[Part 3] g=3: mu=0 at beta=1.8224e-7;  certified mu>0 on (1e-40, 1.7313e-7]: True (min bracket 0.257, 1692 intervals)
+         at beta=1.7313e-7: tau=11.475 m_g=g tau=34.424 mu=0.2985 -log rho=68.549 (4log(1/u)=67.822) theta<=1.06e+8  b=1: delta*=8.658 omega<=0.000343 q<=0.000690135
+         at beta=1.0e-7: b=1 q<=1.92037e-5  theta<=4.27e+5
+         at beta=1.0e-9: b=1 q<=4.16198e-11  theta<=0.00346
+[Part 3] g=4: mu=0 at beta=4.4874e-7;  certified mu>0 on (1e-40, 4.263e-7]: True (min bracket 18.3, 1696 intervals)
+         at beta=4.263e-7: tau=10.574 m_g=g tau=42.294 mu=18.42 -log rho=66.165 (4log(1/u)=64.218) theta<=5.11e-9  b=1: delta*=21.49 omega<=9.18e-10 q<=1.85138e-9
+         at beta=1.0e-7: b=1 q<=1.01875e-10  theta<=9.75e-16
+         at beta=1.0e-9: b=1 q<=1.0188e-14  theta<=9.53e-32
+[Part 3] g'=3: T_low - E1 > 0 (needed for any lower bound on C(1)) exactly for beta < 2.1574e-7
+[Part 3] g'=4: T_low - E1 > 0 (needed for any lower bound on C(1)) exactly for beta < 4.4874e-7
+[Part 4] g=3: 2 g tau = 4 log(1/u) at beta=2.892e-7;  at beta=1e-3: 2 g tau=16.88 vs 4log(1/u)=33.18;  per-plaquette loss allowed at 1e-3: 2.765 vs CE's log(gamma/u)+4.095 = 5.481
+[Part 4] g=4: 2 g tau = 4 log(1/u) at beta=6.941e-5;  at beta=1e-3: 2 g tau=22.5 vs 4log(1/u)=33.18;  per-plaquette loss allowed at 1e-3: 4.147 vs CE's log(gamma/u)+4.095 = 5.481
+[Part 5] model m=2.5, r=1.0, eps=0.05: max_P<=200,t |B-C(t)-C(P-t)| / (K_E e^-rP) = 0.435836 (<= 1)
+         P=10: latest-watchpoint ratio F(0)/F(b) = 0.16401625   (sech(eps b) = 0.9987513)
+         P=20: latest-watchpoint ratio F(0)/F(b) = 0.17195211   (sech(eps b) = 0.9987513)
+         P=40: latest-watchpoint ratio F(0)/F(b) = 0.57387934   (sech(eps b) = 0.9987513)
+         P=80: latest-watchpoint ratio F(0)/F(b) = 0.99864465   (sech(eps b) = 0.9987513)
+         P=160: latest-watchpoint ratio F(0)/F(b) = 0.9987513   (sech(eps b) = 0.9987513)
+         P=320: latest-watchpoint ratio F(0)/F(b) = 0.9987513   (sech(eps b) = 0.9987513)

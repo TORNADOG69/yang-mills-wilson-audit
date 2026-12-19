@@ -1,0 +1,35 @@
+N=8 hrad=0.0  <T> = -6.78e-20  B(sym err) = 0.0e+00
+  b=1 F>0:True logconvex:True  latest pre-midpoint ratio F(H)/F(H-b)=0.082642   fixed-u ratios {3: np.float64(0.082642)}
+  t^8 B(t)/B(t0)*t0^8 (power-law check): [np.float64(1.0), np.float64(1.2757), np.float64(3.0895)]
+N=12 hrad=0.0  <T> = -3.92e-20  B(sym err) = 1.1e-19
+  b=1 F>0:True logconvex:True  latest pre-midpoint ratio F(H)/F(H-b)=0.219765   fixed-u ratios {3: np.float64(0.039461), 5: np.float64(0.219765)}
+  b=2 F>0:True logconvex:True  latest pre-midpoint ratio F(H)/F(H-b)=0.005904   fixed-u ratios {4: np.float64(0.005904)}
+  t^8 B(t)/B(t0)*t0^8 (power-law check): [np.float64(1.0), np.float64(1.0801), np.float64(0.822), np.float64(0.8261), np.float64(1.8182)]
+N=16 hrad=0.0  <T> = -3.84e-21  B(sym err) = 2.2e-19
+  b=1 F>0:True logconvex:True  latest pre-midpoint ratio F(H)/F(H-b)=0.431866   fixed-u ratios {3: np.float64(0.039224), 5: np.float64(0.106706), 7: np.float64(0.431866)}
+  b=2 F>0:True logconvex:True  latest pre-midpoint ratio F(H)/F(H-b)=0.043543   fixed-u ratios {4: np.float64(0.002848)}
+  t^8 B(t)/B(t0)*t0^8 (power-law check): [np.float64(1.0), np.float64(1.0673), np.float64(0.7621), np.float64(0.5827), np.float64(0.5535), np.float64(0.7212), np.float64(1.4897)]
+N=20 hrad=0.0  <T> = -7.38e-20  B(sym err) = 2.2e-19
+  b=1 F>0:True logconvex:True  latest pre-midpoint ratio F(H)/F(H-b)=0.594712   fixed-u ratios {3: np.float64(0.039173), 5: np.float64(0.105245), 7: np.float64(0.22612)}
+  b=2 F>0:True logconvex:True  latest pre-midpoint ratio F(H)/F(H-b)=0.148304   fixed-u ratios {4: np.float64(0.002821), 8: np.float64(0.148304)}
+  t^8 B(t)/B(t0)*t0^8 (power-law check): [np.float64(1.0), np.float64(1.0649), np.float64(0.7528), np.float64(0.5547), np.float64(0.4703), np.float64(0.4575), np.float64(0.5194), np.float64(0.7305), np.float64(1.3765)]
+N=24 hrad=0.0  <T> = -5.34e-20  B(sym err) = 9.6e-20
+  b=1 F>0:True logconvex:True  latest pre-midpoint ratio F(H)/F(H-b)=0.699859   fixed-u ratios {3: np.float64(0.039156), 5: np.float64(0.104943), 7: np.float64(0.221149)}
+  b=2 F>0:True logconvex:True  latest pre-midpoint ratio F(H)/F(H-b)=0.271035   fixed-u ratios {4: np.float64(0.002815), 8: np.float64(0.0746)}
+  t^8 B(t)/B(t0)*t0^8 (power-law check): [np.float64(1.0), np.float64(0.7503), np.float64(0.4537), np.float64(0.4118), np.float64(0.5367), np.float64(1.3233)]
+N=28 hrad=0.0  <T> = 7.39e-20  B(sym err) = 2.2e-19
+  b=1 F>0:True logconvex:True  latest pre-midpoint ratio F(H)/F(H-b)=0.769847   fixed-u ratios {3: np.float64(0.03915), 5: np.float64(0.104838), 7: np.float64(0.220355)}
+  b=2 F>0:True logconvex:True  latest pre-midpoint ratio F(H)/F(H-b)=0.380881   fixed-u ratios {4: np.float64(0.002813), 8: np.float64(0.071883), 12: np.float64(0.380881)}
+  t^8 B(t)/B(t0)*t0^8 (power-law check): [np.float64(1.0), np.float64(0.7494), np.float64(0.4489), np.float64(0.386), np.float64(0.4065), np.float64(0.566), np.float64(1.2935)]
+N=32 hrad=0.0  <T> = 2.41e-20  B(sym err) = 6.8e-21
+  b=1 F>0:True logconvex:True  latest pre-midpoint ratio F(H)/F(H-b)=0.818518   fixed-u ratios {3: np.float64(0.039147), 5: np.float64(0.104794), 7: np.float64(0.220097)}
+  b=2 F>0:True logconvex:True  latest pre-midpoint ratio F(H)/F(H-b)=0.473688   fixed-u ratios {4: np.float64(0.002812), 8: np.float64(0.071444), 12: np.float64(0.210567)}
+  t^8 B(t)/B(t0)*t0^8 (power-law check): [np.float64(1.0), np.float64(0.749), np.float64(0.447), np.float64(0.3775), np.float64(0.3703), np.float64(0.417), np.float64(0.5977), np.float64(1.275)]
+N=40 hrad=0.0  <T> = -2.32e-20  B(sym err) = 4.3e-19
+  b=1 F>0:True logconvex:True  latest pre-midpoint ratio F(H)/F(H-b)=0.879559   fixed-u ratios {3: np.float64(0.039144), 5: np.float64(0.104761), 7: np.float64(0.219937)}
+  b=2 F>0:True logconvex:True  latest pre-midpoint ratio F(H)/F(H-b)=0.613964   fixed-u ratios {4: np.float64(0.002811), 8: np.float64(0.071237), 12: np.float64(0.193446)}
+  t^8 B(t)/B(t0)*t0^8 (power-law check): [np.float64(1.0), np.float64(0.5447), np.float64(0.3726), np.float64(0.3492), np.float64(0.3771), np.float64(0.5304), np.float64(1.2539)]
+N=48 hrad=0.0  <T> = 1.78e-21  B(sym err) = 2.5e-19
+  b=1 F>0:True logconvex:True  latest pre-midpoint ratio F(H)/F(H-b)=0.914619   fixed-u ratios {3: np.float64(0.039143), 5: np.float64(0.104751), 7: np.float64(0.219894)}
+  b=2 F>0:True logconvex:True  latest pre-midpoint ratio F(H)/F(H-b)=0.709219   fixed-u ratios {4: np.float64(0.00281), 8: np.float64(0.071188), 12: np.float64(0.192373)}
+  t^8 B(t)/B(t0)*t0^8 (power-law check): [np.float64(1.0), np.float64(0.4456), np.float64(0.3473), np.float64(0.3417), np.float64(0.4), np.float64(0.711)]

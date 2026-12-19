@@ -1,0 +1,10 @@
+(a) t=0 closed=0.461219492115948 direct=0.461219492115948 reldiff=1.56e-61
+(a) t=3 closed=0.0281536268420064 direct=0.0281536268420064 reldiff=1.01e-60
+(a) t=5 closed=0.00840093303752522 direct=0.00840093303752522 reldiff=2.57e-60
+(b) t=0 position=1.90282182407312 momentum=1.90282182407312 reldiff=9.33e-61
+(b) t=2 position=0.0680463642827121 momentum=0.0680463642827121 reldiff=1.56e-61
+(b) t=5 position=0.00276637265851443 momentum=0.00276637265851443 reldiff=1.79e-60
+(c) max_x |F_readings/F_atoms - 1| = 4.66e-15
+    full-nu Christoffel (R(z_delta)=1) bound: inf
+(d) r=4  c^T G c (readings, mp) = 1.532890122666e-12   atom side = 1.532890122665e-12  reldiff = 1.00e-12
+    SQ bound (Christoffel, r=4) = 3.0836e-02 ; true omega_delta(0) = 1.6998e-02

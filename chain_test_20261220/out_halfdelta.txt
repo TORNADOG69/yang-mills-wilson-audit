@@ -1,0 +1,12 @@
+B x 2pi3 L= 9 P=16  om0(delta, delta/2, delta/4) = 1.649e-01 5.669e-12 0.000e+00
+B x 2pi3 L= 9 P=64  om0(delta, delta/2, delta/4) = 4.216e-01 1.582e-42 0.000e+00
+B x 2pi3 L=12 P=16  om0(delta, delta/2, delta/4) = 3.273e-01 1.052e-05 5.033e-12
+B x 2pi3 L=12 P=64  om0(delta, delta/2, delta/4) = 7.339e-01 5.755e-18 7.026e-42
+C zz min L= 8 P=16  om0(delta, delta/2, delta/4) = 9.053e-01 6.829e-12 6.827e-12
+C zz min L= 8 P=64  om0(delta, delta/2, delta/4) = 1.000e+00 6.374e-42 6.374e-42
+C zz min L=10 P=16  om0(delta, delta/2, delta/4) = 8.109e-01 3.475e-11 5.718e-13
+C zz min L=10 P=64  om0(delta, delta/2, delta/4) = 1.000e+00 1.217e-39 3.485e-44
+C zz min L=12 P=16  om0(delta, delta/2, delta/4) = 6.725e-01 1.762e-10 5.316e-12
+C zz min L=12 P=64  om0(delta, delta/2, delta/4) = 1.000e+00 2.855e-36 3.226e-39
+C zz min L=14 P=16  om0(delta, delta/2, delta/4) = 5.200e-01 5.200e-01 2.337e-11
+C zz min L=14 P=64  om0(delta, delta/2, delta/4) = 1.000e+00 1.000e+00 1.675e-35
