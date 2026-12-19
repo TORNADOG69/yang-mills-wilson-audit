@@ -75,6 +75,20 @@ weight while the true ω stays tiny. So Lemma MP is not the route at β ~ 1.
 the degree-0 case applied to μ. On the toy near β = 0.7 SQ tracks the true ω (1.2e−21 vs 3.4e−22 at P = 60) while
 MP stays at 0.53. Still no volume uniformity: Prop AT's constant grows with the number of atoms.
 
+**Sharp rate form (Follow-up 5, Strong-Coupling-Sharp-Rate-2026-12-20.md).** Theorem SC' (PROVED given TM): same
+conclusion for β <= 1.73e−7 (girth 3, 48x wider) and β <= 4.26e−7 (girth 4), with the wrap rate gτ and the sharp signal
+rate −log(C(1)_low/C(0)_up), certified on 1692 intervals. Prop OB (PROVED): a 4-state model meets every input this proof
+uses, yet the latest-watchpoint ratio → 1 whenever 2gτ < −log ρ. So the rate condition cannot be removed by midpoint
+certificates (MP or SQ) or a better signal lower bound alone. Reaching β = 1e−3 would need a per-plaquette cluster loss
+below 2.77 (girth 3), against 5.48 in (CE).
+
+**Free massive field (Follow-up 5, Free-Field-Volume-Test-2026-12-20.md).** Prop FF1 (PROVED): for any quadratic slice
+source, every thermal atom p → p+q has a vacuum → pair partner of exactly equal μ-weight at Δ >= 2m, so
+ω_δ <= (cosh bδ − 1)/(cosh 2bm − 1) uniformly in L, d, P, q; FF2 extends this to polynomial sources. CHECKED on 360 exact
+rows (Wick to 1e−60). The midpoint thermal share is exactly 1/2, so thermal weight is not small; it is harmless only
+because of this crossing pairing. A fixed-degree SQ rule stays below 1 uniformly in L. This is a consistency check only:
+Examples 3L, M1, M2 are exactly models without the pairing, so whether Wilson has an analogue of it is a real question.
+
 ## 4. A gap alone does not give q < 1 at a given period. CHECKED
 Example 3L (check_small_delta_weight_20261220.py): E = (0, 1, 1+10⁻³), S couples 0–1 with η and 1–2 with 1.
 Vacuum gap m = 1 for every η. At η = 10⁻⁵ the latest-watchpoint ratio is 0.9914 at P = 10, 0.7225 at P = 20,
@@ -98,5 +112,5 @@ sites (max deviation 1.1e−16 for 1, 2, 3 sites). In that case the thermal cont
   exists is a GUESS. The second is circular. All these families are gapless in the limit, as they must be (#210).
 
 ## 6. Status
-Proved: Prop SW, Lemma MP. Proved given the standard (TM): Theorem SC (strong coupling only, β < 3.6e−9 / 3.56e−7; Follow-ups 2 and 3). Open: a lower bound on F(H)/B(H)
+Proved: Prop SW, Lemma MP. Proved given the standard (TM): Theorem SC′ (strong coupling only, β <= 1.73e−7 / 4.26e−7; Follow-ups 2, 3, 5). Proved: Prop FF1/FF2 (free field). Open: a lower bound on F(H)/B(H)
 (or on 1 − ω_δ) for the actual Wilson measure at β ~ 1, uniform under #64's ordered limits. That is the gap.
