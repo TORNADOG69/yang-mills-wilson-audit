@@ -69,6 +69,12 @@ The volume condition matters: `4 2 0.5 1 40 12` (one side 2): sup ω = 1.4e−2,
 Near the toy's critical coupling (β ≈ 0.7) Lemma MP's bound is loose: B(H) is dominated by thermal near-diagonal
 weight while the true ω stays tiny. So Lemma MP is not the route at β ~ 1.
 
+**Sharper midpoint bound (Follow-up 4, Midpoint-Square-Certificate-2026-12-20.md).** Theorem SQ (PROVED): with
+ν = 4sinh²(bΔ/2)μ, readings F(H−k) are the Chebyshev moments of ν in z = cosh Δ, so for any R = Σ_{k≤r} c_k T_k with
+2r ≤ H−b and ℓ = min of R² on [1, cosh δ] > 0, ω_δ(0) ≤ cᵀGc/(ℓF(H)), G_jk = [F(H−j−k)+F(H−|j−k|)]/2. Lemma MP is
+the degree-0 case applied to μ. On the toy near β = 0.7 SQ tracks the true ω (1.2e−21 vs 3.4e−22 at P = 60) while
+MP stays at 0.53. Still no volume uniformity: Prop AT's constant grows with the number of atoms.
+
 ## 4. A gap alone does not give q < 1 at a given period. CHECKED
 Example 3L (check_small_delta_weight_20261220.py): E = (0, 1, 1+10⁻³), S couples 0–1 with η and 1–2 with 1.
 Vacuum gap m = 1 for every η. At η = 10⁻⁵ the latest-watchpoint ratio is 0.9914 at P = 10, 0.7225 at P = 20,
