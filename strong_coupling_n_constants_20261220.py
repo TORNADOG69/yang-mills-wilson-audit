@@ -13,8 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ---------------- Part 0 ----------------
 if '--skip-finite' not in sys.argv:
-    sys_argv = sys.argv; sys.argv = ['gamma_sets.py', '8']
-    runpy.run_path(os.path.join(HERE, 'gamma_sets.py'), run_name='__main__'); sys.argv = sys_argv
+    sys_argv = sys.argv; sys.argv = ['check_strong_coupling_gamma_sets_20261220.py', '8']
+    runpy.run_path(os.path.join(HERE, 'check_strong_coupling_gamma_sets_20261220.py'), run_name='__main__'); sys.argv = sys_argv
 if '--mc' in sys.argv:
     import numpy as np
     rng = np.random.default_rng(1)
