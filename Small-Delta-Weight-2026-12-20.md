@@ -139,6 +139,20 @@ sites (max deviation 1.1e−16 for 1, 2, 3 sites). In that case the thermal cont
   E[S|Y] = 0), or a gap for the forecast. Gauge, center and reflections were checked and none works; that no other one
   exists is a GUESS. The second is circular. All these families are gapless in the limit, as they must be (#210).
 
+## 5b. Prop EQ (the target is exactly a gap of the selected measure). PROVED given #64's limits
+Let ν be #210's phase-averaged selected spectral probability on λ = e^{−E} ∈ [0,1], so that at each fixed n >= b,
+F(n)/B(0) → G(n) = ∫ λ^{n−b}(1−λ^b)² dν in #64's order (mesh, then period). Then #210's sufficient hypothesis
+(some q < 1 at aligned watchpoints u = b+kb, for every k, on late periods and fine meshes) holds **iff** ν has no
+mass in (e^{−m}, 1) for some m > 0.
+(⇐) If ν((e^{−m},1)) = 0, then per atom λ^{n}(1−λ^b)² / λ^{n−b}(1−λ^b)² = λ^b <= e^{−mb} off λ ∈ {0,1}, where the
+filter or the power vanishes; so G(n+b) <= e^{−mb}G(n) for all n >= b. G(b) > 0 (#210), and G(n) > 0 for all n since
+ν charges (0,1). For each k, F(u+b)/F(u) → G(u+b)/G(u) <= e^{−mb} at u = b+kb, so on late periods and fine meshes
+the finite ratio is <= q := (1+e^{−mb})/2 < 1. (⇒) is #210. ∎
+So in the registered setting, where the limits exist, the thermal effects of §§3–4 cannot add or remove anything: the
+shear target is equivalent to a gap of ν, with rates m and −log(q)/b related within a factor of 2 (#210's edge step).
+A proof of uniform q < 1 is a proof of the gap, not a weaker statement. The finite-volume tools above (Prop SW, Lemma MP,
+Theorem SQ, Theorem SC) are ways to verify it at a given cutoff and period, not shortcuts around it.
+
 ## 6. Status
 Proved: Prop SW, Lemma MP. Proved given the standard (TM): Theorem SC′ (strong coupling only, β <= 1.73e−7 / 4.26e−7; Follow-ups 2, 3, 5). Proved: Prop FF1/FF2 (free field). Open: a lower bound on F(H)/B(H)
 (or on 1 − ω_δ) for the actual Wilson measure at β ~ 1, uniform under #64's ordered limits. That is the gap.
