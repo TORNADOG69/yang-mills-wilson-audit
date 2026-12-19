@@ -1,0 +1,80 @@
+# Small-Δ weight: sharp form of the shear target, strong coupling, and what #229/#230 leave open
+
+Labels: **PROVED** (full argument here), **PROVED|CE** (full argument given the cluster bound (CE) in §3),
+**CHECKED** (reproducible script, output quoted), **GUESS**.
+Setting as in Three-Reading-Audit-2026-12-20.md: one fixed period P (even), H = P/2, reversible PSD transfer K
+with E_0 = 0, real Hermitian slab source S with <0|S|0> = 0, B(t) = Tr(K^{P−t} S K^t S)/Tr K^P,
+F(t) = B(t−b)+B(t+b)−2B(t). With x = H − t,
+
+  F = Σ_{ij} φ_ij cosh(Δ_ij x),  Δ_ij = E_i − E_j,  φ_ij = 2(cosh(bΔ_ij) − 1) ρ_ij,  ρ_ij = e^{−H(E_i+E_j)}|S_ij|²/Tr K^P ≥ 0.
+
+The shear ratio at watchpoint u = H − x is r(x) = F(x−b)/F(x). Small-Δ fraction: ω_δ(x) = Σ_{|Δ|<δ} φ cosh(Δx) / F(x).
+Everything here is at fixed cutoff and period, before the ordered limits of #64/#210.
+
+## 1. Proposition SW (two-sided form of the target). PROVED
+For x ≥ b and every δ > 0:
+
+  e^{−δb} ω_δ(x)  ≤  r(x)  ≤  1 − (1 − sech(δb)) (1 − ω_δ(x)).
+
+Proof. Per mode g(Δ,x) = cosh(Δ(x−b))/cosh(Δx) is decreasing in |Δ| and in x, so for x ≥ b,
+e^{−|Δ|b} ≤ g ≤ g(Δ,b) = sech(|Δ|b) ≤ 1. Split F into |Δ| < δ and |Δ| ≥ δ and average. ∎
+Corollary. A uniform q < 1 over a family of (mesh, period, watchpoint) holds **iff** for some δ > 0 the fraction ω_δ
+stays ≤ 1 − c uniformly. (⇐ from the upper bound with q = 1 − c(1 − sech δb); ⇒ take δ with q e^{δb} < 1.)
+The route is lossy in one direction only: ω_δ ≤ 1 − c gives q ≈ 1 − c(δb)²/2 and #210's gap ≥ −log(q)/(2b) ≈ cδ²b/4.
+
+## 2. Lemma MP (the midpoint is the worst place). PROVED
+For every x ≥ 0: ω_δ(x) ≤ ω_δ(0) ≤ 2(cosh(bδ) − 1) B(H)/F(H).
+Proof. The small part is ≤ cosh(δx)·F_small(0) and the large part is ≥ cosh(δx)·F_large(0); N/(N+D) is increasing in N
+and decreasing in D. Then F_small(0) ≤ 2(cosh bδ − 1) Σρ = 2(cosh bδ − 1) B(H). ∎
+So the whole target reduces to a **lower bound on one same-period ratio** F(H)/B(H) = 2(B(H−b)/B(H) − 1), uniform in
+the ordered quantifiers. (Found by the strong-coupling track; independently re-derived.)
+
+## 3. Strong coupling (Theorem SC). PROVED|CE
+SU(2) Wilson action, spatial torus with every side L_i ≥ 3, girth g = min(4, min L_i), plaquette shear source
+S = Σ_x f(x) ½tr U_{p(x)}, f(x) = sin(2π(x_1+s)/L_1). Characters a_j = I_{2j+1}(β)/I_1(β), u = a_{1/2}, γ = Σ d_j² a_j.
+(CE) [STANDARD, Osterwalder–Seiler 1978 / Kotecký–Preiss]: clusters through a source plaquette with ≥ n plaquettes have
+total weight ≤ K_s e^{−τ_1 n}, with e^{−τ} = 213γ, τ_1 = τ − 1 (arithmetic in strong_coupling_constants_20261220.py).
+Steps: (B) PROVED|CE: S|0> has spectral support in [g τ_1, ∞), because a time-slab cluster contains a spatial cycle
+(≥ g plaquettes per slab). (C) PROVED: log-convexity gives C_∞(H) ≥ (L³/16) e^{−m_up H}, m_up = 4 log(1/u) + log 16.
+(Lift) PROVED|CE: |B_P(t) − C_∞(t) − C_∞(P−t)| ≤ 3K_s L³ e^{−g τ_1 P}. Assembly: the volume L³ cancels between
+signal and wrap-around error, so if 2 g τ_1 > m_up then for every L_i ≥ 3, every even P ≥ 2b+2 and every x,
+
+  ω_δ(x) ≤ (cosh bδ − 1)(1 + ε/2)/(cosh(g τ_1 b) − 1 − ε),  ε ≤ 48 K_s.
+
+With δ = gτ_1/2 this gives a uniform q < 1, so the shear target **holds at strong coupling**, uniformly in volume and
+period. Constants (K_s ≤ 4 is a GUESS): β_0 ≈ 4.7e−19, mass ≥ 143, sup ω ≤ 7e−30. Absurdly crude (unoptimized KP
+counting), and the strong-coupling gap itself is known since 1978. The value is a consistency check: the target is not
+vacuous, and thermally occupied near-degenerate transitions are controlled by the wrap-around error, which is
+volume-free here. Missing: (CE) written out with explicit K_s, τ_1.
+CHECKED (check_strong_coupling_z2_20261220.py, exact transfer matrix of 2+1D Z2 gauge theory):
+`3 3 0.1,0.3 1,3 24 8`: every row OK, sup ω ≤ 1.8e−15 at b = 3, flat in P.
+The volume condition matters: `4 2 0.5 1 40 12` (one side 2): sup ω = 1.4e−2, 8.0e−2, 3.5e−1 at P = 16, 28, 40
+(→ 0.99 at larger P per the track's runs), while Lemma MP's bound exceeds 1.
+Near the toy's critical coupling (β ≈ 0.7) Lemma MP's bound is loose: B(H) is dominated by thermal near-diagonal
+weight while the true ω stays tiny. So Lemma MP is not the route at β ~ 1.
+
+## 4. A gap alone does not give q < 1 at a given period. CHECKED
+Example 3L (check_small_delta_weight_20261220.py): E = (0, 1, 1+10⁻³), S couples 0–1 with η and 1–2 with 1.
+Vacuum gap m = 1 for every η. At η = 10⁻⁵ the latest-watchpoint ratio is 0.9914 at P = 10, 0.7225 at P = 20,
+and sech(1) = 0.648 from P = 40 on. A thermally occupied near-degenerate pair dominates until e^{−Hm} beats
+|S_12|²/|S_01|². So any proof must use a source-calibrated comparison at large period, as the spec says.
+Example PR: a product transfer with S a sum of identical site terms gives a ratio independent of the number of
+sites (max deviation 1.1e−16 for 1, 2, 3 sites). In that case the thermal contamination is intensive.
+
+## 5. What #229 and #230 leave open. PROVED reductions, CHECKED counterexamples
+- #229 (screening the exterior, keeping wall data Y): granting its estimate and three assumptions it does not prove
+  (D0 ≥ polynomial in a, sources confined to the tube, polynomial envelopes), its open hypothesis is equivalent to the
+  target up to o(1) in q. M1 (check_screening_cx_m1_20261220.py, exact rationals): an 8-state reversible PSD
+  (hence reflection-positive) transfer with exact screening η = 0, conditional interior contraction 1/4 uniformly in Y,
+  zero defects, yet q = s^b → 1 (ε = 10⁻⁴: q = 0.9998, slow mode only 2.4e−8 of F at D0). M1b
+  (check_screening_cx_m1b_20261220.py): slowness strictly outside the shell still sets q through the Y-marginal.
+- #230 (sparse-pair endpoint screening): sound as a reduction, but without a relative decay bound on the forecast term
+  Cov(E[F|E], E[G|E]) nothing follows. M2 (check_screening_cx_m2_20261220.py): Ising ladder in #230's Gibbs form,
+  conditional contraction 0.458 per step uniformly in all histories, q → 0.99998, forecast share of Cov 1.0000 by n = 8.
+- What could block such examples: an interior-only symmetry that flips S and preserves each conditional law (forcing
+  E[S|Y] = 0), or a gap for the forecast. Gauge, center and reflections were checked and none works; that no other one
+  exists is a GUESS. The second is circular. All these families are gapless in the limit, as they must be (#210).
+
+## 6. Status
+Proved: Prop SW, Lemma MP. Proved given (CE): Theorem SC (strong coupling only). Open: a lower bound on F(H)/B(H)
+(or on 1 − ω_δ) for the actual Wilson measure at β ~ 1, uniform under #64's ordered limits. That is the gap.
