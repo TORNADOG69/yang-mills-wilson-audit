@@ -1,0 +1,7 @@
+F(H) readings=6.87844471168573e-10 atoms=6.878444711685750e-10
+c^T G c from readings = 1.1380260812e-13; atom-side = 1.138026073274e-13; rel diff = 6.96e-09
+R(zd) = 1.0;  bound/ell (ell checked in main) = 0.000165448
+readings to rel 1e-8: c^T G c / F(H) = 0.00017001
+readings to rel 1e-12: c^T G c / F(H) = 0.00016545
+readings to rel 1e-16: c^T G c / F(H) = 0.000165448
+readings to rel 1e-24: c^T G c / F(H) = 0.000165448

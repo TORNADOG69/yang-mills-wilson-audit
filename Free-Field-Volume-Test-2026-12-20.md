@@ -34,7 +34,7 @@ the connected B(H-x) = sum_{(p,p')} W_{pp'} [cosh((w_p + w_p') x) + cosh((w_p - 
 times the positive G-prefactors). Hence for every x >= 0 and delta > 0,
   omega_delta(x) <= (cosh b delta - 1)/(cosh 2bm - 1)   for 0 < delta <= 2m,
 and by Prop SW the shear ratio obeys r(x) <= 1 - (1 - sech b delta)(1 - (cosh b delta - 1)/(cosh 2bm - 1)) < 1
-uniformly in L, d, P, q, x >= b (delta = m, m0 = 0.5: r <= 0.89; observed <= 0.653).
+uniformly in L, d, P, q, x >= b (delta = m, m0 = 0.5: r <= 0.915; observed <= 0.653).
 Proof. Fix delta <= 2m, so no pair atom is small. Per pair (p,p'), the small part is at most the thermal atom,
 phi_th cosh(Dl x) <= 2(cosh b delta - 1) W cosh(delta x) (present only if Dl < delta), while F gets at least the pair atom
 2(cosh(b Sig) - 1) W cosh(Sig x) >= 2(cosh 2bm - 1) W cosh(delta x). Sum over pairs. QED.

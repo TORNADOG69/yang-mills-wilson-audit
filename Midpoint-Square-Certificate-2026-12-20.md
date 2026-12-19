@@ -95,7 +95,7 @@ between delta = 1.227 and m_s = 2.455. Pairs with |Delta| < 0.1 carry about 1e-2
 Prop R (realisability). PROVED. Any finite positive atomic measure mu on (0, inf) comes from a PSD reversible model of the
 required form. Take K diagonal with a unique even vacuum (E = 0) and odd states |a> at E_a = Delta_a. Set
 S = sum_a s_a(|0><a| + |a><0|), which is odd under the reflection (+1 on the vacuum, -1 on each |a>) with <0|S|0> = 0.
-Choose s_a^2 = rho_a Z e^{H Delta_a}. An atom at Delta = 0 needs a degenerate opposite-parity pair at some E_c > 0.
+Choose s_a^2 = rho_a Z e^{H Delta_a}/2 (review fix: mu sums ordered pairs, so each atom appears twice). An atom at Delta = 0 needs a degenerate opposite-parity pair at some E_c > 0.
 Prop OPT. PROVED (weak direction). The best possible bound from the readings B(t), t = 0..P, is the moment-problem value
 V*(P) = sup{nu_small/nu_total : mu >= 0, int T_k(cosh Delta) dmu = B(H-k), k = 0..H}. Every polynomial majorant (MP, SQ)
 is >= V*(P). Equality for the best majorant of degree H on [1, inf) is STANDARD (Karlin-Studden / Isii duality), not rechecked.

@@ -7,7 +7,7 @@ Strong-Coupling-N (N), Strong-Coupling-Sharp-Rate (SCQ), Small-Delta-Weight (SDW
 
 ## 0. Result
 
-**Theorem RS (PROVED|TM, given HYP (N_q)).** Fix the mesh. Let G be the registered smeared source of #64 at that mesh,
+**Theorem RS (PROVED|TM, given HYP (N_q), the self-adjointness assumption (A_θ) of §2, and the #64 facts cited from the digest: P_q odd under x_1-reflection, isotropic torus).** Fix the mesh. Let G be the registered smeared source of #64 at that mesh,
 with link support Λ (ℓ = |Λ| links), spanning W time slabs and W_s slabs in each spatial direction, and M = sup|G|.
 Suppose (N_q): for some gap γ_1 ≥ 1 the normalized cylinder covariance C̃(γ_1) = C(γ_1)/M² has leading Taylor term
 c̃ β^{k_1}, with k_1 < 8γ_1. Then there is an explicit β_* > 0 (formula in §7) such that for every β ∈ (0, β_*) there is
@@ -76,7 +76,7 @@ together contribute ≤ 2σ. For a source-free X, |Q_X| ≥ 6 gives 12Φ_0 + σ/
 **Corollary.** The λ_Aλ_B coefficient is homogeneous of degree 2 in R. So, with K_2 := K_s'/R², every sub-sum selected by
 support with N(C) ≥ n (N = number of plaquettes) satisfies |cov contribution| ≤ M² K_2 e^{−τn}. There is no Cauchy loss
 beyond R^{−2}, no sum over a second source position and no L³: G is **one** object. K_2 = 2.4e5 (ℓ = 8), 2.7e9 (ℓ = 24),
-6.8e18 (ℓ = 64), 3.2e62 (ℓ = 256). K_2 grows like e^{0.44ℓ}, so finer meshes cost more.
+6.8e18 (ℓ = 64), 3.2e62 (ℓ = 256). K_2 grows like e^{0.52ℓ} (review fix; R like e^{−0.26ℓ}), so finer meshes cost more.
 
 ## 4. Geometry: what a connection costs. PROVED
 

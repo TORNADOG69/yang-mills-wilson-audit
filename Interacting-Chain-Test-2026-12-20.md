@@ -68,7 +68,7 @@ far from the regime P >> L^2 where Section 4 bites, so these fixed-q runs cannot
 Lemma PL. PROVED. For fixed finite K, S: as H -> infinity, e^{H Sigma_min} F(H - x) -> sum over the atoms with
 Sigma = E_a + E_b = Sigma_min of phi cosh(Delta x). Hence if every such atom has |Delta| = Delta*, lim r(b) = sech(b Delta*);
 if the minimisers are vacuum-row atoms with Delta = eps_lo > 2 delta, lim omega_delta = 0. (Finite sum; the rest is e^{-cH}.)
-Prop FF-fermion. PROVED (standard Jordan-Wigner/Bogoliubov solution; finite-size sector offset e^{-L/xi} neglected,
+Prop FF-fermion. PROVED for the stated sizes, with a CHECKED input (nonzero thermal amplitude, L = 6..12) (standard Jordan-Wigner/Bogoliubov solution; finite-size sector offset e^{-L/xi} neglected,
 the margin below is checked exactly). Model B, Z2-even bilinear source (zz or x), q = 2pi/L, L >= 6: vacuum (NS sector,
 momenta odd multiples of pi/L) to two fermions with k1 + k2 = q, k1 != k2: Sigma_vac,min = eps(pi/L) + eps(3pi/L);
 thermal (R sector) |k=0> -> |k=q>: Sigma = eps(0) + eps(2pi/L). Since eps is even and increasing in |k| on [0, pi],

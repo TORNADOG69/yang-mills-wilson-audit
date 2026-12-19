@@ -32,7 +32,7 @@ the ordered quantifiers. (Found by the strong-coupling track; independently re-d
 ## 3. Strong coupling (Theorem SC). PROVED given the standard (TM); first drafted given (CE), see Follow-ups 2 and 3
 SU(2) Wilson action, spatial torus with every side L_i ≥ 3, girth g = min(4, min L_i), plaquette shear source
 S = Σ_x f(x) ½tr U_{p(x)}, f(x) = sin(2π(x_1+s)/L_1). Characters a_j = I_{2j+1}(β)/I_1(β), u = a_{1/2}, γ = Σ d_j² a_j.
-(CE) [STANDARD, Osterwalder–Seiler 1978 / Kotecký–Preiss]: clusters through a source plaquette with ≥ n plaquettes have
+(CE) [first draft, WRONG at the source plaquettes; superseded by the corrected (CE) of Follow-up 2 below]: clusters through a source plaquette with ≥ n plaquettes have
 total weight ≤ K_s e^{−τ_1 n}, with e^{−τ} = 213γ, τ_1 = τ − 1 (arithmetic in strong_coupling_constants_20261220.py).
 Steps: (B) PROVED|CE: S|0> has spectral support in [g τ_1, ∞), because a time-slab cluster contains a spatial cycle
 (≥ g plaquettes per slab). (C) PROVED: log-convexity gives C_∞(H) ≥ (L³/16) e^{−m_up H}, m_up = 4 log(1/u) + log 16.
@@ -41,7 +41,7 @@ signal and wrap-around error, so if 2 g τ_1 > m_up then for every L_i ≥ 3, ev
 
   ω_δ(x) ≤ (cosh bδ − 1)(1 + ε/2)/(cosh(g τ_1 b) − 1 − ε),  ε ≤ 48 K_s.
 
-With δ = gτ_1/2 this gives a uniform q < 1, so the shear target **holds at strong coupling**, uniformly in volume and
+With δ = gτ_1/2 this gives a uniform q < 1, so the analogue of the shear target **holds at strong coupling for this plane-wave model source**, uniformly in volume and
 period. The strong-coupling gap itself is known since 1978, so the value is a consistency check: the target is not
 vacuous, and thermally occupied near-degenerate transitions are controlled by the wrap-around error, which is
 volume-free here.
@@ -52,7 +52,7 @@ extracting the correlation costs R⁻² (Cauchy). Corrected (CE), PROVED with ex
 with ≥ n **non-source** plaquettes weigh ≤ K_s e^{−τn}, τ = log(1/γ) − 4.0946, K_s = 0.135, R = 0.0157 (β ≤ 1e−3).
 The constant entering ε is K_2 = R⁻² e^δ coth(δ/2)³ K_s = 1.5e4 (δ = 1), with τ_1 = τ − δ. The rate condition
 2gτ_1 > m_up holds for β < 3.6e−9 (g = 3) and β < 4.7e−6 (g = 4), and the assembly still closes (ε = 7.3e5 against
-cosh(m_g) − 1 ≥ 1.4e12; at g = 4, b = 1, β = β_0: q ≤ 0.214). The slab and lift lemmas were re-checked and are correct
+cosh(m_g) − 1 ≥ 1.4e12). [Review fix: an earlier line quoted q ≤ 0.214 at g = 4, β = 4.7e−6; that β is past where (N) and SC′ are proved, so it is struck.] The slab and lift lemmas were re-checked and are correct
 (the lift remainder (iii) is empty); identifying C_∞ with the cylinder cluster sum uses the standard transfer-matrix limit.
 **(N) proved (Follow-up 3, Strong-Coupling-N-2026-12-20.md).** C_∞(0) ≈ L³/8 and C_∞(1) ≈ L³u⁴/8, so (N) holds as
 stated, together with C_∞(0) ≤ L³. Clusters with only 4 non-source plaquettes are repeated copies of the time-like
@@ -65,7 +65,7 @@ the rate condition binds) and β < 3.56e−7 (girth 4, (N) binds). At b = 1, sup
 CHECKED (check_strong_coupling_z2_20261220.py, exact transfer matrix of 2+1D Z2 gauge theory):
 `3 3 0.1,0.3 1,3 24 8`: every row OK, sup ω ≤ 1.8e−15 at b = 3, flat in P.
 The volume condition matters: `4 2 0.5 1 40 12` (one side 2): sup ω = 1.4e−2, 8.0e−2, 3.5e−1 at P = 16, 28, 40
-(→ 0.99 at larger P per the track's runs), while Lemma MP's bound exceeds 1.
+(→ 0.99 at larger P per the track's runs), while Lemma MP's bound is 0.53 at P = 16 and exceeds 1 from P = 28 (1.75, 3.56).
 Near the toy's critical coupling (β ≈ 0.7) Lemma MP's bound is loose: B(H) is dominated by thermal near-diagonal
 weight while the true ω stays tiny. So Lemma MP is not the route at β ~ 1.
 
@@ -111,11 +111,11 @@ condition. Not checked.
 
 **Registered source at strong coupling (Follow-up 8, Strong-Coupling-Registered-Source-2026-12-20.md).** Theorem SC
 restated for the actual #64 reading (h-smeared P_q, isotropic torus, fixed mesh). PROVED modulo one named estimate (N_q):
-signal and wrap-around error both scale as M² (no volume factor); (CE) redone for a source on ℓ links (K_2 ≈ e^{0.44ℓ});
+signal and wrap-around error both scale as M² (no volume factor); (CE) redone for a source on ℓ links (K_2 ≈ e^{0.52ℓ}, R ≈ e^{−0.26ℓ});
 spatial and temporal windings each cost ≥ 4 plaquettes per free slab. (N_q): the cylinder covariance has leading term
 c̃β^{k_1} at some gap γ_1 with k_1 < 8γ_1. Proved: k_1 ≥ 4γ_1, c̃ > 0, P-independence. Settling k_1 needs the explicit
 polynomial P_q, which lives in the outside YM/Source/Local.lean construction #64 relies on and is not in this repo.
-GUESS: with guessed source sizes ℓ = 64 to 256 links the script gives β_* between 6e−69 and 2e−119, p_0 = 16; any argument of this cluster-rate type tops out at β ≈ 6.9e−5. Fixed mesh and strong coupling only.
+GUESS: with guessed source sizes ℓ = 64 to 256 links the script gives β_* between 1.2e−54 and 1.9e−119, p_0 = 16; any argument of this cluster-rate type tops out at β ≈ 6.9e−5. Fixed mesh and strong coupling only.
 
 ## 4. A gap alone does not give q < 1 at a given period. CHECKED
 Example 3L (check_small_delta_weight_20261220.py): E = (0, 1, 1+10⁻³), S couples 0–1 with η and 1–2 with 1.
@@ -125,7 +125,7 @@ and sech(1) = 0.648 from P = 40 on. A thermally occupied near-degenerate pair do
 Example PR: a product transfer with S a sum of identical site terms gives a ratio independent of the number of
 sites (max deviation 1.1e−16 for 1, 2, 3 sites). In that case the thermal contamination is intensive.
 
-## 5. What #229 and #230 leave open. PROVED reductions, CHECKED counterexamples
+## 5. What #229 and #230 leave open. Reductions (argument in project notes counterexample-REPORT.md, not reproduced here; CITED), CHECKED counterexamples
 - #229 (screening the exterior, keeping wall data Y): granting its estimate and three assumptions it does not prove
   (D0 ≥ polynomial in a, sources confined to the tube, polynomial envelopes), its open hypothesis is equivalent to the
   target up to o(1) in q. M1 (check_screening_cx_m1_20261220.py, exact rationals): an 8-state reversible PSD
@@ -139,7 +139,7 @@ sites (max deviation 1.1e−16 for 1, 2, 3 sites). In that case the thermal cont
   E[S|Y] = 0), or a gap for the forecast. Gauge, center and reflections were checked and none works; that no other one
   exists is a GUESS. The second is circular. All these families are gapless in the limit, as they must be (#210).
 
-## 5b. Prop EQ (the target is exactly a gap of the selected measure). PROVED given #64's limits
+## 5b. Prop EQ (the target is exactly a gap of the selected measure). PROVED given #64's limits and #210 (for (⇒), G(b) > 0 and ν charging (0,1)); thresholds read per k
 Let ν be #210's phase-averaged selected spectral probability on λ = e^{−E} ∈ [0,1], so that at each fixed n >= b,
 F(n)/B(0) → G(n) = ∫ λ^{n−b}(1−λ^b)² dν in #64's order (mesh, then period). Then #210's sufficient hypothesis
 (some q < 1 at aligned watchpoints u = b+kb, for every k, on late periods and fine meshes) holds **iff** ν has no
@@ -152,6 +152,26 @@ So in the registered setting, where the limits exist, the thermal effects of §�
 shear target is equivalent to a gap of ν, with rates m and −log(q)/b related within a factor of 2 (#210's edge step).
 A proof of uniform q < 1 is a proof of the gap, not a weaker statement. The finite-volume tools above (Prop SW, Lemma MP,
 Theorem SQ, Theorem SC) are ways to verify it at a given cutoff and period, not shortcuts around it.
+
+## 5c. Follow-up 10: wider proved range, abelian obstruction, review
+- **Range (Intermediate-Coupling-Range-2026-12-20.md).** Fernández–Procacci (CMP 274 (2007) 123, Thm 1, STANDARD) in place
+  of Kotecký–Preiss, sharper Γ-polymer counting and exact Haar bounds (PROVED). The per-plaquette loss drops from 5.48 to
+  3.19. Theorem SC′ (plane-wave model source) then holds for β <= 5.59e−5 (girth 3, q <= 0.032) and β <= 1.18e−4
+  (girth 4, q <= 1.4e−6), about 300x wider. This is PROVED given (TM) and CHECKED feasibility certificates (30-digit
+  arithmetic, not interval arithmetic). The source-coefficient condition is gridded only down to β = 1e−12. GUESS: the
+  ceiling of this method is about 0.02 to 0.1, far below the SU(2) scaling region β ≈ 2.2 to 2.6.
+- **Abelian obstruction (Abelian-Gapless-Obstruction-2026-12-20.md).** For U(1), q(B) is exactly the Maxwell shear stress
+  T_12, with mean zero and D0 > 0 (PROVED). In free Maxwell the ordered-limit reading is an exact series
+  B(n) = Σ a_m (n+4)^{−8−2m}, a_0 = 32, with spectral density ~ E^7. So ν has no gap and G(u+b)/G(u) = 1 − 10b/(u+4) + …
+  → 1 (PROVED). On the lattice the latest-watchpoint ratio climbs 0.08 → 0.915 up to N = 48 (CHECKED). Every structural
+  input of the shear chain holds for U(1). So any proof of the target must spend nonabelian information exactly in the
+  open quantitative estimate. Side finding: #64's multiplicity-one statement needs charge conjugation to exclude one
+  C-odd linear label.
+- **Review (independent break pass).** No error found in any PROVED claim. Eight small errors are fixed in this commit:
+  FF1's 0.89 should be 0.915; the girth-4 q <= 0.214 line is struck; the first-draft (CE) is relabelled as wrong;
+  β_* is 1.2e−54 to 1.9e−119; the K_2 and R exponents are corrected; Prop R gets a factor 1/2; Lemma FC(c) needs K >= 0;
+  the toy MP line is corrected. Caveats are now written in: Prop EQ uses #210; Theorem RS lists (A_θ) and the cited #64
+  facts; the free-fermion chain claim is relabelled; the #229/#230 reductions are cited, not proved here.
 
 ## 6. Status
 Proved: Prop SW, Lemma MP. Proved given the standard (TM): Theorem SC′ (strong coupling only, β <= 1.73e−7 / 4.26e−7; Follow-ups 2, 3, 5). Proved: Prop FF1/FF2 (free field). Open: a lower bound on F(H)/B(H)

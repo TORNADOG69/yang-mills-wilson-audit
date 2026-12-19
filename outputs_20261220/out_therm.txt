@@ -1,0 +1,48 @@
+d=1 L=4096 n=1024 m0=0.50
+  P=  16  thF(t=b)=4.3244e-05  thB(t=b)=3.4191e-04  thF(mid)=7.5169e-02  thB(mid)=0.500000000000000  log(thF)+mP=-2.1297
+  P=  24  thF(t=b)=6.8933e-07  thB(t=b)=5.2097e-06  thF(mid)=6.6770e-02  thB(mid)=0.500000000000000  log(thF)+mP=-2.3092
+  P=  32  thF(t=b)=1.1520e-08  thB(t=b)=8.5185e-08  thF(mid)=6.0640e-02  thB(mid)=0.499999999999999  log(thF)+mP=-2.4414
+  P=  48  thF(t=b)=3.4614e-12  thB(t=b)=2.5060e-11  thF(mid)=5.2210e-02  thB(mid)=0.499999999999999  log(thF)+mP=-2.6326
+  P=  64  thF(t=b)=1.0968e-15  thB(t=b)=7.8586e-15  thF(mid)=4.6566e-02  thB(mid)=0.500000000000003  log(thF)+mP=-2.7707
+  P=  96  thF(t=b)=1.1919e-22  thB(t=b)=8.4535e-22  thF(mid)=3.9255e-02  thB(mid)=0.499999999999999  log(thF)+mP=-2.9678
+  P= 128  thF(t=b)=1.3699e-29  thB(t=b)=9.6673e-29  thF(mid)=3.4578e-02  thB(mid)=0.499999999999999  log(thF)+mP=-3.1088
+  P= 192  thF(t=b)=1.9647e-43  thB(t=b)=1.3795e-42  thF(mid)=2.8721e-02  thB(mid)=0.499999999999999  log(thF)+mP=-3.3087
+  P= 256  thF(t=b)=2.9843e-57  thB(t=b)=2.0902e-56  thF(mid)=2.5071e-02  thB(mid)=0.499999999999999  log(thF)+mP=-3.4511
+  fit F: s=0.49518 (m=0.49493)  a=-0.459
+  fit B: s=0.49471 (m=0.49493)  a=-0.536
+d=1 L=4096 n=1 m0=0.50
+  P=  16  thF(t=b)=7.7088e-11  thB(t=b)=9.1450e-04  thF(mid)=1.6178e-07  thB(mid)=0.500000000000000  log(thF)+mP=-15.3671
+  P=  24  thF(t=b)=9.1153e-13  thB(t=b)=1.4565e-05  thF(mid)=1.2510e-07  thB(mid)=0.500000000000000  log(thF)+mP=-15.8453
+  P=  32  thF(t=b)=1.2129e-14  thB(t=b)=2.4336e-07  thF(mid)=1.0168e-07  thB(mid)=0.500000000000001  log(thF)+mP=-16.2053
+  P=  48  thF(t=b)=2.5932e-18  thB(t=b)=7.3160e-11  thF(mid)=7.3856e-08  thB(mid)=0.499999999999999  log(thF)+mP=-16.7369
+  P=  64  thF(t=b)=6.3818e-22  thB(t=b)=2.3193e-14  thF(mid)=5.7952e-08  thB(mid)=0.499999999999999  log(thF)+mP=-17.1277
+  P=  96  thF(t=b)=4.7968e-29  thB(t=b)=2.5222e-21  thF(mid)=4.0493e-08  thB(mid)=0.499999999999999  log(thF)+mP=-17.6935
+  P= 128  thF(t=b)=4.2149e-36  thB(t=b)=2.9001e-28  thF(mid)=3.1114e-08  thB(mid)=0.499999999999999  log(thF)+mP=-18.1030
+  P= 192  thF(t=b)=4.1101e-50  thB(t=b)=4.1611e-42  thF(mid)=2.1263e-08  thB(mid)=0.499999999999999  log(thF)+mP=-18.6887
+  P= 256  thF(t=b)=4.7300e-64  thB(t=b)=6.3223e-56  thF(mid)=1.6149e-08  thB(mid)=0.499999999999999  log(thF)+mP=-19.1087
+  fit F: s=0.49631 (m=0.49493)  a=-1.245
+  fit B: s=0.49517 (m=0.49493)  a=-0.459
+d=3 L=48 n=12 m0=0.50
+  P=  16  thF(t=b)=1.0022e-06  thB(t=b)=3.2059e-05  thF(mid)=5.2978e-02  thB(mid)=0.500000000000000  log(thF)+mP=-5.8944
+  P=  24  thF(t=b)=1.0745e-08  thB(t=b)=3.1453e-07  thF(mid)=5.1345e-02  thB(mid)=0.500000000000001  log(thF)+mP=-6.4704
+  P=  32  thF(t=b)=1.3516e-10  thB(t=b)=3.7917e-09  thF(mid)=4.8838e-02  thB(mid)=0.500000000000001  log(thF)+mP=-6.8867
+  P=  48  thF(t=b)=2.7158e-14  thB(t=b)=7.3112e-13  thF(mid)=4.4212e-02  thB(mid)=0.499999999999999  log(thF)+mP=-7.4803
+  P=  64  thF(t=b)=6.4696e-18  thB(t=b)=1.7066e-16  thF(mid)=4.0537e-02  thB(mid)=0.500000000000003  log(thF)+mP=-7.9037
+  P=  96  thF(t=b)=4.7632e-25  thB(t=b)=1.2298e-23  thF(mid)=3.5246e-02  thB(mid)=0.499999999999999  log(thF)+mP=-8.4901
+  P= 128  thF(t=b)=4.3107e-32  thB(t=b)=1.0989e-30  thF(mid)=3.1615e-02  thB(mid)=0.499999999999999  log(thF)+mP=-8.8702
+  P= 192  thF(t=b)=5.0584e-46  thB(t=b)=1.2712e-44  thF(mid)=2.6918e-02  thB(mid)=0.499999999999999  log(thF)+mP=-9.2707
+  P= 256  thF(t=b)=7.6013e-60  thB(t=b)=1.8990e-58  thF(mid)=2.3955e-02  thB(mid)=0.499999999999999  log(thF)+mP=-9.4240
+  fit F: s=0.49112 (m=0.49493)  a=-1.635
+  fit B: s=0.49027 (m=0.49493)  a=-1.785
+d=3 L=48 n=1 m0=0.50
+  P=  16  thF(t=b)=1.2547e-08  thB(t=b)=1.1967e-04  thF(mid)=8.1918e-04  thB(mid)=0.500000000000000  log(thF)+mP=-10.2749
+  P=  24  thF(t=b)=1.0681e-10  thB(t=b)=1.2798e-06  thF(mid)=7.0652e-04  thB(mid)=0.500000000000000  log(thF)+mP=-11.0816
+  P=  32  thF(t=b)=1.1375e-12  thB(t=b)=1.6106e-08  thF(mid)=6.0803e-04  thB(mid)=0.500000000000000  log(thF)+mP=-11.6644
+  P=  48  thF(t=b)=1.8162e-16  thB(t=b)=3.2425e-12  thF(mid)=4.6924e-04  thB(mid)=0.500000000000001  log(thF)+mP=-12.4878
+  P=  64  thF(t=b)=3.7002e-20  thB(t=b)=7.7361e-16  thF(mid)=3.8225e-04  thB(mid)=0.500000000000001  log(thF)+mP=-13.0676
+  P=  96  thF(t=b)=2.1866e-27  thB(t=b)=5.7077e-23  thF(mid)=2.9096e-04  thB(mid)=0.499999999999999  log(thF)+mP=-13.8739
+  P= 128  thF(t=b)=1.6703e-34  thB(t=b)=5.1730e-30  thF(mid)=2.5548e-04  thB(mid)=0.499999999999999  log(thF)+mP=-14.4235
+  P= 192  thF(t=b)=1.5384e-48  thB(t=b)=6.0810e-44  thF(mid)=2.4014e-04  thB(mid)=0.499999999999999  log(thF)+mP=-15.0662
+  P= 256  thF(t=b)=2.0442e-62  thB(t=b)=9.1448e-58  thF(mid)=2.4012e-04  thB(mid)=0.499999999999999  log(thF)+mP=-15.3424
+  fit F: s=0.49095 (m=0.49493)  a=-2.208
+  fit B: s=0.49110 (m=0.49493)  a=-1.633

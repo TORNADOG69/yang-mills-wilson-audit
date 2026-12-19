@@ -1,0 +1,10 @@
+this note (time-weighted, proved count): g=3: rate ceiling beta=0.0002816
+this note (time-weighted, proved count): g=4: rate ceiling beta=0.00682
+this note (time-weighted, proved count): plain polymer expansion (tau=0) certified only for u(beta) <= e^-c: beta <= 0.1654
+hypothetical perfect count c=log(mu_Gamma), mu=6: g=3: rate ceiling beta=0.01852
+hypothetical perfect count c=log(mu_Gamma), mu=6: g=4: rate ceiling beta=0.1112
+hypothetical perfect count c=log(mu_Gamma), mu=6: plain polymer expansion (tau=0) certified only for u(beta) <= e^-c: beta <= 0.6794
+mu=10: g=3: rate ceiling beta=0.004
+mu=10: g=4: rate ceiling beta=0.04
+mu=10: plain polymer expansion (tau=0) certified only for u(beta) <= e^-c: beta <= 0.4027
+u(2.2)= 0.4645  u(2.6)= 0.5203

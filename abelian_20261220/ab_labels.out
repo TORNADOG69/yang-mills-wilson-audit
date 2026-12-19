@@ -1,0 +1,6 @@
+quadratic labels: dim of eta-space = 1
+   spanning element (coeffs on F_a F_b): {'F01F02': np.float64(1.0), 'F13F23': np.float64(1.0)}
+off-shell second-jet space dim = 45 (expect 80-35=45)
+linear d d F labels (off-shell): dim of eta-space = 2
+on-shell second-jet space dim = 30
+linear d d F labels (on-shell): dim of eta-space = 1

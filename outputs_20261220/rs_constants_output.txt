@@ -1,0 +1,10 @@
+zeta=0.017972 (z_c=0.0188677)  T(zeta)=0.0376025  Phi0=0.00613254  a=0.0766568
+--- sample rows (k1, ct are GUESSES; everything else follows) ---
+ell=   8 W=1 b=1 gam1=1 kappa=2 h=0.01: R=0.00113 K2=2.43e+5 | beta_rate=8.48e-11 beta_N=7.48e-25 beta_*=7.48e-25 | at beta_*/2: tau=52.15 m*=351.1 mu=66.11 P0=6 theta<=2.8e-52 q*<=1.52e-45
+ell=   8 W=1 b=1 gam1=2 kappa=2 h=0.01: R=0.00113 K2=2.43e+5 | beta_rate=7.41e-7 beta_N=2.19e-34 beta_*=2.19e-34 | at beta_*/2: tau=74.1 m*=400.6 mu=192.2 P0=8 theta<=2.5e-245 q*<=1.3e-64
+ell=  24 W=2 b=1 gam1=1 kappa=2 h=0.01: R=1.82e-5 K2=2.72e+9 | beta_rate=8.48e-11 beta_N=6.68e-29 beta_*=6.68e-29 | at beta_*/2: tau=61.47 m*=407.0 mu=84.76 P0=8 theta<=2.0e-64 q*<=1.21e-53
+ell=  24 W=2 b=1 gam1=2 kappa=4 h=0.0001: R=1.82e-5 K2=2.72e+9 | beta_rate=1.01e-10 beta_N=3.07e-45 beta_*=3.07e-45 | at beta_*/2: tau=99.09 m*=632.4 mu=160.3 P0=10 theta<=1.0e-199 q*<=2.56e-86
+ell=  64 W=3 b=1 gam1=2 kappa=4 h=0.0001: R=5.93e-10 K2=6.75e+18 | beta_rate=1.01e-10 beta_N=1.24e-54 beta_*=1.24e-54 | at beta_*/2: tau=120.7 m*=762.2 mu=203.6 P0=12 theta<=1.1e-246 q*<=4.17e-105
+ell=  64 W=3 b=2 gam1=3 kappa=6 h=0.0001: R=5.93e-10 K2=6.75e+18 | beta_rate=2.3e-10 beta_N=5.71e-69 beta_*=5.71e-69 | at beta_*/2: tau=153.7 m*=958.6 mu=271.3 P0=16 theta<=1.7e-570 q*<=2.59e-267
+ell= 256 W=4 b=1 gam1=3 kappa=8 h=1e-06: R=1.73e-31 K2=3.16e+62 | beta_rate=5.52e-16 beta_N=1.91e-119 beta_*=1.91e-119 | at beta_*/2: tau=270.0 m*=1841.0 mu=318.6 P0=16 theta<=3.8e-491 q*<=9.87e-235
+ceiling of any CE-rate argument (wrap rate 4 tau vs true tube rate 4 log 1/u): beta = 6.927e-5
