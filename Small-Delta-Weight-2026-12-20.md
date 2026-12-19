@@ -109,6 +109,14 @@ equivalent to the vacuum-row statement, i.e. to the gap itself. GUESS: Theorem S
 with no volume factor on either the signal or the wrap-around error (one source point instead of L³), so the same rate
 condition. Not checked.
 
+**Registered source at strong coupling (Follow-up 8, Strong-Coupling-Registered-Source-2026-12-20.md).** Theorem SC
+restated for the actual #64 reading (h-smeared P_q, isotropic torus, fixed mesh). PROVED modulo one named estimate (N_q):
+signal and wrap-around error both scale as M² (no volume factor); (CE) redone for a source on ℓ links (K_2 ≈ e^{0.44ℓ});
+spatial and temporal windings each cost ≥ 4 plaquettes per free slab. (N_q): the cylinder covariance has leading term
+c̃β^{k_1} at some gap γ_1 with k_1 < 8γ_1. Proved: k_1 ≥ 4γ_1, c̃ > 0, P-independence. Settling k_1 needs the explicit
+polynomial P_q, which lives in the outside YM/Source/Local.lean construction #64 relies on and is not in this repo.
+GUESS: β_* ≈ 1e−25 or smaller, p_0 6 to 16, q_* ≈ 2e^{−2τb}. Fixed mesh and strong coupling only.
+
 ## 4. A gap alone does not give q < 1 at a given period. CHECKED
 Example 3L (check_small_delta_weight_20261220.py): E = (0, 1, 1+10⁻³), S couples 0–1 with η and 1–2 with 1.
 Vacuum gap m = 1 for every η. At η = 10⁻⁵ the latest-watchpoint ratio is 0.9914 at P = 10, 0.7225 at P = 20,
