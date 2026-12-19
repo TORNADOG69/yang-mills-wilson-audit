@@ -199,6 +199,29 @@ statements), and an exact vacuum/thermal split with thermal part ≤ M²·Tr(QK^
 (FS), signal non-degeneracy (ND), which SZZ cannot give and which fails at β = 0, and a rate condition 2m_g > m*.
 Fixed-mesh strong coupling only; not #64's ordered limit and not a mass gap.
 
+## 5f. Follow-up 13: wider girth-4 range, (FS), and the multiscale lemma
+- **Range (FS-ND-Range-2026-12-20.md).** For the plane-wave model source on isotropic tori with p ≥ 4 (girth 4), Theorem SC′
+  now holds for β ≤ 1.488e−3, with q ≤ 0.079 at b = 1. That is 12.6x wider. It is PROVED given (TM) and CHECKED certificates
+  (30-digit, not interval arithmetic). Girth 3 stays at 5.59e−5. The (ND) remainder now starts at 9 non-source plaquettes,
+  after an exhaustive Γ-set search (sides 4 to 8, sizes ≤ 10: only the cube or closed 10-plaquette surfaces).
+- **(FS) via Dobrushin.** PROVED for β < artanh(1/18) = 0.0556: Dobrushin's condition holds with α = 18 tanh β, and
+  E_1(p) ≥ −log(18 tanh β) for every p. The rest of β < 1/12 is GUESS. The rate condition 2m_g > m* is PROVED to fail for
+  these clustering rates on (0, 2e−3], since they are about log(1/β) per slab while the signal decays at ≥ 4τ_t; GUESS above.
+  So SZZ-shear cannot be closed with clustering rates alone. Missing past 1.5e−3: a cluster rate with 2m_g > m*,
+  C(1) > 0, and (N_q) for the registered source.
+- **Multiscale Bakry–Émery lemma (Multiscale-Bakry-Emery-2026-12-20.md).** Route 1 is written as four hypotheses:
+  - (MBE-1) a fiber curvature bound at each step;
+  - (MBE-2) a large-field polymer gas;
+  - (MBE-3) a transfer bound τ_k ≤ 4e^{ε_k};
+  - (MBE-4) a Bakry–Émery bound at the infrared scale.
+
+  Together they give a Poincaré constant ≤ C·4^{k*} (PROVED given all four; their conjunction is OPEN). The repo has
+  MBE-1 at tree level at every step (floor 0.1047), and the interacting version with large fields for one step at
+  β ≥ 10^44.64. That curvature comes from the action, with the group-curvature term only O(1/β), so it is abelian in quality.
+  Missing: the transfer bound (none in the repo), the iteration over about 1.7e45 steps, and the intermediate range of β.
+  Lemma E is PROVED: an infrared-scale curvature criterion for any Wilson-loop action, which reproduces SZZ's 1 − 12β.
+  GUESS H8, checked numerically: the sharp constant is 8β, attained at π-flux, which would give β < 1/8.
+
 ## 6. Status
 Proved: Prop SW, Lemma MP. Proved given the standard (TM): Theorem SC′ (strong coupling only, β <= 1.73e−7 / 4.26e−7; Follow-ups 2, 3, 5). Proved: Prop FF1/FF2 (free field). Open: a lower bound on F(H)/B(H)
 (or on 1 − ω_δ) for the actual Wilson measure at β ~ 1, uniform under #64's ordered limits. That is the gap.

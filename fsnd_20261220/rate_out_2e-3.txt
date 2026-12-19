@@ -1,0 +1,10 @@
+         mp re-check (30 digits): feasible=True slack=0.0115504 1+F={'T': '1.2551044', 'S': '1.2551044'} e^alpha={'T': '1.2551044', 'S': '1.2551044'}
+[Part 1] uniform: beta_cap=0.002 Delta=0.0 x=0.034146 c=log(1/x)=3.3771 feasible(3 classes)=True slack=1.155e-02 e^alpha={'T': 1.2551, 'S': 1.2551} K_A=0.13234 R=0.044412 (rho=1 on grid to 1e-12: True) C9=K_A/R^2=67.097  [6s]
+         mp re-check (30 digits): feasible=True slack=0.01345 1+F={'T': '1.6182612', 'S': '1.0493488'} e^alpha={'T': '1.6182612', 'S': '1.0493488'}
+[Part 1] time: beta_cap=0.002 Delta=3.0 x=0.041293 c=log(1/x)=3.1871 feasible(3 classes)=True slack=1.345e-02 e^alpha={'T': 1.61826, 'S': 1.04935} K_A=0.00701 R=0.0020537 (rho=1 on grid to 1e-12: True) C9=K_A/R^2=1662.6  [8s]
+[Part 2] g=3: mu=0 at beta=5.8102e-5; certified mu>0 on (1e-40,5.5197e-5]: True (2095 intervals, min 1.42)
+         at 5.5197e-5: tau_t=8.0038 m_g=24.012 mu=1.539 -log rho=46.484 (4log(1/u)=44.764) E1/T_low=0.821 theta=1.06e+7 b=1: omega<=0.0195 q<=0.039014
+         signal bound T_low > E1 holds for beta < 5.8951e-5
+[Part 2] g=4: mu=0 at beta=0.0015667; certified mu>0 on (1e-40,0.0014884]: True (2126 intervals, min 4.51)
+         at 0.0014884: tau_t=4.7093 m_g=18.837 mu=4.597 -log rho=33.077 (4log(1/u)=31.585) E1/T_low=0.771 theta=2.54e+5 b=1: omega<=0.0395 q<=0.078754
+         signal bound T_low > E1 holds for beta < 0.0015676

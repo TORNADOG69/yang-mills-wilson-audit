@@ -1,0 +1,3 @@
+[gamma_sets_pair] KMAX=10 sides 4..8: 375 tori, 109s; max counts per (kind, has time-1 parallel B, size): [(('box012', False, 10), 10), (('box013', False, 10), 6), (('box013', True, 10), 4), (('cube', False, 6), 3), (('cube', True, 6), 1), (('other', False, 10), 28), (('other', True, 10), 12)]
+max #(non-cube Sigma, time-1 parallel B in Sigma) pairs per size: {10: 20}
+RESULT: PASS (every Gamma-set of size <= KMAX containing A and a time-1 parallel plaquette is a unit cube or has size 10 with every link in exactly 2 plaquettes)
