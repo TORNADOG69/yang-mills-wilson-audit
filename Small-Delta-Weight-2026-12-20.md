@@ -98,8 +98,16 @@ fails jointly in (L, P): at fixed L and P → ∞ the thermal one-particle atom 
 vacuum → pair atom, so ω → 1 and r → sech(b(ε_{2π/L} − m)) → 1 (0.909 at L = 14). The thermal/vacuum-row ratio is
 intensive only while L e^{−mP} is small. So a "thermal ≤ K × vacuum row" hypothesis is false at fixed P as L → ∞,
 and a volume-free comparison must pair each thermal transition with creation atoms on the same background (GUESS).
-Relevance to #64's order (GUESS): period → ∞ after the mesh limit at fixed physical box is the fixed-L, P → ∞ regime,
-so the Wilson argument needs the shear source to reach the lightest glueball at its momentum q, or q fixed in physical units.
+**Correction on relevance (Follow-up 7).** In #64 the "q" of P_q is the polynomial label q(B) = B_10·B_20 + B_13·B_23,
+not a momentum. The registered reading B_{N,p}(n) = Σ_{o,r} h(θx_o) h(x_r − n e_0) E[P_q(o)P_q(r)] uses a localized
+radial bump h, so the source carries all spatial momenta, and the torus is isotropic: spatial side = period p, both
+sent to infinity after the mesh limit. So the plane-wave sources of §§3–4 and of the chain test are models, not the
+registered source. In the isotropic order the dilute window L^d e^{−mP} → 0 holds automatically whenever a gap m > 0
+exists, and a localized source has no q = 2π/L line. GUESS (heuristic, not proved): there the thermal small-Δ weight
+is O(e^{−mH}·poly(H)) relative to the vacuum row, so the joint (L, P) failure above cannot occur, and uniform q < 1 is
+equivalent to the vacuum-row statement, i.e. to the gap itself. GUESS: Theorem SC transfers to the localized source,
+with no volume factor on either the signal or the wrap-around error (one source point instead of L³), so the same rate
+condition. Not checked.
 
 ## 4. A gap alone does not give q < 1 at a given period. CHECKED
 Example 3L (check_small_delta_weight_20261220.py): E = (0, 1, 1+10⁻³), S couples 0–1 with η and 1–2 with 1.
