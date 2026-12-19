@@ -89,6 +89,18 @@ rows (Wick to 1e−60). The midpoint thermal share is exactly 1/2, so thermal we
 because of this crossing pairing. A fixed-degree SQ rule stays below 1 uniformly in L. This is a consistency check only:
 Examples 3L, M1, M2 are exactly models without the pairing, so whether Wilson has an analogue of it is a real question.
 
+**Interacting chains (Follow-up 6, Interacting-Chain-Test-2026-12-20.md).** Exact Ising-type chains, L = 6..15,
+P = 4..64, about 1300 rows; the sector diagonalization matches 2^L brute force to 7e−14. CHECKED: where S|0> reaches the
+lightest particle at momentum q (non-integrable paramagnet, ferromagnet in a field), ω_δ(0) <= 0.51 and r <= 0.90,
+L-stable, and ω → 0 as P grows. The mechanism is one-particle dominance of the vacuum row. Where a symmetry removes the
+one-particle line (Z2-even source in a Z2-symmetric chain; free fermion PROVED, non-integrable chain CHECKED), the target
+fails jointly in (L, P): at fixed L and P → ∞ the thermal one-particle atom 0 → q with q = 2π/L outweighs every
+vacuum → pair atom, so ω → 1 and r → sech(b(ε_{2π/L} − m)) → 1 (0.909 at L = 14). The thermal/vacuum-row ratio is
+intensive only while L e^{−mP} is small. So a "thermal ≤ K × vacuum row" hypothesis is false at fixed P as L → ∞,
+and a volume-free comparison must pair each thermal transition with creation atoms on the same background (GUESS).
+Relevance to #64's order (GUESS): period → ∞ after the mesh limit at fixed physical box is the fixed-L, P → ∞ regime,
+so the Wilson argument needs the shear source to reach the lightest glueball at its momentum q, or q fixed in physical units.
+
 ## 4. A gap alone does not give q < 1 at a given period. CHECKED
 Example 3L (check_small_delta_weight_20261220.py): E = (0, 1, 1+10⁻³), S couples 0–1 with η and 1–2 with 1.
 Vacuum gap m = 1 for every η. At η = 10⁻⁵ the latest-watchpoint ratio is 0.9914 at P = 10, 0.7225 at P = 20,
