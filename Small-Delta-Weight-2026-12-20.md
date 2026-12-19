@@ -42,10 +42,21 @@ signal and wrap-around error, so if 2 g τ_1 > m_up then for every L_i ≥ 3, ev
   ω_δ(x) ≤ (cosh bδ − 1)(1 + ε/2)/(cosh(g τ_1 b) − 1 − ε),  ε ≤ 48 K_s.
 
 With δ = gτ_1/2 this gives a uniform q < 1, so the shear target **holds at strong coupling**, uniformly in volume and
-period. Constants (K_s ≤ 4 is a GUESS): β_0 ≈ 4.7e−19, mass ≥ 143, sup ω ≤ 7e−30. Absurdly crude (unoptimized KP
-counting), and the strong-coupling gap itself is known since 1978. The value is a consistency check: the target is not
+period. The strong-coupling gap itself is known since 1978, so the value is a consistency check: the target is not
 vacuous, and thermally occupied near-degenerate transitions are controlled by the wrap-around error, which is
-volume-free here. Missing: (CE) written out with explicit K_s, τ_1.
+volume-free here.
+**Correction and (CE) proof (Follow-up 2, Strong-Coupling-CE-2026-12-20.md).** The rough (CE) above is wrong at the source
+plaquettes: they carry activity about R (the radius of the disc used to extract correlations), not γ, so Kotecký–Preiss
+fails there if they carry the decay weight. Also the sum over the second source is not absorbed by the "−1", and
+extracting the correlation costs R⁻² (Cauchy). Corrected (CE), PROVED with explicit constants: clusters through a source
+with ≥ n **non-source** plaquettes weigh ≤ K_s e^{−τn}, τ = log(1/γ) − 4.0946, K_s = 0.135, R = 0.0157 (β ≤ 1e−3).
+The constant entering ε is K_2 = R⁻² e^δ coth(δ/2)³ K_s = 1.5e4 (δ = 1), with τ_1 = τ − δ. The rate condition
+2gτ_1 > m_up holds for β < 3.6e−9 (g = 3) and β < 4.7e−6 (g = 4), and the assembly still closes (ε = 7.3e5 against
+cosh(m_g) − 1 ≥ 1.4e12; at g = 4, b = 1, β = β_0: q ≤ 0.214). The slab and lift lemmas were re-checked and are correct
+(the lift remainder (iii) is empty); identifying C_∞ with the cylinder cluster sum uses the standard transfer-matrix limit.
+**Still open in Theorem SC:** the non-degeneracy (N). Its sketch misses clusters made of repeated copies of the cube
+polymer and asserts C_∞(0) ≤ L³ without proof. GUESS: with the corrected constants (N) binds near β ≈ 1e−15.
+So Theorem SC is PROVED given (N) for β below about 1e−15, and every other input is now proved.
 CHECKED (check_strong_coupling_z2_20261220.py, exact transfer matrix of 2+1D Z2 gauge theory):
 `3 3 0.1,0.3 1,3 24 8`: every row OK, sup ω ≤ 1.8e−15 at b = 3, flat in P.
 The volume condition matters: `4 2 0.5 1 40 12` (one side 2): sup ω = 1.4e−2, 8.0e−2, 3.5e−1 at P = 16, 28, 40
@@ -76,5 +87,5 @@ sites (max deviation 1.1e−16 for 1, 2, 3 sites). In that case the thermal cont
   exists is a GUESS. The second is circular. All these families are gapless in the limit, as they must be (#210).
 
 ## 6. Status
-Proved: Prop SW, Lemma MP. Proved given (CE): Theorem SC (strong coupling only). Open: a lower bound on F(H)/B(H)
+Proved: Prop SW, Lemma MP. Proved given (N): Theorem SC (strong coupling only; (CE) now proved, Follow-up 2). Open: a lower bound on F(H)/B(H)
 (or on 1 − ω_δ) for the actual Wilson measure at β ~ 1, uniform under #64's ordered limits. That is the gap.
