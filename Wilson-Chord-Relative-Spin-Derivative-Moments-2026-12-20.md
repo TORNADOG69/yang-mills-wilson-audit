@@ -1,0 +1,47 @@
+# Same-period chord-relative spin truncation and physical derivative momentum moments
+
+20 December 2026. Follow-up to #250, #265–266, #269 and #270. Uses the actual smoothly smeared registered translated-difference insertion. Independent Schatten, normalization, sampling and moment-convergence audits. Fixed physical geometry only, not uniform late shell occupancy or mass-gap proof.
+
+## 1. Apply marked tails to the translated DIFFERENCE itself
+
+Use the same compatible spatial-transfer geometry as #247 and #269. At an even n-step ring, k≥4 even compatible repeated cells, let A be the actual smooth marked-cell kernel, J=T^s A T^r (s+r=n/2−n/k, free guards ≥1 elementary step), Z=Tr T^n. Physical tangential translation acts by V_b=Ad U_b on these Hilbert–Schmidt operators and commutes with T, physical gauge projection, polar unitary to the link-reflection representation, and the all-link spin threshold. Let B_b=(I−V_b)A and J_b=(I−V_b)J=T^s B_b T^r, with all marks using precisely the same registered normalization, source label, and cell width. Fix b either an aligned physical shift or b=a for one-mesh shift. Retain strict separation in the transfer direction for the original and translated cell supports (tangential shifts must be permitted by the periodic smearing).
+
+The chord norm D_b=||J_b||_HS²/Z (the transverse spectral weight ∫2(1−cos bp)dσ) is a reflected two-cell separated trace. The even repeated-cell Schatten anchor R_(B,k)=(Tr |B_b|^k/Z)^(2/k) is supplied by the repeated registered signed difference cell insertion at the SAME physical period under the actual #250 hypotheses. For selfadjoint A its translated difference is selfadjoint; if a reflection sign requires a common phase as in #250 use the corresponding alternating reflected product. No ordinary four-point contact moment is used, and no replacement of A or P_q is allowed.
+
+Apply #265's strengthened temporal single-edge estimate to B_b rather than to A. Each E_e^(1/2) That^(1/2) has 2n-Schatten norm ≤√C Z^(1/(2n)). Factor E_e^(1/2) Jhat_b=(E_e^(1/2) That^(1/2)) That^(s−1/2) Bhat_b That^r. The reciprocal exponents sum 1/2, so
+
+||E_e^(1/2) Jhat_b||_HS²/Z ≤ C R_(B,k).
+
+The analogous right-edge estimate follows by adjoints. Combine over all N cut links, with bad spin projection Qbad≤N exp[−v(J0)] Ebar as in #266, v(J0)=c min(J0²/β,J0). The discarded two-ended chord kernel has
+
+||Jhat_b−Q Jhat_b Q||_HS²/Z ≤ C N exp[−v(J0)] R_(B,k).       (1)
+
+One can also use the endpoint polar half-step representation of #266 or repeated free-guard telescopes of #269 on B_b itself (extra O(n²) factor for squared dynamic error), not the unfiltered A. This gives a source-RELATIVE chord error provided R_(B,k)/D_b bounded. It spends no half-step-shortened trace and no unfiltered/source ratio. The required changed anchor is an actual repeated separated DIFFERENCE, which must be measured or controlled as such.
+
+## 2. Fixed-geometry same-period comparison even for one mesh shift
+
+At any fixed suitable physical geometry and ring period P=n a, divide B_a by a. The smooth translated source test difference (h−τ_a h)/a converges with all derivatives on a common compact support away from collisions. The ordered separated convergence of the pinned construction at each fixed P applies as a continuous multilinear form on these test spaces. Equicontinuity on a common C_K^∞ follows from Banach–Steinhaus; equivalently use the tensor-product test on common separated support. Thus the signed difference quotients at repeated cells and the reflected two-cell denominator both converge at that fixed P, with the SAME actual registration scalar on all terms. The respective normalized numerator R_(B,k)/a² and D_a/a² have finite limits; when the derivative norm limit is positive their ratio is bounded through mesh refinement at that fixed P. The same conclusion holds for an aligned shrinking shift b(a)→0 by using divided difference /b(a). For b fixed physical the conclusion follows directly from the two fixed translated smooth tests. No claim of positive fixed-P derivative denominator for arbitrary invariant sources: positivity at sufficiently late fixed P follows only if the ordered continuum derivative norm is positive (as for the nonconstant radial transverse source of #247 below). Constants here may depend strongly on physical separation and period; not a uniform arbitrarily late bound.
+
+Consequently (1) is chord-relative at individual compatible fixed readings where that nontrivial separated derivative anchor applies. This removes the optional earlier-guard-ratio hypothesis of #270 in those geometries. It does not make a uniform late numeric estimate or locate the chord mass on the required intermediate momentum band.
+
+## 3. All fixed physical momentum moments by actual registered derivatives
+
+Write σ_(a,P) for the finite positive symmetric physical transverse momentum measure of W=J (or the compatible actual mark of #247), supported in |p|≤π/a, with total C_(a,P)(0)=||W||²/Z in its original common source normalization. On the EXACT lattice translation representation,
+
+∫ [2sin(ap/2)/a]^(2m) dσ_(a,P) = ||a^(-m)(V_a−I)^m W||_HS²/Z,       (2)
+
+for each FIXED integer m≥0. The sign/adjoint on the reflected bra is the corresponding backward difference, so the spectral expression is a squared norm, not an unreflected difference of two scalar moments. Translation commutes with the free propagation and only translates the smooth actual marked source. At each fixed suitable physical x,P, the test a^(-m)(τ_a−I)^m h converges in every C_K^j seminorm to the signed tangential derivative ∂^m h (use the iterated integral formula). By the same separated equicontinuity argument as above, the right side of (2) converges to the finite registered reflected derivative norm of order m. The source scalar normalization is shared by all translated/differentiated terms; do not rescale each mark by its own variance. This needs an equivariantly sampled actual compact smooth smear and a common separated margin, not a sharp unbuffered point insertion or a moving cutoff-dependent coarse atlas.
+
+Let tilde p_a=2sin(ap/2)/a. On the principal Brillouin interval |p|≤(π/2)|tilde p_a|. The (m+1)-order identity therefore bounds ∫_{|p|>R}|p|^(2m) dσ_(a,P) by C_m R^-2 uniformly in sufficiently fine mesh at fixed compatible x,P. In conjunction with #269 weak physical momentum convergence (smooth integrated shift tests), it proves full physical even-moment convergence at every fixed order m. Local uniform tilde p_a→p identifies the derivative norm with the limiting physical momentum moment. For multiple transverse directions use the corresponding coordinate derivative norms and |p|^(2m)≤d^(m−1)Σ_i |p_i|^(2m). Joint weak convergence can be obtained with integrated smooth tests in all those directions. No need to claim unbounded moment convergence FROM weak convergence alone; it is the extra actual registered derivative tests that supply uniform integrability.
+
+Now pass to the increasing physical period extraction, still for fixed x,m. Apply the same separation and derivative tests in the continuum row before taking the outer limit. These provide the next-order bound for the continuum fixed-period laws in that limit, not a uniform-in-P lattice estimate. Positive spectrum of the actual phase-average reconstructed radial source gives at any fixed nontrivial x the derivative moment M₂=−G'(x)/x>0 (assuming #247's positive radial Laplace hypothesis and nonzero positive-energy weight). Hence sufficiently late suitable FIXED periods have positive derivative norm for use in section 2. No assumption of selected-vs-average identification is made here.
+
+## 4. Microscopic chord-biased ordered W2 convergence
+
+At fixed x,P, for any aligned b_a→0 the multiplier l_(b_a)(p)/b_a²=2(1−cos(b_a p))/b_a² converges locally uniformly to p² and is bounded by p² everywhere. The denominator tends to M₂,P=∫p² dσ_P if nonzero, by the ordinary moment tightness from (2). Thus the normalized biased law
+
+ν_(a,P) = l_(b_a)(p) dσ_(a,P) /∫ l_(b_a) dσ_(a,P)
+
+converges weakly to the square-biased continuum measure p² dσ_P/M₂,P. Its second moments converge as well: bound the high-|p| contribution by the ordinary fourth-moment UI (uniform sixth moment via (2) suffices), and on compact use local multiplier convergence. Weak plus second-moment convergence gives W2 convergence (for scalar p, or corresponding vector statement where all coordinate moments and weak convergence are verified). Then outer volume extraction yields the corresponding continuum biased law at that FIXED x, using the same higher reflected derivatives, and positive denominator in the eventual fixed-period tail. For fixed b>0 the analogous bounded l_b multiplier and ordinary higher moments yield W2 as well. This strengthens #269 at fixed smooth smearing: no claim from mere unscaled weak momentum convergence. The continuum dynamic scaling in #270 can now be used AFTER these ordered limits.
+
+**Remaining:** the source-relative intermediate scaled momentum lower at arbitrarily late x=λ t², and the actual uniform physical contraction, are still open. The new same-period derivative/chord control is quantitative through refinement at each fixed geometry, not a uniform m, x, P or moving-shift-infrared estimate. It rules out uncontrolled high-momentum truncation at these fixed readings, but low momentum can still carry essentially all the normalized signal. Main unchanged, no mass gap.
