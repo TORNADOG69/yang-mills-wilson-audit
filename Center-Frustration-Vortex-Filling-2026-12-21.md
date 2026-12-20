@@ -1,0 +1,92 @@
+# Center frustration: vortex filling replaces the √δ repair bound, given a joint face tail
+
+21 December 2026. Track 1 of the Dec 21 spec. It builds on #283 §§2–3: the exact conditional center Ising law and
+the spatial cochain repair bound. Labels: **PROVED**, **CHECKED** (script `check_vortex_filling_20261221.py`, about
+20 s), **CONDITIONAL** (on the named hypothesis (JT)), **OPEN**. No mass-gap claim. Main is unchanged.
+
+## 0. Result
+
+#283 proves U_min/N_e <= C[1/m + mB/N_e]. With bad-face density δ = B/N_e, the best choice of m gives O(√δ + 1/L_min),
+so a marked single-face bad probability of O(β⁻¹) only yields O(β⁻¹ᐟ²) center frustration. To reach O(β⁻¹), #283
+asks for δ = O(β⁻²). This note shows:
+
+1. **Lemma VF (PROVED).** Every vortex component C, meaning a connected component of the dual cycle of bad faces, with
+   diam_∞(C) < L_min/2 can be filled by a set of at most 2|C|·diam_∞(C) <= |C|² bonds. So
+   U_min <= Σ_short C 2|C| diam_∞(C) + C_283 [N_e/m + m B_long], where B_long counts bad faces in long components.
+2. **Prop VS (PROVED, CHECKED).** Without cluster structure, √δ is sharp. Take a periodic array of straight vortex
+   lines at spacing s. Then δ ≍ s⁻², and every center-sign assignment leaves U_min >= c·N_e/s ≍ c√δ·N_e with
+   c → √3/6. A single-face bad probability alone therefore cannot beat O(β⁻¹ᐟ²).
+3. **Corollary JT (CONDITIONAL).** Suppose that under the normalized marked law ν, every connected set A of k bad-face
+   candidates satisfies ν(all of A bad) <= ρ^k (hypothesis JT). Then for λρ <= 1/2, with λ = 10e,
+   E_ν U_min/N_e <= ρ/(1 − λρ)² + C[1/L_min + L_min² (λρ)^{L_min/2}/ρ].
+   With ρ = O(β⁻¹) and L_min >> log β, the center part is **O(β⁻¹)**. This replaces #283's δ = O(β⁻²)
+   requirement with a single-face O(β⁻¹) tail plus the joint tail (JT).
+
+## 1. Setting (from #283 §2–3)
+
+Fix the data of #283 §2. On the spatial torus T³ with sides L_i, the bond weights b_e satisfy |b_e| <= 1, with signs
+α_e = sgn b_e. Write a ∈ C¹(T³; Z₂) for a_e = 1{α_e = −1}. Center signs σ act by a ↦ a + δσ, and
+U(σ) = Σ_e |b_e| (a + δσ)_e <= |a + δσ|, so U_min <= W_min := min_σ |a + δσ|. The bad faces are f = δa ∈ C², and the
+Bianchi identity δf = 0 says each cube has an even number of bad faces. Dually, f* is a Z₂ 1-cycle on the cube lattice,
+and since f is a coboundary, f* is a boundary. A gauge change leaves the cohomology class of a, its winding signs,
+fixed. A closed primal loop γ has a gauge-invariant holonomy Σ_{e∈γ} a_e.
+
+## 2. Lemma VF (cone filling). PROVED
+
+Let C be a connected component of f* with diam_∞(C) < L_min/2. Lift C to Z³ near a base cube v₀ ∈ C. For each cube
+y, let π_y be the ordered dual path from v₀ to y (coordinate 1, then 2, then 3). Each dual edge e = (u, w) of C,
+in direction i, closes the loop ℓ_e = π_u + e + π_w⁻¹. The paths π_u and π_w agree in the coordinates below i, differ
+by the one step e in coordinate i, and then make the same moves in the coordinates k > i. So ℓ_e bounds a ladder of
+dual plaquettes, one for each trailing move. There are at most Σ_{k>i}|u_k − v₀_k| <= 2 diam_∞(C) of them. Every cube
+of C has even degree, so Σ_e ℓ_e = C mod 2. The dual plaquettes are primal bonds. Hence the mod-2 sum c_C of the
+ladders satisfies δc_C = 1_C and |c_C| <= 2|C| diam_∞(C) <= |C|², using diam_∞ <= |C|/2 for a closed loop. ∎
+CHECKED: 1106 random components on a 16³ torus. In every case δc_C equals the component exactly, and the largest
+value of |c_C| / (2|C| diam_∞) is 0.45.
+
+**Theorem VF. PROVED.** Let c_short be the sum of c_C over components with diam_∞ < L_min/2. Then a − c_short has curl
+f_long. Applying #283's box repair to it, and adding back c_short, gives for every 1 <= m <= L_min
+
+    U_min <= Σ_{short C} 2|C| diam_∞(C) + C_283 [N_e/m + m B_long].
+
+## 3. Prop VS (sharpness without cluster input). PROVED, CHECKED
+
+On a torus with L₁ = L₂ divisible by 2s, place straight vortex lines along x₃ at (x₁, x₂) = (2is, js) and
+((2i+1)s, js). Join each pair by Dirac strings, a_e = 1 on direction-2 bonds at x₂ = js with x₁ ∈ [2is, (2i+1)s).
+The bad faces are exactly the line crossings: B = N_v/s² and δ = B/N_e = 1/(3s²). In each x₃-plane, take the squares
+of half-side r = 1, …, ⌊(s−1)/2⌋ centred on each crossing. They are pairwise disjoint and each has odd holonomy. Since
+holonomy is gauge invariant, every σ leaves an unsatisfied bond on each of them. With |b_e| = 1,
+
+    U_min >= N_v ⌊(s−1)/2⌋ / s² ≍ N_e √δ · (√3/6).
+
+CHECKED for s = 4 and 6: U_min/N_e >= 0.0208 and 0.0185, against √δ = 0.144 and 0.096. Every square has odd holonomy.
+The Dirac strings give the matching upper bound of order N_e/s. So when ρ is only a single-face probability, the √δ
+of #283 is sharp. A law concentrated on this pinned configuration (a conditional example, like #283 §4) has
+single-face bad probability δ and frustration of order √δ.
+
+## 4. Corollary JT (dilute vortex gas). CONDITIONAL on (JT)
+
+(JT) For every connected set A of k dual edges (bad-face candidates), ν(every face of A is bad) <= ρ^k.
+Each dual edge touches 10 others, so the number of connected k-sets through a given edge is at most λ^{k−1} with
+λ = 10e. Since diam_∞ <= |C|/2,
+
+    E_ν Σ_C 2|C| diam_∞(C) <= E_ν Σ_C |C|² = E_ν Σ_faces |C(face)| <= N_e Σ_k k λ^{k−1} ρ^k = N_e ρ/(1−λρ)².
+
+A component with diam_∞ >= L_min/2 has at least L_min/2 edges. So E_ν B_long <= N_e Σ_{k >= L_min/2} k λ^{k−1} ρ^k.
+Take m = L_min in Theorem VF. ∎
+CHECKED (sanity, not a proof): with i.i.d. bond flips at rate p on a 20³ torus, the cone-fill frustration per bond is
+0.0020, 0.0050 and 0.0101 for p = 0.002, 0.005 and 0.01. That is linear in p, while √δ = 0.089, 0.138 and 0.194.
+
+**What (JT) needs (OPEN).** Each bad face has a witness: one of its six plaquettes (two spatial, four temporal) with
+deficit above a fixed threshold, by #283 §3. A temporal plaquette witnesses at most 4 faces. So (JT) follows, with
+ρ = 6 ρ_P^{1/4}, from a plaquette-level joint tail ν(∩_{p∈W} {d_p >= η²}) <= ρ_P^{|W|}. That route loses the exponent
+1/4. A face-level joint tail would avoid the loss. Neither is proved for the marked law. The natural tool is a
+chessboard (reflection-positivity) estimate, as in #121 for spanning paths in a time slab, but the mark |h|² is not
+reflection-symmetric in general. The first-inward-layer marked tail of #283 also stays open: (JT) needs it at the
+single-face level.
+
+## 5. Status
+
+- **Proved:** Lemma VF, Theorem VF, Prop VS.
+- **Conditional on (JT):** center frustration of O(ρ + 1/L_min), hence O(β⁻¹) when ρ = O(β⁻¹).
+- **Open:** (JT) for the marked law, including the first inward spatial layer; the marked folded tails and source
+  derivative scale of #283 §1; the collective late shear response. No cutoff-uniform contraction and no mass gap.
