@@ -1,0 +1,4 @@
+L=P=6 smear=False: rho1(:F^2:)=0.0189  LemmaJ e^-eps=0.0167
+L=P=6 smear=True: rho1(:F^2:)=0.0359  LemmaJ e^-eps=0.0309
+L=P=16 smear=False: rho1(:F^2:)=0.0190  LemmaJ e^-eps=0.0167
+L=P=16 smear=True: rho1(:F^2:)=0.0372  LemmaJ e^-eps=0.0315

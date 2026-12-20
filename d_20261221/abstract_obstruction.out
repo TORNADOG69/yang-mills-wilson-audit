@@ -1,0 +1,5 @@
+2 [np.float64(0.676), np.float64(0.693), np.float64(0.693)] N log2 = 1.386
+4 [np.float64(0.697), np.float64(0.693), np.float64(0.693)] N log2 = 2.773
+6 [np.float64(0.694), np.float64(0.693), np.float64(0.693)] N log2 = 4.159
+8 [np.float64(0.693), np.float64(0.693), np.float64(0.693)] N log2 = 5.545
+10 [np.float64(0.693), np.float64(0.693), np.float64(0.688)] N log2 = 6.931

@@ -1,0 +1,4 @@
+L=6 beta=16.0 d_p: var=1.489e-03 rho1(conn, 1 step)=0.020
+L=6 beta=16.0 d_p_sm: var=3.869e-04 rho1(conn, 1 step)=0.020
+L=6 beta=16.0 chi1: var=8.106e-02 rho1(conn, 1 step)=0.020
+L=6 beta=16.0 chi1_sm: var=2.106e-02 rho1(conn, 1 step)=0.020

@@ -1,0 +1,19 @@
+w_max=arccosh7=2.6339; bounds: deg1 e^-w=0.0718, deg2 e^-2w=0.0052
+L=  4 P=   4: rho1(F)=0.1384  rho1(:F^2:)=0.0191   ratio to bound 3.71
+L=  4 P= inf: rho1(F)=0.1349  rho1(:F^2:)=0.0182   ratio to bound 3.53
+L=  6 P=   6: rho1(F)=0.1373  rho1(:F^2:)=0.0189   ratio to bound 3.66
+L=  6 P= inf: rho1(F)=0.1371  rho1(:F^2:)=0.0188   ratio to bound 3.64
+L=  8 P=   8: rho1(F)=0.1376  rho1(:F^2:)=0.0189   ratio to bound 3.67
+L=  8 P= inf: rho1(F)=0.1375  rho1(:F^2:)=0.0189   ratio to bound 3.67
+L= 12 P=  12: rho1(F)=0.1377  rho1(:F^2:)=0.0190   ratio to bound 3.68
+L= 12 P= inf: rho1(F)=0.1377  rho1(:F^2:)=0.0190   ratio to bound 3.68
+L= 16 P=  16: rho1(F)=0.1377  rho1(:F^2:)=0.0190   ratio to bound 3.68
+L= 16 P= inf: rho1(F)=0.1377  rho1(:F^2:)=0.0190   ratio to bound 3.68
+L= 24 P=  24: rho1(F)=0.1377  rho1(:F^2:)=0.0190   ratio to bound 3.68
+L= 24 P= inf: rho1(F)=0.1377  rho1(:F^2:)=0.0190   ratio to bound 3.68
+L= 32 P=  32: rho1(F)=0.1377  rho1(:F^2:)=0.0190   ratio to bound 3.68
+L= 32 P= inf: rho1(F)=0.1377  rho1(:F^2:)=0.0190   ratio to bound 3.68
+L=P=6 smear=False: rho1(:F^2:)=0.0189  LemmaJ e^-eps=0.0167
+L=P=6 smear=True: rho1(:F^2:)=0.0359  LemmaJ e^-eps=0.0309
+L=P=16 smear=False: rho1(:F^2:)=0.0190  LemmaJ e^-eps=0.0167
+L=P=16 smear=True: rho1(:F^2:)=0.0372  LemmaJ e^-eps=0.0315
