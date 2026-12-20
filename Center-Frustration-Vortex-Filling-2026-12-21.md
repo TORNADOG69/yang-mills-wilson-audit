@@ -84,9 +84,29 @@ chessboard (reflection-positivity) estimate, as in #121 for spanning paths in a 
 reflection-symmetric in general. The first-inward-layer marked tail of #283 also stays open: (JT) needs it at the
 single-face level.
 
+## 4b. Follow-up 1: what (JT) can and cannot be (Joint-Face-Tail-Chessboard-Entropy-2026-12-21.md)
+
+- **(JT) as stated is false for general cut-only marks (PROVED, Props O1 and O2).**
+  - A smooth cut-only mark can sit on bad cut plaquettes and make ν(A bad) = 1.
+  - For any law, a temporal plaquette lies in four faces, so ρ >= P_plaq^{1/4}. The 1/4 loss of §4 is intrinsic.
+  - CHECKED by heat bath: adjacent faces have P(pair)/P(face) ≈ 0.12 to 0.15.
+- **Unmarked chessboard bound, Thm CB.** PROVED given standard reflection positivity and the chessboard inequality,
+  on even tori. For any k-set A, μ(all of A bad) <= ρ_F^k with ρ_F = 2C₀β^{9/2}e^{−βε/8}, C₀ ≈ 4e8 and ε = 1 − cos η.
+- **Marked transfer by relative entropy, Thm EN (PROVED).** With D = D(ν‖μ) = E_ν log(|h|²/‖h‖²), which depends only
+  on the cut marginal,
+
+      E_ν U_min/N_e <= C/m + 2C* m D/(N_e log(1/(λρ_F))) + (12/λ)√(λρ_F) + (exponentially small).
+
+  So the mark costs an additive D·L_min/N_e, not a multiplicative one. If D = o(N_e/L_min), the center part is
+  O(1/L_min + β^{−N}) for every N, far below the O(β⁻¹) target.
+- **Hölder form, Cor H (PROVED):** ν(A bad) <= M_q ρ_F^{k(1−1/q)} with M_q = ‖h‖²_{2q}/‖h‖²_2.
+- **OPEN:** D(ν_C‖μ_C) = o(N_e/L_min), or M_q = O(1), for the actual registered forecast h = J/K. The crude constants
+  need β >= ~900 (ε = 0.5) to ~10⁴ (ε = 0.05).
+
 ## 5. Status
 
 - **Proved:** Lemma VF, Theorem VF, Prop VS.
-- **Conditional on (JT):** center frustration of O(ρ + 1/L_min), hence O(β⁻¹) when ρ = O(β⁻¹).
-- **Open:** (JT) for the marked law, including the first inward spatial layer; the marked folded tails and source
+- **Conditional on (JT):** center frustration of O(ρ + 1/L_min). (JT) itself fails for general marks (Follow-up 1).
+- **Proved (Follow-up 1):** Thm CB, the unmarked chessboard joint tail, given standard RP; Thm EN, center frustration O(1/L_min + β^{−N}) plus a mark cost D·L_min/N_e.
+- **Open:** the mark entropy D(ν_C‖μ_C) = o(N_e/L_min) for the actual forecast; the marked folded tails and source
   derivative scale of #283 §1; the collective late shear response. No cutoff-uniform contraction and no mass gap.

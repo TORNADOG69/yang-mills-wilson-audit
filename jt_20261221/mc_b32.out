@@ -1,0 +1,5 @@
+L=4 beta=32.0 <d>=0.02358 3/(4beta)=0.02344
+ eps=0.1: P(face bad)=2.947e-02  P(adjacent pair bad)=5.651e-03  pair/p1^2=6.51
+ eps=0.2: P(face bad)=6.510e-05  P(adjacent pair bad)=0.000e+00  pair/p1^2=0.00
+ eps=0.3: P(face bad)=0.000e+00  P(adjacent pair bad)=0.000e+00  pair/p1^2=0.00
+ eps=0.5: P(face bad)=0.000e+00  P(adjacent pair bad)=0.000e+00  pair/p1^2=0.00
