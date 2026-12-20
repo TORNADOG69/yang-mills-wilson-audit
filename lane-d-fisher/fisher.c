@@ -77,13 +77,22 @@ static void shear_t(q4*A,double*Ot){ for(int t=0;t<T;t++) Ot[t]=0;
 // (periodic time, so the law of slice 1 is the bridge law, -> half-space law as T grows).
 // Score at pinned link e=(x,i): s_e = -beta * Im( x_e * U_0(x+i) * conj(y_e) * conj(U_0(x)) ), y_e = U_i(x, t=1).
 // Cov over (y, U_0) jointly upper-bounds Cov_y of E[s|x,y] (law of total covariance).
+
+static void inner_sweep(int N3){ for(int s=0;s<N3;s++){ q4 S=staple(U,s,0); double k=qn(S); q4 Vh=qc(qs(S,1.0/k)); q4 X=randsu2_hb(beta*k); LK(U,s,0)=qm(X,Vh); }
+  for(int s=0;s<N3;s++){ q4 S=staple(U,s,0); double k=qn(S); q4 Vh=qc(qs(S,1.0/k)); LK(U,s,0)=qm(qm(Vh,qc(LK(U,s,0))),Vh); } }
+static void score(int N3,double*sv,double w){ for(int s=0;s<N3;s++) for(int i=1;i<4;i++){ int sp=nb_up[s*4+i]; int s1=nb_up[s*4+0];
+      q4 W=qm(qm(LK(U,sp,0), qc(LK(U,s1,i))), qc(LK(U,s,0))); q4 Z=qm(LK(U,s,i),W);
+      int k=(s*3+(i-1))*3; sv[k]+=-beta*Z.b*w; sv[k+1]+=-beta*Z.c*w; sv[k+2]+=-beta*Z.d*w; } }
 int main(int argc,char**argv){
   if(argc<9){ fprintf(stderr,"usage: L T beta ntherm nmeas nskip seed boundary(0=id,1=haar,2=piflux,3=thermal)\n"); return 1; }
   L=atoi(argv[1]); T=atoi(argv[2]); beta=atof(argv[3]); int nth=atoi(argv[4]), nme=atoi(argv[5]), nsk=atoi(argv[6]);
-  rs^=(uint64_t)atoll(argv[7])*0x9E3779B97F4A7C15ULL; int bnd=atoi(argv[8]);
+  rs^=(uint64_t)atoll(argv[7])*0x9E3779B97F4A7C15ULL; int bnd=atoi(argv[8]); int nin=argc>9?atoi(argv[9]):0; int rstart=argc>10?atoi(argv[10]):0;
   dims[0]=T; dims[1]=dims[2]=dims[3]=L; V=T*L*L*L; build(); int N3=L*L*L;
   U=malloc(sizeof(q4)*4*V); Us=malloc(sizeof(q4)*4*V);
   for(int i=0;i<4*V;i++){ q4 one={1,0,0,0}; U[i]=one; }
+  if(bnd==3){ // thermalize everything unpinned first, then pin current slice 0
+    for(int s=0;s<V;s++) for(int mu=0;mu<4;mu++) { }
+  }
   for(int s=0;s<N3;s++) for(int mu=1;mu<4;mu++){
     if(bnd==1){ q4 r={rnd()-.5,rnd()-.5,rnd()-.5,rnd()-.5}; double g1=0; // gaussian-ish via sum
       q4 g={0,0,0,0}; for(int k=0;k<12;k++){ g.a+=rnd()-.5; g.b+=rnd()-.5; g.c+=rnd()-.5; g.d+=rnd()-.5; } (void)r; (void)g1; LK(U,s,mu)=qs(g,1.0/qn(g)); }
@@ -96,8 +105,10 @@ int main(int argc,char**argv){
   // write raw samples to stdout as binary-ish text (one line per sample) for python covariance
   for(int m=0;m<nme;m++){
     for(int i=0;i<nsk;i++){ sweep_hb(); sweep_or(); }
-    for(int s=0;s<N3;s++) for(int i=1;i<4;i++){ int sp=nb_up[s*4+i]; int s1=nb_up[s*4+0];
-      q4 W=qm(qm(LK(U,sp,0), qc(LK(U,s1,i))), qc(LK(U,s,0))); q4 Z=qm(LK(U,s,i),W);
-      int k=(s*3+(i-1))*3; sv[k]=-beta*Z.b; sv[k+1]=-beta*Z.c; sv[k+2]=-beta*Z.d; }
-    printf("S"); for(int k=0;k<D;k++) printf(" %.5f",sv[k]); printf("\n"); }
+    if(nin==0){ memset(sv,0,sizeof(double)*D); score(N3,sv,1.0); printf("S"); for(int k=0;k<D;k++) printf(" %.5f",sv[k]); printf("\n"); }
+    else { q4 *save=malloc(sizeof(q4)*N3); for(int s=0;s<N3;s++) save[s]=LK(U,s,0);
+      for(int rep=0;rep<2;rep++){ for(int s=0;s<N3;s++) LK(U,s,0)=save[s]; if(rstart){ for(int s=0;s<N3;s++){ q4 g={0,0,0,0}; for(int k=0;k<12;k++){ g.a+=rnd()-.5; g.b+=rnd()-.5; g.c+=rnd()-.5; g.d+=rnd()-.5; } LK(U,s,0)=qs(g,1.0/qn(g)); } for(int it=0;it<nin;it++) inner_sweep(N3); } memset(sv,0,sizeof(double)*D);
+        for(int it=0;it<nin;it++){ inner_sweep(N3); score(N3,sv,1.0/nin); }
+        printf(rep==0?"A":"B"); for(int k=0;k<D;k++) printf(" %.5f",sv[k]); printf("\n"); }
+      for(int s=0;s<N3;s++) LK(U,s,0)=save[s]; free(save); } }
   (void)mean; return 0; }

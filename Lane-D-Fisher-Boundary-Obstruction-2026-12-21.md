@@ -26,7 +26,7 @@ estimate of the top eigenvalue divided by β (§1); the raw sample top eigenvalu
    dominates there: the pull of a pinned link on the next slice is O(β) and nearly uncorrelated between links.
 2. **For vacuum-typical boundaries (flat or thermal) the ratio stays near 1 and is volume-stable from β = 2.3 to 6
    (CHECKED).** So a π-weighted (typical-boundary) form of (FI) looks true at and past the wall.
-3. **The sup-over-x form fails as β grows (CHECKED).** With a frustrated pinned slice (π-flux, or Haar-random at large
+3. **The sup-over-x form fails as β grows (CHECKED; witness corrected in Follow-up 1: Haar-random boundary, not π-flux).** With a frustrated pinned slice (π-flux, or Haar-random at large
    β) the top eigenvalue grows faster than β and, at β = 6, grows with the slice volume (45β on 4³, 156β on 6³, about
    the volume ratio 3.4). A collective mode of the score takes the whole slice. So (FI) with sup_x cannot hold with a
    constant uniform in β and volume, and the full-cut bound of #286 needs a vacuum-weighted replacement.
@@ -50,6 +50,34 @@ makes y a bridge sample; at T = 16 that is close to the half-space law.
 Caveat for item 3: it bounds Cov over (y, U₀) jointly. The gauge-averaged score could in principle remove the
 collective mode, if the mode lives only in U₀. **OPEN:** rerun with an inner average over U₀ given (x, y). The items
 1 and 2 upper bounds are unaffected.
+
+
+## Follow-up 1 (same day): gauge-averaged score, which is what (FI) is about
+
+The first version bounded Cov over (y, U₀) jointly. Averaging out the temporal links U₀ between slices 0 and 1
+(inner heat-bath chain given (x, y); two independent inner chains A, B per outer sample; the held-out cross-variance
+mean((A·v)(B·v)) is unbiased for Cov_y(E[s|x,y]) along a fixed direction v) changes item 3:
+
+| boundary, β = 6 | 4³ | 6³ | inner chain |
+|---|---|---|---|
+| π-flux | −0.03 (≈ 0) | 0.24 | 300 sweeps from independent random starts |
+| thermal | 0.68 | 0.40 | 400 sweeps from the outer state |
+| **Haar-random** | **5.5** | **30.3** | 300 sweeps from independent random starts |
+
+Also π-flux: ≈ 0 at β = 1 (100 inner sweeps), 0.006 at β = 3 (40), 0.024 at β = 4 (200). Values are held-out
+top-direction variance divided by β. Short inner chains started from the outer state overestimate (40 sweeps gave 2.2
+and 34 for π-flux at β = 6), so only the long or random-start runs above are quoted.
+
+**Corrected reading (CHECKED):**
+- The large π-flux numbers of §0 were a temporal-link (gauge) mode. Gauge averaging removes it: (FI) holds for the
+  π-flux boundary at every β tried.
+- (FI)'s sup-over-x form still fails at weak coupling, now for a **rough (Haar-random) boundary**: at β = 6 the
+  gauge-averaged score covariance grows from 5.5β on 4³ to 30.3β on 6³, about 5.5× for a volume ratio of 3.4.
+- At the wall, β = 1, and for vacuum-typical boundaries at every β tried, (FI) holds with C ≈ 0.3 to 1.
+- So the conclusion of §0 stands with a different witness: #286 needs a vacuum-weighted form of (FI), not sup_x.
+  OPEN: whether the Haar-boundary growth persists at larger slices and the β where it starts (between 3 and 6).
+
+Run: `./fisher L T beta ntherm nmeas nskip seed boundary nInner randomStart` and `python3 -I lane-d-fisher/fisher_inner.py <files>`.
 
 ## 2. How to run
 
