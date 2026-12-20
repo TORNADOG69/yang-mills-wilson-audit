@@ -163,6 +163,26 @@ single-face level.
 - This is a cutoff-uniformity input for D, not gap information. Under the Dec 21 focus (β ~ 1 wall and continuum
   limit, nonabelian input), the UV side of track 1 is parked here.
 
+## 4g. Follow-up 6: what happens at the wall (from lane D's draft #287, CHECKED Monte Carlo, unmarked)
+- **Exact weighted form (PROVED, one line, lane D).** U(σ) = Σ_e |b_e|(a + δσ)_e exactly, so
+  U_min = min{Σ_e |b_e| c_e : δc = f, [c] = [a]}, a |b|-weighted minimal Dirac sheet. The bounds above replace |b_e|
+  by 1, and that is where they are loose at the wall.
+- **Weighted split (PROVED, lane D).** For η ∈ (0,1) and W = {|b_e| < η},
+  U_min <= Σ_W |b_e| + U_min(G_S) and Σ_W |b_e| <= (η/(1 − η²)) Σ_e (1 − b_e²). The weak part is a folded deficit.
+- **Numbers at the wall (CHECKED, 8³ to 16³).**
+  - At β = 1, δ = 0.48, and vortex clusters percolate in spatial slices, so Lemma VF's cone fill is vacuous.
+  - At β = 1, the center part is 27% of avg(1 − |t|), and the center Ising is not in its ground state (annealing gains
+    30%).
+  - From β ≈ 2.3 the center Ising is in its ground state and the center part is 6% (1% at β = 3). Percolation of
+    vortex clusters in spatial slices stops between β = 2.0 and 2.3.
+  - The strong-bond graph carries about 90% of the frustration. #283 §3's route via spatial plaquettes near +I fails
+    for about 97% of faces at β = 2.3.
+- **Reading.** Every smallness this track uses (dilute vortices, chessboard tails, spatial plaquettes near +I) holds
+  only at large β. At β ~ 1 the center and folded deficits are O(1), so this lane cannot reach the wall by
+  smallness, by design. Its role is cutoff-uniform small-field control in the continuum limit (mesh → 0 first,
+  β → ∞ at the lattice scale). Under the Dec 21 focus, further work here should be the folded SO(3) part only where it
+  bears on that limit. The wall itself needs the contraction, not small errors.
+
 ## 5. Status
 
 - **Proved:** Lemma VF, Theorem VF, Prop VS.
