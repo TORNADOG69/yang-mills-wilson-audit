@@ -1,0 +1,3 @@
+L=6 beta=4.0 sweeps=300: <d>=2.0074e-01 (3/4b=1.8750e-01) Var=2.5273e-02 b^2Var=0.404
+  rho1=0.0240  Inc/Var=E(S0-S1)^2/Var=1.9519 (=2(1-rho1))
+  E Var(d|rest)=1.3811e-02 ratio Var/EVarcond=1.83; worst-direction E Vmin=3.4542e-03; bound Vpar(6b)=2.5463e-03

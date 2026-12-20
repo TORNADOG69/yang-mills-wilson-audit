@@ -143,6 +143,16 @@ single-face level.
     Sufficient: (I1) innovation-marked force moments of order β^{−m}, and (I2) an O(1) relative one-step innovation.
     (I2) is proved for one cut only; both are OPEN for two antipodal cuts. A U(1) toy agrees (CHECKED, not proof).
 
+## 4e. Follow-up 4: the two-slice route to (R1) cannot close (R1-Two-Slice-Route-2026-12-21.md)
+- PROVED: 1 − ρ₁ = E(S₀ − S₁)²/(2 Var S) is an exact Dirichlet-form identity, so bounding the one-step increment is
+  exactly as hard as (R1). In the Gaussian model, the Brascamp–Lieb/Poincaré increment bound for a degree-k source is k
+  times the true value, giving only ρ₁ >= 1 − k(1 − ρ₁), which is vacuous for plaquette sources (k = 2, ρ₁ ≈ 0.019).
+- PROVED, uniform in L: free energy 6β − 4.5 log β + O(1) on both sides, so ⟨d_p⟩ <= 5.63/β, and
+  Var(d_p) >= 3.7e−3 β^{−2}(1 − 5.63/(β − 1.67)). Hence Mark-Entropy's c₀ <= 2 log β + 7 for sources with an exposed
+  link (it was a GUESS).
+- CHECKED (heat bath, 6⁴, β = 4, 8, 16): ρ₁ = 0.019 to 0.024.
+- Better target (OPEN): spectral weight of S below a fixed energy Λ is >= c, uniformly in L, which gives ρ₁ >= c e^{−Λ}.
+
 ## 5. Status
 
 - **Proved:** Lemma VF, Theorem VF, Prop VS.
