@@ -125,10 +125,28 @@ single-face level.
   - E5: a constant's range.
   - E6: the 1/4 loss is intrinsic only to the witness route.
 
+## 4d. Follow-up 3: (R1) and the forecast derivative scale
+- **(R1) (R1-Autocorrelation-2026-12-21.md).**
+  - Lemma J (PROVED): on the ring of any period, ρ₁ >= exp(−ε), where ε is the source's energy relative to the vacuum.
+    By log-convexity the first step is the steepest, so (R1) is a short-distance statement.
+  - Free field (PROVED, linearized theory and mixtures over flat backgrounds): a degree-k source has
+    ρ₁ >= e^{−k·arccosh 7} for every β, L and period; 0.0052 for the quadratic plaquette. CHECKED: the exact Gaussian
+    value is 0.019 for L = 4 to 32, matching the SU(2) heat bath (0.019 to 0.020 at β = 4 to 32).
+  - As stated, uniformly over all β > 0, (R1) is FALSE: strong coupling gives ρ₁ ~ (β/4)⁴ → 0, and exact 2+1D Z2 gives
+    ρ₁ ~ e^{−4β} on every torus tried. So (R1) must be read for β >= β₁. For SU(2) a proof must use continuity of the
+    group: a Gaussian approximation of the local two-slice law, uniform in L, is OPEN.
+- **Forecast derivatives (Forecast-Derivatives-2026-12-21.md).**
+  - PROVED, exact: X_i h = E[X_i S|C] + β Cov(h′, X_i t_p | C), with h′ the forecast one slice inward, so
+    ‖∇_e h‖² <= β² (‖h′‖² − ‖h‖²). Thm D2 gives the j = 2 formula, at β⁴ scale.
+  - PROVED but too weak: ‖∇h‖² <= 44β‖S‖²_∞ for L >= log β. In #283 it loses the factor ‖S‖²_∞/‖h‖².
+  - What #283 needs: ‖X^j h‖² <= C β^j max(‖h‖², R_k). Naive absorption fails, since the coefficient 5/2 exceeds 1.
+    Sufficient: (I1) innovation-marked force moments of order β^{−m}, and (I2) an O(1) relative one-step innovation.
+    (I2) is proved for one cut only; both are OPEN for two antipodal cuts. A U(1) toy agrees (CHECKED, not proof).
+
 ## 5. Status
 
 - **Proved:** Lemma VF, Theorem VF, Prop VS.
 - **Conditional on (JT):** center frustration of O(ρ + 1/L_min). (JT) itself fails for general marks (Follow-up 1).
 - **Proved (Follow-up 1):** Thm CB, the unmarked chessboard joint tail, given standard RP; Thm EN, center frustration O(1/L_min + β^{−N}) plus a mark cost D·L_min/N_e.
-- **Open:** (R1), a lower bound ρ₁ >= e^{−o(L)} on the registered source's one-step temporal autocorrelation (it gives D = O(L)); the marked folded tails and source
+- **Open:** (R1) for β >= β₁ (Gaussian two-slice approximation uniform in L; false at strong coupling and for Z2); the two-cut inputs (I1), (I2) for thermal-scale forecast derivatives; the marked folded tails and source
   derivative scale of #283 §1; the collective late shear response. No cutoff-uniform contraction and no mass gap.
