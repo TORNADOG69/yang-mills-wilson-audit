@@ -1,0 +1,55 @@
+# The β ≈ 1 wall: one-page map of every route tried
+
+21 December 2026. Lane B, consolidation only (no new mathematics). SU(2), standard Wilson β = 4/g² (the repo convention).
+Target throughout: cutoff-uniform D(u+b) ≤ q D(u), q < 1, for the registered Wilson shear under the ordered limits of #64/#210.
+Labels: **proved**, **checked** (numerics or audit), **claimed** (outside, unrefereed), **open**.
+
+## The wall in one line
+
+Every route either works only at strong coupling (β ≲ 10⁻¹ at best), or reduces at β ≈ 1 to a statement that is the gap itself. The decisive missing input, by #128 §5, is an a priori all-β mixing bound ξ(β) ≤ C e^{cβ} with c < 6π²/11 ≈ 5.38, which is stronger than a gap.
+
+## Routes
+
+**1. Strong-coupling cluster / transfer expansions (#23, #232 Thm SC, SC′, FU 9, 12).** Proved: uniform q < 1 for the registered/model source at β ≤ 1.73·10⁻⁷ (sharp rate), 5.6·10⁻⁵ (Fernández–Procacci), 1.49·10⁻³ (girth 4); a gap there has been known since the 1970s. Stops at the polymer expansion radius. To reach β ≈ 1 it would need a convergent expansion there, which no known expansion gives. Not a route to the wall.
+
+**2. Single-link Dobrushin (fsnd-REPORT; Lane B audit).** Proved: TV version, β < artanh(1/18) = 0.0556, gap ≥ −log(18 tanh β). Checked: chordal-W1 version with vMF sensitivity β/4 gives α = 4.5β, so β < 2/9 with no gauge fixing. Claimed (4Y-M, unrefereed): forest gauge gives 1/3, three-link blocks give 0.345. Stops at single-link sum 1. Also proved (fsnd §2): Dobrushin and SZZ rates cannot meet the shear requirement (R) at any β.
+
+**3. Block Dobrushin–Shlosman, computer-assisted (Lane B stages 1–2).** Exact condition: α_B = |B|⁻¹ Σ_(j∈∂B) c_(B,j) < 1, with a sup over all boundary conditions. Checked: couplings built from local updates blow up by β ≈ 1 (α ≈ 570 on a 12-link 3D block) and are 5× too weak even at β = 0.2. Lower bounds (α ≥ 0.14–0.49) do not decide. Open: a certified joint-block W1 bound. Infeasible at any affordable 4D block size with present methods.
+
+**4. Bakry–Émery / SZZ (#232 FU 11–13; Lane D H8).** Proved (SZZ, outside): log-Sobolev and clustering for β < 1/12. Checked: the sharp Hessian bound Hess S ≤ 8β (H8) would move this to β < 1/8; parked, strong coupling only. Multiscale Bakry–Émery needs a transfer bound (MBE-3) that nothing in the repo supplies. To reach β ≈ 1 it would need Ric − Hess S ≥ ρ > 0 on effective block measures, which is open with no candidate.
+
+**5. Bałaban multiscale RG (#24, #26, #59–#61, #91–#126, Balaban roadmap).** Proved: free-field and one-step pieces; one-step large-field constants close only at β ≥ 10⁴⁰. By #128 §5 that alone is not the obstruction: an RG valid at very large β suffices if the multi-step errors are summable along β_j ≈ β_0 + j(11/(12π²)) log L. Open: (i) multi-step summability (a large, standard program); (ii) the a priori mixing bound at the stopping coupling (the real wall). RG carries an a priori bound but never produces one.
+
+**6. 2D O(n) transfer (#128; OpenAI math repo, unrefereed).** Checked: their a priori input (curvature of a continuous twist) has no gauge analogue. Constant boundary rotations are gauge transformations (Elitzur), and the only topological twist for SU(2) is Z₂ center flux, which is discrete. Open: a continuous gauge-invariant twist family; none is known.
+
+**7. Shear-chain criteria (#64 (6), #207, #209, #210, #214–#216, #225, #227, #232 Prop EQ).** Proved: positivity, filter identity, log-convexity, ordered-limit transfer, power-law losses only (#214); the target is equivalent to a gap of the selected spectral measure ν (#232 Prop EQ). Every named open estimate (uniform floor r ≥ 1+η, band fraction μ_u([M,D]) ≥ A e^{−γℓ}, cross term X/E ≥ c) is a spectral lower bound. To push through at β ≈ 1, the gap itself must hold.
+
+**8. Thermodynamic and partition forms (#21, #22).** Proved: the open estimates of #12, #15, #17, #18 are each the gap restated (shifted-boundary pressure decay). Not easier targets.
+
+**9. Spatial screening (#229, #230, #231).** Proved: cross-odds and signed replacement for confined sources; endpoint contraction on good ladder runs at large β; filter cancellation under temporal projection. Open: a relative decay bound for the marked shear averaged over retained wall data, a joint defect-count bound, and uniform variance loss after temporal updates. Each is a decay statement at the scale of the gap.
+
+**10. Marked temporal bridge (#282, #285).** Proved: exact split into a contact-free trace ≤ (1−θ)^(−3/2) R_k plus one seam covariance; the forecast gradient equals β times a source/face bridge covariance; exact single-link face law. At β ≈ 1 the quotient is trivially ≤ e^{2θβ} R_k. Not the wall: what remains only improves powers of β in the continuum, and #255 already pays β².
+
+**11. Cut-gradient / heat-bath criteria (#255, #283 §1, Lane B GRADIENT-WALL).** Proved: #255's contraction criterion needs a source-relative lower bound on cut-gradient energy. In Kogut–Susskind form, Σ_e E_π|∇_e f|² = 2aβ⟨W,(H−E0)W⟩ exactly, so that lower bound is the source-sector gap; a finite set of redraws loses only O((aβΛ)²). Checked: naive absorption of #283 §1 into #282 §1 fails with present constants (5/2 > 1). Restatement, not a route.
+
+**12. Collective source retention (#281, Lane C).** Proved: vacuum-sector full-cut retention is automatic, relative to the filtered innovation (Thm VR); on the ring it is an exact unequal-arc quotient (Thm RA); vMF Poincaré constant 1/3 for every κ (Lemma FP). Open: a physical lower response by a fixed cutoff-independent pilot family, which is source-relative gap information.
+
+**13. Center frustration (#283, #284, Lane D testbed).** Proved: exact conditional center-Ising law; Lemma VF cone filling; Thm EN (marked frustration O(1/L_min + β^(−N)) plus a mark cost). Checked (unmarked MC): at β = 1, bad-face clusters percolate (χ ≈ 740), annealing lowers U by 30%, and the center part is about 27% of the deficit, so Lemma VF is vacuous for β ≤ 2.5. Past β ≈ 2.3 the center sector sits in its ground state. Open: (R1) for β ≥ β₁ uniformly in L; a |b|-weighted repair bound; the same statements under the marked law.
+
+**14. Abelian control (#232 FU 10).** Proved: U(1) Maxwell meets every structural input of the shear chain and is gapless. Any closing step must use nonabelian input.
+
+## Ranked open inequalities that still look genuinely open and nontrivial
+
+1. **A priori all-β mixing for 4D SU(2):** ξ(β) ≤ C e^{cβ} with c < 6π²/11, or at least an exponential clustering bound at every fixed β ≤ β_RG with controlled growth (#128). This is the wall. It is stronger than the gap.
+2. **Fixed-spacing lattice gap at β ≈ 1, by any rigorous method:** a sub-case of 1, and currently stuck at 1/3 (claimed) or 2/9 (checked). A certified block condition (route 3) is the only finite-volume candidate, and no certification method reaches β ≈ 1.
+3. **Center sector, nonabelian-specific:** (R1) for β ≥ β₁ uniformly in L and a |b|-weighted frustration bound, under the marked law (route 13). This is where SU(2)-specific structure (center, Casimir) enters; it bears on the crossover region rather than β ≈ 1.
+4. **Multi-step Bałaban with summable errors** along β_j (route 5 (i)). Large but standard; it does not cross the wall, but it is what the a priori bound in item 1 would be plugged into.
+
+Everything else in the repo's open lists (routes 7–12) is the gap, or a source-relative form of it, restated.
+
+## Handoff note for Codex Astra 2
+
+- **Proved / checked:** as labelled per route above; sources are the PRs and lane folders cited. No new mathematics in this note.
+- **Open:** the four ranked items. Items 1–2 are the β ≈ 1 wall; item 3 is the most nonabelian-specific; item 4 is infrastructure.
+- **Next step:** do not reopen routes 7–12 as independent targets; each is equivalent to the gap. Pick item 3 under the marked law (main thread, #284) or item 1 via a gauge-invariant a priori input (no candidate yet; #128 §3 lists why the 2D one fails).
+- **Checker:** none for this note. Per-route checkers are in the cited PRs (e.g. `python3 -I check_marked_bridge_seam_split_20261221.py` on #285) and in /mnt/project-files/yang-mills/lanes-20261221/.
