@@ -75,7 +75,9 @@ and 34 for π-flux at β = 6), so only the long or random-start runs above are q
   gauge-averaged score covariance grows from 5.5β on 4³ to 30.3β on 6³, about 5.5× for a volume ratio of 3.4.
 - At the wall, β = 1, and for vacuum-typical boundaries at every β tried, (FI) holds with C ≈ 0.3 to 1.
 - So the conclusion of §0 stands with a different witness: #286 needs a vacuum-weighted form of (FI), not sup_x.
-  OPEN: whether the Haar-boundary growth persists at larger slices and the β where it starts (between 3 and 6).
+  Onset (Haar-random boundary, gauge-averaged, random-start inner chains, 4³ → 6³): β = 3: 2.2 → 1.0 (no growth;
+  the 6³ held-out estimate is noisier); β = 4: 4.7 → 6.5 (mild); β = 6: 5.5 → 30.3 (strong). So the sup_x failure is a
+  weak-coupling effect that sets in between β = 4 and 6, well past the β ≈ 1 wall. OPEN: larger slices.
 
 Run: `./fisher L T beta ntherm nmeas nskip seed boundary nInner randomStart` and `python3 -I lane-d-fisher/fisher_inner.py <files>`.
 
