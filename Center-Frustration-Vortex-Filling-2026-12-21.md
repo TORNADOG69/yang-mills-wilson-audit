@@ -153,6 +153,16 @@ single-face level.
 - CHECKED (heat bath, 6⁴, β = 4, 8, 16): ρ₁ = 0.019 to 0.024.
 - Better target (OPEN): spectral weight of S below a fixed energy Λ is >= c, uniformly in L, which gives ρ₁ >= c e^{−Λ}.
 
+## 4f. Follow-up 5: low-energy spectral weight (Spectral-Weight-UV-2026-12-21.md); UV side parked
+- PROVED: a lower bound on the source's spectral weight below Λ is equivalent to a lower bound on ρ₁, so there is no
+  slack. The proved inputs plus one-link Bessel laws give nothing: Cov(S₀, S₁ | one link) = 0, since the supports are
+  disjoint. Exact box reduction: ρ₁ >= 2 E Var(Y | outside box)/Var S − 1, with Y = (S₀ + S₁)/2 and a local numerator.
+- CHECKED (Gaussian, exact): the local bound is 0.0072, 0.0170 and 0.0184 at box half-width 1, 2 and 3 (ρ_G = 0.0190).
+- OPEN: Var(d_p) <= (1 + ε)·0.375/β² uniformly in L, with ε ≈ 1%. Given that and a local semiclassical step (GUESS),
+  ρ₁ >= 0.013 and the weight below Λ = 6 is >= 0.011.
+- This is a cutoff-uniformity input for D, not gap information. Under the Dec 21 focus (β ~ 1 wall and continuum
+  limit, nonabelian input), the UV side of track 1 is parked here.
+
 ## 5. Status
 
 - **Proved:** Lemma VF, Theorem VF, Prop VS.
