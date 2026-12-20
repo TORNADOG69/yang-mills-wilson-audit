@@ -17,11 +17,11 @@ GUESS, OPEN. No mass-gap claim.
    cut marginal only), for 1 <= m <= L_min and lambda rho_F <= 1/4,
    E_nu U_min/N_e <= C283/m + 2 C* m D /(N_e log(1/(lambda rho_F))) + (12/lambda) sqrt(lambda rho_F)
                     + (4 C283/lambda) m^2 (lambda rho_F)^{m/2},    lambda = 10e, C* = max(1, C283).
-   The mark costs an ADDITIVE term D*L_min/N_e (take m = L_min), not a multiplicative one. If D = o(N_e/L_min) the
-   center part is O(1/L_min + beta^{-N}) for every N, far below VF's O(beta^{-1}) target.
+   The mark costs an ADDITIVE term D*L_min/N_e (take m = L_min), not a multiplicative one. If D = O(N_e/L_min^2) the
+   center part is O(1/L_min + beta^{-N}) for every N (review fix E3: D = o(N_e/L_min) gives only o(1)).
 4. **Hoelder form of (JT) (PROVED, Cor H):** nu(A bad) <= M_q rho_F^{k(1-1/q)}, M_q = ||h||_{2q}^2/||h||_2^2. Sharp.
 5. **OPEN:** a bound D(nu_C||mu_C) = o(N_e/L_min) (or M_q = O(1)) for the actual registered forecast h = J/K. Also: the
-   crude beta_0(eps): lambda rho_F <= 1/4 needs beta >= ~900 (eps = 0.5) to ~10^4 (eps = 0.05).
+   crude beta_0(eps): lambda rho_F <= 1/4 needs beta of about 3.7e3 (eps = 0.134, the largest eps allowed by 6 eta < pi) to 1.1e4 (eps = 0.05) (review fix E4).
 
 ## 1. Setting
 
@@ -70,7 +70,7 @@ Entropy: gauge-fix on a maximal tree (exact; 3N+1 free links), restrict every fr
 delta about I; each plaquette angle <= 4 delta, so d_p <= 8 delta^2, and the Haar ball fraction is
 (2 delta - sin 2 delta)/(2 pi) >= (2/(3pi)) delta^3 (1 - delta^2/5). With delta^2 = 3/(32 beta),
 Z >= exp(6 beta N) [C0^{-1} beta^{-9/2}]^N (c delta^3). So P(dis A_x)^{1/N} <= 2 C0 beta^{9/2} e^{-beta eps j_x/8} once
-(c delta^3)^{-1/N}(1 - delta^2/5)^{-3} <= 2. Here (1 - delta^2/5)^{-3} <= 1.006 for beta >= 1, and the root factor is <= 1.98
+(c delta^3)^{-1/N}(1 - delta^2/5)^{-3} <= 2. Here (1 - delta^2/5)^{-3} <= 1.006 for beta >= 10 (review fix E5: it is 1.058 at beta = 1), and the root factor is <= 1.98
 once N >= 1.02 log2(164 beta^{3/2}). Since 2 C0 beta^{9/2} >= 1, this is <= rho_F^{j_x}. Multiply over blocks. QED
 Remarks. The beta^{9/2} is the true entropy exponent: 9 non-gauge modes per site, and equipartition gives
 <d_p> ~ 3/(4 beta). CHECKED: <d> = 0.0963, 0.0474, 0.0236, 0.01173 against 3/(4beta) = 0.0938, 0.0469, 0.0234, 0.01172 at

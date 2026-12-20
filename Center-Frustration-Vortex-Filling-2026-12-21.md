@@ -11,7 +11,7 @@ so a marked single-face bad probability of O(β⁻¹) only yields O(β⁻¹ᐟ²
 asks for δ = O(β⁻²). This note shows:
 
 1. **Lemma VF (PROVED).** Every vortex component C, meaning a connected component of the dual cycle of bad faces, with
-   diam_∞(C) < L_min/2 can be filled by a set of at most 2|C|·diam_∞(C) <= |C|² bonds. So
+   |C| < L_min (or diam_∞(C) < L_min/2 on even tori; review fix E1: on odd tori a winding line can pass the diameter test) can be filled by a set of at most 2|C|·diam_∞(C) <= |C|² bonds. So
    U_min <= Σ_short C 2|C| diam_∞(C) + C_283 [N_e/m + m B_long], where B_long counts bad faces in long components.
 2. **Prop VS (PROVED, CHECKED).** Without cluster structure, √δ is sharp. Take a periodic array of straight vortex
    lines at spacing s. Then δ ≍ s⁻², and every center-sign assignment leaves U_min >= c·N_e/s ≍ c√δ·N_e with
@@ -19,7 +19,7 @@ asks for δ = O(β⁻²). This note shows:
 3. **Corollary JT (CONDITIONAL).** Suppose that under the normalized marked law ν, every connected set A of k bad-face
    candidates satisfies ν(all of A bad) <= ρ^k (hypothesis JT). Then for λρ <= 1/2, with λ = 10e,
    E_ν U_min/N_e <= ρ/(1 − λρ)² + C[1/L_min + L_min² (λρ)^{L_min/2}/ρ].
-   With ρ = O(β⁻¹) and L_min >> log β, the center part is **O(β⁻¹)**. This replaces #283's δ = O(β⁻²)
+   With ρ = O(β⁻¹) and L_min ≳ β (review fix E2: L_min >> log β only kills the exponential term; the 1/L_min term needs L_min ≳ β), the center part is **O(β⁻¹)**. This replaces #283's δ = O(β⁻²)
    requirement with a single-face O(β⁻¹) tail plus the joint tail (JT).
 
 ## 1. Setting (from #283 §2–3)
@@ -33,7 +33,7 @@ fixed. A closed primal loop γ has a gauge-invariant holonomy Σ_{e∈γ} a_e.
 
 ## 2. Lemma VF (cone filling). PROVED
 
-Let C be a connected component of f* with diam_∞(C) < L_min/2. Lift C to Z³ near a base cube v₀ ∈ C. For each cube
+Let C be a connected component of f* with |C| < L_min (then C cannot wind and lifts to Z³; on even tori diam_∞(C) < L_min/2 also suffices, review fix E1). Lift C to Z³ near a base cube v₀ ∈ C. For each cube
 y, let π_y be the ordered dual path from v₀ to y (coordinate 1, then 2, then 3). Each dual edge e = (u, w) of C,
 in direction i, closes the loop ℓ_e = π_u + e + π_w⁻¹. The paths π_u and π_w agree in the coordinates below i, differ
 by the one step e in coordinate i, and then make the same moves in the coordinates k > i. So ℓ_e bounds a ladder of
@@ -88,7 +88,8 @@ single-face level.
 
 - **(JT) as stated is false for general cut-only marks (PROVED, Props O1 and O2).**
   - A smooth cut-only mark can sit on bad cut plaquettes and make ν(A bad) = 1.
-  - For any law, a temporal plaquette lies in four faces, so ρ >= P_plaq^{1/4}. The 1/4 loss of §4 is intrinsic.
+  - For any law, a temporal plaquette lies in four faces, so the upper-event (witness) version needs ρ >= P_plaq^{1/4}.
+    The 1/4 loss is intrinsic to the witness route, not to (JT) on curl-bad faces (review fix E6).
   - CHECKED by heat bath: adjacent faces have P(pair)/P(face) ≈ 0.12 to 0.15.
 - **Unmarked chessboard bound, Thm CB.** PROVED given standard reflection positivity and the chessboard inequality,
   on even tori. For any k-set A, μ(all of A bad) <= ρ_F^k with ρ_F = 2C₀β^{9/2}e^{−βε/8}, C₀ ≈ 4e8 and ε = 1 − cos η.
@@ -97,16 +98,37 @@ single-face level.
 
       E_ν U_min/N_e <= C/m + 2C* m D/(N_e log(1/(λρ_F))) + (12/λ)√(λρ_F) + (exponentially small).
 
-  So the mark costs an additive D·L_min/N_e, not a multiplicative one. If D = o(N_e/L_min), the center part is
-  O(1/L_min + β^{−N}) for every N, far below the O(β⁻¹) target.
+  So the mark costs an additive D·L_min/N_e, not a multiplicative one. If D = O(N_e/L_min²), the center part is
+  O(1/L_min + β^{−N}) for every N (review fix E3: D = o(N_e/L_min) gives only o(1)).
 - **Hölder form, Cor H (PROVED):** ν(A bad) <= M_q ρ_F^{k(1−1/q)} with M_q = ‖h‖²_{2q}/‖h‖²_2.
 - **OPEN:** D(ν_C‖μ_C) = o(N_e/L_min), or M_q = O(1), for the actual registered forecast h = J/K. The crude constants
-  need β >= ~900 (ε = 0.5) to ~10⁴ (ε = 0.05).
+  need β of about 3.7e3 to 1.1e4 (review fix E4: 6η < π caps ε at 0.134).
+
+## 4c. Follow-up 2: the mark entropy (Mark-Entropy-Bound-2026-12-21.md) and review fixes
+- **h is bounded (PROVED).** The registered source is a bounded function inserted in the path integral, so
+  h = J/K = E_μ[S | C] and |h| <= ‖S‖_∞ on every pair of cuts. The worry about small K on rare cuts arises only for
+  kernel insertions, not for the registered scalar source.
+- **Log-size bounds (PROVED).** D <= log(‖S‖²_∞/‖h‖²). Also D <= 2 log Λ₂ + log κ₄, with Λ₂ the contact/separated
+  ratio of #282, so only its logarithm is needed.
+- **Area-free bound (PROVED given (R1)).** On the isotropic ring P = L, ‖h‖² is a log-convex two-point function of
+  the separation, so D <= c₀ + (L/2)·log(1/ρ₁), with ρ₁ the source's one-step temporal autocorrelation.
+  (R1) is OPEN: ρ₁ >= e^{−o(L)} uniformly in β. CHECKED by heat bath: ρ₁ ≈ 0.02, flat for β = 4 to 32.
+  Given (R1), D = O(L) = O(N_e/L²) up to o(1) in the exponent, which is exactly the size Thm EN needs.
+- **Obstruction (PROVED, abstract).** A kernel insertion of the #282 §3 type gives D ≈ 2 log(1/(Hε)). That reaches
+  cut-area size when ε = e^{−cN}. So the scalar-source structure is what makes D small.
+- **Review (Review-PR284-2026-12-21.md).** Six errors were found, and none affects the main results. They are fixed
+  in place:
+  - E1: Lemma VF needs |C| < L_min, or even sides.
+  - E2: the O(β⁻¹) center part needs L_min ≳ β.
+  - E3: Thm EN needs D = O(N_e/L_min²).
+  - E4: β₀ is about 3.7e3 to 1.1e4.
+  - E5: a constant's range.
+  - E6: the 1/4 loss is intrinsic only to the witness route.
 
 ## 5. Status
 
 - **Proved:** Lemma VF, Theorem VF, Prop VS.
 - **Conditional on (JT):** center frustration of O(ρ + 1/L_min). (JT) itself fails for general marks (Follow-up 1).
 - **Proved (Follow-up 1):** Thm CB, the unmarked chessboard joint tail, given standard RP; Thm EN, center frustration O(1/L_min + β^{−N}) plus a mark cost D·L_min/N_e.
-- **Open:** the mark entropy D(ν_C‖μ_C) = o(N_e/L_min) for the actual forecast; the marked folded tails and source
+- **Open:** (R1), a lower bound ρ₁ >= e^{−o(L)} on the registered source's one-step temporal autocorrelation (it gives D = O(L)); the marked folded tails and source
   derivative scale of #283 §1; the collective late shear response. No cutoff-uniform contraction and no mass gap.
