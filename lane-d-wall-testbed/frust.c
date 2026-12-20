@@ -124,7 +124,7 @@ int main(int argc,char**argv){
   for(int i=0;i<nth;i++){ sweep_hb(); sweep_or(); sweep_or(); sweep_or(); if(i%10==0) renorm(); }
   for(int m=0;m<nme;m++){
     for(int i=0;i<nsk;i++){ sweep_hb(); sweep_or(); sweep_or(); sweep_or(); } renorm();
-    double gU=0,gS[4]={0,0,0,0},gW[4]={0,0,0,0}; double cnb=0,cC2=0,cmax=0,ccone=0,cpair=0; double sumbad=0,sumUact=0,sumUmin=0,sum1mt=0,sum1mt2=0,sum1mabs=0,sumsp1mt=0; int nl=0;
+    double sS[4]={0,0,0,0}, spb=0; double gU=0,gS[4]={0,0,0,0},gW[4]={0,0,0,0}; double cnb=0,cC2=0,cmax=0,ccone=0,cpair=0; double sumbad=0,sumUact=0,sumUmin=0,sum1mt=0,sum1mt2=0,sum1mabs=0,sumsp1mt=0; int nl=0;
     for(int t=0;t<T;t++){ int N=L*L*L; 
       for(int s=0;s<N;s++){ int x4[4]={t,s/(L*L),(s/L)%L,s%L}; int site=idx(x4);
         for(int i=0;i<3;i++){ double tp=plaq(U,site,0,i+1).a; bb[s*3+i]=tp; sum1mt+=1-tp; sum1mt2+=1-tp*tp; sum1mabs+=1-fabs(tp); }
@@ -134,7 +134,13 @@ int main(int argc,char**argv){
           double pr=bb[s*3+i]*bb[sidx(xi[0],xi[1],xi[2])*3+j]*bb[sidx(xj[0],xj[1],xj[2])*3+i]*bb[s*3+j]; bad+=(pr<0);
           int k=(i==0&&j==1)?0:((i==0&&j==2)?1:2); badf[s*3+k]=(pr<0); } }
       cluster_stats(badf,&cnb,&cC2,&cmax,&ccone,&cpair); for(int q=0;q<4;q++){ double u=0; greedy(etas[q],&u,&gS[q],&gW[q]); if(q==0) gU+=u; }
+      { static double *bsave=0; if(!bsave) bsave=malloc(sizeof(double)*3*L*L*L); memcpy(bsave,bb,sizeof(double)*3*L*L*L);
+        for(int q=0;q<4;q++){ for(int e=0;e<3*N;e++) bb[e]=fabs(bsave[e])<etas[q]?0.0:bsave[e]; sS[q]+=anneal(asw); }
+        memcpy(bb,bsave,sizeof(double)*3*L*L*L);
+        // spatially-bad cubes: either spatial plaquette of the face (slice t or t+1) with Re q < cos(0.5)
+        for(int s2=0;s2<N;s2++){ int x4[4]={t,s2/(L*L),(s2/L)%L,s2%L}; int y4[4]={(t+1)%T,x4[1],x4[2],x4[3]};
+          for(int i=0;i<3;i++) for(int j=i+1;j<3;j++){ double p1=plaq(U,idx(x4),i+1,j+1).a, p2=plaq(U,idx(y4),i+1,j+1).a; spb+= (p1<cos(0.5)||p2<cos(0.5)); } } }
       sumbad+=bad; for(int s=0;s<N;s++) sg[s]=1; sumUact+=U_of(sg,t); sumUmin+=anneal(asw); nl++; }
     double Ne=3.0*L*L*L*nl, Nf=3.0*L*L*L*nl;
-    printf("F %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.4f %.0f %.6f %.6f\n", sumbad/Nf, sumUact/Ne, sumUmin/Ne, sum1mt/Ne, sum1mt2/Ne, sum1mabs/Ne, sumsp1mt/Ne, cnb>0?cC2/cnb:0, cmax, ccone/Ne, cpair/Nf); printf("G %.6f",gU/Ne); for(int q=0;q<4;q++) printf(" %.6f %.6f",gS[q]/Ne,gW[q]/Ne); printf("\n"); fflush(stdout); }
+    printf("F %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.4f %.0f %.6f %.6f\n", sumbad/Nf, sumUact/Ne, sumUmin/Ne, sum1mt/Ne, sum1mt2/Ne, sum1mabs/Ne, sumsp1mt/Ne, cnb>0?cC2/cnb:0, cmax, ccone/Ne, cpair/Nf); printf("S"); for(int q=0;q<4;q++) printf(" %.6f",sS[q]/Ne); printf(" %.6f\n", spb/Nf); printf("G %.6f",gU/Ne); for(int q=0;q<4;q++) printf(" %.6f %.6f",gS[q]/Ne,gW[q]/Ne); printf("\n"); fflush(stdout); }
   return 0; }

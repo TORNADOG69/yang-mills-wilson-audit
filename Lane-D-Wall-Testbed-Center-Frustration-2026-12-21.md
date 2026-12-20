@@ -4,25 +4,46 @@
 Labels: **CHECKED** (Monte Carlo of the actual isotropic SU(2) Wilson measure, unmarked; statistical, not a proof),
 **PROVED** (short exact identity), **OPEN**. No mass-gap claim. Main is unchanged.
 
-## 0. Result
+## 0. Result (revised after Lane B's review: β ≈ 1 first, jackknife errors, three volumes)
 
-On the actual (unmarked) Wilson measure, at β = 2.3 to 3 (repo β = standard β):
+Jackknife errors over configurations (each configuration averaged over its time layers), volumes 8³, 12³, 16³ (×8).
 
-1. **The center-sign Ising sector of #283 §2 sits in its ground state from β ≈ 2.3 (CHECKED).** The actual temporal
-   center signs already minimize the frustration: simulated annealing started from them lowers U by at most 0.6% for
-   β ≥ 2.3 (30% at β = 1). So E[U] − U_min ≈ 0, and the entropy term N_v log 2/(2β) of #283 §2 is pure slack there.
-   It is 4× the whole center contribution 2U/N_e at β = 2.3 and ~250× at β = 4.
-2. **The center part is small next to the folded deficit (CHECKED).** 2U_min/N_e = 0.023 against
-   average(1 − |t|) = 0.375 at β = 2.3 (6%); 0.0028 against 0.274 at β = 3 (1%). At the wall the obstacle in
-   #283's chain is the folded SO(3) deficit, not the negative-center branch.
-3. **Unweighted vortex clusters percolate in spatial slices up to β ≈ 2.3 (CHECKED).** Mean bad-face cluster size seen
-   from a bad face: 740 (β=1), 368 (2.0), 28 to 33 (2.3, growing with the slice), 11 (2.5), 5.3 (3.0, volume stable).
-   So #284's cone-fill bound (Lemma VF) is **vacuous** (above 1 per bond) for β ≤ 2.5 and ~190× loose at β = 3 to 4
-   against the true U_min. Any joint-face-tail hypothesis (JT) built on unweighted bad faces cannot be the mechanism at
-   β ≈ 2.3. The frustration is small there because it sits on cheap bonds (|b_e| small), not because clusters are small.
-4. **A weighted bound tracks the truth without cluster input (CHECKED).** Greedy max-weight balancing (process bonds by
-   decreasing |b_e|, leave the conflicting ones unsatisfied) gives U_greedy/U_min = 1.8 (β=2.3), 1.3 (2.5), 1.2 (3.0).
-   This is the numerical case for replacing counts of bad faces by |b|-weighted frustration in track 1.
+**At the wall, β = 1 (volume-converged to 1%):**
+1. The center sector is **not** in its ground state. Annealing lowers the actual frustration by 29 to 30%
+   (U_actual/N_e = 0.1058(2), U_min/N_e ≤ 0.0742(1) on 12³).
+2. The center part is a **quarter** of the deficit: 2U_min/N_e ÷ avg(1−|t|) = 0.272 (all three volumes, ±0.001).
+   Here "deficit" is the avg(1−|t|) term of #283's exact identity, not the folded 1−t² that #283 §1 controls.
+3. Bad-face (vortex) clusters **percolate** in spatial slices: the mean cluster size grows with the slice volume
+   (738, 2496, 5919 on 8³, 12³, 16³), and #284's cone-fill bound is vacuous (7.7 to 15 per bond).
+4. So at β = 1 none of the large-β simplifications of track 1 hold: δ = 0.48, the center part is not small, and the
+   unweighted cluster picture is a single giant cluster.
+
+**Past the crossover (β ≥ 2.3):** the center Ising sits in its ground state (annealing gain 0.6 to 0.7%), the center
+part is 6% of avg(1−|t|) at 2.3 (1% at 3.0), and #283's entropy term is pure slack there.
+
+**Vortex percolation threshold in spatial slices lies between β = 2.0 and 2.3 (CHECKED).** At β = 2.0 the mean
+cluster size scales with volume (1237 → 2902 from 12³ to 16³). At β = 2.3 it converges (28.9, 30.6, 30.9) and the
+largest cluster is 14% of the slice's bad faces on 16³. This **corrects** the first version of this note, which read
+the 8³ numbers at 2.3 as percolating. Cone fill at 2.3 is still vacuous (2.0 to 2.8 per bond) because clusters are
+large though finite; it becomes useful only from β ≈ 3 (0.27 per bond, still ~190× above U_min).
+
+**Weighted bound.** Greedy max-weight balancing stays within 1.2 to 1.8× of the annealed minimum for β ≥ 2.3 with no
+cluster input; at β = 1 it is 1.3×. This is the numerical case for |b|-weighted frustration in track 1.
+
+### Volume table (jackknife errors in parentheses)
+
+| β | slice | δ | U_actual/N_e | U_min/N_e ≤ | SA gain | 2U_min ÷ avg(1−\|t\|) | χ | max C |
+|---|---|---|---|---|---|---|---|---|
+| 1.0 | 8³ | 0.4804(5) | 0.10626(15) | 0.07390(11) | 30.5% | 0.271 | 738 | 790 |
+| 1.0 | 12³ | 0.4817(3) | 0.10563(20) | 0.07420(7) | 29.7% | 0.272 | 2496 | 2614 |
+| 1.0 | 16³ | 0.4818(8) | 0.10583(24) | 0.07467(11) | 29.4% | 0.274 | 5919 | 6070 |
+| 2.0 | 12³ | 0.2964(6) | 0.02984(17) | 0.02921(17) | 2.1% | 0.133 | 1237 | 1624 |
+| 2.0 | 16³ | 0.2948(8) | 0.02979(12) | 0.02913(12) | 2.2% | 0.133 | 2902 | 3474 |
+| 2.3 | 8³ | 0.1636(12) | 0.01132(10) | 0.01125(9) | 0.6% | 0.060 | 28.9 | 204 |
+| 2.3 | 12³ | 0.1659(9) | 0.01154(11) | 0.01146(10) | 0.7% | 0.061 | 30.6 | 256 |
+| 2.3 | 16³ | 0.1640(5) | 0.01145(9) | 0.01139(8) | 0.6% | 0.061 | 30.9 | 280 |
+
+Run `python3 -I lane-d-wall-testbed/jk.py lane-d-wall-testbed/data/v_b*.dat` to reproduce this table.
 
 ## 1. Objects (as in #283 §2–3)
 
@@ -33,7 +54,7 @@ the actual configuration is σ ≡ +1, so U_actual = Σ_e (−b_e)_+. **PROVED (
 Σ_p (1 − t_p) = Σ_e (1 − |b_e|) + 2U(σ_actual). The code checks it on every configuration (residual ≤ 3e−7).
 Bad-face clusters: bad faces connected through a shared spatial cube (the dual cycle of #284 §1).
 
-## 2. Table (8³ × 8 torus unless noted; 16 configurations × 8 layers; ± is naive standard error)
+## 2. First-pass table, β = 1 to 6 (8³ × 8 unless noted; 16 configurations; naive errors; see §0 for converged values)
 
 | β | δ (bad faces) | U_actual/N_e | U_min/N_e ≤ (SA) | avg(1−\|t\|) | 2U/N_e ÷ deficit | log2/(3β) | χ (cluster) | max C | cone/N_e | greedy/N_e |
 |---|---|---|---|---|---|---|---|---|---|---|
