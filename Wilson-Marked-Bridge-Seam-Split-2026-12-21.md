@@ -5,11 +5,13 @@
 **Status labels.**
 - **Proved:** Lemma MB (exact split of #282's quotient into a contact-free same-ring trace plus one seam covariance, with martingale invariance), Lemma G (the endpoint forecast gradient is β times a bridge covariance of the source with one temporal face force), Lemma C (exact single-link conditional law of a cut-adjacent face, with bounds uniform in β, volume, pins and the mark).
 - **Checked (numerics, not proofs):** exact 1+1D SU(2) Wilson control of the marked quotient; constants of Lemma C by Monte Carlo and adversarial search.
+- **Coupling range:** every proved item holds at every β > 0 with absolute constants, in particular at the β ≈ 1 wall. None is a strong-coupling or Gaussian result; Lemma C is the exact SU(2) (nonabelian) single-link law.
+- **Review:** one independent adversarial pass found no error in the proved items; its scope and wording fixes are applied.
 - **Open:** a contact-free bound on the seam covariance Γ_θ (equivalently on the marked mean bridge force) for the actual 4D Wilson ring. Section 5 states the exact next inequality.
 
 ## 0. Setting (as #282)
 
-Even period P, H = P/2, K = T^H, J = T^s A T^r with s + ell + r = H, guards s, r ≥ 1, A the actual registered mark kernel in a cell of length ell, k = P/ell even, Z = Tr T^P, R_k = (Tr|A|^k/Z)^(2/k), m = J/K, μ = K²/Z. T is the positive temporal-gauge Wilson transfer of #277 (same space on which #282 takes Z). Fix a cut spatial link u at the cut x and let p be the temporal face of the first K-step that contains u; X = β d_p = β(1 − t_p). Write T_θ = T e^{θX} (kernelwise, raw deficit normalization), K_θ = T_θ T^(H−1), K' = T^(H−1), J_1 = T^(s−1) A T^r, m_1 = J_1/K'. By #277 §1, T_θ is positive semidefinite and T_θ ≤ R_θ T in Loewner order with R_θ = (1−θ)^(−3/2), 0 ≤ θ < 1.
+Even period P, H = P/2, K = T^H, J = T^s A T^r with s + ell + r = H, guards s, r ≥ 1, A the actual registered mark kernel in a cell of length ell, k = P/ell even, Z = Tr T^P, R_k = (Tr|A|^k/Z)^(2/k), m = J/K, μ = K²/Z. T is the positive temporal-gauge Wilson transfer of #277 with the gauge projection P_G inserted, so Z = Tr T^P is the actual periodic Wilson torus (the unprojected Tr T^P would fix the Polyakov loops). P_G commutes with T and T_θ, so #277's PSD and Loewner statements hold on the projected space, and an interior link's conditional law stays von Mises–Fisher with gauge-rotated staples. Fix a cut spatial link u at the cut x and let p be the temporal face of the first K-step that contains u; X = β d_p = β(1 − t_p). Write T_θ = T e^{θX} (kernelwise, raw deficit normalization), K_θ = T_θ T^(H−1), K' = T^(H−1), J_1 = T^(s−1) A T^r, m_1 = J_1/K'. By #277 §1, T_θ is positive semidefinite and T_θ ≤ R_θ T in Loewner order with R_θ = (1−θ)^(−3/2), 0 ≤ θ < 1.
 
 The target of #282 §1 is a cutoff-uniform
 
@@ -44,11 +46,11 @@ J and K are kernels of the SAME arc; A is the cell transfer with the source F in
 
     X_i m = β Cov^br_(x,y)(F, X_i t_(p_J)),       ||∇m||²_μ = β² E_μ |Cov^br(F, ∇t_(p_J))|²,
 
-where p_J is the temporal face of the first step of this arc at u. Exact (differentiate the positive path integral). So bounding the marked endpoint gradient of #282 §1 and #283 §1 is equivalent to a decorrelation bound between the far source and one cut-adjacent temporal face force, under the squared-forecast cut law. Cauchy–Schwarz inside the bridge gives back the contact estimate of #282 §2 (Var^br F contains F² in one cell). A contact-free bound must use decorrelation over the guard.
+where p_J is the temporal face of the first step of this arc at u. Exact (differentiate the positive path integral). So bounding the endpoint gradient ||∇m||²_μ (under μ = K²/Z) of #282 §1 and #283 §1 is equivalent to a decorrelation bound between the far source and one cut-adjacent temporal face force, weighted by the cut law μ. Cauchy–Schwarz inside the bridge gives back the contact estimate of #282 §2 (Var^br F contains F² in one cell). A contact-free bound must use decorrelation over the guard.
 
 ## 3. Lemma C: exact single-link law of a cut-adjacent face (proved)
 
-Let w be the slice-1 spatial link of p (opposite to u). It is an interior link of the K-arc, so under the K-bridge, the plain ring, the squared-forecast tilted ring |m(x,y)|² × (plain ring) and the marked law of #282, its conditional law given all other variables F_(−w) is the local Wilson law: density ∝ exp(β⟨w,V⟩) on unit quaternions, V = Σ of the six staples s_q, |s_q| = 1, s_p the staple from p (it contains u). Write δ_q = 1 − ⟨s_p, s_q⟩ ∈ [0,2] (deficit of the six-link loop p∪q minus w) and D = Σ_(q≠p) δ_q. With A(κ) = I_2(κ)/I_1(κ) and Z_1(κ) = 2 I_1(κ)/κ:
+Let w be the slice-1 spatial link of p (opposite to u). It is an interior link of the K-arc, so under the K-bridge, the plain ring and the |m(x,y)|²-weighted ring |m(x,y)|² × (plain ring), its conditional law given all other variables F_(−w) is the local Wilson law: density ∝ exp(β⟨w,V⟩) on unit quaternions, V = Σ of the six staples s_q, |s_q| = 1, s_p the staple from p (it contains u). Write δ_q = 1 − ⟨s_p, s_q⟩ ∈ [0,2] (deficit of the six-link loop p∪q minus w) and D = Σ_(q≠p) δ_q. With A(κ) = I_2(κ)/I_1(κ) and Z_1(κ) = 2 I_1(κ)/κ:
 
     (C1) E[β d_p | F_(−w)] = β (1 − A(β|V|) ⟨V/|V|, s_p⟩),
     (C2) E[e^{θβ d_p} | F_(−w)] = e^{θβ} Z_1(β|V − θ s_p|) / Z_1(β|V|),
@@ -62,15 +64,16 @@ All constants are absolute: no β, volume, period, cutoff or boundary-condition 
 
 - Q_θ ≤ 1.32 E_ring[|M_0|² exp((2θ/3)βD)]: the single cut-face quotient is dominated by the marked quotient of the five six-link loops p∪q∖w (one 1×2 temporal rectangle to slice 2, four chairs through slice 1).
 - In Lemma G one may replace ∇t_(p_J) by the bounded local field G = E[∇t | F_(−w)], |G|² ≤ (2/3)D, provided the source does not touch slice 1 (s ≥ 2).
-- The pinned-connector obstruction of #282 §4 is exactly large D: the slice-1 staples of w disagree with u. Lemma C says that is the ONLY way a cut face can be hot given its neighbours.
+- (Scope.) These laws are untilted in the face p. Under an e^{θX}-tilted law p has coupling (1−θ)β and V must be replaced by V − θ s_p. For Lemma G's use the source must not touch slice 1, so s ≥ 2.
+- The pinned-connector obstruction of #282 §4 is large D: the slice-1 staples of w disagree with u. In conditional mean and moment generating function given its neighbours (not pathwise), that is the only way a cut face can be hot.
 
-Lemma C transports the problem one link inward; it does not close it. Iterating it lengthens the loops and the bound degenerates to the trivial e^{2θβ}.
+Lemma C transports the problem one link inward; it does not close it. (Commentary, not proved: iterating it lengthens the loops and seems to degenerate to the trivial e^{2θβ}.)
 
 ## 4. Why the existing pieces do not yet close (analysis, with numbers)
 
-- #283 §1 bounds the folded marked defect E|h|²(1 − t_p²) by 27/β ||h||² + (5/2)β^(−2)||∇h||² + spatial. #282 §1 bounds ||∇h||² by ||∇J||² + ∫|J|²ΔK/K, and ΔK/K ≤ (1+ε)β² E^br(1 − t_p²) + O(β)E^br(1 − t_p) − 9β + spatial (using Δ t = −3t on S³). Substituting one into the other gives the coefficient (5/2)(1+ε) > 1 on the same quantity, so plain absorption fails. Lemma G explains why: both sides measure the same source/face covariance, and neither supplies decorrelation.
+- #283 §1 bounds the folded marked defect E|h|²(1 − t_p²) by 27/β ||h||² + (5/2)β^(−2)||∇h||² + spatial. #282 §1 bounds ||∇h||² by ||∇J||² + ∫|J|²ΔK/K, and ΔK/K ≤ (1+ε)β² E^br(1 − t_p²) + O(β)E^br(1 − t_p) − 9β + spatial (using Δ t = −3t on S³). Substituting one into the other gives the coefficient (5/2)(1+ε) > 1 on the same quantity Z^(−1)∫|J|²E^br(1 − t_p²), so with these constants the naive substitution fails (the −9β term does not rescue it). This is not a theorem that no absorption exists. Lemma G explains why: both sides measure the same source/face covariance, and neither supplies decorrelation.
 - Positive-transfer structure cannot supply it (#282 §3 counterexamples). What is Wilson-specific so far is local: Lemma C, the spatial marked tails of #265 and the center-Ising law of #283.
-- **Exact 1+1D control (checked).** On an L×P torus all slice data reduce to the holonomy class, T has multipliers a_n^L, a_n = (2/β) I_(n+1)(β) e^{−β}, and the weakened face changes one factor to a_n^(1−θ). With β = 4s², L = 2s, H = 8s (fixed diffusion time) and sources χ_1, χ_2: Q_θ/R_k = 0.026, 0.020, 0.016, 0.013, 0.011, 0.0094 for s = 1, 2, 3, 4, 6, 8, Γ_θ/R_k falls from 4.5e−3 to 2.8e−5, and sup_(x,y) K_θ/K → (1−θ)^(−3/2) = 2.83 (θ = 1/2). Even for short arcs (H = 6 fixed, s up to 16) sup K_θ/K ≤ 3.2. So in 2D the quotient is pointwise bounded and the seam covariance vanishes in the continuum direction: the 4D obstruction is entirely LOCAL (spatial roughness of the cut, center seams, pinned neighbours), which is what Lemma C isolates. 2D says nothing about 4D bounds.
+- **Exact 1+1D control (checked).** On an L×P torus all slice data reduce to the holonomy class, T has multipliers a_n^L, a_n = (2/β) I_(n+1)(β) e^{−β}, and the weakened face changes one factor to a_n evaluated at coupling (1−θ)β. This is the gauge-projected (class-function) model. With β = 4s², L = 2s, H = 8s (fixed diffusion time), θ = 1/2 and source χ_1: Q_θ/R_k = 0.026, 0.020, 0.016, 0.013, 0.011, 0.0094 for s = 1, 2, 3, 4, 6, 8, Γ_θ/R_k falls from 4.5e−3 to 2.8e−5, and sup_(x,y) K_θ/K rises to 2.82 (the Loewner constant is (1−θ)^(−3/2) = 2.83, which is not a pointwise bound). Source χ_2 gives Q_θ/R_k between 1.1e−4 and 1.1e−5. For short arcs (H = 6 fixed, s up to 16) sup K_θ/K reaches about 3.20. Numerical trend for s ≤ 8 only: in 2D the quotient stays pointwise bounded and Γ_θ shrinks along the scaling. Heuristic reading, not a 4D statement: what makes 4D hard is local structure that 2D lacks (spatial roughness of the cut, center seams, pinned neighbours), the structure Lemma C isolates. 2D proves nothing about 4D bounds.
 
 ## 5. The next unresolved inequality (Lane B target)
 
@@ -87,6 +90,6 @@ By Lemma G this gives ||∇m||²_μ ≤ CβR_k, and then #282 §1 and #283 §1 g
 ## Handoff note for Codex Astra 2
 
 - **Proved here:** Lemma MB (Q_θ = trace + Γ_θ, |trace| ≤ (1−θ)^(−3/2) R_k, Γ_θ martingale-invariant), Lemma G (∇m = β Cov^br(F, ∇t_(p_J))), Lemma C (exact single-link face law, absolute constants 1/2, 2/3, 1.32).
-- **Open:** the seam decorrelation inequality of section 5. Do not try to absorb #283 §1 into #282 §1: the constant is 5/2 > 1 (section 4).
+- **Open:** the seam decorrelation inequality of section 5. With the present constants the naive substitution of #283 §1 into #282 §1 fails (5/2 > 1, section 4).
 - **Next step:** prove section 5 on the event βD ≤ v first (concentrated single-link law, guard s ≥ 2 steps of decorrelation), then the complement with #265 spatial tails plus #283 center signs.
 - **Checker:** `python3 -I check_marked_bridge_seam_split_20261221.py` (needs numpy, scipy), about one minute. Lane files: /mnt/project-files/yang-mills/lanes-20261221/lane-b/.

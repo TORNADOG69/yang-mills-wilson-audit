@@ -109,10 +109,10 @@ def twod(beta, L, H, src, theta=0.5, ell=2, ng=400):
     Q = (np.outer(w, w) * G(J)**2 * Kth / Kg).sum() / Z
     return Q / Rk, (Q - Qtr) / Rk, (Kth / Kg).max()
 def control():
-    print("(iii) 1+1D SU(2): beta=4s^2, L=2s, H=8s, theta=1/2, source chi_1")
+    print("(iii) 1+1D SU(2): beta=4s^2, L=2s, H=8s, theta=1/2, sources chi_1, chi_2")
     prev = None
     for s in (1, 2, 3, 4, 6, 8):
-        q, g, sup = twod(4.0 * s * s, 2 * s, 8 * s, 1)
-        print(f"   s={s}: Q/Rk={q:.4f}  Gamma/Rk={g:.2e}  sup Kth/K={sup:.3f}")
+        q, g, sup = twod(4.0 * s * s, 2 * s, 8 * s, 1); q2, _, _ = twod(4.0 * s * s, 2 * s, 8 * s, 2)
+        print(f"   s={s}: Q/Rk={q:.4f}  Gamma/Rk={g:.2e}  sup Kth/K={sup:.3f}  (chi_2: Q/Rk={q2:.1e})")
         assert q < 0.05 and sup < 3.0 and (prev is None or g < prev); prev = g
 lemma_mb(); lemma_c(); control(); print("ALL CHECKS PASSED")
