@@ -11,8 +11,9 @@ The hypothesis (#286 Open iii, Lane C) is
 
     (FI)  sup_x ‖Cov_{y∼p(x,·)}(∇_x log K(x,y))‖_op ≤ Cβ,
 
-the covariance of the boundary score of the first slice y given a pinned slice x. Measured lower bounds on the top
-eigenvalue, divided by β:
+the covariance of the boundary score of the first slice y given a pinned slice x. The table gives the held-out
+estimate of the top eigenvalue divided by β (§1); the raw sample top eigenvalue, which noise biases upward, is in
+`summary/fisher_summary.txt` and is at most 1.7× larger (0.41 at β = 1, 1.3 to 1.6 for thermal boundaries at β = 3).
 
 | boundary x | β = 1 | β = 2.3 | β = 3 | β = 4 | β = 6 |
 |---|---|---|---|---|---|
