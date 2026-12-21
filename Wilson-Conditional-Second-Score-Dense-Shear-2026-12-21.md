@@ -1,0 +1,41 @@
+# Conditional second-score frame and registered dense shear response
+
+21 December 2026. Finite actual isotropic four-dimensional SU(2) Wilson ring, beta>=1 and beta tending to infinity for thermal expansions. This uses the actual fixed-stencil registered bare P_q, ordinary quadratic Q and continuum radial q(B)=B10·B20+B13·B23 established in #248/#249. All conclusions are local thermal or auxiliary, not propagated physical decay.
+
+## 1. Dimension-free conditional score frame
+
+Freeze any exterior E of an active mask. Let p be the smooth conditional product-Haar density and W=log p. Choose one exterior-measurable unit invariant derivative D_i per distinct active link, so derivatives commute. Set S_i=D_i W, H_ij=D_iD_j W. For any frozen symmetric real tensor B define the centered score Q_B=p^{-1} sum_ij B_ij D_iD_j p=B:H+S^T B S. Haar integration by parts gives E[Q_B|E]=0 and E[Q_B²|E]=E[sum B_ij D_iD_j Q_B|E]. Expanding commuting derivatives gives the terms sum B_ij B_kl W_ijkl, 2 sum B_ij B_kl H_ik H_jl, and 2 sum B_ij B_kl W_ijk S_l. The last term integrates to minus twice the first. Thus exactly
+
+E[Q_B²|E]=2 E[Tr(B H B H)|E] - E[sum B_ij B_kl W_ijkl|E].
+
+Finite Wilson plaquette incidence and bounded derivatives imply ||H||op<=C beta. The first term is bounded in absolute value by C beta²||B||HS². Each fourth derivative involves indices within one plaquette, at most four links. Its contraction is bounded by C beta times the sum of |B_ij|² for pairs within that plaquette; bounded overlap gives C beta||B||HS². Consequently E[Q_B²|E]<=C beta²||B||HS² independently of active-link count. One direction per link is essential to the commuting-derivative proof; no assertion for arbitrary noncommuting derivatives.
+
+Conditional covariance duality gives, for any near-fixed auxiliary state G with E Var(G|E)<=m delta||G||²,
+
+E sum_ij |E[G p^{-1}D_iD_j p|E]|² <= C beta² E Var(G|E) <= C beta² m delta||G||².
+
+This is signed second-score response control, not a lower bound on the physical cut forecast.
+
+## 2. A genuine independent private pair in the actual quadratic shear
+
+Write Q for the translation-invariant finite-band summed quadratic tangent form on the infinite hypercubic lattice. Global adjoint invariance makes its symmetric Hessian scalar in edge indices times the color dot product. Gauge invariance at quadratic order implies H d_0=0. In fact its scalar cross block H_12 between the spatial axes 1 and 2 contains a nonzero offset with displacement in direction 0 or 3. Suppose otherwise. Each row sum over direction-2 edges is zero, by H d_0=0 tested on a vertex potential locally equal to x_2 throughout the finite row stencil. On a fine auxiliary periodic grid take A1=±A2=phi(x0,x3)T, A0=A3=0, with nonconstant smooth periodic phi and one Abelian color T. Direction-1/2 tangents are h phi and ±h phi. If all H_12 offsets kept x0,x3 fixed, their convolution on these tangents would vanish by the zero row sum. Difference of summed Q for ± would be exactly zero. However the local radial Taylor and summation in #248/#249 yield the difference of continuum q(B) integrals: twice the nonzero integral of (partial_0 phi)²+(partial_3 phi)² times |T|². Contradiction. The opposite orientation terms are unchanged and other orientations vanish. Since a 1,2 plaquette never displaces in 0 or 3, the identified pair cannot share any plaquette. This proves existence without the explicit selected coefficient table.
+
+## 3. Detector overlap at natural thermal scale
+
+Pack well-separated translates of the nonsharing pair e,f in a dense source region with |h0| positive, so no plaquette meets two active links and no source stencil meets multiple active pairs. Freeze all other links including a local gauge tree avoiding the active pair (enlarge fixed patch; deletion of two edges leaves it connected). Conditioned on the exterior E, active links are independent vMF variables with concentration at most 6 beta. Fix derivatives in frozen tree gauge, same color for e,f. For H_a=sum_o gamma_a h0(ao)P_q(o,U), let H_i denote all terms depending on the ith active pair. The mixed derivative D_eD_f H_i at flat tree-gauge identity is gamma_a h0(az_i)c0+O(|gamma_a|a) for a fixed nonzero summed Hessian coefficient c0. On a fixed enlarged patch whose deficits are <=R/beta, tree-gauge coordinates are O(sqrt(R/beta)); mixed derivative differs by O(|gamma_a|[a+sqrt(R/beta)]). The global derivative is bounded C|gamma_a| by fixed-stencil analyticity. R=C log beta and the earlier #36 ordinary tail give arbitrary fixed polynomial smallness in beta for the bad patch. Therefore unconditional E D_eD_f H_i retains sign and magnitude c|gamma_a h0(az_i)| at large beta and small a.
+
+Since e,f conditionally independent, Q_ef=p^{-1} D_eD_f p=S_e S_f, with conditional means zero and E Q_ef²<=36 beta² (one-link score variance at most concentration by integration by parts). Exact conditional integration by parts gives E[H_a Q_ef|E]=E[D_eD_f H_i|E]. Set detector D=sum_i gamma_a h0(az_i) sign(c0) Q_ef/beta. Conditional centered detectors orthogonal, ||D||²<=C sum_i gamma_a² h0², while E H_a D>=c beta^{-1} sum_i gamma_a² h0². Thus projection of actual bare shear onto the independent mixed detector span has squared norm >=c beta^{-2} sum_i gamma_a² h0², its natural dense thermal residual scale. The exterior-predictable component is not controlled.
+
+## 4. Conditional Gaussian approximation of actual residual
+
+On the exterior-measurable event admitting a completion with fixed patch deficits <=R/beta, its complement has probability bounded by the ordinary bad-patch probability. Frozen tree logs and staple mode logs are O(sqrt(R/beta)); staple magnitudes c_i lie in [c,6]. Write each active link q_i=n_i exp(v_i/sqrt(beta)) centered on its frozen mode. Conditional Lebesgue density is proportional to exp(beta c_i cos(|v_i|/sqrt(beta))) [sin(|v_i|/sqrt(beta))/(|v_i|/sqrt(beta))]^2. On |v_i|<=beta^{1/8} Taylor expansion gives fixed polynomial moment comparison to N(0,c_i^{-1}I3) with O(beta^{-1}) error, and the outside tail is exponentially small by 1-cos t>=2t²/pi² and the thermal normalizer. All fixed moments are uniform on good exteriors.
+
+For right invariant derivatives in frozen coordinates let S_ia=-beta c_i Im(exp(v_i/sqrt(beta)))_a. Symmetric same-link second score is Q_ia,ib=S_ia S_ib-beta c_i delta_ab Re(exp(v_i/sqrt(beta))); across independent links it is S_ia S_jb. The exact centered scores s_ia=-S_ia/(sqrt(beta)c_i) and t_ia,jb=Q_ia,jb/(beta c_i c_j) thus approximate respectively v_ia and v_ia v_jb-delta_ij delta_ab/c_i up to O(beta^{-1}) in every fixed conditional Lp on good exteriors. Expand the actual stencil using Taylor and BCH at the bounded scaled frozen/mode logs:
+
+H_i=gamma_a beta^{-1}[C_E+ell_E·v+v^T B_E v]+O_L2(|gamma_a| beta^{-3/2} polylog beta),
+
+with ell_E=O(sqrt R), B_E bounded. Subtract conditional means, replace centered linear/quadratic monomials by the exact s,t. Set the approximation to zero on bad exteriors; #248 local L4 bound and arbitrary polynomial tail make its residual L2 error negligible. Errors from packed independent pairs are conditionally centered and add in variance. The dense conditional residual is therefore approximated in L2 to error O(|gamma_a| sqrt(number pairs) beta^{-3/2} polylog beta), relative o(1) at the natural thermal residual scale. This uses finite per-pair symmetric scores, not a growing-dimension noncommuting extension of section 1.
+
+## Scope and auxiliary-mask compatibility
+
+Private source masks can be added to the projection family when wholly source-side and disjoint from raw cuts; then P_C P_E=P_C exactly. Each independent-link integration grows the temporal support by at most a staple layer and preserves sup norm. Their inclusion gives the near-fixed bound for the actual mixed detector. The exterior-predictable mode-product term E[H_a|E] is not controlled, and the bare thermal scale need not be comparable to the much smaller separated physical signal. A local conditionally centered detector wholly away from the source cannot have a nonzero direct remote overlap by the tower property. Thin-cut projection changes it, requiring an additional bridge/marginal score covariance estimate. Independent proof audit passed at the stated scope. No propagated lower response or mass gap follows.
