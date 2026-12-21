@@ -77,7 +77,12 @@ and 34 for π-flux at β = 6), so only the long or random-start runs above are q
 - So the conclusion of §0 stands with a different witness: #286 needs a vacuum-weighted form of (FI), not sup_x.
   Onset (Haar-random boundary, gauge-averaged, random-start inner chains, 4³ → 6³): β = 3: 2.2 → 1.0 (no growth;
   the 6³ held-out estimate is noisier); β = 4: 4.7 → 6.5 (mild); β = 6: 5.5 → 30.3 (strong). So the sup_x failure is a
-  weak-coupling effect that sets in between β = 4 and 6, well past the β ≈ 1 wall. OPEN: larger slices.
+  weak-coupling effect that sets in between β = 4 and 6, well past the β ≈ 1 wall.
+  8³ slice (Follow-up 2, 400 samples, 200 random-start inner sweeps): Haar boundary at β = 6 gives **50.1**, so the
+  series is 5.5 → 30.3 → 50.1 on 4³ → 6³ → 8³ (volumes 1 : 3.4 : 8). It keeps growing, sublinearly in this range; with
+  400 samples in 4608 dimensions the held-out direction is crude, so this is a lower bound. Thermal boundary at β = 6
+  on 8³: 0.35. Haar at β = 4 on 8³: 4.3 (no growth from 4³ and 6³, within noise). OPEN: whether the β = 6 growth is
+  extensive, or saturates at a larger slice.
 
 Run: `./fisher L T beta ntherm nmeas nskip seed boundary nInner randomStart` and `python3 -I lane-d-fisher/fisher_inner.py <files>`.
 
