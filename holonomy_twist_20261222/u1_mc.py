@@ -4,7 +4,8 @@ Links are phases; slice-T direction-1 links = exp(i alpha / L). Measures dlogZ/d
 Usage: python3 -I u1_mc.py BETA L T ALPHA SWEEPS SEED"""
 import sys, numpy as np, time
 beta, L, T, alpha, sweeps, seed = float(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6])
-rng = np.random.default_rng(seed); shape = (T + 1, L, L, L)
+rng = np.random.default_rng(seed)
+assert L % 2 == 0, 'checkerboard update needs even L'; shape = (T + 1, L, L, L)
 U = np.ones((4,) + shape, complex); U[0, T] = 0.0; U[1, T] = np.exp(1j*alpha/L)
 fixed = np.zeros((4,) + shape, bool); fixed[1:, 0] = True; fixed[1:, T] = True; fixed[0, T] = True
 par = np.indices(shape).sum(0) % 2

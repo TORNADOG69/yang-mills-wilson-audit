@@ -1,7 +1,7 @@
 import re, sys, numpy as np, collections
 D = collections.defaultdict(dict)
 for line in open(sys.argv[1]):
-    m = re.search(r'beta=([\d.]+) L=(\d+) T=\d+ alpha=([\d.]+)\s+dlogZ/dalpha=([-\d.]+) \+- ([\d.]+)', line)
+    m = re.search(r'^beta=([\d.]+) L=(\d+) T=\d+ alpha=([\d.]+)\s+dlogZ/dalpha=([-\d.]+) \+- ([\d.]+)', line)
     if m: D[(float(m[1]), int(m[2]))][float(m[3])] = (float(m[4]), float(m[5]))
 w = np.array([1,4,2,4,2,4,2,4,1])*(np.pi/8)/3          # Simpson on 9 points over [0, pi]
 for k in sorted(D):

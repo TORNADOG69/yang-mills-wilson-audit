@@ -8,6 +8,7 @@ Usage: python3 -I sf_mc.py BETA L T ALPHA SWEEPS SEED"""
 import sys, numpy as np, time
 beta, L, T, alpha, sweeps, seed = float(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6])
 rng = np.random.default_rng(seed)
+assert L % 2 == 0, 'checkerboard update needs even L'
 shape = (T + 1, L, L, L)
 def qmul(a, b):
     a0, a1, a2, a3 = a; b0, b1, b2, b3 = b
