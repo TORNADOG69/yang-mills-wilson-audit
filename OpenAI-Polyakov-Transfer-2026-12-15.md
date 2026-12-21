@@ -54,7 +54,7 @@ I read the O(3) continuum paper's §12 (coupling bands, Proposition 12.1, Lemma 
 
 For our repo this changes how the wall should be described. I had recorded multi-step as a hard wall because our one-step constants need β ≥ 10^40 while the gap lives at β of order one. In this architecture that mismatch is not the obstruction. An RG valid only at β ≥ 10^40 is enough, provided:
 
-- (i) it iterates with errors summable along β_j ≈ β_0 + j·(11/(12π²))·log L, which is the same linear growth as theirs; and
+- (i) it iterates with errors summable along β_j ≈ β_0 + j·(11/(3π²))·log L (in β = 4/g² units, i.e. 1/g² grows by (11/(12π²))·log L per step, so β_j ≈ β_0 + j·log L/c₀ with c₀ = 3π²/11; corrected Dec 21, the earlier text gave the 1/g² increment as a β increment), which is the same linear growth as theirs; and
 - (ii) an a priori mixing bound with exponent below 6π²/11 holds at the stopping coupling.
 
 Item (i) is a large but standard program (Bałaban's multi-step small-field analysis plus our #91–#126 large-field gluing, iterated). Item (ii) is the real missing input, and §3 explains why the 2D route to it does not exist for gauge fields.
