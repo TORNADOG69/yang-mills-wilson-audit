@@ -16,7 +16,7 @@ def lemma_mb(trials=200):
         B = rng.random((n, n)) + 0.05; T = B @ B.T; T /= np.linalg.eigvalsh(T).max()
         X = rng.random((n, n)) * rng.uniform(0, 4); X = (X + X.T) / 2
         th = rng.uniform(0.05, 0.5); Tth = T * np.exp(th * X)
-        ell = 1; k = 8; P = 8; H = 4
+        ell = 1; k = int(rng.choice([8, 10, 12])); P = k; H = P // 2
         s = int(rng.integers(2, H - ell)); r = H - ell - s
         if r < 1: continue
         A = (np.diag(rng.normal(size=n)) @ T + T @ np.diag(rng.normal(size=n))) / 2
@@ -33,9 +33,11 @@ def lemma_mb(trials=200):
         L = np.linalg.cholesky(T + 1e-13 * np.eye(n)); Li = np.linalg.inv(L)
         Rth = np.linalg.eigvalsh(Li @ Tth @ Li.T).max()
         sv = np.linalg.svd(A, compute_uv=False); Rk = ((sv**k).sum() / Z)**(2 / k)
-        worst_tr = max(worst_tr, abs(Qtr) - Rth * Rk); cnt += 1
+        if np.linalg.eigvalsh((Tth + Tth.T) / 2).min() >= -1e-12:   # Holder/Weyl step needs T_theta PSD
+            worst_tr = max(worst_tr, abs(Qtr) - Rth * Rk); cnt += 1
     assert worst_id < 1e-9 and worst_tr <= 1e-12, (worst_id, worst_tr)
-    print(f"(i) Lemma MB: {cnt} cases, max rel identity error {worst_id:.1e}, Holder trace bound holds")
+    assert cnt >= 20, cnt
+    print(f"(i) Lemma MB: identity on all cases, trace bound on {cnt} PSD cases, max rel identity error {worst_id:.1e}, Holder trace bound holds")
 
 # ---------- (ii) Lemma C ----------
 def Ares(k): return ive(2, k) / ive(1, k)
