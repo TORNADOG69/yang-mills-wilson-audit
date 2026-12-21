@@ -11,7 +11,7 @@ Part S: SU(2) one-link toy (nonabelian, every beta). Slice = one SU(2) link x,
           (R-sup)  lambda1^2 <= k/(1+k),       k = C_P * sup_x I(x)
           (R-h1)   lambda1^2 <= k1/(1+k1),     k1 = R(h1) * I_pi(h1)
         plus the gradient identity grad(Ph)(x) = Cov_x(s, h) by finite differences.
-Run: python3 -I mix_20261221/check_theorem_r_20261221.py   (numpy, scipy; ~20 s)
+Run: python3 -I mix_20261221/check_theorem_r_20261221.py   (numpy, scipy; ~2 min)
 """
 import numpy as np
 from numpy.polynomial.legendre import leggauss
@@ -49,6 +49,21 @@ for beta, n, m2 in [(1.0, 16, 0.01), (2.3, 32, 0.0), (6.0, 24, 0.05)]:
     k = Cp*I
     check(f"G2 multimode equality beta={beta} n={n} m2={m2}", abs(k/(1+k) - rho1**2) < 1e-9,
           f"rho1^2={rho1**2:.6f} bound={k/(1+k):.6f}")
+
+# G3: independent check, diagonalize a discretized one-mode Gaussian transfer
+for beta, g in [(1.0, 0.3), (2.3, 0.05)]:
+    xs = np.linspace(-14/np.sqrt(beta), 14/np.sqrt(beta), 1401); dx = xs[1]-xs[0]
+    X, Y = np.meshgrid(xs, xs, indexing='ij')
+    A = np.exp(-beta*(Y-X)**2/2 - beta*g*(X**2+Y**2)/4)*dx
+    ev, V = np.linalg.eigh(A)
+    rho = ev[-2]/ev[-1]
+    psi = np.abs(V[:, -1]); pi = psi**2/np.sum(psi**2)
+    v = np.sum(pi*xs**2) - np.sum(pi*xs)**2
+    i0 = len(xs)//2; p0 = A[i0]*psi/(ev[-1]*psi[i0])            # Doob kernel row at x=0
+    mu = np.sum(p0*xs); q = np.sum(p0*(xs-mu)**2)
+    k = v*beta**2*q
+    check(f"G3 discretized Gaussian beta={beta} g={g}", abs(k/(1+k) - rho**2) < 1e-6,
+          f"rho^2={rho**2:.8f} bound={k/(1+k):.8f}")
 
 # ---------------- Part S: SU(2) one-link toy ----------------
 NT = 400
@@ -133,5 +148,32 @@ for beta, alpha in [(0.5, 0.25), (1.0, 0.5), (1.0, 2.0), (2.3, 1.15), (4.0, 2.0)
     mid = slice(NT//8, 7*NT//8)
     err = np.max(np.abs(dPh[mid] - VI[mid, 2]))/np.max(np.abs(dPh[mid]))
     check(f"S4 gradient identity beta={beta}", err < 2e-3, f"rel err {err:.1e}")
+
+# S5: a priori weighted factor I_hat = sup_h E_pi[I Var_x h]/E_pi[Var_x h] (generalized Rayleigh quotient), and the
+# horizontal version (class x: the perpendicular directions are the conjugation orbit, so I_hor = Var_par).
+from scipy.linalg import eigh as geigh
+def ihat(T, Kb=30):
+    beta = T['beta']; M = T['M']; psi = T['psi']; pi = T['pi']
+    Bm = np.array([np.cos(j*TH) for j in range(1, Kb+1)])
+    A = np.zeros((Kb, Kb)); B = np.zeros((Kb, Kb)); Ah = np.zeros((Kb, Kb)); Istar = 0
+    for ix in range(NT):
+        cx, sx = c[ix], s[ix]
+        Kfull = np.exp(beta*(cx*c[:, None] + sx*s[:, None]*uu[None, :]))
+        w = Kfull*(M*psi*HAAR)[:, None]*(wu/2)[None, :]; w /= w.sum()
+        spar = -beta*(c[:, None]*sx - s[:, None]*cx*uu[None, :])
+        Epar = (w*spar).sum(); Vpar = (w*(spar-Epar)**2).sum()
+        Vperp = (w*(beta**2)*(s[:, None]**2)*(1-uu[None, :]**2)).sum()/2
+        I = max(Vpar, Vperp); Istar = max(Istar, I)
+        wm = w.sum(1); m = Bm @ wm
+        Q = (Bm*wm) @ Bm.T - np.outer(m, m)
+        A += pi[ix]*I*Q; Ah += pi[ix]*Vpar*Q; B += pi[ix]*Q
+    return geigh(A, B, eigvals_only=True)[-1], geigh(Ah, B, eigvals_only=True)[-1], Istar
+
+for beta, alpha in [(1.0, 0.5), (2.3, 1.15), (6.0, 3.0)]:
+    T = toy(beta, alpha)
+    Ih, Ihh, Is = ihat(T)
+    Cp = poincare_class(T['pi']); k = Cp*Ih; lam = T['lam']
+    check(f"S5 Theorem R' beta={beta} alpha={alpha}", lam**2 <= k/(1+k)+1e-9 and Ihh <= Ih+1e-12 and Ih <= Is+1e-12,
+          f"I*/b={Is/beta:.3f} Ihat/b={Ih/beta:.3f} Ihat_hor/b={Ihh/beta:.3f} lam1^2={lam**2:.4f} R' bound={k/(1+k):.4f}")
 
 print("ALL PASS" if ok else "SOME FAIL")
