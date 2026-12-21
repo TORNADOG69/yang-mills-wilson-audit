@@ -28,11 +28,12 @@ testable claim about #289's frustrated mode (§3).
    priori quantity) stays near the first-excitation value in the SU(2) class-function toy: 0.393β against 0.362β at
    β = 6, while the worst-case I* rises to 1.03β. Gauge-horizontal projection lowers Î to 0.206β, 0.277β, 0.335β at
    β = 1, 2.3, 6.
-5. **Horizontal projection and #289 (PROVED identity, OPEN test).** Only the score covariance orthogonal to gauge
-   orbits enters. #289's volume-growing frustrated mode is described there as a global color rotation; through
-   K(gxg⁻¹, gyg⁻¹) = K(x,y) that direction is vertical and drops out exactly. If Lane D finds the growth gone after
-   projection, the sup form of Lane C's (FI) may survive, which would make Lane C's full-cut gradient bound (#286 Open
-   iii) unconditional in the vacuum sector.
+5. **Horizontal projection and #289 (PROVED identity; the test came back negative).** Only the score covariance
+   orthogonal to gauge orbits enters. I tested whether #289's volume-growing frustrated mode is pure gauge, by
+   projecting out the residual-gauge tangent at the pinned π-flux slice in fresh runs of #289's code (§3). It is not:
+   the held-out top eigenvalue is 52β on 4³ and 139β on 6³ at β = 6, unchanged by the projection. So the sup form of
+   Lane C's (FI) fails even horizontally (for the joint (y, U₀) score; #289's open item (a), the inner U₀ average,
+   is still untested). The vacuum-weighted Î is the form left standing.
 6. **Route selection (PROVED for Gaussian, GUESS for SU(2)).** The shortcut C_P(π) ≤ C_P(μ_T) through the Langevin
    gap of the 4D measure squares ξ and lands exactly on the window edge 2c₀. An a priori argument has to control a
    quantity scaling like ξ.
@@ -103,14 +104,23 @@ orbit) lowers I_π(h₁) by 2 to 23%. I(x) peaks at x = −1, where the π densi
 vacuum-weighting gain without knowing h₁ (checker S5, Ritz basis cos jθ, j ≤ 30; the review found 0.385β at β = 6
 with j ≤ 120 on its own quadrature, so the third digit is quadrature-dependent).
 
-## 3. What Lane D can test on the 4D measure
+## 3. The horizontal Fisher test on the 4D measure (CHECKED, negative)
 
-Request filed in lane-d/ (FROM-MAIN-measure-R-and-Ipi-2026-12-21.md). At β = 1, 2.3 and the #289 values, pinned
-boundaries flat, thermal, Haar and π-flux, L = 4, 6:
-1. the horizontal score covariance ‖Π_hor Cov Π_hor‖, with the tangents of the residual gauge orbit at the pinned x
-   projected out (the global color rotation in particular). Prediction: #289's π-flux volume growth (45β on 4³, 156β on
-   6³ at β = 6) disappears if the mode is pure gauge. If it does not, the sup form of (FI) is dead for good.
-2. Î_hor by the vacuum-weighted estimator (outer x thermal, inner chain at pinned x), and the 0⁺⁺-proxy R(h).
+#289's fisher.c, unchanged, L³ × 16, 3000 samples, seed 7; flat and π-flux pinned slices are center-valued, so Ad(x)
+is trivial and the residual-gauge tangent at x is the range of the lattice gradient on su(2)-valued 0-forms (189
+dimensions on 4³, 645 on 6³). `mix_20261221/hproj_20261221.py` projects it out; numbers in `hproj_summary.txt`.
+
+| boundary | β | L | top/β full | top/β horizontal | held-out full | held-out horizontal |
+|---|---|---|---|---|---|---|
+| flat | 6 | 4 | 1.40 | 0.86 | 0.87 | 0.74 |
+| π-flux | 6 | 4 | 54.7 | 54.6 | 52.0 | 52.0 |
+| π-flux | 6 | 6 | 188 | 188 | 139 | 139 |
+| π-flux | 1 | 4 | 0.50 | 0.45 | 0.25 | 0.24 |
+
+The collective π-flux mode is horizontal and grows with the volume after projection. At β = 1 everything is O(0.25β),
+as #289 found. Caveat: this is the joint (y, U₀) covariance, an upper bound for the gauge-averaged score; the inner U₀
+average (#289 open (a)) could still remove it. Remaining requests to Lane D (filed in lane-d/): that inner average,
+and the vacuum-weighted Î_hor on the 4D measure (outer x thermal, inner chain at pinned x).
 
 ## 4. Which quantity can carry the window
 
@@ -144,10 +154,10 @@ these linear observables carry the soft photon modes.
 
 - PROVED: Lemma S (with horizontal projection), Lemma TV, Theorems R and R′ and the first-excitation form, Gaussian
   identity, Prop LZ(i) under the T-uniform hypothesis, Lemma NL.
-- CHECKED: SU(2) class-function toy (§2), Gaussian scaling in LZ(ii).
+- CHECKED: SU(2) class-function toy (§2), Gaussian scaling in LZ(ii), the negative 4D horizontal test (§3).
 - GUESS: z = 2 for SU(2) Langevin; LZ(ii)–(iii) for SU(2).
 - OPEN: #288 open item 1 itself (by (GW), any C_P(π) bound is the gap); the other half of Lane B's Euclidean comparison;
-  the 4D horizontal Fisher test of §3.
+  the gauge-averaged (inner U₀) version of the §3 test, and the 4D vacuum-weighted Î.
 - What this note is: a reformulation plus two sharpenings (a priori Î, horizontal projection) and a route-selection
   fact. It is not progress on the inequality itself.
 
@@ -157,7 +167,7 @@ these linear observables carry the soft photon modes.
   B's comparison); Gaussian identity; horizontal projection is exact; C_P(π) ≤ T-uniform C_P(μ_T); Lemma NL (point
   statement only).
 - **Checked:** SU(2) class-function toy: the h₁ bound keeps 69–93% of aΔ; Î/β ≤ 0.40 (horizontal ≤ 0.34) up to β = 6 while I*/β reaches 1.
-- **Open, next:** Lane D's 4D horizontal Fisher test (§3). If #289's frustrated growth is pure gauge, prove the
-  horizontal (FI) and feed it to #286 Open iii. Do not count a C_P(π) bound as a reduction of the gap ((GW)). Do not
+- **Open, next:** the §3 test with the inner U₀ average; measure the vacuum-weighted Î_hor on the 4D measure. The
+  horizontal sup form is dead for the joint score (§3). Do not count a C_P(π) bound as a reduction of the gap ((GW)). Do not
   route through the Langevin gap without a square root (Prop LZ).
 - **Run:** `python3 -I mix_20261221/check_theorem_r_20261221.py` (numpy, scipy; about 2 min; ALL PASS).

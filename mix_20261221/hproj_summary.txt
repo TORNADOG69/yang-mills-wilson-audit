@@ -1,0 +1,6 @@
+# Horizontal projection of #289's score covariance (fisher.c from lane-d, seed 7, ntherm 300, nmeas 3000, nskip 2, T=16)
+# boundary 0 = flat, 2 = pi-flux (center-valued, so the residual-gauge tangent at x is range of the lattice gradient)
+fi_L4_b6_bd0.txt: N=3000 D=576 vert dim=189  top/beta full=1.403 horiz=0.858  held-out full=0.865 horiz=0.739  MP edge=2.07
+fi_L4_b6_bd2.txt: N=3000 D=576 vert dim=189  top/beta full=54.654 horiz=54.623  held-out full=51.970 horiz=52.018  MP edge=2.07
+fi_L4_b1_bd2.txt: N=3000 D=576 vert dim=189  top/beta full=0.498 horiz=0.448  held-out full=0.245 horiz=0.235  MP edge=2.07
+fi_L6_b6_bd2.txt: N=3000 D=1944 vert dim=645  top/beta full=187.816 horiz=187.700  held-out full=138.643 horiz=138.800  MP edge=3.26
