@@ -28,12 +28,16 @@ testable claim about #289's frustrated mode (§3).
    priori quantity) stays near the first-excitation value in the SU(2) class-function toy: 0.393β against 0.362β at
    β = 6, while the worst-case I* rises to 1.03β. Gauge-horizontal projection lowers Î to 0.206β, 0.277β, 0.335β at
    β = 1, 2.3, 6.
-5. **Horizontal projection and #289 (PROVED identity; the test came back negative).** Only the score covariance
-   orthogonal to gauge orbits enters. I tested whether #289's volume-growing frustrated mode is pure gauge, by
-   projecting out the residual-gauge tangent at the pinned π-flux slice in fresh runs of #289's code (§3). It is not:
-   the held-out top eigenvalue is 52β on 4³ and 139β on 6³ at β = 6, unchanged by the projection. So the sup form of
-   Lane C's (FI) fails even horizontally (for the joint (y, U₀) score; #289's open item (a), the inner U₀ average,
-   is still untested). The vacuum-weighted Î is the form left standing.
+5. **Gauge-averaged score (Lane B, PROVED; toy CHECKED) and the 4D picture.** Theorem R holds with the gauge-averaged
+   score s̄ = E[s | x, gauge orbit of y] (temporal links integrated), with Cov_x(s̄) ≤ Π_hor Cov_x(s) Π_hor ≤ Cov_x(s)
+   (lane-b/REVIEW-PR317-Theorem-R-2026-12-22.md). In the toy this makes the first-excitation form within 0.5% of the
+   true gap at every β, and I_π(h₁)/β falls with β (0.14, 0.14, 0.11 at β = 1, 2.3, 6). On the 4D measure: #289's
+   volume-growing π-flux mode is a temporal-link gauge mode. Projecting out only the slice-gauge tangent at x does not
+   remove it (my runs, §3: 52β on 4³, 139β on 6³ at β = 6), but averaging the temporal links does (#289 Follow-up 1,
+   lane-c/from-lane-d-fisher-test). What survives is the Haar-random boundary at β = 6, 5.5β (4³) → 30.3β (6³) →
+   50.1β (8³): a genuinely frustrated boundary, π-negligible. At β = 1 the sup form holds with C ≈ 0.25 on every
+   boundary tried, up to 8³. So the vacuum-weighted Î with s̄ is the form left standing at weak coupling, and at the
+   wall β ≈ 1 even the sup form is consistent with the data.
 6. **Route selection (PROVED for Gaussian, GUESS for SU(2)).** The shortcut C_P(π) ≤ C_P(μ_T) through the Langevin
    gap of the 4D measure squares ξ and lands exactly on the window edge 2c₀. An a priori argument has to control a
    quantity scaling like ξ.
@@ -104,23 +108,24 @@ orbit) lowers I_π(h₁) by 2 to 23%. I(x) peaks at x = −1, where the π densi
 vacuum-weighting gain without knowing h₁ (checker S5, Ritz basis cos jθ, j ≤ 30; the review found 0.385β at β = 6
 with j ≤ 120 on its own quadrature, so the third digit is quadrature-dependent).
 
-## 3. The horizontal Fisher test on the 4D measure (CHECKED, negative)
+## 3. Slice-horizontal projection on the 4D measure (CHECKED): it does not remove #289's mode; temporal averaging does
 
-#289's fisher.c, unchanged, L³ × 16, 3000 samples, seed 7; flat and π-flux pinned slices are center-valued, so Ad(x)
-is trivial and the residual-gauge tangent at x is the range of the lattice gradient on su(2)-valued 0-forms (189
+#289's fisher.c, unchanged, L³ × 16, 3000 samples, seed 7. Flat and π-flux pinned slices are center-valued, so Ad(x)
+is trivial and the slice-gauge tangent at x is the range of the lattice gradient on su(2)-valued 0-forms (189
 dimensions on 4³, 645 on 6³). `mix_20261221/hproj_20261221.py` projects it out; numbers in `hproj_summary.txt`.
 
-| boundary | β | L | top/β full | top/β horizontal | held-out full | held-out horizontal |
+| boundary | β | L | top/β raw | top/β slice-horizontal | held-out raw | held-out horizontal |
 |---|---|---|---|---|---|---|
 | flat | 6 | 4 | 1.40 | 0.86 | 0.87 | 0.74 |
 | π-flux | 6 | 4 | 54.7 | 54.6 | 52.0 | 52.0 |
 | π-flux | 6 | 6 | 188 | 188 | 139 | 139 |
 | π-flux | 1 | 4 | 0.50 | 0.45 | 0.25 | 0.24 |
 
-The collective π-flux mode is horizontal and grows with the volume after projection. At β = 1 everything is O(0.25β),
-as #289 found. Caveat: this is the joint (y, U₀) covariance, an upper bound for the gauge-averaged score; the inner U₀
-average (#289 open (a)) could still remove it. Remaining requests to Lane D (filed in lane-d/): that inner average,
-and the vacuum-weighted Î_hor on the 4D measure (outer x thermal, inner chain at pinned x).
+So the mode is not along the slice-gauge orbit of x. It lives in the temporal links U₀ (residual gauge acting on
+U₀ and y), and #289 Follow-up 1's inner U₀ average, which computes the gauge-averaged score s̄ of item 5, removes it.
+The slice-horizontal projection is the weaker of the two reductions (Cov(s̄) ≤ Π_hor Cov(s) Π_hor), and this run
+shows the gap between them is the whole collective mode. Remaining 4D request to Lane D (lane-d/): the vacuum-weighted
+Î with s̄ (outer x thermal, inner chain at pinned x), which is the quantity in Theorem R′.
 
 ## 4. Which quantity can carry the window
 
@@ -131,8 +136,9 @@ gap on gauge-invariant functions).
 slice function has the same gradient under both. So Theorem R also holds with κ = C·Î_hor.
 (ii) PROVED for Gaussian, GUESS for SU(2): C_P(π) ~ 1/(2βω_min) scales like ξ, while C_P(μ) ~ 1/(βm²) scales like ξ²
 (dynamic exponent z = 2). With Î ~ β, κ = C_P(μ)Î gives ξ_ap ~ ξ² ~ e^{2c₀β}, the window edge, never inside it.
-(iii) GUESS: a Helffer–Sjöstrand plus Combes–Thomas route turns a Langevin-type gap γ into a decay rate of order
-√γ, which would keep the room (need γ ≥ e^{−c′β}, c′ < 4c₀). It needs a gap of the Witten Laplacian on all 1-forms,
+(iii) GUESS, and Lane B (lane-b/LANGEVIN-ROUTE-2026-12-22.md) shows the generic version fails: a Lieb–Robinson split
+gives a rate linear in γ, even for the free field (rate ≈ m²/3 against the true m), so it lands on the window edge
+again. A rate of order √γ, which would keep the room (need γ ≥ e^{−c′β}, c′ < 4c₀). It needs a gap of the Witten Laplacian on all 1-forms,
 in practice a Hessian floor that the Wilson action lacks at β ≈ 1 (#118 had one only in the small-field region).
 Shen–Zhu–Zhu bound the Langevin gap at strong coupling; the conversion of their range to this β convention is not
 checked here.
@@ -154,10 +160,10 @@ these linear observables carry the soft photon modes.
 
 - PROVED: Lemma S (with horizontal projection), Lemma TV, Theorems R and R′ and the first-excitation form, Gaussian
   identity, Prop LZ(i) under the T-uniform hypothesis, Lemma NL.
-- CHECKED: SU(2) class-function toy (§2), Gaussian scaling in LZ(ii), the negative 4D horizontal test (§3).
+- CHECKED: SU(2) class-function toy (§2), Gaussian scaling in LZ(ii), the 4D slice-horizontal test (§3).
 - GUESS: z = 2 for SU(2) Langevin; LZ(ii)–(iii) for SU(2).
 - OPEN: #288 open item 1 itself (by (GW), any C_P(π) bound is the gap); the other half of Lane B's Euclidean comparison;
-  the gauge-averaged (inner U₀) version of the §3 test, and the 4D vacuum-weighted Î.
+  the 4D vacuum-weighted Î with the gauge-averaged score; the Haar-boundary sup failure at β = 6 (π-negligible).
 - What this note is: a reformulation plus two sharpenings (a priori Î, horizontal projection) and a route-selection
   fact. It is not progress on the inequality itself.
 
@@ -167,7 +173,7 @@ these linear observables carry the soft photon modes.
   B's comparison); Gaussian identity; horizontal projection is exact; C_P(π) ≤ T-uniform C_P(μ_T); Lemma NL (point
   statement only).
 - **Checked:** SU(2) class-function toy: the h₁ bound keeps 69–93% of aΔ; Î/β ≤ 0.40 (horizontal ≤ 0.34) up to β = 6 while I*/β reaches 1.
-- **Open, next:** the §3 test with the inner U₀ average; measure the vacuum-weighted Î_hor on the 4D measure. The
-  horizontal sup form is dead for the joint score (§3). Do not count a C_P(π) bound as a reduction of the gap ((GW)). Do not
+- **Open, next:** measure the vacuum-weighted Î with s̄ on the 4D measure (Lane D). Use s̄, not the raw or
+  slice-horizontal score: the π-flux mode is a temporal-link gauge mode (§3, item 5). Do not count a C_P(π) bound as a reduction of the gap ((GW)). Do not
   route through the Langevin gap without a square root (Prop LZ).
 - **Run:** `python3 -I mix_20261221/check_theorem_r_20261221.py` (numpy, scipy; about 2 min; ALL PASS).
