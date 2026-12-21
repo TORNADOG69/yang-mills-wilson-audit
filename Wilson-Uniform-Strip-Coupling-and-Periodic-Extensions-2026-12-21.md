@@ -1,0 +1,51 @@
+# Coupling and periodic-space extensions of the full physical Wilson strip gap
+
+21 December 2026. Independently audited research draft; base 9179cb5 and follow-up to #300. Two separate statements for the actual one-cube-thick SU(2) Wilson transfer: (I) open longitudinal strip, all lengths, 1<=beta<=1.03, relative second eigenvalue <=exp(-.0005); (II) periodic longitudinal strip at beta=1, all nondegenerate circumferences N>=3, a positive uniform gap (same rate for N>=64). No growing transverse-volume or continuum result. Do not combine the two statements into periodic beta=1.03 without additional checks.
+
+## I. Coupling interval for the OPEN strip
+
+Use exactly the #300 physical trace and occupation construction. Let B=103/100, r=6171/25000=.24684, z0=217/192. The normalized one-link SU(2) Wilson kinetic eigenvalue gamma_m(beta)=I_(m+1)(beta)/I_1(beta) satisfies gamma_m<=r^m by monotonicity in beta for gamma1 and decreasing consecutive ratios. gamma1(B)<r by series. z(beta)>=z0. The normalized square class kernel W has |W-1|<=delta=(1+r^4)/(1-r^4)^3-1<.014975 and |log W|<=delta/(1-delta)<.016.
+
+The arbitrary-twist full-spin bridge low degree-two calculation bounds ||P2 V_1 P2||<3.38. To replay the low norm: for the square edges (0,1),(1,2),(2,3),(3,0), truncate each character index m<=5 with integer upper coefficients [1000000,480388,117676,19373,2402,239]/10^6. For any incoming pair labels a,b and outgoing c,d in the SU2 fusion ranges, a character multiplication block has norm at most (m+1)gamma_m sqrt(min(((c+1)/(a+1))/((d+1)/(b+1)),reciprocal)). This follows from the two Clebsch-Gordan index sides and Schur row-column Cauchy, unchanged by unitary twists. Enumerate all input/output total label-two patterns (four single 2 labels followed by six lexicographic 1,1 pairs), all four bond m in range(6), and compatible intermediate labels at vertices after their first incident bond. Multiply upper coefficients, rounding square roots upward to units 1/10000. The resulting 10x10 majorant has weighted rows <3.371 using weights [4014,3313,4474,5086,8545,7258,8356,7803,7082,10000], with common denominator 10^40. Full bond Fourier sup tail for m>=6 is <.00016, full/truncated bond sup <2.41, so telescoping error <4*.00016*2.41^3<.009. This proves 3.38 for all spins. Independent resmoothing at auxiliary kinetic beta=5/2 gives ||K_(5/2)^(.5) V_1 K_(5/2)^(.5)||<2.875 from the earlier aligned row integral estimate. These are local bounds, not a Perron comparison.
+
+For beta in [1,B], pointwise V_beta<=exp(4(B-1)) V_1 since the z normalization increases. On even total degree >=4 the diagonal resmoothing ratio gamma_m(beta)/gamma_m(5/2) <= (B*121/240)^m follows from consecutive upper Bessel ratio beta/[2(j+1)] and lower ratio at 5/2 obtained by one recurrence, (5/2)/[2(j+1)+(5/2)^2/(2(j+2))]. The maximum quotient factor is at j=1. Positivity bounds the entire even Q block by the sum of its low/high diagonal compression norms (factor the positive operator by its square root and use row Cauchy). Divide by W>=1-delta:
+
+    q <= exp(4(B-1)) [3.38*r^2+2.875*(B*121/240)^4]/(1-delta) < .4751.
+
+The audited #296 two-row even offdiagonal formula gives
+
+    b^2 <= [sum_{m=4,6,...,20} w_m r^m + 5*(r/.4)^22]/(1-delta)^2 <.083,
+    w=[16,64,236,1728,14752,131652,1150832,8262892,50278174].
+
+For charged square gauge average, X=2 B^2[1+(sqrt(delta)+delta)/(1-delta)], using the relative staple quaternion density k*k(u) k*k(AuB) as in #298. The conditional Bessel estimate gamma1(kappa)<=sqrt(y)/(4+y/(6+B^2/2)), y=kappa^2, is concave increasing on [0,4B^2]. Jensen yields alpha^2<= X/(4+X/(6+B^2/2))^2<.127; use sqrt(delta)<.12238. All numerical local inequalities follow by rational series: Bessel sum through k=16 plus next term/(1-(B/2)^2/((18)(18+n))); exp(.12)<1127497/10^6 from series through k=16. These bounds are absolute local normalized q,b, not relative to a compressed Perron value.
+
+Occupation tilt x=.526>.4751*exp(.1), vertical multiplier a=.175>=.083/.4751, horizontal A=.127. Use #300 exact width-mask integer DP of section 6 with x,a,A replaced by 526/1000,175/1000,127/1000. For every previous nonzero p and next m omit transition when (p AND m)=0: any connected rectangle occupancy must overlap consecutive columns; disconnected overcount otherwise retained. Use D=10^18, widths<=9, lengths<=20, both orientations, exact extent flags with ell>=w and ell>w respectively. Reproducible directed-rounding totals: U_head D=17818173246904167, M_head D=28468079867386664. Weighted row test 2^pop: every row <.23 and initial weighted mass <.280. Long tail both moments <=18*.280*81 sum_{ell>=21} ell^2*.23^(ell-1)<4.132e-8.
+
+Minwidth>=10: same #300 percolation bound with s=.419>sqrt(a), p=.526=x for U and .537 for M. Then U_wide<=p(s/(1-p))^40(A/s^2)^10<.000148652 at p=.526; M_wide<=same expression/[2.718(1-x/p)]<.006972435 at p=.537. Exact rational comparisons give U<.017967, M<.03545. With KP=.09 and size inflation .005, 5U<.089835<.09. Weighted class row <=.064 exp(.005)+16 exp(.01) M/(1-5M)<.77. Periodic-time long occupation sizes cost exponentially: BFS tail x/(1-s)<1, any all-Q temporal column trace constant is bounded on this compact beta band, absorbed at fixed spatial length as in #300. Same positive full-spectrum trace-pressure extraction gives the rate .0005. The endpoint 1.03 is certified, not a physical critical value.
+
+## II. Periodic longitudinal strip at beta=1
+
+Same transverse class and actual Wilson transfer as #300, but x is cyclic length N>=3. Independent square center signs z_x(t) induce longitudinal bond signs epsilon_b=z_x z_(x+1), product +1. The image is the even-product subgroup, whose parity annihilator is all-even or all-odd, not independently even bonds. Local plaquettes and endpoint actions preserve parity. Thus full physical trace decomposes exactly into two sectors. The one-bond center flip (a symmetry rather than a periodic gauge redundancy) commutes transfer; positive unique Perron is even. Odd sector must be controlled, not discarded.
+
+On infinite-time spatial cylinder, even expansion uses cyclic horizontal runs: fully occupied horizontal row has h=0, no endpoint charge or horizontal boundary. Every finite vertical run pays exactly the #300 cost; q=.474,a=37/237,A=.122. A nonwinding component lifts uniquely to plane at a root; a spatial-winding connected component visits all N columns, so v>=N and perimeter p=2(v+h)>=2N on infinite time. Root BFS count <=binom(n+p,p). With x=.524,s=.396,A<a, sum over n first using sum_{n>=0}binom(n+p,p)x^n=(1-x)^(-p-1), and t=s/(1-x)=99/119. Winding moment bounds:
+
+    Uwind <= t^(2N)/[(1-x)(1-t)],
+    Mwind <= x/(1-x)^2*t^(2N)*[(2N+1)/(1-t)+t/(1-t)^2].
+
+For N>=64 these are <7.383e-10 and <1.09e-7. Plane counts <.015717,.027113 from #300, so U<.017,M<.028 still. Use exactly #300 KP=.09, inflation=.005, weighted row <.61. For finite time period P, DO NOT use perimeter lower bound on doubly winding components (whole torus p=0). Any temporal-spanning component has n>=P/2; at fixed N trace prefactor <=35^N and generic BFS bound sum_p binom(n+p,p)s^p=(1-s)^(-n-1) yields exponentially small tail ratio x/(1-s)<.868, with polynomial size moment. Periodize infinite-time SPATIAL CYLINDER class potentials; short temporal supports lift without ambiguity, long/spanning clusters cost exponential size tilt. The unchanged pressure extraction recovers even-sector lambda2/lambda1<=exp(-.0005) for N>=64.
+
+### Odd full-sector bound
+
+Normalize one longitudinal Bhat by local vacuum constant as in #300, f=V/Z. Single-link r=49/204 bounds gamma1; odd kinetic K<=r P1+r^3 I where P1 is 16 single-site first harmonics phi_(i,alpha)=2 quaternion coordinate. B*B equality gives ||Bhat_odd||<=r||P1 f P1||+r^3||f||inf. For arbitrary twisted four-cycle f, let eta=.01566; W>=1-eta, Z_b>=1.5767, ||f||inf<=exp(4)/1.5767. Single-site marginal k^{*4}(A g B g^-1)/W bounded by (1+eta)/(1-eta), so Gram diagonal blocks <1.032. Pair cyclic distance d=1,2 has density product of twisted d and 4-d kernels divided by W. Direct fundamental cross-covariance operator norm r^d+r^(4-d), since E_Haar(4q_i q_i^T)=I and twists act orthogonally. Higher tensor terms contribute to degree(1,1) only for neighboring indices by SU2 fusion. Their L2 bound (hence each unit-coordinate product expectation) is
+
+    extra_d <= 12*(r^d*(r/6)^(4-d)+(r/6)^d*r^(4-d))/(1-1/432).
+
+Here gamma_{m+1}<=gamma_m/[2(m+2)], successive terms decrease by at least factor 1/432. Thus adjacent Gram block <.2651, opposite <.1196; full Gram row <1.682. Consequently q_odd<r*1.682+r^3*54.599/1.5767<.885. Local normalized odd trace=sinh(4)/z^4<17.1 by constant odd kinetic diagonal. One trace factor, remaining operator norms and unitary gauge rotations give odd trace per bond <=20*.885^P. Hence Z_odd(P)<=20^N*.885^(NP) Z_base(P) with same scalar normalization as even sector. Even cluster bound |log Xi_even|<=.017 NP for sufficiently large P at fixed N>=64, so Z_even>=exp(-.017 NP) Z_base. Positive spectral traces and P roots give lambda_odd/lambda_even<(.885 exp(.017))^N<.901^N. Together with even rate this gives full relative second eigenvalue <=exp(-.0005) for N>=64.
+
+For finitely many N<64, unprojected transfer positive continuous kernel min/max ratio R<=exp(26N) from at most 8N links, 5N faces. Perron ground-state ratio <=R, and Doob transition density relative to invariant phi^2 Haar >=R^-3, giving relative second eigenvalue <=1-exp(-78N) also on gauge-invariant physical restriction. Positive uniform bound over these finitely many lengths. This proves the periodic beta=1 theorem.
+
+## III. Why not directly take growing transverse width?
+
+Even for k disjoint square connectors with normalized positive S and <1,S1>=1 but b_actual=||Q S1||>0, full tensor S^k with a single global constant projector has offdiagonal norm^2=(1+b_actual^2)^k-1. Its Perron lambda>1 and p=|<1,psi>|^2<1, so Q S^k Q has norm >=lambda^k(1-p^k). Thus one whole-cross-section Haar constant cannot keep q<1,b small uniformly even in a product comparator. Transverse-local subdivision/dressing with shared gauge coupling would be needed for growing-width results. This is not a counterexample to the actual Wilson mass gap.
+
+Both extensions are fixed-lattice, fixed narrow transverse geometry only. No continuum Yang-Mills mass-gap claim.
