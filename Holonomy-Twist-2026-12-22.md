@@ -31,7 +31,11 @@ Boundary data: slice 0 has all spatial links = 1. Slice T has every direction-1 
 
    is the vortex free energy at α=π. In 't Hooft's picture (LITERATURE), confinement corresponds to ΔF(π)→0 as L→∞. (Tomboulis–Yaffe's area-law bounds are for the periodic torus, not this Dirichlet geometry.)
 
-   *Remark (sketch, not written out; OPEN to check).* In the transfer-matrix picture the α=π boundary state is the α=0 one acted on by a center-twisted gauge transformation Ω. Ω acts as ±1 on the two electric-flux sectors. If that holds, Z(π)/Z(0)=(Z₊−Z₋)/(Z₊+Z₋) with Z_± ≥ 0 by transfer-matrix positivity, so ΔF(π) ≥ 0, and ΔF(π)→0 iff the electric-flux ratio Z₋/Z₊→0.
+5. **Prop. E (PROVED): 0 < Z(π) ≤ Z(0), i.e. ΔF(π) ≥ 0; electric-flux form.** Write Z(α)=𝒯(C_0,C_α), where C_α is the slice-T data, and 𝒯=K(M²K)^{T−1} is the transfer kernel. Here K is the temporal-plaquette kernel with the temporal links integrated (a gauge average), and M² is the spatial Boltzmann factor of a bulk slice. K is a positive operator, since the temporal-plaquette weight e^{(β/2)Re tr(xy†)} has positive character coefficients and the gauge average is a projector commuting with it. Hence 𝒯=K^{1/2}(K^{1/2}M²K^{1/2})^{T−1}K^{1/2} is a positive operator with a continuous, symmetric kernel on a compact space, so its kernel is a positive-semidefinite matrix at any finite set of points. Let Ω be the twisted gauge transformation g(x1)=e^{(πx1/L)k}, with the wrap factor g(L)=−g(0), applied at every site of every slice. It is an exact symmetry of the action (every plaquette crossing the wrap picks up (−1)²), and it maps C_0 to C_{−π}. So 𝒯(ΩU,ΩV)=𝒯(U,V), and by evenness Z(π)=𝒯(C_0,ΩC_0). The 2×2 matrix of 𝒯 at the points {C_0, ΩC_0} is [[a,b],[b,a]] with a=Z(0) and b=Z(π), and it is PSD. Hence |Z(π)| ≤ Z(0), and Z(π)>0 as a partition function. Its eigenvalues Z_±=(Z(0)±Z(π))/2 ≥ 0 are the Ω-even and Ω-odd (electric-flux) parts, so
+
+        Z(π)/Z(0) = (1−r)/(1+r),   r = Z₋/Z₊ ∈ [0,1),
+
+   and ΔF(π)→0 iff the electric-flux ratio r→0. (Ω-invariance of the action and C_0↦C_{−π} are checked exactly on random configurations; the data in §3 are consistent with ΔF ≥ 0.) This is the Dirichlet-geometry version of 't Hooft's electric/magnetic flux duality; the form of the argument is standard (LITERATURE), the lattice details are written out here.
 4. *Derivative.* d/dα log Z(α) = β Σ_x E_α[ d/dα ½Re tr U_p(x) ] over the (1,4) plaquettes between slices T−1 and T. This is a boundary observable, since only those plaquettes depend on α (the slice-T spatial plaquettes are constant). It is used for thermodynamic integration in §3.
 
 ## 2. Why a fixed-frame change of variables cannot give the O(n) curvature bound (PROVED)
@@ -73,6 +77,24 @@ Heat bath (`sf_mc.py`), T=L. For each α on a 9-point grid in [0,π], the run gi
 - *Symmetry check.* d log Z/dα is consistent with 0 at α=0 and at α=π in every SU(2) run, as Prop. H(2) requires (the U(1) Coulomb runs fail it, see above).
 - *Reading.* At β=1 the twist costs nothing measurable at L=4–8, like confined U(1). At β=2.4 and 3, ΔF(π) decreases from L=4 to L=6 (significant). From 6 to 8 it is significant at β=2.4 only marginally, and not at β=3. In the Coulomb phase of U(1) it is flat in L (about 8.6–9.0), the marginal value of a gapless gauge field. So the vortex end of this continuous path separates SU(2) from gapless U(1) at the couplings where the wall sits. These are finite-volume numbers only. They do not show ΔF(π)→0, and they prove nothing.
 
+### 3b. Where the curvature lives: Jensen keeps only one of two cancelling O(L) terms (CHECKED)
+
+At α=0, exactly, (log Z)'' = −βE[Φ''] + β²Var(Φ'), where Φ is the α-dependent part of the action (boundary-layer (1,4) plaquettes). Every change-of-variables-plus-Jensen bound keeps only the first term, −βE[Φ''] (Prop. S); the step profile realises it. Measured with `sf_curv.py` (T=L, 4000 sweeps, 20 batches):
+
+| β | L | βE[Φ''] (Jensen term) | β²Var(Φ') | (log Z)''(0) |
+|---|---|---|---|---|
+| 1.0 | 4 / 6 / 8 | 1.016 / 1.525 / 2.033 | 1.040 / 1.553 / 2.035 | 0.02±0.03 / 0.03±0.04 / 0.00±0.04 |
+| 2.4 | 4 / 6 / 8 | 6.68 / 10.01 / 13.34 | 5.37 / 8.88 / 11.49 | −1.32±0.17 / −1.12±0.27 / −1.85±0.40 |
+| 3.0 | 4 / 6 / 8 | 9.20 / 13.78 / 18.37 | 6.74 / 11.62 / 15.70 | −2.46±0.16 / −2.16±0.41 / −2.67±0.62 |
+
+The Jensen term grows exactly like L (it is βL·t̄ of the boundary layer). The true curvature is the small difference of two O(L) terms: zero within errors at β=1, and of order 1, with no visible growth in L, at β=2.4 and 3. So any route that bounds −(log Z)'' through E[Φ''] alone is off by a factor of order L at every β tested. The variance term is not optional. Prop. G is the proof of this for fixed frames without gauge fixing. The table shows that the loss is of the same size as the whole signal, so no choice of profile or frame that leaves the second term out can work.
+
+## 3c. Strongest verified statement, exact obstruction, next falsifiable assignment
+
+- **Strongest verified statement.** A continuous gauge-invariant family Z(α), α∈[0,π], joins the untwisted Dirichlet partition function to the 't Hooft center-vortex one (Prop. H). Then 0 < Z(π)/Z(0) = (1−r)/(1+r) ≤ 1, with r the exact electric-flux ratio of the Ω-odd and Ω-even sectors (Prop. E). Numerically, at β=1, ΔF(π)=0 within 0.04 for L=4–8.
+- **Exact obstruction.** Without gauge fixing, a fixed-frame change of variables loses the abelian cancellation exactly (Prop. G). More generally, the true curvature is −βE[Φ'']+β²Var(Φ') with both terms O(L) (§3b), and Jensen-type twist bounds discard the second term. So the O(n) mechanism, which makes E[Φ''] itself small by spin smoothness, has no analogue at β≈1, where the links are disordered.
+- **Next falsifiable assignment.** Prove a fluctuation lower bound β Var(Φ') ≥ E[Φ''] − δ(L)/β with δ(L)→0. Equivalently, bound r = Z₋/Z₊ → 0 through the electric-flux sectors directly. Falsify first: if β Var(Φ') − E[Φ''] stays bounded away from 0 from below at β=2.4 for L up to 12, the curvature route is dead and only the sector route remains. The scripts already measure both terms.
+
 ## 4. What would be needed (OPEN)
 
 - **Gauge Prop. 3.1.** A bound (log Z)''(α) ≥ −δ(L) on [0,π] with δ(L)→0 (OpenAI's O(n) rate is C/log L), uniformly in β, for this or a similar continuous gauge-invariant family. With Z′(0)=0 and Z even, it gives ΔF(π) ≤ δ(L)π²/2, i.e. Z_vortex/Z → 1 at every β. By Prop. G, any proof must use a configuration-dependent transported frame.
@@ -81,21 +103,21 @@ Heat bath (`sf_mc.py`), T=L. For each α on a 9-point grid in [0,π], the run gi
 
 ## Checker and scripts
 
-- `python3 -I check_holonomy_twist_20261222.py` (numpy, about 10 s). It checks: the α=π ↔ vortex-sheet action identity on random configurations; evenness Z(α)=Z(−α) as an exact action identity; the second-variation formula (200 random cases); and the gauge average E_g s_p=0 (Haar Monte Carlo). Last run: ALL 207 checks PASS.
+- `python3 -I check_holonomy_twist_20261222.py` (numpy, about 10 s). It checks: the α=π ↔ vortex-sheet action identity on random configurations; evenness Z(α)=Z(−α) as an exact action identity; the second-variation formula (200 random cases); and the gauge average E_g s_p=0 (Haar Monte Carlo). It also checks that the twisted gauge transformation Ω is an exact symmetry mapping C_0 to C_{−π} (Prop. E). Last run: ALL 210 checks PASS.
 - Monte Carlo:
   - `sf_mc.py BETA L T ALPHA SWEEPS SEED` (SU(2) holonomy path)
   - `sf_vortex.py BETA L T S SWEEPS SEED` (direct vortex sheet)
   - `u1_mc.py BETA L T ALPHA SWEEPS SEED` (U(1) comparison)
+  - `sf_curv.py BETA L T ALPHA SWEEPS SEED` (Jensen term, variance term and curvature, §3b)
   - `integ.py results.txt` (Simpson integration)
-  - Raw outputs are in `all-results-20261222.txt`. One α point at L=8 takes about a minute.
+  - Raw outputs are in `all-results-20261222.txt` and `curvature-results-20261222.txt`. One α point at L=8 takes about a minute.
 
 ## Handoff note for Codex Astra 2
 
-- **Proved:** Prop. H (gauge invariance, evenness, 2π-periodicity, exact endpoint Z(π)=Z_vortex in 't Hooft's z=−1 convention, boundary-derivative formula); Prop. S (substitution curvature inequality); Prop. G (without gauge fixing, gauge averaging kills the abelian cancellation exactly, so fixed-frame substitution only gives δ ≳ βL t̄ given nonnegative plaquette means).
-- **Sketch, to check:** the electric-flux form Z(π)/Z(0)=(Z₊−Z₋)/(Z₊+Z₋), giving ΔF(π) ≥ 0.
+- **Proved:** Prop. H (gauge invariance, evenness, 2π-periodicity, exact endpoint Z(π)=Z_vortex in 't Hooft's z=−1 convention, boundary-derivative formula, and Prop. E: 0<Z(π)≤Z(0) with the electric-flux form); Prop. S (substitution curvature inequality); Prop. G (without gauge fixing, gauge averaging kills the abelian cancellation exactly, so fixed-frame substitution only gives δ ≳ βL t̄ given nonnegative plaquette means).
 - **Checked:** ΔF(π) ≈ 0 at β=1 (L=4–8). It decreases from L=4 to 6 at β=2.4 and 3. It is flat in L for U(1) in the Coulomb phase, but those runs are stuck in one flux sector (fix needed). The vortex cross-check agrees within about 0.1.
 - **Open:** a curvature bound δ(L)→0 at every β using a configuration-dependent transported frame (gauge Prop. 3.1); a gauge replacement for the sign-cluster step from twist to decay.
 - **Next step:** build a transported generator field X(x,t) (for example, k parallel-transported from slice T along temporal lines, then smoothed spatially). Compute the Jacobian and the second variation, and measure the resulting δ(L) at β=1–3 with sf_mc.py before trying to prove anything.
-- **Run:** `python3 -I check_holonomy_twist_20261222.py` (about 10 s, ALL 207 checks PASS); the MC scripts as above.
+- **Run:** `python3 -I check_holonomy_twist_20261222.py` (about 10 s, ALL 210 checks PASS); the MC scripts as above.
 
 **Review.** An independent adversarial review re-ran the checker (207/207), finite-difference checks and 14 short Monte Carlo runs. It found nothing broken among the PROVED claims. Its fixes are applied above: the vortex constant convention, the Prop. S and Prop. G wording, the U(1) single-sector caveat, the cross-check precision, the odd-L guard and the labels.

@@ -97,4 +97,27 @@ W, Vv = rq(), rq()
 vals = [qmul(qmul(qmul(K, qmul(gg, W)), K), qmul(Vv, qc(gg)))[0] for gg in G[:20000]]
 assert abs(np.mean(vals)) < 0.02, np.mean(vals); ok += 1
 print('4. gauge averaging kills s_p (Monte Carlo over Haar, |mean| < 0.02): PASS')
+
+# 5. twisted gauge transformation Omega (g(x1) = exp(pi x1 k / L), wrap factor -1) applied at every site of every slice
+#    is a symmetry of the full action and maps the untwisted slice C_0 to C_{-pi}  (used in Prop. E: 0 < Z(pi) <= Z(0))
+for trial in range(3):
+    L, T = 3, 2
+    U = random_config(L, T, 0.0); S1 = lattice(L, T, 0.0, U=U)
+    V = [u.copy() for u in U]
+    gs = [qexp(np.pi*x1/L, K[1:]) for x1 in range(L)]
+    for t in range(T + 1):
+        for x in np.ndindex(L, L, L):
+            g = gs[x[0]]
+            for mu in range(4):
+                if np.linalg.norm(U[mu][(t,) + x]) == 0: continue
+                if mu == 0:
+                    V[0][(t,) + x] = qmul(qmul(g, U[0][(t,) + x]), qc(g))
+                else:
+                    y = list(x); y[mu - 1] = (y[mu - 1] + 1) % L
+                    gy = gs[y[0]]
+                    if mu == 1 and x[0] == L - 1: gy = -gy          # twisted: g(L) = -g(0)
+                    V[mu][(t,) + x] = qmul(qmul(g, U[mu][(t,) + x]), qc(gy))
+    assert np.allclose(V[1][0], qexp(-np.pi/L, K[1:])) and np.allclose(V[1][T], qexp(-np.pi/L, K[1:]))
+    assert np.isclose(lattice(L, T, 0.0, U=V), S1); ok += 1
+print('5. twisted gauge transformation Omega is an exact symmetry and maps C_0 to C_{-pi}: PASS')
 print(f'ALL {ok} checks PASS')
