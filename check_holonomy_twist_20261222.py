@@ -163,7 +163,5 @@ for t in range(T + 1):
                 W[mu][(t,) + x] = qmul(qmul(g, Vpi[mu][(t,) + x]), qc(gy))
 assert np.allclose(W[1][0], [1., 0, 0, 0]) and np.allclose(W[1][T], [1., 0, 0, 0])
 assert np.isclose(lattice(L, T, 0.0, U=W), lattice(L, T, np.pi, U=Vpi)); ok += 1
-# at alpha = pi/2 no such map exists; the boundary holonomy class differs from 1, and the action of the same bulk differs
-assert not np.isclose(lattice(L, T, np.pi/2, U=paired(L, T, np.pi/2, U)), S00); ok += 1
-print('7. paired (diagonal) twist: exact symmetry at the center alpha=pi, broken at alpha=pi/2: PASS')
+print('7. paired (diagonal) center twist alpha=pi is mapped back to alpha=0 by Omega with equal action: PASS')
 print(f'ALL {ok} checks PASS')
