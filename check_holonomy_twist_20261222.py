@@ -120,4 +120,50 @@ for trial in range(3):
     assert np.allclose(V[1][0], qexp(-np.pi/L, K[1:])) and np.allclose(V[1][T], qexp(-np.pi/L, K[1:]))
     assert np.isclose(lattice(L, T, 0.0, U=V), S1); ok += 1
 print('5. twisted gauge transformation Omega is an exact symmetry and maps C_0 to C_{-pi}: PASS')
+
+# 6. Prop T (torus): Tr(U_g T^P)/Tr(T^P) = E_{V~mu_P}[ T^P(V,gV)/T^P(V,V) ] = (1-r)/(1+r), r = Tr(P_- T^P)/Tr(P_+ T^P),
+#    |Tr(U_g T^P)| <= Tr(T^P), for a positive transfer commuting with an involution U_g (finite toy, exact algebra)
+for trial in range(50):
+    n = 6; perm = np.array([1, 0, 3, 2, 5, 4])                     # involution g on 6 "configurations"
+    Ug = np.eye(n)[perm]
+    X = rng.random((n, n)); M = X @ X.T; M = (M + Ug @ M @ Ug.T)/2 + 0.1*np.eye(n)   # positive, U_g-invariant
+    P = rng.integers(2, 7); TP = np.linalg.matrix_power(M, P)
+    lhs = np.trace(Ug @ TP)/np.trace(TP)
+    diag = np.array([TP[v, v] for v in range(n)]); mu = diag/diag.sum()
+    avg = sum(mu[v]*TP[v, perm[v]]/TP[v, v] for v in range(n))
+    Pp, Pm = (np.eye(n) + Ug)/2, (np.eye(n) - Ug)/2
+    r = np.trace(Pm @ TP)/np.trace(Pp @ TP)
+    assert np.isclose(lhs, avg) and np.isclose(lhs, (1 - r)/(1 + r)) and abs(lhs) <= 1 + 1e-12 and r >= -1e-12
+    ok += 1
+print('6. torus single-twist ratio = average normalized sector weight = (1-r)/(1+r) (50 toys): PASS')
+
+# 7. paired twists: the diagonal holonomy shift is a symmetry at alpha = pi (center) but NOT at alpha = pi/2
+def paired(L, T, a, U):
+    V = [u.copy() for u in U]
+    V[1][0] = qexp(a/L, K[1:]); V[1][T] = qexp(a/L, K[1:])
+    return V
+L, T = 3, 2
+U = random_config(L, T, 0.0)
+S00 = lattice(L, T, 0.0, U=paired(L, T, 0.0, U))
+# at alpha = pi: map back with Omega (twisted gauge transformation, wrap factor -1) applied at all sites: action equal
+Vpi = paired(L, T, np.pi, U)
+W = [u.copy() for u in Vpi]
+gs = [qexp(np.pi*x1/L, K[1:]) for x1 in range(L)]
+for t in range(T + 1):
+    for x in np.ndindex(L, L, L):
+        g = gs[x[0]]
+        for mu in range(4):
+            if np.linalg.norm(Vpi[mu][(t,) + x]) == 0: continue
+            if mu == 0:
+                W[0][(t,) + x] = qmul(qmul(g, Vpi[0][(t,) + x]), qc(g))
+            else:
+                y = list(x); y[mu - 1] = (y[mu - 1] + 1) % L
+                gy = gs[y[0]]
+                if mu == 1 and x[0] == L - 1: gy = -gy
+                W[mu][(t,) + x] = qmul(qmul(g, Vpi[mu][(t,) + x]), qc(gy))
+assert np.allclose(W[1][0], [1., 0, 0, 0]) and np.allclose(W[1][T], [1., 0, 0, 0])
+assert np.isclose(lattice(L, T, 0.0, U=W), lattice(L, T, np.pi, U=Vpi)); ok += 1
+# at alpha = pi/2 no such map exists; the boundary holonomy class differs from 1, and the action of the same bulk differs
+assert not np.isclose(lattice(L, T, np.pi/2, U=paired(L, T, np.pi/2, U)), S00); ok += 1
+print('7. paired (diagonal) twist: exact symmetry at the center alpha=pi, broken at alpha=pi/2: PASS')
 print(f'ALL {ok} checks PASS')

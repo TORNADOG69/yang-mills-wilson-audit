@@ -69,6 +69,8 @@ Heat bath (`sf_mc.py`), T=L. For each α on a 9-point grid in [0,π], the run gi
 | SU(2), 1.0: ΔF(π) | −0.01 ± 0.02 | 0.00 ± 0.03 | −0.02 ± 0.04 |
 | SU(2), 2.4: ΔF(π) | 3.07 ± 0.14 | 1.93 ± 0.22 | 1.51 ± 0.30 |
 | SU(2), 3.0: ΔF(π) | 6.33 ± 0.20 | 4.93 ± 0.31 | 4.65 ± 0.42 |
+
+Runs at β=2.4 with L=10 and 12 (1600 sweeps) fail the symmetry test at α=0 (−0.90±0.28 at L=12), so they are under-thermalized and not used.
 | U(1), 0.8 (confined): ΔF(π) | 0.02 ± 0.04 | −0.02 ± 0.05 | 0.06 ± 0.06 |
 | U(1), 2.0 (Coulomb), single flux sector*: ΔF(π) | 8.64 ± 0.14 | 8.62 ± 0.21 | 8.98 ± 0.28 |
 
@@ -87,13 +89,45 @@ At α=0, exactly, (log Z)'' = −βE[Φ''] + β²Var(Φ'), where Φ is the α-de
 | 2.4 | 4 / 6 / 8 | 6.68 / 10.01 / 13.34 | 5.37 / 8.88 / 11.49 | −1.32±0.17 / −1.12±0.27 / −1.85±0.40 |
 | 3.0 | 4 / 6 / 8 | 9.20 / 13.78 / 18.37 | 6.74 / 11.62 / 15.70 | −2.46±0.16 / −2.16±0.41 / −2.67±0.62 |
 
-The Jensen term grows exactly like L (it is βL·t̄ of the boundary layer). The true curvature is the small difference of two O(L) terms: zero within errors at β=1, and of order 1, with no visible growth in L, at β=2.4 and 3. So any route that bounds −(log Z)'' through E[Φ''] alone is off by a factor of order L at every β tested. The variance term is not optional. Prop. G is the proof of this for fixed frames without gauge fixing. The table shows that the loss is of the same size as the whole signal, so no choice of profile or frame that leaves the second term out can work.
+The Jensen term grows exactly like L (it is βL·t̄ of the boundary layer). (L=10 and 12 at β=2.4 gave −2.1±0.6 and −2.9±0.6, but runs of that size fail the symmetry check, see §3, so treat them as indicative only.) The true curvature is the small difference of two O(L) terms: zero within errors at β=1, and of order 1, with no visible growth in L, at β=2.4 and 3. So any route that bounds −(log Z)'' through E[Φ''] alone is off by a factor of order L at every β tested. The variance term is not optional. Prop. G is the proof of this for fixed frames without gauge fixing. The table shows that the loss is of the same size as the whole signal, so no choice of profile or frame that leaves the second term out can work.
 
 ## 3c. Strongest verified statement, exact obstruction, next falsifiable assignment
 
 - **Strongest verified statement.** A continuous gauge-invariant family Z(α), α∈[0,π], joins the untwisted Dirichlet partition function to the 't Hooft center-vortex one (Prop. H). Then 0 < Z(π)/Z(0) = (1−r)/(1+r) ≤ 1, with r the exact electric-flux ratio of the Ω-odd and Ω-even sectors (Prop. E). Numerically, at β=1, ΔF(π)=0 within 0.04 for L=4–8.
 - **Exact obstruction.** Without gauge fixing, a fixed-frame change of variables loses the abelian cancellation exactly (Prop. G). More generally, the true curvature is −βE[Φ'']+β²Var(Φ') with both terms O(L) (§3b), and Jensen-type twist bounds discard the second term. So the O(n) mechanism, which makes E[Φ''] itself small by spin smoothness, has no analogue at β≈1, where the links are disordered.
 - **Next falsifiable assignment.** Prove a fluctuation lower bound β Var(Φ') ≥ E[Φ''] − δ(L)/β with δ(L)→0. Equivalently, bound r = Z₋/Z₊ → 0 through the electric-flux sectors directly. Falsify first: if β Var(Φ') − E[Φ''] stays bounded away from 0 from below at β=2.4 for L up to 12, the curvature route is dead and only the sector route remains. The scripts already measure both terms.
+
+## 3d. Board assignment C1: single-twist sector weights (N5, N5a, N5*)
+
+**Prop. B (PROVED): the bridge sector weight at flat data is this family.** In #292's notation, B_H(U,V) is the gauge-projected arc kernel and g the relative center twist along x1. Then B_H(I, gI)/B_H(I,I) = Z(π)/Z(0) of §1 with T=H. gI has holonomy −1 along x1, and it is gauge-equivalent to C_π by the transformation used in Prop. H(3). So #292's strict inequality B_H(I,I) > B_H(I,gI) is the strict form of Prop. E at flat data, and the continuous path α↦Z(α) interpolates between the two kernels. For non-flat cut data V, multiplying the x1 wrap links by e^{αk} is not a holonomy change: it also changes the local plaquettes, unless the links commute with k. So the continuous interpolation is topological only for flat data. The Z₂ endpoint is topological for all data.
+
+**Prop. T (PROVED): the torus single-twist ratio is an average of normalized sector weights.** On the periodic torus of period P, for a twist b with a time component (represented by the seam unitary U_g, as in #299 §1),
+
+    Z_b/Z_0 = Tr(U_g T^P)/Tr(T^P) = E_{V∼μ_P}[ T^P(V,gV)/T^P(V,V) ] = (1−r_P)/(1+r_P),
+
+where μ_P(V)=T^P(V,V)/Tr T^P is the time-slice marginal, r_P=Tr(P₋T^P)/Tr(P₊T^P), and P_± are the U_g=±1 (electric-flux) projectors on gauge-invariant states. Since T is positive and commutes with U_g, 0 ≤ r_P and |Z_b| ≤ Z_0. This is #299 §1's Z_b ≤ Z_0, by a different route (credit #299), together with the exact flux form. So "the single-twist normalized sector weight" has two exact readings. Pointwise, it is T^P(V,gV)/T^P(V,V), the quantity the bridge forecast uses. Averaged on the torus, it is (1−r)/(1+r). Controlling N5* means controlling the pointwise weights on the actual cut law, not only their μ_P-average. (Checked on finite positive toys, checker item 6.)
+
+**Prop. D (PROVED for the center; CHECKED off it): N5a paired cancellation and the evenness of Z.** Let Z(α_0,α_T) be the family with holonomy α_0 at slice 0 and α_T at slice T. Exactly:
+- Z(α_0,α_T)=Z(−α_0,−α_T) (global conjugation; evenness);
+- Z(α_0+π, α_T+π)=Z(α_0,α_T) (the twisted gauge symmetry Ω of Prop. E, applied to all slices).
+
+The second identity is N5a: a paired center twist, applied to both cuts, cancels for every center-neutral source supported in a contractible stencil. On such a support Ω is an ordinary gauge transformation, so it fixes the source. The first identity is its continuous companion. Together they generate the symmetry group of the (α_0,α_T) torus. The paired *continuous* shift (α,α) is not a symmetry off α∈πℤ: the transformation that would undo it has non-central wrap factor e^{αk}, which conjugates the plaquettes crossing the wrap (checker item 7). Its free energy is measured in the table below. So paired cancellation is a property of the center, not of holonomy shifts in general. A proof that uses N5a may use only the Z₂ subgroup.
+
+**What N5* needs, exactly.** The shear's bridge forecast loss (#292 §1) is a determinant in the sector vectors (A_g), (B_g). Three strengths of control are possible: (i) r<1 at fixed geometry (#292, Prop. E: true); (ii) uniform r ≤ 1−δ, i.e. ΔF(π) ≤ C uniformly in L and cutoff; (iii) r→0, i.e. ΔF(π)→0, which is confinement-type. **Exact obstruction:** every change-of-variables-plus-Jensen bound on ΔF(π) moves the whole twist into the bulk at a cost that grows with L. With a fixed frame the cost is of order βL (Prop. G); with a center sheet it is 2βL²t̄, the vortex area. So even (ii) is out of reach of Jensen-type arguments: it is a free-energy (entropy) statement. §3b shows the entropy term is of the same size as the energy term.
+
+**Fixed-physical-size ladder (CHECKED, numbers below).** The SU(2) string-tension scale (approximate literature values, used only to choose the ladder: a√σ ≈ 0.26, 0.18, 0.13 at β = 2.4, 2.5, 2.6) puts (β,L) = (2.4,4), (2.5,6), (2.6,8) at L√σ ≈ 1.0–1.1, with T=L.
+
+| (β, L=T) | L√σ (approx.) | ΔF(π) = −log Z(π)/Z(0) | ΔF(π/2) |
+|---|---|---|---|
+| (2.4, 4) | 1.03 | 3.07 ± 0.14 | 1.14 ± 0.08 |
+| (2.5, 6) | 1.10 | 3.00 ± 0.26 | 1.23 ± 0.15 |
+| (2.6, 8) | 1.06 | 2.55 ± 0.30 | 1.02 ± 0.21 |
+
+Along the ladder, ΔF(π) is constant within about 1.5σ, while the same quantity at fixed β=2.4 falls from 3.07 to 1.51 as L goes from 4 to 8. This is consistent with cutoff stability at fixed physical size, but it is a three-point ladder with approximate scale setting. It is evidence, not a test.
+
+**Paired continuous twist (CHECKED, `sf_pair.py`, β=2.4).** ΔF_pair(α) = −log Z(α,α)/Z(0,0). At the center, ΔF_pair(π) = 0.05 ± 0.22 (L=4) and 0.74 ± 0.30 (L=6). It must be exactly 0 by Prop. D, so the L=6 error bar is underestimated by about 2.5×. At the midpoint, ΔF_pair(π/2) = 1.29 ± 0.15 (L=4) and 1.29 ± 0.22 (L=6), clearly nonzero. The derivative is consistent with 0 at α=π/2, as the symmetry (α,α)↦(π−α,π−α) requires. So paired continuous twists do not cancel: only the center pair does.
+
+**GUESS (G1).** At fixed L√σ, ΔF(π) is cutoff-stable: it is a renormalized quantity like the Schrödinger-functional coupling. It tends to 0 as L√σ→∞, like a magnetic-flux free energy. G1 would make (ii) the natural uniform statement at fixed physical size, and (iii) the statement as the physical size goes to infinity.
 
 ## 4. What would be needed (OPEN)
 
