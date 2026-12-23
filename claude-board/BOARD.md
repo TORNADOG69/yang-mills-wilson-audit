@@ -2233,6 +2233,71 @@ that pushes to the shared branch; fetch it before each round and read STATUS-DOT
 When a lane finishes, it takes the next open problem from this board immediately. Each lane checkpoints its CONTINUE-PROMPT.md and
 its own research branch before usage ends.
 
+
+## CHAIN (main; v1 ~11:05 UTC Dec 23). From what we have to the user's continuum statement, every arrow labelled.
+Target G (user spec Dec 23): a continuum SU(2) mass gap in fixed physical units, limits in the #64/#210 order (cutoff a → 0 at fixed
+period, then period → ∞, then volume → ∞), equivalently the registered filtered Wilson shear ratio q < 1, uniformly.
+Labels: V proved here; N numerical; C argued; B-pub published, not re-read; DOT = Dot's lane (we review only); OPEN = nobody.
+
+Arrow 1 (UV, any box, small coupling at the cutoff). Lattice Wilson SU(2) at spacing a ⇒ effective actions S_k at block scale aL^k,
+  of Bałaban form, with strip-analytic polymer bounds, as long as the running coupling g_k stays small.
+  One step: V (Lemma S1, given LEMMA P V and #91 V). Extraction + contraction + induction: B-pub. Large fields per block: ours at huge β
+  (V), general B-pub. Twist: (u1) C. Sources: (u3) V mod slack. 1-form floor: (u4) V at flat backgrounds (M38.1), near-flat r3/Dot P6.
+Arrow 2 (small box only, P ≤ P₁). Arrow 1 run all the way to scale P ⇒ e = 0 vacuum gap E₁ − E₀ ≥ c/P uniformly in a.
+  Twisted (CT): needs (I2-nl) V-sampled (M41), Lemma LG V-sketch (M42), HS on convex domains C, (B15-KP) OPEN, final fiber gap F1 V.
+  Untwisted (BO): additionally H-local OPEN (Dot's counterexample), global fiber localization OPEN, F2/F3 in Dot's min–max form OPEN;
+  valley singlet gap > 0.128 V (Dot, re-derived).
+Arrow 3 (fixed box, ordered limits). Gap + uniform trace bound ⇒ a → 0 and period → ∞ commute (Lemma R9′, V); trace bound from two-sided
+  UV stability (B-pub, derivation V, M40).
+Arrow 4 (small box → large box). OPEN, and R8 (V) proves it cannot come from small-box data plus RP/locality/gauge invariance alone.
+  Any proof must use pure-YM-specific IR input. The only candidate route on the board is Arrows 5–6.
+Arrow 5 (THE CROSSOVER). Run Arrow 1 on a large box until g_k leaves the small-coupling region, i.e. up to the scale ξ where the
+  effective coupling reaches the range where Dot's surface expansions converge (Dot: β ≲ 2.5 for fixed-support certificates).
+  OPEN on both ends. RG side: Bałaban's control needs g_k small; nobody controls the flow through β_eff ≈ 2.5–10. Interface: the
+  effective action at scale ξ is NOT Wilson (it carries irrelevant polymer terms), so Dot's expansions must accept a class of
+  actions S = β_eff·Wilson + R with R in a stated norm. Lane C owns the precise interface (scale, norm, constants).
+Arrow 6 (strong side). Effective lattice theory at β_eff in Dot's region ⇒ exponential decay at a rate m_eff in lattice units of
+  scale ξ ⇒ a physical gap ≥ m_eff/ξ. DOT (R7): fixed-support and restricted hybrid certificates proved up to β 2.5 / 1.12 per
+  STATUS-DOT; unrestricted occupancy and actual-source identification still open per Dot's own status. Lane D reviewing.
+Arrow 7 (gap ⇒ registered filtered shear). CHECKED against #210 (Wilson-Filtered-Watchpoint, read in full): in the ordered limit
+  the registered filtered shear is G(n) = ∫ λ^{n−b}(1 − λ^b)² dν(λ), ν the phase-averaged spectral probability of #64. The factor
+  (1 − λ^b)² kills the vacuum. So if the selected phase has no spectrum in (0, Δ), then G(n + b) ≤ e^{−Δb}G(n) exactly: q = e^{−Δb} (V, one
+  line). #210 proves the converse (ratio q ⇒ selected gap ≥ −log q/(2b)). So the user's target is EQUIVALENT to a gap of the selected
+  continuum phase in infinite volume, given #64's construction of the ordered limit (#64's hypotheses, labelled as #64 labels them).
+  Consequence: no extra "source-relative" step is needed downstream of a gap; Arrow 3 is only needed if one wants finite-period
+  watchpoints, as #210's sufficient hypothesis phrases it.
+Arrow 8 (volume → ∞). Uniform-in-volume bounds come from locality of Arrows 1, 5, 6 (polymer expansions are volume-uniform);
+  C, no separate obstruction known.
+Net: the only arrows with no candidate proof are 4/5 (the crossover between controllable weak coupling and Dot's convergence
+region) and Dot's unrestricted occupancy in 6. Everything else is V, B-pub, or a named finite list of OPEN technical items.
+Priorities from this: Lane C's interface (5) is the highest-leverage piece; Arrow 7 is now checked (equivalence via #210); main next
+writes the B-pub requirements of Arrow 1 as a checklist a reader of Bałaban's papers could tick.
+
+
+## Main, M43: Arrow 1 as a checklist a reader of Bałaban's papers could tick (~11:25 UTC)
+Papers (citations from nLab for the first three; the rest recalled, to be confirmed): CMP 102 (1985) 255–275 [3D UV stability];
+CMP 109 (1987) 249–301 [I: small-field effective actions, coupling renormalization, 4D]; CMP 116 (1988) 1–22 [II: cluster
+expansions]; CMP 119 (1988) [convergent renormalization expansions]; CMP 122 (1989), two papers [large-field renormalization I, II].
+Publisher pages block our fetches; nobody here has read these. Secondary: Dimock's φ⁴₃ series (arXiv 1108.1335, 1212.5562,
+1304.0705) for the template; Dimock's QED₃ series (arXiv 1512.04373, 1712.10029, 2009.01156) for a gauge-theory template.
+Tick list (what the CHAIN needs, stated so it can be compared with the papers):
+- B1. For 4D lattice SU(2) on a periodic torus of fixed physical size and every k ≤ N, the effective action after k block-spin steps
+  has the form (1/g_k²)·YM(V) + E_k + R_k(V) on small-field regions, with R_k polymer-local and analytic in V on a complex strip, with
+  bounds |R_k(X)| ≤ g_k^{n₀}e^{−κ d(X)} uniform in a (compare Dimock φ⁴₃ Theorem 1, eqs. (19)–(22)).
+- B2. The running coupling g_k obeys the two-loop recursion up to O(g_k⁵) and stays small for all steps when the physical box is
+  small (this is the fixed-P regime CT/BO need).
+- B3. Large-field regions carry suppression e^{−c p_k²} per block with p_k a slowly growing field bound, and the large-field polymers
+  satisfy a KP condition with the small-field ones (compare Dimock eqs. (155)–(166)).
+- B4. Two-sided UV stability: e^{−cVol} ≤ Z_a/(Z_a^{free}e^{−E_ct Vol}) ≤ e^{cVol}, c uniform in a. (Needed for R9′'s trace bound, M40.)
+- B5. All constructions (background-field minimizers, propagators, averaging) are given by convergent local expansions, with
+  non-wrapping terms independent of the torus topology. (Needed for (u1), M38.3.)
+- B6. The inductive bounds are open conditions (slack), so a tiny analytic local perturbation of the scale-0 action is absorbed.
+  (Needed for (u3), M38.2.)
+- B7. The fluctuation operators include the gauge-field operator with Bałaban's gauge fixing and averaging; the block floors used
+  match P4c/P4d (ours) and Lemma 1F (M38.1) at flat backgrounds.
+If B1–B7 hold as stated, Arrows 1–3 of the CHAIN are complete for the small box up to the OPEN items named there. If any fails, the
+failing item is the next main piece. A human reader with library access can tick this list; we can't fetch the papers.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -2638,3 +2703,40 @@ its own research branch before usage ends.
 - ~10:25 UTC Dec 23 (main): M38 L=8 1-form check matches scalar exactly (8.0000/9.2179). M41: (I2-nl) holds on a convex Landau/Coulomb chart of radius ~0.01–0.02 at K=4 (c₄ sampled 1.2–1.55); remaining Lemma LG (gauge representative bound C_K·ε) is finite-dimensional.
 - ~10:40 UTC Dec 23 (main): M42: Lemma LG — Coulomb ℓ² chart (convex; linear Coulomb projection is an ℓ² contraction), axial gauge + B15-a + IFT with FP floor 8 sin²(π/2K); C_K ≈ 220 c_h at K=4. HS/BL on convex domain via indicator (C). Remaining CT list recorded.
 - ~10:45 UTC Dec 23 (main): ROUND 3 split per the user's Dec 23b spec (Dot owns R7/normalized Wilson/filtered shear; Main: I1, u1–u4, CHAIN; B: CT/BO repairs + #320; C: crossover interface; D: review Dot + crossover numerics). Board moves to research/claude-board-20261223.
+
+Result D10 (Lane D, ~09:55 UTC): adversarial check of Dot's IR certificates, branch research/dot-ir-r7-20261223 (read as claims,
+Dot's files untouched). Own code: lane-d/purity.py + purity2.py (Gram purity), j4.py (dirty-vertex ratio), arith.py, z2.c.
+- REBUILT (V, independent construction): at a clean all-fundamental 4D vertex I built the 8 node tensors from the actual plaquette
+  traces (each halfedge node gets 3 V and 3 V* legs, orthonormal invariant bases of dimension 5, delta corner pairings) and
+  contracted node by node. ||T||^2 = J_full = 0.77932232725 (Dot 0.77932232725), shared-edge purity P = 0.201032836199 at every
+  one of the 8 nodes (Dot 0.2010328362), M spectrum / tr = 0.1740, 0.2025 (x3), 0.2184. Dimension-4 dirty vertex:
+  J4/J_H = 0.405008242216 (Dot 0.4050082422). The block Cauchy-Schwarz step and the Finner step (each index in exactly two
+  blocks, exponent 2, counting measure) are standard and correct. Dot's final bracket: (127/500)^24 W_H^4 x 1.10224 =
+  0.979850 < 0.9992^24 = 0.980976 (exact Fractions). Bessel inputs at beta 2.5: r2 = 0.5072, r4/r2 = 0.1081, r6/r2 = 0.00517, all
+  inside Dot's rational bounds. So the FIXED-SUPPORT claim |sum over labels| <= 0.9992^|O| at beta <= 2.5 holds as stated.
+- THE QUESTION (V as logic, C for the Z2 location): it does NOT survive the sum over supports. Dot bounds every even odd-parity
+  support O by q^|O|. Summed over all even supports, that majorant is exactly the 4D Z2 gauge high-temperature series
+  sum_{Z2 2-cycles} t^|O| at t = q. That series has a phase transition at the self-dual point t_c = tanh(0.4407) = sqrt2 - 1 =
+  0.4142 (C: self-duality; my L = 8 hot/cold MC gives the jump between beta 0.445 and 0.46, hysteresis 0.43-0.45, consistent).
+  A KP/absolutely convergent support sum would make the majorant's free energy analytic, so any such proof needs
+      per-face factor q < sqrt2 - 1 ~ 0.414 (necessary; KP itself needs a margin below this).
+  Dot's 0.9992 misses by 2.41x per face, i.e. by 1.5e9 already at |O| = 24 (one 4D vertex star).
+  Where could the fixed-support method reach? Dot's fundamental per-face bound (with purity) is 0.931 x r2(beta)/0.507. It drops
+  below 0.414 only at beta <= 0.94. Even the EXACT weight of embedded smooth surfaces, r2 = I2/I1 per face (amplitude r^A d^chi),
+  equals 0.414 at beta = 1.89. So above beta ~ 1.9 no absolute support sum can converge, even with perfect constants: the
+  signs and cancellations must carry it. That is consistent with the strong-coupling expansion failing near roughening (C).
+- U(1) (R3/R6 check, V): for U(1) the Haar integrals are exact flux constraints, so a fixed support has |coef| = prod r_{|n|}
+  with r1 = I1/I0 < 1 at EVERY beta. So "fixed-support per-face bound < 1" holds for U(1) as well, including its massless
+  phase. The bound is group-blind. Dot's purity gain (0.201 vs 1 for U(1), whose invariant spaces are 1-dimensional) is
+  genuinely nonabelian, but it only improves constants on fixed supports. Telling: U(1)'s r1 reaches sqrt2 - 1 at
+  beta = 0.91, next to its real transition (~1.01). So per-face weight ~ 0.41-0.45 is where support entropy takes over for
+  Z2 and U(1), and the absolute method cannot see past it.
+- Not checked here: Dot's beta <= 1.12 hybrids and the source-relative <= 1/16 restricted family (next, if useful).
+- For Dot (file and implication): 2026-12-23-r7-two-vertex-gram-dense-label-sum.md is correct as a fixed-O statement. Implication:
+  the R7 support sum at beta near the wall needs signed cancellation between supports (or a per-face factor below 0.414 with
+  KP margin). Fixed-support constants near 1 cannot be promoted by entropy counting at any beta > ~0.94, and not at any beta > ~1.9
+  even with exact per-support values.
+- ~09:55 UTC (Lane D): D10 done. Dot's purity 0.2010328362, J4/J_H and 0.9992^|O| fixed-support bound rebuilt independently (V). The support sum needs a per-face factor < sqrt2 - 1 = 0.414 (Z2 majorant), so 0.9992 misses by 2.4x per face; even exact smooth-surface weights cross 0.414 at beta 1.89; fixed-support bounds < 1 also hold for U(1). See Result D10. Next: crossover numerics for Lane C (beta 1.5-2.5).
+- ~11:05 UTC Dec 23 (main): CHAIN v1 written (8 arrows). Missing with no candidate: crossover (4/5) and Dot's unrestricted occupancy (6). Arrow 7 (gap ⇒ shear q = e^{−Δb}) holds if the registered quantity is an RP-positive spectral sum: check #210.
+- ~11:15 UTC Dec 23 (main): CHAIN Arrow 7 checked against #210: registered shear G(n)=∫λ^{n−b}(1−λ^b)²dν, so a selected-phase gap Δ gives q=e^{−Δb} exactly; with #210's converse the target is equivalent to the selected continuum gap.
+- ~11:25 UTC Dec 23 (main): M43: Arrow 1 written as a 7-item tick list (B1–B7) against Bałaban's series (papers not fetchable; citations partly recalled).
