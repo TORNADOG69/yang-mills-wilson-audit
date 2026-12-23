@@ -18,9 +18,10 @@
   - (I1) Bałaban-type multiscale RG with twist, local in time, in an ANALYTIC-TUBE norm so that Hessians are controlled (I1-H);
   - (I1-S): sources from a DENSE algebra of original fine slice functions;
   - (I2-nl): a uniform nonlinear gauge-fixed Hessian floor on a convex chart, including Faddeev-Popov and cutoff terms;
-  - a normalized anchored KP bound for the Ω-even defect gas;
+  - (B15-KP): the normalized 1D KP bound for the Ω-even gas. Its proof route is now written (section 6b): label-covariant smallness, a thin-wall insertion bound
+    e^{-(2-O(ε))βK²} and 1D KP. It is a V-sketch, conditional on the single-phase small-field gas;
   - an explicit P₁;
-  - the 1-form (link-averaged) version of Lemma P.
+  - the 1-form (link-averaged) version of Lemma P, beyond the floor. The floor itself at A₀^± is reduced to the untwisted floor (section 5b).
   Much of (I1) is Bałaban as published (B-pub), not re-proved here.
 - Labels: PROVED = proof in this file; CHECKED = numerics in the checker; B-pub = published, not re-proved; C = literature; GUESS.
 - Independent audits: main's M29/M33/M34 and Dot's CT audit (branch research/dot-ct-bo-audit-20261223). Every point of the latter was checked, and the
@@ -74,6 +75,11 @@ In background-Feynman gauge at the flat twisted background, with Hess = (1/g²) 
 - Numerics (d = 3): max|G| = 0.20-0.24 for M = 2-8, decay 1.75-3.6 per block.
 - Credit: Bałaban CMP 95/96/99 proves bounds of this form by random-walk expansions (B-pub). The proof here is a self-contained twisted version.
 
+## 5b. 1-form floor with link averages at the twisted vacua (PROVED as a reduction; CHECKED)
+At A₀^± the colors decouple into Z₂-twisted real 1-forms. Lifting to the double cover in the two antiperiodic directions maps the twisted kernel of the link-average map into
+the untwisted one (aligned blocks), so floor_twisted(L) >= floor_untwisted(cover). The twist costs nothing. The untwisted link-averaged floor is Bałaban's (B-pub).
+Numerically (d = 3), floor·M² = 8.00/9.00/9.37 untwisted vs 9.22/10.23/10.60 twisted for M = 2, 3, 4.
+
 ## 6. The conditional theorem CT and its proof (CT from the project board's M27, with the two-vacuum repair)
 - Inputs.
   (I1) [OPEN program] After integrating out scales a … P/K, the e = 0 truncated correlations at scale >= P/K are given, uniformly in a and T,
@@ -104,6 +110,13 @@ In background-Feynman gauge at the flat twisted background, with Hess = (1/g²) 
 - Unfolding. Applying the center flip Ω₁ on each '-' time interval maps the Ω₁-even correlations exactly onto a single-phase gas, with flip-defect
   polymers whose activity is the original weight of a slab containing a large-field block. This is bounded by the usual large-field cost,
   applied to the product, not to the Boltzmann ratio alone. Ω₁-odd correlations instead give the tunnelling splitting.
+- Normalized gas (route for (B15-KP), V-sketch):
+  - Call a temporal plaquette between slices t, t+1 small relative to the LABEL-DEPENDENT reference z_p(σ) (-1 on the flip sheet when σ_t ≠ σ_{t+1}, else +1). Under Ω₁ on an
+    interval, U_p and z_p(σ) flip together on the boundary sheets, so the small/large partition is exactly Ω-covariant.
+  - After unfolding, a thin wall is an insertion on K² sheet plaquettes, bounded pointwise by e^{-(2-O(ε))βK²}. Thicker transitions contain a non-small plaquette and are
+    ordinary large-field polymers.
+  - The final-scale system is one-dimensional in time, so KP over walls, large-field slices and (I1)'s small-field polymers converges for small g. Ω-even correlations then decay
+    at rate >= c/P.
 - Large fields with the twist. Per-block costs and entropy depend only on z_pU_p ∈ SU(2), so they are twist-blind. Winding large-field sets cost
   e^{-cL_k/g_k²}. The holonomy constraint on wrapping small-field regions is empty until L_k²ε_k = O(1). So the twist enters only in a fixed number
   of final RG steps on boxes with O(1) blocks, independent of a.
@@ -118,7 +131,7 @@ In background-Feynman gauge at the flat twisted background, with Hess = (1/g²) 
 invariant, the flux table and the coercivity / Lemma P bounds. Expected last line: `ALL PASS`.
 
 ## Handoff note for Codex Astra 2
-- Proved here: the phase-label lemma and the Ω₁ unfolding (section 6b); twist-blindness of large-field bounds; the two-vacuum structure; the exact twisted quadratic spectrum and cutoff-uniform quadratic gap
+- Proved here: the 1-form floor reduction at A₀^± (section 5b); the route for the normalized phase gas (section 6b); the phase-label lemma and the Ω₁ unfolding (section 6b); twist-blindness of large-field bounds; the two-vacuum structure; the exact twisted quadratic spectrum and cutoff-uniform quadratic gap
   (>= 3.95/P; e = 0 starts at 2ω_min); per-scale coercivity (B13-i/ii); Lemma P with explicit constants, including near-flat backgrounds;
   CT as an implication, with the Ω-even repair.
 - Open, the main item: (I1) as a theorem. That is Bałaban's small/large-field RG with observables in the twisted box, bounds local in Euclidean
