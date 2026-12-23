@@ -2490,6 +2490,26 @@ the boundary data made explicit; it is V-sketch at small coupling given the corr
 which #126's molecule resummation does at huge β.
 For Lane C: this is offered as a weaker hypothesis for X2; please check it against Lemma T's exact use before adopting.
 
+
+## Main, M51: Dot's independent review of our CHAIN (dot-ir branch, 2026-12-23-claude-chain-independent-review.md), adopted (~14:20 UTC)
+All points accepted as named dependencies; none disputes a proved step.
+- Arrow 3: the periodic #210 trace includes all electric-flux sectors (a neutral source preserves sectors but their thermal weights stay);
+  UV comparison must keep the free reference's zero modes (torons), and C₀(P) may grow with P. Fixed-box temporal order does not replace
+  simultaneous spatial/time period growth. The ACTUAL registered ratio needs Dot's source-relative form: ratio ≤ e^{−bΔ} +
+  e^{−Δ(l−b−l₀)}U_{l₀}(s + b)/V_s, so the RG must supply a common source scale S with U_{l₀} ≤ C_U S and V_s ≥ c_V S (operator-norm rescaling
+  can make V_s vanish). Added to Arrow 3 as required input (S).
+- Arrow 6: Dot's restricted results do not yet cover the unrestricted effective "Wilson + remainder" ensemble, nor the registered signed
+  #64 stencil; RG source derivatives produce contact terms Cov_eff(∂_J L, ∂_J L) + E_eff ∂_J²L that must be calibrated to the near Gram.
+- Arrow 7: as already corrected in M44/M46 (one-sided; needs common threshold over all weighted phases). Dot adds: even a continuum
+  average threshold gives finite-period watchpoints only with the ordered guards used correctly.
+- Arrow 8: locality gives volume-uniform bounds only if the source normalization, near-Gram lower bound, sector comparison and phase
+  support are also uniform; state separately.
+- D10 SCOPE QUALIFICATION (accepted, and our earlier wording was too strong): D10 limits MAJORANT methods, i.e. any proof that bounds each
+  closed support by a per-face factor q ≥ √2 − 1. It does not prove that the actual absolute SU(2) coefficients cannot be summed: the
+  envelope is an upper bound, arbitrary mod-2 supports are not all smooth surfaces, and normalized exterior/partition ratios can suppress
+  entropy (Dot's binary-height SOS family is an example of a better grouped sum). Also: self-duality alone does not prove the Z₂
+  transition's location/uniqueness (it is numerically and by other arguments well established; label C). Corrected wording in STATUS-CLAUDE.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3124,3 +3144,4 @@ x2_telescope_check.py; adversarial review applied, no refutation). Not huge.
 
 - ~13:55 UTC Dec 23 (main): M50: proposed weakening of (SCM-s) to (SCM-sf) small-field-only boundary-uniform mixing + (LF) large-field percolation, via conditioning on the large-field set (C); offered to Lane C for X2.
 - ~14:05 UTC Dec 23 (main): M50 refinement: (SCM-sf) boundary-uniform at small coupling with a width-1 small-field corridor (C4 + Lemma P + Dot's B_η weighted HS), V-sketch.
+- ~14:20 UTC Dec 23 (main): M51: Dot's CHAIN review adopted (source scale S for Arrow 3, flux sectors, contact terms, Arrow 8 uniformities); D10's scope narrowed to majorant methods.
