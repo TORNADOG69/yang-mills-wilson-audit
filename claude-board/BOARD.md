@@ -2589,9 +2589,10 @@ the interval; spatial plaquettes contain two such links (unchanged), so the shee
 interval end (corrected count). Each pays e^{−β(2 − O(ε))} relative to the + reference (f = Re tr(1 − U), so f(−1) − f(1) = 2... per the
 β normalization). So the wall insertion is a LOCAL factor bounded pointwise, uniformly over small-field configurations, by
 w_wall ≤ e^{−(2 − O(ε))βK²} = e^{−cK²/g²}. Note: thin walls are NOT the cheapest tunnelling path (at K = 4, 2βK² = 128/g² exceeds the
-fractional-instanton action 4π²/g² ≈ 39.5/g² for 't Hooft flux (1,1,1), C); smooth transitions spread over several slices are "bad
-slices" and are covered by the large-field activity, whose bound must then be ≤ e^{−S_min} with S_min ≥ the fractional-instanton action
-(lattice version of the Bogomolny bound: OPEN, C). That is product suppression per
+fractional-instanton action 4π²/g² ≈ 39.5/g² for 't Hooft flux (1,1,1), C); smooth transitions spread over several slices must pass through
+slices with a non-small plaquette (by B15-a, all-small slices have |τ| ≥ 1 − 7δ², so the label cannot change continuously inside small
+slices). Each non-small plaquette costs ≥ e^{−cβε²} = e^{−c′g^{−2η}}, which is the ordinary large-field activity and already suffices for
+KP as g → 0. No lattice Bogomolny bound is needed; one would only improve the tunnelling rate (V). That is product suppression per
 occupied sheet, as Dot asked.
 (iii) 1D KP (V given the small-field gas of CT). In time the final-scale system is one-dimensional: polymers are time intervals. The
 activities are: walls (≤ e^{−cK²/g²}, one possible position per time link), large-field slices (≤ e^{−c′/g^{2η}} from Arrow 1), and the
@@ -3251,3 +3252,4 @@ x2_telescope_check.py; adversarial review applied, no refutation). Not huge.
 - ~15:00 UTC Dec 23 (main): M54 (N): free twisted-box shear source couples vacuum to the lowest two-gluon level 2√2π/P (weight 2π² per pair state); free retention C(1)/C(0.5) = 9.2e-3; target for calibrated source retention.
 - ~15:10 UTC Dec 23 (main): M55: Dot's reply to X1/X2 routed (two restricted acceptance neighbourhoods; marginals ≠ action norms caution on D11; source calibration formulas; thermal-pair obstruction ↔ c_V). Lane C to read before X3.
 - ~15:25 UTC Dec 23 (main): M56: (B15-KP) repair route — label-dependent sheet reference z_p(σ) makes small/bad exactly Ω-covariant; wall = local insertion ≤ e^{−cK²/g²} (sheet = K² seam plaquettes; thick transitions = bad slices); 1D KP in time. For Lane B to check and fold into #320.
+- ~15:35 UTC Dec 23 (main): M56 fix: thick transitions need a non-small plaquette (B15-a), so the large-field activity e^{−c′g^{−2η}} suffices; no lattice Bogomolny bound needed.
