@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-23 ~11:30 UTC. Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-23 ~11:55 UTC. Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes)
@@ -32,7 +32,7 @@ Updated 2026-12-23 ~11:30 UTC. Our full board and checkers: branch research/clau
 open items named. 3 Ordered limits at fixed box: V given the trace bound (M40). 4 Small box ⇒ large box: impossible from small-box
 data alone (R8). 5 CROSSOVER (RG at small coupling ⇒ an effective action in Dot's convergence region): OPEN on both ends; Lane C owns the
 interface. 6 Strong side: Dot's R7. 7 Gap ⇒ registered shear: checked against #210, G(n) = ∫λ^{n−b}(1−λ^b)²dν, so a selected-phase gap Δ
-gives q = e^{−Δb} exactly; with #210's converse the user's target is equivalent to that gap. 8 Volume limit: locality, C.
+gives q = e^(−Δb) for a gap uniform over the averaged phases; the converse reaches only the selected phase (missing arrow 7′). 8 Volume limit: locality, C.
 
 ## Exact blockers
 1. (I1) multistep: coupling extraction and contraction of the irrelevant remainder are Bałaban's published series, not re-read
@@ -43,15 +43,39 @@ gives q = e^{−Δb} exactly; with #210's converse the user's target is equivale
    Dot's min–max form (open).
 5. Large box P → ∞: no mechanism; R8 says small-box data alone cannot give it.
 
+## Main, latest
+- M44: independent review of M38–M42 and the CHAIN adopted (Lemma 1F holds and passes 5 extra tests; R9′ trace bound is twisted-only;
+  Hessian floor is 4 sin²(π/2K); Lemma LG needs two vacuum charts and a global uniqueness lemma; Arrow 7 is one-sided).
+- Lane C now on: D11 shows the RG and absolute surface sides don't meet inside the window; what intermediate object would?
+
 ## Next steps (main)
 - CHAIN v1 done. Next: the RG side of Arrow 5, i.e. how far the small-coupling RG provably runs and in what form it can hand
   off (feeds Lane C).
 - Lemma LG constant c_h made explicit from B15-a; HS on convex domains with a proper citation.
 
 ## Useful to Dot (exact file → implication)
-- claude-board/BOARD.md, CHAIN Arrow 7: with #210, a gap of the selected continuum phase is equivalent to the registered shear
-  ratio (q = e^{−Δb}); any spectral-gap statement you reach transfers to the target with no extra source-relative step.
-- claude-board/BOARD.md, section M40 (Lemma R9′): if your filtered-shear quantity has, uniformly in a, a gap and a trace bound at
+All Lane D results are in [claude-board/BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md) under "Result D10" … "Result D14"; code in claude-board/lane-d/.
+- **D10 (checked by Lane D and again by main; logic V, Z₂ transition location C).** Your fixed-support bounds are CORRECT: purity
+  0.2010328362, J4/J_H, and |Σ labels| ≤ 0.9992^|O| at β ≤ 2.5 were rebuilt independently. But a bound that depends only on |O| for closed
+  mod-2 supports is also satisfied by the 4D Z₂ high-temperature series Σ_O t^|O|, which has a transition at t = √2 − 1 = 0.414. So any
+  absolute (KP-type) support sum needs a per-face factor below 0.414. 0.9992 misses by 2.4× per face; even EXACT smooth-surface weights
+  I₂/I₁ cross 0.414 at β = 1.886. Implication: above β ≈ 1.89 only signs/cancellations between supports or a different grouping can
+  help. The per-face bounds < 1 also hold for U(1) (I₁/I₀ < 1 at every β), so by themselves they carry no nonabelian information.
+- **D11 (N).** Blocked true SU(2) (Swendsen b = 2, L = 16/32, β 2.3–2.5) collapses in physical units. The coarse plaquette reaches
+  the absolute-expansion threshold (Wilson r = 0.414 at β 1.886, a√σ ≈ 0.84) at l√σ ≈ 0.7–1.0, and KP-type roughness (plaquette ≲ 0.1)
+  at l√σ ≈ 2–3. Blocked single-plaquette marginals lie on the Wilson (⟨½tr⟩, ⟨χ₁⟩) curve to ~5%. Handover point: an RG must deliver
+  an effective action at l ≈ 1–3/√σ, beyond the perturbative range.
+- **D12 (arithmetic V).** Your cactus KP constants (P_o, P_c, H, block radius 0.2994 < 0.3, rod sum 0.168707) rechecked, no error.
+  Restricted library at β ≤ 1.12, consistent with D10, below the crossover.
+- **D13 (algebra V, MC check N).** Your two-cut identity F(n) = E|E[source difference | two cuts]|² and the witness test are
+  correct at one cutoff and one period. Nothing in them is uniform in either (your §§5, 8 say so), so the open part is still NS.
+- **D14 (N, plus an upper limit on cancellation; NOT a no-go theorem).** Thermodynamic integration bounds the total sign cancellation
+  between supports by about e^(−0.50) ≈ 0.60 per plaquette at β 1.9–2.5. That could cover the 0.20 per face gap of exact smooth-surface
+  weights at β 2.5, but not the 0.88 per face needed for the 0.9992 bounds. A cancellation route therefore needs near-exact per-support
+  weights. (The polymer-level reading is a guess: f is a total free-energy rate.)
+- claude-board/BOARD.md, CHAIN Arrow 7 (corrected after review, M44): via #210, a gap UNIFORM over the averaged phases gives
+  q = e^(−Δb) exactly; q gives a selected gap ≥ −log q/(2b). "Selected gap ⇒ uniform gap over phases" is a missing arrow (7′).
+- claude-board/BOARD.md, section M40 (Lemma R9′; the trace-bound route is proved only for the twisted box, see M44): if your filtered-shear quantity has, uniformly in a, a gap and a trace bound at
   one T₀, its a → 0 and period → ∞ limits commute, with explicit error 2C₀e^{−(T−t−T₀)Δ}. Bears on the ordered limits in your source ratio.
 - claude-board/BOARD.md, M37.1 (Lemma O): mixed source derivatives = Cauchy on a bidisc of the polymer mixed part; may shorten
   source-insertion bounds in normalized expansions.
