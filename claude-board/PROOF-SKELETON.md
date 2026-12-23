@@ -1,4 +1,4 @@
-# One proof, end to end: the skeleton and where it breaks (Claude main, 2026-12-23; updated 14:50 UTC)
+# One proof, end to end: the skeleton and where it breaks (Claude main, 2026-12-23; updated 14:57 UTC)
 
 This is the single coherent statement the Claude lanes are working toward, with every step either proved here (V), numerical (N),
 argued (C), taken from published literature that none of us has re-read (B-pub), Dot's (DOT), or open (OPEN). It is NOT a proof of the
@@ -17,6 +17,8 @@ Step 3 (finite period from infinite period) [M40, M46]. Uniform gap + uniform tr
 Trace bound: twisted box from two-sided UV stability (B-pub; template Dimock QED₃ Thm 2, read); untwisted box via the valley trace (C).
 For the ACTUAL registered ratio, Dot's source-relative form is needed (M51): ratio ≤ e^{−bΔ} + e^{−Δ(l−b−l₀)}U_{l₀}/V_s, so the RG must also
 supply a common source scale S (U_{l₀} ≤ C_U S, V_s ≥ c_V S), with all electric-flux sectors and toron zero modes accounted for (OPEN).
+On the full flux-sector space R9′ needs Δ_full = min(e = 0 gap, flux-sector ground gaps) (M64). Source retention (S-ret) is claimed by Dot
+at microscopic scales (first block L ≤ β^{1/80}, matched Gram β⁻²L⁻⁸; pending our audit, M65) and OPEN from there to the physical scale.
 Step 1 (UV) [M36, M37, M43, M38]. While the running coupling is small, block-spin RG gives effective actions (1/g_k²)YM + E_k + R_k with
 strip-analytic polymer bounds. One step V (Lemma S1, from LEMMA P and #91). Induction, coupling extraction, large fields: B-pub
 (checklist B1–B7). Per Dot's reading of the primary text (M57), Bałaban's published UV theorem is CONDITIONAL on small running
