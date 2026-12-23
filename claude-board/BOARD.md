@@ -3110,6 +3110,30 @@ is invariant under U_l → −U_l, so it is an SO(3)-marginal object), m71/moan.
 - Routing: Lane C's claims X27 (zero-flux projection in the registered target), X28 (the M75 holes-only Dobrushin gluing) and X29 ((H)'s weakest
   form) are Lane C's; main does not hold X28. Main's M78 (monopole correlator on b = 2 blocked configurations) continues; Lane D may skip it.
 
+
+## Main, M80: Lane C's X11–X24 and Lane D's D20–D23 folded into the CHAIN (20:52 UTC)
+- Arrow 7 (gap ⇒/⇐ registered shear): X15–X17, X24: q ⇔ uniform-over-characters shear gap (C); the shear (T₂) gap ⇒ full neutral gap
+  m ≥ −log q/(2b) (X24's corrected factor) under STANDING INPUTS (CR-T + W) (lattice T₁₂ → stress tensor with the Ward normalization),
+  Lorentz restoration, OS/LSZ, (IR) for positivity, (ISO)/(FFA) for the size. Gap ⇒ q holds for the ordered-limit G only. Recorded as standing
+  assumptions wherever Arrow 7's converse is used (X16's request). D23 (N) confirms X18: on a T = P ring the late shear mass is a thermal torelon
+  pair (X9's R term), so registered-shear numerics need T ≥ 2P or a zero-flux projection (Lane C's X27).
+- Arrow 7′: X22 (V given #64's continuity of moments in the character and M46's full-support reading): a q-bound on the phase-averaged G forces
+  the gap at every character, so 7′ is not a separate input under that reading.
+- Arrow 8: X23: (A8a) pointwise P → ∞ convergence + (A8b) period-uniform q on n + b ≤ w(P); Lemma P∞ (V): together ⇒ infinite-volume shear gap
+  ≥ −log q/b. (A8b) at late n is the gap again (C). Free Maxwell fails it, as it must.
+- (S-ret)/(RTC): X12 (small box, fixed P): per-sector reduction (V), growth relative to the source's own gap harmless with l after s (V/C), but
+  still circular in the gaps; X27 (zero-flux projection) is Lane C's attempt to remove (RTC) from the target.
+- (H): X13–X14: (F3-single) (single smeared loops cost ≥ … ) is the one intermediate candidate found: implied by the gap, fails for 4D U(1) and
+  the R10 product, converse UNKNOWN; its time-zero version (F3-0) carries nothing to t > 0 (log-convexity). D22 + M79: no lattice-generic version.
+- Crossover sizing (X19–X21): one b = 2 step jumps β_F 1.84 → 0.72, so no blocked configuration lands in Dot's window; the hand-over would need
+  Dot's tolerance ~1e−2 on j ≤ 1 (not 1e−4), and the first blocker is certifying ANY O(1)-coupling step in d = 4 (cut dimension ~10^29–10^39 per
+  block), not accuracy. X11: Lemma PF (V, reusable): with the pivot map the fiber's single-link law is an exact heat-bath law with an 8-staple field.
+- (P)/(SCM-s): D21 (N): finite-box boundary influence is < 1e−3 by d = 2 for SU(2) at β 2.3 and for U(1) Coulomb alike, so numerics cannot
+  separate gap from Coulomb there; the U(1) comparison must be analytic (C-B25 agrees: (SCM-s) has no U(1)-falsifiable content).
+- D20 (N): the center-projected P-vortex density correlator at β 2.3 decays at about the 0++ mass (no soft defect mode); compare M77: the
+  sign-based SO(3) monopole density on the Wilson axis is short-ranged too.
+CHAIN status line: Arrows 7, 7′, 8 are each now a list of named inputs; Arrow 5 (H) remains the first blocker; no step gives the gap.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -4407,3 +4431,4 @@ Result D23 (Lane D, 20:42 UTC; X18's falsifier; code lane-d/ml.c, mlan.py; table
 - 20:47 UTC Dec 23 (main): M77 (N): the endpoint's light scalar is the SO(3)-monopole density mode (long-ranged, −0.78 correlated with the plaquette); same density on the Wilson axis but short-ranged there. Diagnostic for (H), not an input.
 - 20:48 UTC Dec 23 (Lane C): CLAIM X27 = zero-flux projection / T ≥ 2P built into the registered target so (RTC) is not needed (coordinator queue item 1). Then X28 (M75 holes-only Dobrushin gluing) unless main holds it, then X29 ((H) weakest form).
 - 20:51 UTC Dec 23 (main): M79: M76's '≈3× lighter' withdrawn: with Lane D's 16^4 data (D22) and the same estimator the scalar dips ≈ 1.5× in units of √σ near the endpoint; M77 caveated (L = 12 two-phase mixing); X27–X29 are Lane C's.
+- 20:52 UTC Dec 23 (main): M80: X11–X24, D20–D23 folded in: Arrow 7 = q ⇔ shear gap ⇒ neutral gap ≥ −log q/(2b) under named standing inputs; 7′ absorbed (X22); Arrow 8 = (A8a)+(A8b) with Lemma P∞ (V); (H) still the first blocker; (F3-single) the one intermediate candidate.
