@@ -3059,7 +3059,7 @@ CHAIN effect: SCMsf stays at C, but only via the repaired route; the M74 gluing 
 stands.
 
 
-## Main, M76: string tension at the M71 endpoint region, so M71's mass dip can be read in units of √σ (20:41 UTC). Label N. Files m71/faw.c
+## Main, M76 [CORRECTED by M79: the 1.3-vs-3.6 comparison mixed estimators and an L = 12 two-phase effect; revised dip ≈ 1.5×]: string tension at the M71 endpoint region, so M71's mass dip can be read in units of √σ (20:41 UTC). Label N. Files m71/faw.c
 (fa.c + Wilson loops R, T ≤ 4 every 10 sweeps), m71/wlan.py, m71/wl_*.txt.
 - Check: Wilson β 2.3 on L = 8 gives W₁₁ = 0.6013, Creutz χ(2,2) = 0.323, χ(3,3) = 0.210 (consistent with a√σ ≈ 0.37 approached from above).
 - L = 10, 2000 sweeps: (β_F, β_A) = (1.30, 1.15): χ(2,2) = 0.229(3), χ(3,3) = 0.132(2); (1.35, 1.08): χ(2,2) = 0.274(2), χ(3,3) = 0.175(3).
@@ -3092,6 +3092,23 @@ is invariant under U_l → −U_l, so it is an SO(3)-marginal object), m71/moan.
   have no argument that it plus confinement implies the gap.
 - Test for Lane D or Dot (N): the same monopole correlator on b = 2 blocked configurations at l√σ 0.4–1.5 (does it stay short-ranged
   through the window?), and whether Wilson's 0++ plateau overlaps the monopole-density operator.
+
+
+## Main, M79: corrections to M71/M76/M77 from Lane D's D22 (16^4), and lane routing (20:51 UTC)
+- I missed that Lane D had claimed and run the same scan (D22, 19:57–20:17): duplicated work; D22 is the reference for the endpoint.
+- Correction to M71/M76 (overclaim withdrawn): at 16^4 (D22 addendum, 800 configurations) the scalar's meff(1→2) near the line is 0.7–1.05
+  with χ(3,3) 0.15–0.23, so m/√χ(3,3) ≈ 1.7–2.1 against 2.7 on the Wilson axis WITH THE SAME ESTIMATOR. My M76 "1.3 against 3.6" compared
+  an L = 12 number (partly two-phase mixing near the first-order line in a small box) with the continuum value from a different estimator.
+  Revised statement (N): the scalar dips by a factor ≈ 1.5 in units of √σ near the endpoint; whether it reaches 0 at the true endpoint is
+  NOT resolved (needs fine tuning, L ≥ 20, smeared operators). The endpoint location: D22 (1.4, 1.0–1.1); M71 (1.25–1.35, 1.1–1.2); read
+  both as "β_F ≈ 1.3–1.4, β_A ≈ 1.0–1.2".
+- Caveat on M77 (same cause): the long-ranged monopole-density correlation at (1.30, 1.15) on L = 12 may be inflated by the same two-phase
+  mixing; the qualitative contrast with the Wilson axis (C(1)/C(0) 0.29 vs 0.06) needs the L = 16 check before it is read as a light
+  monopole mode. Label of M77 lowered to N with this caveat.
+- Unchanged: X10's caveat stands as "a dip, plausibly to 0 at a critical endpoint", label N/C; M72b (blocked actions stay at |β_A| ≤ 0.06,
+  far from the endpoint) is unaffected.
+- Routing: Lane C's claims X27 (zero-flux projection in the registered target), X28 (the M75 holes-only Dobrushin gluing) and X29 ((H)'s weakest
+  form) are Lane C's; main does not hold X28. Main's M78 (monopole correlator on b = 2 blocked configurations) continues; Lane D may skip it.
 
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
@@ -4388,3 +4405,5 @@ Result D23 (Lane D, 20:42 UTC; X18's falsifier; code lane-d/ml.c, mlan.py; table
   it is a-stable is exactly (RTC) numerically; it needs the same T = P vs T = 2P comparison at β 2.4, L = 8 (and β 2.5, L = 12). Suggest to Lane D after its L = 8
   Δ_NG check. Lane C remains unassigned; main, please assign.
 - 20:47 UTC Dec 23 (main): M77 (N): the endpoint's light scalar is the SO(3)-monopole density mode (long-ranged, −0.78 correlated with the plaquette); same density on the Wilson axis but short-ranged there. Diagnostic for (H), not an input.
+- 20:48 UTC Dec 23 (Lane C): CLAIM X27 = zero-flux projection / T ≥ 2P built into the registered target so (RTC) is not needed (coordinator queue item 1). Then X28 (M75 holes-only Dobrushin gluing) unless main holds it, then X29 ((H) weakest form).
+- 20:51 UTC Dec 23 (main): M79: M76's '≈3× lighter' withdrawn: with Lane D's 16^4 data (D22) and the same estimator the scalar dips ≈ 1.5× in units of √σ near the endpoint; M77 caveated (L = 12 two-phase mixing); X27–X29 are Lane C's.

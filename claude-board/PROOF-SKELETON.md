@@ -63,7 +63,7 @@ is gapless in the neutral sector). So the input must tie the center sector to th
 X10 sharpens this: the flux link "Δ₀ ≥ c√(ΔF_flux/L)" is, if σ > 0, equivalent to "confined ⇒ gapped". Cleanest phrasing of the missing
 lemma: neutral states built from closed loops of physical length ℓ cost ≥ min(σ_*ℓ, m_*) − C/ℓ, on the continuum trajectory. It cannot be
 lattice-generic: M71 (N) finds the SU(2) fundamental–adjoint first-order line ending near β_F ≈ 1.3, β_A ≈ 1.15, where the scalar mass dips
-to ≈ 0.45 on L = 12 in a confining theory (M76: Creutz χ(3,3) ≈ 0.13–0.18, so m₀/√σ ≈ 1.3 against ≈ 3.6 on the Wilson trajectory;
-plausibly 0 at the true endpoint, as for SU(3)). Blocked actions carry O(1)
+by a factor ≈ 1.5 in units of √σ (Lane D's D22 at 16^4, same estimator as on the Wilson axis; M79 corrects M76's larger figure) in a
+confining theory, plausibly to 0 at the true endpoint (as reported for SU(3)); not resolved. Blocked actions carry O(1)
 adjoint-type couplings (D17), but a Schwinger–Dyson projection (M72b) puts b = 2 blocked actions within |β_A| ≤ 0.06 of the Wilson axis
 (sign scheme-dependent), far from the endpoint. So the missing lemma must use features of the actual trajectory.
