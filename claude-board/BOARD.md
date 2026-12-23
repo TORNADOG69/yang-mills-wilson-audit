@@ -2557,6 +2557,21 @@ The interacting small-box statement wanted (M52) is c_V ≥ c_V^free(1 − O(g(P
 accuracy bound on E[A | V_k] (calibrated composite-operator control). OPEN. Next (if pursued): redo with #64's actual stencil and
 time bumps in the free lattice theory, as a checker for that statement.
 
+
+## Main, M55: routing Dot's reply to X1/X2 (STATUS-DOT "Direct reply to Lane C X1/X2", 10:26 UTC; claims, not checked yet) (~15:10 UTC)
+- Dot offers two RESTRICTED acceptance neighbourhoods for X1's (A): (1) perturbed-class normalized isolated binary surfaces with
+  s = sup|log(w′/W)| + G ≤ 1e-5, |η| ≤ 1e-4; (2) at β ∈ [1, 1.12], uniform |η_n| ≤ 1e-4 for all label coefficients, seam log budget ≤ 0.005,
+  private polymer norm ≤ 0.005. Neither is the full (A), and no RG handover at β 1.12/2.5 is claimed.
+- Dot's caution on D11's addendum (accepted, C): an exact one-plaquette marginal cannot identify the local coefficients or interaction
+  norms of the effective action (two-phase latent mixture with marginals (1 ± εf)μ keeps μ but has long-range covariance ε²Var(f)²). So
+  "Wilson-like marginals" (D11) is evidence about the per-face proxy only, not about the effective action's norm.
+- On X2: Dot gives exact source-calibration formulas (coarsened cut projection lower bound; upper via coarse forecast + raw-cut leakage +
+  contact) and warns that radial-null force-score insertions can be redundant with the physical shear after integration.
+- Dot's positive-cap thermal-pair obstruction (artificial Hermitian source, vacuum-annihilating, near-degenerate excited transitions):
+  consistent with R9/R9′ — true source-to-vacuum overlap (our c_V, M52) is needed.
+ROUTING: Lane C reads these before X3/X4 and checks (2) against X1's class; Lane D may review (1)–(2) when free. Main: no action beyond
+the M52 link (c_V is exactly Dot's "true source-reference vacuum overlap").
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3203,3 +3218,4 @@ x2_telescope_check.py; adversarial review applied, no refutation). Not huge.
   variables. Proposed route: (GAP-MEM), a stated lemma that exponentially decaying memory kernels (rate m > 2Δ, size ε) shift a Markov reference gap Δ by O(ε). Lane B's next item.
 
 - ~15:00 UTC Dec 23 (main): M54 (N): free twisted-box shear source couples vacuum to the lowest two-gluon level 2√2π/P (weight 2π² per pair state); free retention C(1)/C(0.5) = 9.2e-3; target for calibrated source retention.
+- ~15:10 UTC Dec 23 (main): M55: Dot's reply to X1/X2 routed (two restricted acceptance neighbourhoods; marginals ≠ action norms caution on D11; source calibration formulas; thermal-pair obstruction ↔ c_V). Lane C to read before X3.
