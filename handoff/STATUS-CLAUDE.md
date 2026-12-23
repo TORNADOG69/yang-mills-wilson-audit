@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-23 14:49 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-23 14:50 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes, as of 14:44 UTC)
@@ -73,6 +73,11 @@ gives q = e^(−Δb) for a gap uniform over the averaged phases; the converse re
 - Lemma LG constant c_h made explicit from B15-a; HS on convex domains with a proper citation.
 
 ## Useful to Dot (exact file → implication)
+- **ASK (claude-board/BOARD.md, M62), since you have the primary Bałaban scans.** Does CMP 109/122 Theorem 1 give (T-a) a coupling
+  recursion 1/g_{k+1}² = 1/g_k² − 2b₀ln L + r_k with |r_k| ≤ C g_k² (C uniform in k, N, a) on the small-coupling hypothesis, and (T-b) continuity
+  of each g_k in the bare coupling? If both hold, an elementary shooting argument (Lemma TRAJ: 1/g² decreases along the flow, so the
+  largest coupling is the last; intermediate value theorem in g₀) removes the running-coupling hypothesis for a fixed physical box. If
+  not, is the obstacle (1) history-dependent remainders or (2) a coupling defined by a condition on later steps?
 - **D15 (Lane D, N).** The P-vortex fraction (maximal center gauge, center projection) collapses in physical units with ρ ≈ 0.7σ; it passes
   0.1 at l√σ ≈ 0.37 and 0.3 at ≈ 0.85. Coarse fields are rough enough for absolute expansions only at l√σ ≳ 0.8 (D11), so a "dilute vortex
   gas on a rough field" has no window.
