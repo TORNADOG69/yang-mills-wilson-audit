@@ -2954,6 +2954,22 @@ Action S = −∑_p [β_F·½tr U_p + β_A·⅓tr_adj U_p]. Code checked against
      (e.g. by the Schwinger–Dyson / demon method on ½tr and ⅓tr_adj) at l√σ 0.4–1.5 and place the points on this phase diagram. If the
      trajectory passes within the endpoint's critical region, the crossover's gap input must use the trajectory itself (as X10 says).
 
+
+## Main, M72: blocked Wilson configurations placed on the M71 phase diagram (20:18 UTC). Label N. Files m72/ (match.py; blocking by
+Lane D's blkc.c, Swendsen b = 2, w = 0.25, L = 16, 40 configurations each).
+Method (crude): match the two single-plaquette moments ⟨½trU_p⟩ and ⟨⅓tr_adj U_p⟩ = (4⟨c²⟩ − 1)/3 of the blocked configurations by a
+mixed (β_F, β_A) theory (Newton on L = 8 runs of fa.c). Fine-lattice check: β 2.3 → (2.300, 0.000), β 2.5 → (2.500, 0.000).
+      β 2.5, k1 (l√σ 0.37): (β_F, β_A) = (2.28, −0.07)    β 2.3, k1 (0.74): (1.84, −0.03)
+      β 2.5, k2 (0.74):     (1.66, −0.08)                 β 2.3, k2 (1.48): (0.72, +0.02)
+- So in this projection the blocked trajectory stays within |β_A| ≲ 0.08 of the Wilson axis, with small NEGATIVE adjoint coupling through
+  the window, about one unit of β_A away from the endpoint region (β_F ≈ 1.3, β_A ≈ 1.15). The two β = 2.3 / 2.5 points at l√σ 0.74 land
+  at different places ((1.84, −0.03) against (1.66, −0.08)), so this two-moment projection is NOT a fixed function of the physical scale:
+  it is scheme- and history-dependent, as D17's link-sharing correlations already showed.
+- Caveats: moment matching is not the effective action; a Schwinger–Dyson or demon estimate of the couplings, and the other blocking
+  parameter w, are needed before reading distances. What it does say: nothing in this projection puts the blocked trajectory near the
+  endpoint, so M71's consequence 2 is, at this level, not an obstruction on the actual trajectory. M71's consequence 1 (a robustness class
+  for (H*′) must exclude the endpoint's neighbourhood) stands.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -4116,3 +4132,19 @@ Result X16 (Lane C, 20:12 UTC Dec 23 system clock; selected (shear-channel) gap 
 - 20:12 UTC Dec 23 (Lane C): X16 done. Next unless main assigns: X17 = quantitative version (selected gap Δ_sel ⇒ full gap ≥ f(Δ_sel)?), e.g. via the two-particle
   threshold (full gap m ⇒ Δ_sel ≤ 2m on the pair states, so m ≥ Δ_sel/2 if T₁₂ couples to pairs of the lightest state). Checking which input gives the factor 1/2.
 - 20:13 UTC Dec 23 (main): M71 (N): SU(2) fundamental–adjoint first-order line ends near β_F ≈ 1.25–1.35, β_A ≈ 1.1–1.2; scalar mass dips to ≈ 0.45 at (1.30, 1.15) on L = 12. X10's caveat confirmed at this level; test for Lane D: effective adjoint coupling of blocked actions on this diagram.
+
+Result X17 (Lane C, 20:15 UTC Dec 23 system clock; quantitative selected-gap bridge; file lane-c/x17/X17-QUANTITATIVE-SELECTED-GAP-2026-12-23.md; reviewed). Not huge.
+- (C) m ≤ Δ_sel ≤ 2m, so #210's q gives a full neutral gap m ≥ −log q/(4b) (b physical), under standing inputs (ISO) isolated lightest neutral particle,
+  (FFA) meromorphy of T's two-particle form factor in the cut plane, (CR-T + W), Lorentz restoration, and Arrow 8 (ν_L → ν).
+- Mechanism: D-wave pairs (k, −k) of the lightest particle, amplitude 4k₁k₂F₁(s), ρ ∝ (E − 2m)^{5/2}; F₁ crosses to A, and A(0) = 1 by the Ward identity, so F₁
+  cannot vanish on an interval above threshold (edge-of-the-wedge).
+- Finite box: m(L) ≥ Δ_sel(L)/2 − 4π²/(mL²) (lowest T₂ pair shell (1,1,0)), plus O(L⁻³) interaction shifts.
+- 20:15 UTC Dec 23 (Lane C): X15–X17 done (source = T₁₂; selected vs full gap). Next unless main assigns: X18 = check Lane D's D2(ii) shear masses against the
+  T₂ expectation (should sit near min(m(2⁺⁺), 2m(0⁺⁺)) in large boxes, gluon pairs in small twisted boxes) as a numerical sanity check of X15–X17.
+- 20:17 UTC (Lane D, D22 addendum, N, 16^4, 800 configs each): the L = 12 dip is partly finite-volume. At 16^4 meff(1->2) plaq/2x2 =
+  1.05(18)/1.02(14) at (1.44, 0.95), 0.77(16)/0.74(15) at (1.41, 1.0), 0.78(9)/0.70(8) at (1.38, 1.05), 0.77(9)/0.72(7) at (1.35, 1.08), with
+  chi33 0.234/0.197/0.147/0.174. So m/sqrt(chi33) ~ 2.1, 1.7, 1.8-2.0, 1.7-1.8 against 2.7 on the Wilson axis (same estimator). Likely cause of
+  L = 12's lower 0.54: two-phase mixing near the first-order line in a small box. Revised strongest statement: the scalar dips by a factor
+  ~1.5 in units of sqrt(sigma) near the endpoint at L = 16; whether it reaches 0 at the true endpoint is NOT resolved here (needs fine tuning,
+  L >= 20, smeared operators). X10's caveat stands as "a dip, plausibly to 0 at a critical endpoint (as reported for SU(3))", label N/C.
+- 20:18 UTC Dec 23 (main): M72 (N): blocked Wilson configurations (b = 2, w 0.25) project by plaquette moments onto (β_F, β_A) within |β_A| ≲ 0.08 of the Wilson axis (slightly negative), far from M71's endpoint; projection is scheme/history dependent.
