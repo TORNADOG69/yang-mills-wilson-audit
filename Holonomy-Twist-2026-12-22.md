@@ -292,6 +292,101 @@ dropping the frame/curvature route **for direction-1 frames**. Keep #318 for its
   variance cancellation needs.
 - GUESS: at fixed β, growing L means a bigger box at fixed lattice spacing, not a continuum limit, so no continuum statement is made.
 
+## 3g. Board assignment C4: what CONF must deliver for T (flux part of the filtered shear ratio)
+
+**Setting and hypotheses.** This is the registered isotropic torus of period P (spatial T³ of side P, as in #210) and the setting of Lane B's F4.
+- The transfer matrix T is positive and self-adjoint. This holds by Lüscher's construction T = e^{−V/2}Ke^{−V/2}, K ≥ 0 (C, standard).
+- The reading is #210's filtered F(u) = C(u−1) + C(u+1) − 2C(u) of C(u) = Tr(T^{P−u} A T^u A†)/Z. It is a reflection pair (A at u against A† = ΘA at 0).
+  A must be center-invariant, i.e. commute with the twisted gauge maps Ω_k.
+- Both hypotheses are needed. Two different operators, or A against A with A non-Hermitian, give terms of either sign.
+- Labels: e ∈ Z₂³ is electric flux and k ∈ Z₂³ are time-like 't Hooft twists. F_e is the sector-e part of F, normalized by the untwisted Z.
+- ε(u) := Σ_{e≠0}F_e(u)/F₀(u). Z_k/Z = e^{−ΔF_k}, and #318 Prop. T gives (1−r_k)/(1+r_k) for a single twist.
+
+**Prop. C4.1 (V).** Every term of F_e is ≥ 0. In the spectral sum the second difference multiplies e^{−(P−u)E_n−uE_m}|A_nm|² by 2cosh(E_n−E_m) − 2 ≥ 0,
+and it kills the n = m constants exactly (Lane B's F3). Hence, exactly,
+
+    q(u) = F(u+b)/F(u) = q₀(u) · (1 + ε(u+b)) / (1 + ε(u)),   ε ≥ 0,   so  q₀/(1+ε(u)) ≤ q ≤ q₀ (1 + ε(u+b)),
+
+where q₀ is the e = 0 ratio. The flux part drops out of q exactly when ε → 0 at the watchpoints.
+
+**Prop. C4.2 (V, expectation-level form).** Let F^{(k)} be the filtered reading in the k-twisted ensemble, normalized by Z_k. By duality,
+(Z_k/Z)F^{(k)} = Σ_e(−1)^{e·k}F_e, so Σ_k (Z_k/Z)F^{(k)} = 8F₀ and
+
+    1 + ε(u) = 8 F(u) / Σ_{k∈Z₂³} e^{−ΔF_k} F^{(k)}(u).
+
+So ε is fixed exactly by twisted free energies and twisted readings, with no spectral input. The shear must be insensitive to 't Hooft twists. For the
+weights alone (Lane B's B2 chain, written out):
+
+    W := Σ_{e≠0} Z_e/Z₀ = ε̄/(1 − ε̄),   ε̄ = 1 − Z₀/Z = 2⁻³ Σ_{k≠0} (1 − e^{−ΔF_k}) ≤ 2⁻³ Σ_{k≠0} ΔF_k.
+
+(Checker item 11, random Z₂³ toys.)
+
+**Prop. C4.3 (V; corrected after review).** Let a_n = E_n − E_{e,0} in sector e, ΔE_e the first level strictly above E_{e,0} coupled by A (degeneracy
+is harmless), Δ₀ the e = 0 gap, and w₀ the vacuum-to-lightest-coupled-state filtered term. For 1 ≤ u₁ ≤ u ≤ P/2:
+- F_e(u)·Z e^{PE_{e,0}} ≤ S_e(u₁) e^{−(u−u₁)ΔE_e}, with S_e(u₁) = Σ_{n≠m} e^{−u₁(a_n+a_m)}(2cosh ω_nm − 2)|A_nm|². This is finite for u₁ ≥ 1, because T is
+  trace class. The first draft's S_e without the u₁-damping is +∞ on the real lattice: in the one-link character basis its partial sums grow without bound.
+- F₀(u)·Z e^{PE₀,₀} ≥ w₀ e^{−uΔ₀}.
+
+Hence
+
+    ε(u) ≤ W′ · κ(u₁) · e^{u (Δ₀ − ΔE)₊},   W′ = Σ_{e≠0} e^{−P(E_{e,0} − E₀,₀)} ≤ (1 + R₀) W,   κ(u₁) = max_e e^{u₁ΔE_e} S_e(u₁)/w₀,
+
+with R₀ = Σ_{n≥1}e^{−P(E₀ₙ−E₀₀)}. The first draft stated a lower bound f₀ ≥ w₀e^{−uΔ₀} with the Z₀-normalization. That is false (counterexample in
+checker item 12) and is replaced by the line above.
+
+Notes on the bound:
+- For cutoff uniformity, u₁ must be a fixed physical time t₁/a. At fixed lattice u₁, S_e(u₁)/w₀ picks up UV states.
+- The bound grows in u when Δ₀ > ΔE and is flat otherwise. #210's watchpoints are pre-midpoint (u+b ≤ P/2), so the worst factor is e^{(P/2)(Δ₀−ΔE)₊}.
+- (Checker item 12: random rings; the exact q formula and both corrected bounds.)
+
+**The rate condition (V as an implication; C for the κ input).** Suppose q₀ ≤ q̄ < 1 at the late watchpoints, with b fixed in physical units. Then the
+full q < 1 holds there if
+
+    (C4)   W′(P) · κ(t₁/a) · e^{(P/2)(Δ₀ − ΔE)₊} < 1/q̄ − 1   for all late P, uniformly in a ≤ a₀(P),
+
+with W′ ≤ (1+R₀)ε̄/(1−ε̄) and ε̄ ≤ (1/8)Σ_k ΔF_k(P, a).
+
+**What this says about the board's question ("how fast must the weights vanish as a → 0").**
+- **They need not vanish in a.** In #64's order (mesh first at fixed P), the flux weights at a fixed physical P cannot vanish as a → 0. If the twisted free
+  energies have a continuum limit (C), they converge to nonzero finite-box values.
+- **What T needs is a cutoff-UNIFORM bound in physical units.** With x = P√σ: sup_{a ≤ a₀(P)} Σ_k ΔF_k(P, a) ≤ Φ(x) with
+
+      limsup_x Φ(x) e^{(x/2)(Δ₀−ΔE)₊/√σ} < 8(1/q̄ − 1)/(κ(1+R₀)).
+
+  - Using σ as the unit presupposes σ > 0. With r₀ or Δ₀ as the unit the statement is the same.
+  - For arbitrary κ and q̄ this means Φ decays faster than e^{−1.85x} in the worst case ΔE → 0 (Δ₀ ≈ 3.7√σ, C from the literature; for x ≲ 2.35 the e = 0 gap is
+    the ditorelon 2e₀ < 3.7, which is conservative here).
+- **κ must also be uniform in a.** It is a ratio of filtered transition strengths at a fixed physical time t₁, so it is spectral input. Via C4.2 it is
+  equivalent to twist insensitivity of the readings, which is expectation-level.
+- **Confinement versus Coulomb.** Confinement-type behaviour gives Σ_kΔF_k ≈ 8W ≈ 24e^{−x e₀(x)} ≈ 68e^{−x²} (string model), far faster than needed.
+  Coulomb-type behaviour (flux energies ~ 1/P) fails (C4) for large P, and there q₀ ≤ q̄ < 1 already fails without a gap.
+
+**Numbers (N for the lattice values, GUESS for the Nambu–Goto (NG) string model; `holonomy_twist_20261222/c4_rate.py`, output `c4-rate-table-20261223.txt`).**
+- From Lane D's torelon energies, W′ ≈ 3e^{−P E_e}. This counts single-flux sectors at zero transverse momentum; momentum states add about 1.5× at x = 3.
+  - β = 2.3, L = 6, 8, 10 (x = 2.2, 3.0, 3.7): W′ = 8.2e−2, 1.9e−3, 1.8e−5.
+  - β = 2.5, L = 6, 8, 10 (x = 1.1, 1.5, 1.9): W′ = 1.3, 0.90, 0.37. The L = 6 torelon is still falling (Lane D), so 1.3 is a lower bound.
+- The NG value 3e^{−x e₀(x)} gives 7.4e−2, 1.5e−3, 1.1e−5, and 0.31 at x = 1.9, consistent with the lattice for x ≳ 1.9 at both β. For x < 1.9, NG is
+  outside its validity: it is tachyonic at x = 1.13.
+- The β = 2.3 and β = 2.5 points share no common x, so cutoff stability of W is NOT tested here. It needs a common-x ladder, e.g. β = 2.5 at L = 12–16.
+- Midpoint contamination ε*/κ is negligible for κ = O(1) and q̄ not close to 1.
+  - With the NG zero-momentum ΔE (assuming a zero-momentum A), it falls below 0.1 for x ≳ 2.2, and below 0.01 for x ≳ 2.7.
+  - In the worst case ΔE = 0, the thresholds are x ≳ 3.2 (0.1) and x ≳ 3.7 (0.01). If A carries momentum, ΔE is the momentum gap, ≈ 0.73√σ at x = 3.
+  - On the lattice data the worst case gives 0.21κ (β = 2.3, L = 8) and 0.012κ (L = 10), and O(10)κ for every β = 2.5 box up to L = 10.
+- So the flux part is negligible in q for P√σ ≳ 3–3.7 with κ = O(1). That is slightly less demanding than D2(i)'s E_e ≥ Δ₀ at x ≳ 3.7–4.
+- #318's slab ΔF (Dirichlet ends) is a proxy, not the torus ΔF_k. The slab single-twist r = 0.64 at β = 2.4, L = 8 (x ≈ 2.1) compares with the torus
+  single-twist r_k ≈ W/3 ≈ 0.034 at the same x (string model). So the torus numbers above are the relevant ones.
+
+**Exact obstruction.** CONF supplies the W′ factor at expectation level, through twisted free energies. (C4) also needs two more inputs:
+- κ(t₁) uniform in a: matrix elements at a fixed physical time, or by C4.2 the twisted readings F^{(k)}.
+- ΔE versus Δ₀ for the midpoint factor, i.e. the spectrum inside flux sectors. Alternatively the worst-case route, at the price of a larger P-threshold.
+
+**Next falsifiable measurement.** Twist insensitivity of the filtered shear, F^{(k)}/F − 1, against x at β = 2.3–2.5.
+- By C4.2, ε ≈ (1/8)Σ_k(δ_k − γ_k), with δ_k = 1−Z_k/Z and γ_k = F^{(k)}/F − 1.
+- So it needs relative precision of order ε, about 1e−3 at L = 8. This is the same precision issue Lane D raised for ε_k.
+- It is falsified as a route if γ_k does not fall with x at the late watchpoints.
+
+**Scope.** This closes only the flux half of T. The e = 0 half (q₀ ≤ q̄ < 1 cutoff-uniformly) is the gap and is untouched (R7). Not huge.
+
 ## 4. What would be needed (OPEN)
 
 - **Gauge Prop. 3.1.** A bound (log Z)''(α) ≥ −δ(L) on [0,π] with δ(L)→0 (OpenAI's O(n) rate is C/log L), uniformly in β, for this or a similar continuous gauge-invariant family. With Z′(0)=0 and Z even, it gives ΔF(π) ≤ δ(L)π²/2, i.e. Z_vortex/Z → 1 at every β. By Prop. G, any proof must use a configuration-dependent frame. By §3e (N), the Jacobian-1 frames tried (transported, smoothed, covariant-harmonic, two-sided) still give δ ≈ c(β)L, so a proof needs either a frame that propagates the twist into the bulk beyond the lattice-scale boundary layer, or a genuine Jacobian (C3).
@@ -311,8 +406,10 @@ dropping the frame/curvature route **for direction-1 frames**. Keep #318 for its
   8. The C2 frozen second variation Re(a²P − 2aPd + Pd²).
   9. Its 6×6 spectrum.
   10. The classical value −βL/T on flat links.
+  11. C4 duality identities (W, 1 + ε).
+  12. C4 spectral bounds and the exact q formula.
 
-  Last run: ALL 664 checks PASS.
+  Last run: ALL 3167 checks PASS.
 - Monte Carlo (in `holonomy_twist_20261222/`, all `python3 -I`, even L only):
   - `sf_mc.py BETA L T ALPHA SWEEPS SEED`: SU(2) holonomy path.
   - `sf_vortex.py`: direct vortex sheet.
@@ -327,6 +424,7 @@ dropping the frame/curvature route **for direction-1 frames**. Keep #318 for its
   - `c3_review/rev2.py BETA L SWEEPS SEED NSMEAR`: direct estimator.
   - `c3_review/rev1.py`: divergence tests.
   - `c3_review/rev3.py BETA L OUTER SEED`: class floor ⟨f,K^m f⟩.
+  - `c4_rate.py`: §3g flux-weight table.
 - Raw outputs: `all-results-20261222.txt`, `curvature-results-20261222.txt`, `c1-results-20261222.txt`, `c2-results-20261223.txt`, `c2_review/*.txt`, `c3-flow-results-20261223.txt`, `c3_review/*.txt`.
 
 ## Handoff note for Codex Astra 2
@@ -338,16 +436,18 @@ dropping the frame/curvature route **for direction-1 frames**. Keep #318 for its
   - Props B, T, D (§3d).
   - §3e: for Jacobian-1 frames (class L₀ and causal), (log Z)'' = E[G''] + Var(G'). The frozen-form formula and its per-plaquette spectrum (positive directions whenever P ≠ 1).
   - §3f: the flow identity for any Jacobian, and the exact class floor inf δ = Var(E[f|O]) − (log Z)'' for frames on direction-1 links.
+  - §3g (C4): the exact form q = q₀(1+ε(u+b))/(1+ε(u)) with ε ≥ 0; the expectation-level identity 1+ε = 8F/Σ_k e^{−ΔF_k}F^{(k)}; W = ε̄/(1−ε̄); and the spectral bound giving the rate condition (C4).
 - **Checked (N):**
   - ΔF(π) ≈ 0 at β = 1. It decreases with L at β = 2.4 and 3. The fixed-physical-size ladder is 3.07, 3.00, 2.55.
   - §3e: every Jacobian-1 frame tried gives δ ≈ c(β)L (c_H = 0.20, 0.99, 1.22, 2.01 at β = 1, 2.4, 3, 6). The best is two-sided weighted, 0.85L at β = 2.4. The true curvature has no linear-in-L term.
   - δ_H is a boundary layer one or two spacings deep. M5's L√β form is not confirmed.
   - §3f: flow frames F₁ reach 0.80·L (18.7% below H, about 6% below the best Jacobian-1 frame). More flow is worse. The class floor is ≈ 0.5·L.
+  - §3g: flux contamination of q is negligible for P√σ ≳ 3–3.7 with κ = O(1) (Lane D torelons plus string model).
 - **Open:**
   - Whether Var(E[f|O]) really grows in L. That needs a lower bound, not just the upper bounds ⟨f,K^m f⟩.
   - Frames that also move direction-2,3,4 links. These amount to the Langevin Poisson problem (R1).
   - A gauge replacement for the twist ⇒ decay step (main's C3-proof: needed even if C3 succeeds).
-- **Next step:** none on the frame route (C2 and C3 are both negative; see §3f). Take the next board assignment. If someone revisits it, the decisive quantity is Var(E[f|O]) vs L at β = 2.4, from `c3_review/rev3.py` at L = 10–12 with more outer samples.
+- **Next step:** none on the frame route (C2 and C3 are both negative; see §3f). For C4 the next measurement is twist insensitivity of the filtered shear (§3g); it needs about 1e−3 relative precision. Take the next board assignment. If someone revisits it, the decisive quantity is Var(E[f|O]) vs L at β = 2.4, from `c3_review/rev3.py` at L = 10–12 with more outer samples.
 - **Run:** checker as above. `python3 -I holonomy_twist_20261222/sf_pt.py 2.4 6 6 0 2000 1` reproduces a §3e row in about 3 min.
 
 **Review.** An independent adversarial review re-ran the checker (207/207), finite-difference checks and 14 short Monte Carlo runs. It found nothing broken among the PROVED claims. Its fixes are applied above: the vortex constant convention, the Prop. S and Prop. G wording, the U(1) single-sector caveat, the cross-check precision, the odd-L guard and the labels.
@@ -357,3 +457,5 @@ dropping the frame/curvature route **for direction-1 frames**. Keep #318 for its
 **Review of §3e.** A third adversarial review re-ran the checker (664/664) and reproduced the β = 2.4 and β = 6 entries. It found eight issues, all fixed above. (1) Two-sided and right translations are Jacobian-1 frames that see their own link, so the first draft's "only a genuine Jacobian beats H" was false. (2) The C3 threshold was already met by Jacobian-1 frames. (3) H is optimal only for the P = 1 form. (4) The M5 comparison: it is a boundary layer, not √β. (5) The consistency check failed at more points. (6) The error-bar claim. (7) The L = 10 placeholders were dropped, because those runs hit the time limit. (8) The ceiling output is saved and the saddle value relabelled.
 
 **Review of §3f.** A fourth adversarial review checked the flow identity, the stout step, the boundary handling and the unbiasedness of E[h₁h₂]. It found six issues, all fixed above. (1) It supplied a direct estimator. (2) The L = 6 entry was 4σ off. (3) The "slow decrease" hedge was wrong (δ/L is constant to 0.5%). (4) The Jacobian sentence was wrong. (5) The divH sanity check tested nothing; it was replaced by known-divergence tests. (6) The "no better" title was too strong. It also found the exact class floor that is now the main V statement of §3f.
+
+**Review of §3g.** A fifth adversarial review verified C4.1, C4.2, the upper bound of C4.3, the NG formulas, the a√σ values and the thresholds. It found five errors, all fixed above. (1) The f₀ lower bound was false with the Z₀ normalization; the counterexample is now checker item 12. (2) S_e without u₁-damping is infinite on the real lattice. (3) Φ's prefactor was off by 8. (4) The claim of cutoff stability of W was not tested (no common x). (5) The #318 slab r was compared with the wrong torus quantity. It also listed hypotheses to state (T ≥ 0, a reflection pair, center-invariant A) and label fixes, applied.

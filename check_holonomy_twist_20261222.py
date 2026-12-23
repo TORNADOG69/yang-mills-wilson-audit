@@ -197,4 +197,59 @@ for (L, T, beta) in [(4, 3, 1.7), (6, 6, 2.4), (5, 8, 0.9)]:
     h = 1e-3; fd = (G(h) + G(-h) - 2*G(0))/h**2
     assert abs(fd - (-beta*L/T)) < 1e-5*beta*L; ok += 1
 print('10. flat links: linear (= transported = harmonic) frame gives the classical curvature -beta L/T: PASS')
+
+# 11. C4: 't Hooft duality bookkeeping on Z2^3 (sectors e, time-like twists k). Toy: random positive sector partition
+#     functions Z_e and filtered sector correlators F_e >= 0 (normalized by the untwisted Z). Twisted ensembles:
+#     Z_k/Z = sum_e (-1)^{e.k} Z_e/Z,  (Z_k/Z) F^(k) = sum_e (-1)^{e.k} F_e.  Check:
+#     (a) W := sum_{e!=0} Z_e/Z_0 = eb/(1-eb),  eb = 2^-3 sum_{k!=0} (1 - Z_k/Z);
+#     (b) 1 + eps = F/F_0 = 8 F / sum_k (Z_k/Z) F^(k)   (eps = flux part of the filtered reading over its e=0 part)
+import itertools
+E3 = list(itertools.product((0, 1), repeat=3))
+for _ in range(200):
+    Ze = {e: rng.random()*(1.0 if e == (0, 0, 0) else rng.random()) for e in E3}
+    Fe = {e: rng.random() for e in E3}
+    Z = sum(Ze.values()); Fu = sum(Fe.values())/Z
+    sgn = lambda e, k: (-1)**(e[0]*k[0] + e[1]*k[1] + e[2]*k[2])
+    Zk = {k: sum(sgn(e, k)*Ze[e] for e in E3)/Z for k in E3}
+    ZkFk = {k: sum(sgn(e, k)*Fe[e] for e in E3)/Z for k in E3}
+    W = sum(Ze[e] for e in E3 if e != (0, 0, 0))/Ze[(0, 0, 0)]
+    eb = sum(1 - Zk[k] for k in E3 if k != (0, 0, 0))/8
+    assert abs(W - eb/(1 - eb)) < 1e-10*(1 + W)
+    F0 = Fe[(0, 0, 0)]/Z
+    assert abs(Fu/F0 - 8*Fu/sum(ZkFk.values())) < 1e-10*(Fu/F0); ok += 2
+print('11. C4 duality: W = eb/(1-eb) and 1+eps = 8F/sum_k (Z_k/Z)F^(k) (200 random toys): PASS')
+
+# 12. C4 spectral bounds on a random finite ring (two sectors, positive transfer, hermitian source block-diagonal by sector):
+#     F_e(u) = Z^-1 sum_{n,m} e^{-(P-u)E_n - u E_m}(2cosh w - 2)|O_nm|^2 >= 0; exact q = q0(1+eps(u+b))/(1+eps(u));
+#     for 1 <= u1 <= u <= P/2:  F_e(u) Z e^{P E_e0} <= S_e(u1) e^{-(u-u1) DE_e},  S_e(u1) = sum_{n!=m} e^{-u1(a_n+a_m)}(2cosh w-2)|O_nm|^2;
+#     F_0(u) Z e^{P E_00} >= w0 e^{-u D0}.  Also: the first draft's Z_0-normalized lower bound f_0 >= w0 e^{-u D0} FAILS (review toy).
+for _ in range(100):
+    P = int(rng.integers(8, 24)); n0, n1 = 6, 6
+    E0 = np.sort(np.concatenate([[0.0], rng.random(n0 - 1)*3 + 0.2])); E1 = np.sort(rng.random(n1)*3 + 0.3)
+    O0 = rng.normal(size=(n0, n0)); O0 = O0 + O0.T; O1 = rng.normal(size=(n1, n1)); O1 = O1 + O1.T
+    def corr(Es, O, u): return sum(np.exp(-(P - u)*Es[i] - u*Es[j])*O[i, j]**2 for i in range(len(Es)) for j in range(len(Es)))
+    Z = np.exp(-P*E0).sum() + np.exp(-P*E1).sum()
+    C0 = lambda u: corr(E0, O0, u)/Z; C1 = lambda u: corr(E1, O1, u)/Z
+    Fz = lambda u: C0(u - 1) + C0(u + 1) - 2*C0(u); F1 = lambda u: C1(u - 1) + C1(u + 1) - 2*C1(u)
+    F = lambda u: Fz(u) + F1(u)
+    a1 = E1 - E1[0]
+    w0 = (2*np.cosh(E0[1] - E0[0]) - 2)*O0[0, 1]**2
+    for u1 in (1, 2):
+        S1 = sum(np.exp(-u1*(a1[i] + a1[j]))*(2*np.cosh(E1[i] - E1[j]) - 2)*O1[i, j]**2 for i in range(n1) for j in range(n1) if i != j)
+        for u in range(u1, P//2 + 1):
+            assert F1(u)*Z*np.exp(P*E1[0]) <= S1*np.exp(-(u - u1)*(E1[1] - E1[0]))*(1 + 1e-9); ok += 1
+    for u in range(1, P//2 + 1):
+        assert F1(u) >= 0 and Fz(u) > 0
+        assert Fz(u)*Z*np.exp(P*E0[0]) >= w0*np.exp(-u*(E0[1] - E0[0]))*(1 - 1e-9)
+        if u + 1 <= P - 1:
+            q = F(u + 1)/F(u); q0 = Fz(u + 1)/Fz(u)
+            assert abs(q - q0*(1 + F1(u + 1)/Fz(u + 1))/(1 + F1(u)/Fz(u))) < 1e-9*abs(q)
+        ok += 1
+# review counterexample to the first draft's f_0 >= w0 e^{-u D0} with f_0 = F_0 Z/Z_0: P = 8, E = {0, 0.2 x5}, O couples only 0<->1
+P = 8; Ec = np.array([0.0] + [0.2]*5); Oc = np.zeros((6, 6)); Oc[0, 1] = Oc[1, 0] = 1.0
+Zc = np.exp(-P*Ec).sum(); corrc = lambda u: sum(np.exp(-(P - u)*Ec[i] - u*Ec[j])*Oc[i, j]**2 for i in range(6) for j in range(6))
+w0c = 2*np.cosh(0.2) - 2
+fails = [u for u in range(1, 5) if (corrc(u - 1) + corrc(u + 1) - 2*corrc(u))/Zc < w0c*np.exp(-0.2*u)]
+assert fails == [1, 2, 3, 4]; ok += 1
+print('12. C4 spectral: F_e >= 0, exact q formula, corrected bounds with S_e(u1) and the e^{P E_00} normalization (100 rings); first-draft f_0 bound fails on the review toy: PASS')
 print(f'ALL {ok} checks PASS')
