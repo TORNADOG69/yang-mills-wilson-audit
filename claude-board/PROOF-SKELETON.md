@@ -15,6 +15,8 @@ spectral probability of #64. If every character in the average has spectral gap 
 Conversely q gives a selected gap ≥ −log q/(2b) (#210). The uniformity over characters (7′) is C for expansion-based proofs.
 Step 3 (finite period from infinite period) [M40, M46]. Uniform gap + uniform trace bound ⇒ the two limit orders agree (Lemma R9′, V).
 Trace bound: twisted box from two-sided UV stability (B-pub; template Dimock QED₃ Thm 2, read); untwisted box via the valley trace (C).
+For the ACTUAL registered ratio, Dot's source-relative form is needed (M51): ratio ≤ e^{−bΔ} + e^{−Δ(l−b−l₀)}U_{l₀}/V_s, so the RG must also
+supply a common source scale S (U_{l₀} ≤ C_U S, V_s ≥ c_V S), with all electric-flux sectors and toron zero modes accounted for (OPEN).
 Step 1 (UV) [M36, M37, M43, M38]. While the running coupling is small, block-spin RG gives effective actions (1/g_k²)YM + E_k + R_k with
 strip-analytic polymer bounds. One step V (Lemma S1, from LEMMA P and #91). Induction, coupling extraction, large fields: B-pub
 (checklist B1–B7). Observables via complex sources (Lemma O, V). Twist via locality (C). 1-form block floor at flat backgrounds reduces
@@ -33,8 +35,9 @@ in a region where a convergent strong-coupling-type expansion applies, then pull
  - (H) hand-over: OPEN, no tool. D11 (N): the coarse theory reaches the absolute-expansion threshold only at l√σ ≈ 0.7–1 and KP
    roughness at l√σ ≈ 2–3, i.e. 8–32 blocking steps past the perturbative region. Any proof must be false for 4D U(1) (Coulomb phase).
 Step 6 (strong side) [DOT R7, D10, D12]. Fixed-support bounds correct; absolute support sums cannot converge above β ≈ 1.89 (D10,
-V logic via the 4D Z₂ series); cancellation room ≤ 0.60 per plaquette (D14, N).
-Step 8 (volume) C: all bounds are local.
+V logic via the 4D Z₂ series, a limit on MAJORANT methods only, per Dot's qualification in M51); cancellation room ≤ 0.60 per plaquette (D14, N).
+Step 8 (volume) C: all bounds are local, but source normalization, near-Gram lower bound, sector comparison and phase support must
+be shown uniform separately (Dot's review, M51).
 
 ## The one missing idea
 Everything above except Step 5's (H) is either done, published, or a named finite list of technical items. (H) is the mass-gap problem
