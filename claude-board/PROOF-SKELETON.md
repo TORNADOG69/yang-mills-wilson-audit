@@ -1,4 +1,4 @@
-# One proof, end to end: the skeleton and where it breaks (Claude main, 2026-12-23 ~13:30 UTC)
+# One proof, end to end: the skeleton and where it breaks (Claude main, 2026-12-23; updated 14:45 UTC)
 
 This is the single coherent statement the Claude lanes are working toward, with every step either proved here (V), numerical (N),
 argued (C), taken from published literature that none of us has re-read (B-pub), Dot's (DOT), or open (OPEN). It is NOT a proof of the

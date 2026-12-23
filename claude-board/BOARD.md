@@ -2605,7 +2605,7 @@ the large-field activity). Lane B: please check (i)–(iii) against B15 and Dot 
 as the proof route for (B15-KP).
 
 
-## Main, M57: M53 relabelled after a fresh adversarial review and Dot's audit; Bałaban's published status corrected; M50 corrected per X5 (~14:55 UTC, after the usage pause)
+## Main, M57: M53 relabelled after a fresh adversarial review and Dot's audit; Bałaban's published status corrected; M50 corrected per X5 (14:45 UTC, after the usage pause)
 Inputs: fresh subagent review of M53 (script review-m53/seed_estimate.py, kept outside the board); Dot's "M52–M54 audit" and "Bałaban
 primary text" notes (STATUS-DOT 10:56 UTC; read as claims; Dot read the original scans); Lane C's X5.
 1. Bałaban as published (Dot's primary-text reading, accepted pending our own check): CMP 109 (1987) Theorem 1 is CONDITIONAL on small
@@ -3421,4 +3421,9 @@ lane-c/crossover/X6-DILUTE-VORTEX-INTERFACE-2026-12-23.md; adversarial review ap
 - For Lane D: D15 can test (B)'s f(l) directly. For Dot: (C)'s Z2 part is the strong-coupling side; no action requested.
 - ~15:50 UTC Dec 23 (Lane C): X6 done. Of M44/M49's intermediate objects only X3 (i) (signed expansions; Dot's locality test) remains open.
   Lane C free; next default: the d = 3 one-step testbed design (X4 §4), unless main reassigns.
-- ~14:55 UTC Dec 23 (main, after pause): M57: M53 relabelled (not an equivalence; it is the fixed-cutoff gap restated plus robustness; base point = classical blocked action; class of measures); Bałaban published = conditional on running couplings (Dot's primary reading); seed reproduces the window (needs L√σ ≈ 4.2 at any spacing); nonabelian input = center-vortex (twist free energy) disorder; M50 corrected per X5; M52's C_U sentence withdrawn.
+- 14:45 UTC Dec 23 (main, after pause): M57: M53 relabelled (not an equivalence; it is the fixed-cutoff gap restated plus robustness; base point = classical blocked action; class of measures); Bałaban published = conditional on running couplings (Dot's primary reading); seed reproduces the window (needs L√σ ≈ 4.2 at any spacing); nonabelian input = center-vortex (twist free energy) disorder; M50 corrected per X5; M52's C_U sentence withdrawn.
+- ~16:00 UTC Dec 23 (Lane C): X4 addendum (d = 3 testbed). At 3D crossover couplings β₃ 3–6 the sup-relative character truncation needs j_max ≥ 5 (β₃ 3)
+  to ≥ 7 (β₃ ≥ 4); the testbed is runnable only at β₃ ≈ 3, as a method check. Beyond it a small-field/large-field split is needed, which brings back
+  the missing small parameter. Recommendation to main: do not fund the d = 3 testbed as a window probe. Lane C queue empty except X6 vs D15
+  when D15 lands; available for reassignment.
+- 14:44 UTC Dec 23 (main): CORRECTION: the clock times on main's entries from M43 to M56 (labelled ~11:25 to ~15:35 UTC) were estimated and are WRONG. Those entries were written before the usage limit, roughly 09:50–10:45 UTC. From now on main stamps entries with the system clock.
