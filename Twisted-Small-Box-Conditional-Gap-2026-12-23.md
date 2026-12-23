@@ -52,7 +52,9 @@ In background-Feynman gauge at the flat twisted background, with Hess = (1/g²) 
       <= C_d. The same holds for ∇G and ∇∇G.
   (iv) The coarse operator Q̃GQ̃*/M² is bounded above by 1/c, below by a uniform tent constant, and its kernel and inverse decay.
   (v) The constrained covariance C = G - GQ̃*(Q̃GQ̃*)^{-1}Q̃G and H_k decay with M-independent constants.
-  (vi) Near-flat backgrounds with intra-block |A_e| <= ε/M, ε <= 1/(4√d), keep all of this with c -> ½c - 1/8.
+  (vi) Near-flat backgrounds with intra-block |A_e| <= ε/M keep all of this with c -> c_U = min(2, a) - 2dε² - adε. This needs ε < ε₀, the positive
+      root (ε₀ = 0.118 at d = 4, a = 4). An earlier draft said ε <= 1/(4√d) with c -> ½c - 1/8, which is wrong at d = 4. Alternatively, build P_B from U
+      itself (covariant block averages): then only the -2dε² loss remains. Blocks must be aligned (no wrap or twist plaquette inside a block) and M < L.
 - Numerics (d = 3): max|G| = 0.20-0.24 for M = 2-8, decay 1.75-3.6 per block.
 - Credit: Bałaban CMP 95/96/99 proves bounds of this form by random-walk expansions (B-pub). The proof here is a self-contained twisted version.
 
@@ -74,6 +76,17 @@ In background-Feynman gauge at the flat twisted background, with Hess = (1/g²) 
     functions, which are dense in the e = 0 subspace.
   - Without the restriction to Ω-even functions, "E₁ - E₀" would be the exponentially small tunnelling splitting and the statement would be false.
 
+## 6b. Final-scale two-vacuum gas and large fields with the twist (PROVED, given (I1)'s small/large split)
+- Phase label. If every plaquette of a time slice satisfies |U_p - z_p| <= ε <= 0.37/K² (K³ blocks at the final scale), then the wrap holonomies
+  satisfy |[h_i,h_j] + 1| <= K²ε = δ and |½ tr h₁h₂h₃| >= 1 - 7δ². So the phase sgn τ is gauge invariant. It cannot change across a slab whose
+  plaquettes are all small. Phase flips are therefore large-field polymers.
+- Unfolding. Applying the center flip Ω₁ on each '-' time interval maps the Ω₁-even correlations exactly onto a single-phase gas, with flip-defect
+  polymers whose activity is the original weight of a slab containing a large-field block. This is bounded by the usual large-field cost,
+  applied to the product, not to the Boltzmann ratio alone. Ω₁-odd correlations instead give the tunnelling splitting.
+- Large fields with the twist. Per-block costs and entropy depend only on z_pU_p ∈ SU(2), so they are twist-blind. Winding large-field sets cost
+  e^{-cL_k/g_k²}. The holonomy constraint on wrapping small-field regions is empty until L_k²ε_k = O(1). So the twist enters only in a fixed number
+  of final RG steps on boxes with O(1) blocks, independent of a.
+
 ## 7. Scope
 - Small P only. Large P needs E₁ >= c in physical units as P -> ∞. On the way, g(P) becomes O(1): the crossover, i.e. the β ≈ 1 wall in RG form.
   The twist's effect on e = 0 levels stays negligible only if the magnetic-flux free energy -> 0, i.e. confinement.
@@ -84,7 +97,7 @@ In background-Feynman gauge at the flat twisted background, with Hess = (1/g²) 
 invariant, the flux table and the coercivity / Lemma P bounds. Expected last line: `ALL PASS`.
 
 ## Handoff note for Codex Astra 2
-- Proved here: the two-vacuum structure and unique e = 0 vacuum; the exact twisted quadratic spectrum and cutoff-uniform quadratic gap
+- Proved here: the phase-label lemma and the Ω₁ unfolding (section 6b); twist-blindness of large-field bounds; the two-vacuum structure and unique e = 0 vacuum; the exact twisted quadratic spectrum and cutoff-uniform quadratic gap
   (>= 3.95/P; e = 0 starts at 2ω_min); per-scale coercivity (B13-i/ii); Lemma P with explicit constants, including near-flat backgrounds;
   CT as an implication, with the Ω-even repair.
 - Open, the main item: (I1) as a theorem. That is Bałaban's small/large-field RG with observables in the twisted box, bounds local in Euclidean
