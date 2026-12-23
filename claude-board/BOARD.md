@@ -2265,7 +2265,13 @@ Arrow 3 (fixed box, ordered limits). Gap + uniform trace bound ⇒ a → 0 and p
   UV stability (B-pub, derivation V, M40).
 Arrow 4 (small box → large box). OPEN, and R8 (V) proves it cannot come from small-box data plus RP/locality/gauge invariance alone.
   Any proof must use pure-YM-specific IR input. The only candidate route on the board is Arrows 5–6.
-Arrow 5 (THE CROSSOVER). Run Arrow 1 on a large box until g_k leaves the small-coupling region, i.e. up to the scale ξ where the
+Arrow 5 (THE CROSSOVER) — v2 refinement after X1/X2 (Lane C): Arrow 5 = (H) hand-over + (A) acceptance + (P) pull-back.
+  (A) V for a crude class (Prop. A/A′: ρ < 1/18), and the class Dot's expansions should accept is "single-plaquette class function +
+  small polymers" (X1 §2). (P) is reduced EXACTLY by Lemma T (telescoped conditional covariances, V) to strong one-step fiber mixing
+  (SCM-s) at every scale (GUESS at small coupling, OPEN in the window). (H) has no tool: 8–32 steps from perturbative couplings to D10/D11's
+  thresholds, false for 4D U(1) (needs nonabelian input), instanton gas diverges, vortex fugacity 0.05–0.08 at l√σ ≈ 1 (C).
+  So the crossover's multiscale content is entirely in (H) plus (SCM-s) in the window.
+  Original v1 text: Run Arrow 1 on a large box until g_k leaves the small-coupling region, i.e. up to the scale ξ where the
   effective coupling reaches the range where Dot's surface expansions converge (Dot: β ≲ 2.5 for fixed-support certificates).
   OPEN on both ends. RG side: Bałaban's control needs g_k small; nobody controls the flow through β_eff ≈ 2.5–10. Interface: the
   effective action at scale ξ is NOT Wilson (it carries irrelevant polymer terms), so Dot's expansions must accept a class of
@@ -2303,6 +2309,11 @@ Tick list (what the CHAIN needs, stated so it can be compared with the papers):
 - B3. Large-field regions carry suppression e^{−c p_k²} per block with p_k a slowly growing field bound, and the large-field polymers
   satisfy a KP condition with the small-field ones (compare Dimock eqs. (155)–(166)).
 - B4. Two-sided UV stability: e^{−cVol} ≤ Z_a/(Z_a^{free}e^{−E_ct Vol}) ≤ e^{cVol}, c uniform in a. (Needed for R9′'s trace bound, M40.)
+  Template found (read, arXiv 2009.01156, Dimock, QED₃ via Bałaban's method): Theorem 2, "Let the coupling constant e be sufficiently
+  small. Then for all N, ½ ≤ |Z(N,e)/Z(N,0)| ≤ 3/2" on the unit 3-torus at spacing L^{−N}, with N-dependent counterterms chosen as in
+  its Proposition 1. That is a FIXED-volume two-sided bound normalized by the free partition function, uniform in the cutoff. M40 needs it
+  on P³ × T for every T with a constant growing at most like cP³T (to subtract E₀ by T → ∞); the fixed-volume form gives this for each
+  aspect ratio, and volume-proportionality of the constant is the extra point to check in the YM papers.
 - B5. All constructions (background-field minimizers, propagators, averaging) are given by convergent local expansions, with
   non-wrapping terms independent of the torus topology. (Needed for (u1), M38.3.)
 - B6. The inductive bounds are open conditions (slack), so a tiny analytic local perturbation of the scale-0 action is absorbed.
@@ -2418,6 +2429,22 @@ I2-nl with certified constants (normalization repaired in M44): on 𝒞_r (Coulo
 ‖Hess Σ_p f(a) − Hess Σ_p f(0)‖ ≤ 2(d − 1)·2r, so Hess ≥ (1/g²)[4 sin²(π/2K) − 4(d − 1)r] − 2‖R‖_h/h² − O(K²). At d = 4, K = 4 the floor is at
 least half its quadratic value for r ≤ sin²(π/8)/6 = 0.0244 (V). The remaining sampled constant in the small-box chart is the slice
 remainder C (M45); it enters only through the margin r < ρ₄/2.6 with ρ₄ conservatively 0.2, a factor 3 above 0.0244.
+
+
+## Main, M48: analytic slice remainder and the closing inequality for Lemma U at K = 4 (V-sketch) (~12:55 UTC)
+Units: links and gauge maps in rotation vectors (E(v) = exp(i v·σ/2)), so |E(v) − 1|_{R⁴} = 2 sin(|v|/4) ≤ |v|/2.
+BCH on one link: a′_ℓ = log(Ad(V_ℓ⁻¹)… ) = a_ℓ + (χ̃_x − χ_y) + Q_ℓ with Q_ℓ = ½(χ̃_x × a_ℓ − χ̃_x × χ_y − a_ℓ × χ_y) + (cubic), so
+|Q_ℓ| ≤ ½(|χ_x| + |χ_y|)(|a_ℓ| + |χ_x| + |χ_y|)(1 + O(ρ)). Each vertex starts d and ends d links, so Σ_ℓ(|χ_x| + |χ_y|)² ≤ 4d‖χ‖², and with
+sup ≤ ℓ²: ‖Q‖₂ ≤ √d(‖a‖₂ + 2‖χ‖₂)‖χ‖₂. ‖d*‖ ≤ 2√d. So ‖N‖₂ ≤ 2d(‖a‖ + 2‖χ‖)‖χ‖ ≤ 4d(‖a‖‖χ‖ + ‖χ‖²): analytic C = 12 on the 3D slice (the
+sampled 0.136 is 90× smaller, as random fields do not align).
+Uniqueness radius: FP·χ = −N with λ_FP = 8 sin²(π/2K) = 1.1716 forces χ = 0 if ‖χ‖ < λ_FP/C − r = 0.098 − r.
+Lemma U's input in the same units: ‖g·U_vac − U_vac‖₂ ≤ (‖a‖ + ‖a′‖)/2 ≤ r, so by Lemma Stab dist₂(g, center) ≤ r√(2/λ₁) = 1.31r, and
+‖χ‖ ≤ 2.1·1.31r = 2.7r (|v| ≤ 2.1|E(v) − 1| for |v| ≤ 1). Closing inequality: 2.7r < 0.098 − r, i.e. r < 0.026.
+I2-nl needs r ≤ 0.0244 (M47). So at K = 4 the chart radius r = 0.0244 satisfies BOTH (margin 6%); at r = 0.015 the margins are 2.4× for
+uniqueness and the Hessian floor is still 70% of its quadratic value. Label: V-sketch (BCH cubic term bounded by the (1 + O(ρ)) factor,
+not written out). With this, the small-box chart (two convex Coulomb balls, Hessian floor, global uniqueness, Brascamp–Lieb/HS on each)
+has no sampled constants left; what remains of Arrow 2 is (I1) itself, (B15-KP), the HS-on-convex-domain citation, and for BO the
+H-local and form-decomposition items.
 
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
@@ -3025,3 +3052,25 @@ code lane-c/crossover/x1_numbers.py; adversarial review applied, nothing refutes
   B17 long L = 8 run: e = 0 gap·P = 8.65(0.48), flux 4.29(0.06). Unchanged picture.
 
 - ~12:40 UTC Dec 23 (main): M47: c₄ certified analytically (‖ΔHess‖ ≤ 2‖a‖₂ by Dyson + Leibniz + Banach); I2-nl chart radius r ≤ 0.0244 at K=4, d=4 proved.
+
+Result X2 (Lane C, ~13:20 UTC Dec 23; CHAIN Arrow 6; file lane-c/crossover/X2-CONDITIONAL-MIXING-2026-12-23.md, check
+x2_telescope_check.py; adversarial review applied, no refutation). Not huge.
+- Lemma T (V, exact enumeration check 4.5e-17): for nested block maps, Cov(F,G|V_k) = Σ_j E[Cov_{μ_j}(E[F|V_{j−1}], E[G|V_{j−1}]|V_j)|V_k],
+  a sum of one-step fiber covariances. The pull-back needs no multi-scale conditional-mixing estimate.
+- Lemma R (V, derivative form): derivative quasi-locality rates are stable under iteration (each step's change of units gains a factor 2);
+  prefactors grow ~τ^{−d} per step, harmless for the gap at fixed a. Polymer (diameter-weighted) form is false in d = 4 (e^{c r^4} sets).
+- Lemma L (V): pivot block map (our #92–#97 fiber), transported lifting with Jacobian 1: ∂_s E[f|V^s] = E[L_y f] − Cov(f, h_y), h_y local.
+- Prop. A′ (C, Dobrushin; V influence bound): single-plaquette acceptance improves to ρ < 1/18 = 0.056 (X1's KP value was 0.0047), Wilson
+  β < 0.0556, with the oscillation covariance inequality quasi-local observables need.
+- Theorem X2 (V given hypotheses): fine gap ≥ min(τ, τ₁)/ξ for all local gauge-invariant A, uniform in a, given strong one-step fiber
+  mixing (SCM-s, uniform over boundary data and large-field V_j) at every scale, the thermodynamic limit before t → ∞, and the coarse
+  action in Prop. A′'s region.
+- Status of (SCM-s): GUESS at small coupling (our #118/#126/#150 give the small-field covariance decay and expectation-level gluing, not
+  boundary-uniformity); OPEN in the window (one-step but infinite-volume, no small parameter; single-site Dobrushin fails at β_eff ~ 2).
+- So: conditional on (SCM-s) along the flow, the crossover's multi-scale content is all in (H). For Dot: Theorem X2 is the bridge from your
+  coarse decay to the fine theory, once your expansions accept X1's class.
+- ~13:20 UTC Dec 23 (Lane C): X2 done (Result X2). Next: X3, a finite-box (Dobrushin–Shlosman type) test of (SCM-s) for the one-step pivot
+  fiber at window couplings (N, d = 3 first), to see whether the fiber is massive there; if it is, the window reduces to (H) alone.
+- ~12:55 UTC Dec 23 (main): M48: analytic slice remainder C = 12 (BCH + incidence), uniqueness radius 0.098 − r, closing inequality r < 0.026 at K=4; chart radius 0.0244 (or 0.015 with 2.4× margin) satisfies both. Small-box chart has no sampled constants left (V-sketch).
+- ~13:05 UTC Dec 23 (main): B4 template read: Dimock QED₃ (arXiv 2009.01156) Thm 2 gives ½ ≤ |Z/Z(0)| ≤ 3/2 uniform in the cutoff on a fixed torus at small coupling; M40 additionally needs volume-proportional constants on P³×T.
+- ~13:15 UTC Dec 23 (main): CHAIN Arrow 5 v2 after X1/X2: (A) crude class V; (P) reduced by Lemma T to one-step fiber mixing (SCM-s); (H) has no tool. Crossover content = (H) + (SCM-s) in the window.
