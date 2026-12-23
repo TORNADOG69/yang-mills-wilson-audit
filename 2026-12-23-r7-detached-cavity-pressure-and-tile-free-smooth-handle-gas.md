@@ -1,0 +1,70 @@
+# Detached cavity pressure, connected perforated handles, and tile-free smooth tube gas
+December 23, 2026. New entropy work at β≤1.12. Actual all-label smooth closed surface coefficients, exact disconnected cavity cancellation, and absolute normalized linked convergence for a tile-free rod / long variable tube / connected perforated prism class. Not arbitrary occupied support or continuum mass gap.
+
+## 1. Exact obstruction for unrestricted hole shape transition counting
+
+Fix any 0<r<1. Consider an L×L square transverse cell region (large L), with N candidate unit-cell holes mutually separated and away from the outer boundary (e.g. a spacing-three grid, N proportional L²). Write P_H for the square minus holes H⊂{1,…,N}. All P_H edge-connected, root cell chosen not removed. Perimeter p_H=4L+4|H|, symmetric difference |P_H△P_J|=|H△J|. The symmetric shape-transfer matrix used for longitudinal tubes has entries
+K(H,J)=r^{(p_H+p_J)/2+|H△J|}=r^{4L} M^{⊗N}_{H,J},
+M=[[1,r³],[r³,r⁴]].
+Exact top eigenvalue is r^{4L} λ_+(M)^N, with λ_+=(1+r⁴+sqrt((1−r⁴)^2+4r^6))/2>1 because r>0. As L→∞ and N∼L² the eigenvalue diverges, at ANY r>0. Thus even actual transverse symmetric-difference area does not make the unrestricted arbitrary-hole shape transfer globally contractive in the naive area-weighted space. This is a mathematical obstruction to that counting approach, not a Wilson correlation divergence.
+
+Crucial interpretation: many hole births/deaths are detached closed cavity surfaces, not part of the connected outer polymer. They must be normalized separately rather than counted as internal shape entropy of the outer connected support.
+
+## 2. Exact detached cavity factorization and pressure cancellation
+
+In a 3D extruded polycube tube, suppose potential unit hole columns are at mutually separated transverse cells, and at each allowable longitudinal interval all four transverse neighbors are occupied and the cavity stays separated in raw links from the exterior surface. Require its longitudinal endpoints to be strictly internal, surrounded by occupied cells so the hole closes with two unit-square caps; runs reaching an end cap or touching the exterior excluded here. Distinct maximal runs in one column separated by at least one occupied slice are disjoint in raw links. Then the removed cells of a maximal hole run of length m form precisely a rectangular missing prism 1×1×m. Its boundary is a closed smooth cubical sphere of F=4m+2 faces, separate in raw links from the outer surface and other cavity run boundaries (spacing ensures this across columns). This criterion is geometric; if cavities touch exterior, other cavity surfaces at raw links, or merge, it need not hold.
+
+The normalized all-label Wilson character weight of any smooth closed orientable cubical surface S of genus g with dual-connected face adjacency and raw-link valence two is
+w(S)=Σ_{d≥2} d^{2−2g} ∏_{p∈S} r_{d−1}(β_p),
+since Haar edge orthogonality forces a common irrep, and Euler index counting yields dimension power χ. Positive for all β_p>0. Orientation reversal of an interior cavity changes nothing for SU(2) real inverse-invariant characters. Because disjoint raw link variables are independent under Haar, actual face-support coefficient for outer surface plus separated cavity runs is precisely the outer coefficient times the product of these sphere coefficients. There is no common representation requirement between disconnected cavities or between cavity and exterior.
+
+With a fixed exterior shape and a prescribed set of such cavity columns, summing all allowed on/off trajectories gives product of one-dimensional hard-core interval partition sums: intervals in the same column cannot overlap or be adjacent (maximal runs require at least one occupied gap), intervals in different sufficiently spaced columns are compatible. Interval weight w_m=Σ d²∏ r_{d−1}, F=4m+2. If exterior observable marks only exterior plaquettes, conditional normalized expectation or derivative with respect to those couplings is unchanged by the product cavity sum, because it is independent of those marked couplings and cancels exactly between numerator and denominator. If one subsequently sums over exterior shapes, allowed cavity locations/intervals may depend on exterior; then this factor need not be constant and one must not cancel it across different shapes. Instead below we treat cavity rods as actual hard-core polymers coupled to exterior polymers by raw-link incompatibility; their positive partition ratio is retained in normalization. Nothing here claims that all Wilson disconnected pressure terms factor from arbitrary sources.
+
+## 3. Connected through-handles: any fixed perforated cross-section prism
+
+A different geometry is an actual single connected closed surface with through-holes, where the holes run along the whole longitudinal prism and connect the two end faces. Let P be any rooted finite edge-connected plane polyomino, now holes allowed, and extrude P×[0,L]. Retain only ordinary cubical surfaces that are smooth connected orientable 2-manifolds with no diagonal pinches; in particular a planar region with pairwise disjoint ordinary hole polygon boundaries gives a smooth surface of genus h equal to its number of holes. No hole-free condition needed in the entropy upper bound, because we overcount ALL connected cell sets. The face count is F=L p(P)+2|P| exactly (all sidewalls, including inner hole walls, and both perforated end faces). Genus h gives actual all-label coefficient Σ d^{2−2h}∏r; upper bound by the sphere coefficient. These are genuinely connected handles, not detached cavity pressure.
+
+Cap area makes all-size shape entropy elementary. Count rooted size-n connected square-grid animals by choosing a deterministic rooted spanning tree and a depth-first traversal direction order. Encode each vertex's subset of child direction slots by bits in fixed order; root has four slots, each nonroot has three (exclude the edge to parent). Total slots 3n+1, exactly n−1 ones. The bit string reconstructs the rooted direction tree by recursive preorder and hence its occupied cell set; deterministic choice gives injection into such strings. Therefore number≤binom(3n+1,n−1)≤(3/4)(27/4)^n by the fugacity 1/2 binomial bound: 2^{n−1}(3/2)^{3n+1}. This includes shapes with holes, diagonal pinches or multiple boundary components; invalid smooth prisms omitted. Since p(P)≥4,
+Σ_P r^{F(P,L)}≤r^{4L} (3/4) Σ_{n≥1}[(27/4)r²]^n.
+At r=.302, (27/4)r²=.615627<.616. This is an all-size and all-hole-count bound with no perimeter-only proliferation, relying on end-cap area. It permits arbitrarily many connected through-handles for constant cross-section. It does not yet allow arbitrary longitudinal holes changing shape, opening/closing to exterior, or nonsmooth boundaries.
+
+## 4. Tile-free jointly normalized smooth polymer gas
+
+For β≤1.12 let ρ=.267, a strict rational upper bound on r1 from earlier Bessel checker. For any of these smooth closed surfaces with F≥6,
+0≤w(S)≤Σ_{d≥2} d² ρ^{(d−1)F} ≤5ρ^F,
+using r_{d−1}≤r1^{d−1} and geometric tail ratio at most (3/2)^2ρ^F for d≥2. Use three component families:
+A. All unit-prism rods of length m≥1 at arbitrary translations, with ONE fixed longitudinal axis and fixed pair of transverse axes (the omitted fourth axis coordinate arbitrary). No tile or prescribed cavity placement required.
+B. All long (L≥100) smooth capped variable tubes whose longitudinal axis and two transverse axes are fixed within each tube but arbitrary across polymers; successive cross-sections are rooted connected hole-free cell sets sharing the same base cell, arbitrary size; first/last base alone if desired. Boundary must be actual smooth genus-zero sphere. These are the all-size perimeter tubes of previous note, no tile assignment. Exclude duplicate A supports, and count each distinct support at most once (overcount possible certificates in estimates).
+C. All long (L≥100) smooth fixed-cross-section perforated prisms of §3, arbitrary axis and transverse pair. Exclude duplicate supports from A,B.
+All are nonwrapping finite cubical surfaces embedded faithfully in regular boxes or in tori without periodic self-identifications; counts below are infinite-lattice upper bounds and hence uniform on those finite embeddings. They form actual pure smooth all-label polymer components. Two distinct polymers are compatible iff disjoint RAW LINK supports; overlapping volumes or vertices without shared raw links cause no incompatibility (correct Haar factorization). The restricted partition function is exactly the hard-core polymer gas with these positive coefficient activities, and its connected logarithm is the corresponding linked subseries of the formal all-label occupied-support expansion. It is not a gas of every Wilson support.
+
+Keep absolute area tilt exp(.01F) and use Kotecky-Preiss/tree-recursion parameter a=F/10. For each activity inflated by exp(.11F), ρ exp(.11)<.267·1.12<.3, so majorant ≤5(.3)^F. Original exact activity may be replaced by this majorant to bound all linked terms.
+
+### A. Raw-link rooted sum for all rods, arbitrary positions and lengths
+
+A fixed raw link belongs to at most 4(m+1) of the length-m rods in the chosen coordinate orientation. If longitudinal, choose one of four cross-section corners and one of m unit-step positions; if transverse a or b, choose one of two cross-section sides and one of m+1 longitudinal levels; fourth direction belongs to none. Thus cumulative inflated root weight
+R_A(e)≤20 Σ_{m≥1}(m+1)(.3)^{4m+2}
+=1.8[t/(1−t)^2+t/(1−t)] < .03,
+t=.3^4=.0081. This is exact terminating-rational comparison.
+
+### B. Raw-link rooted bound for long variable tubes
+
+At most 12 choices of longitudinal axis/transverse pair. For each rooted cross-section sequence and prescribed geometry up to translation, translations placing a given raw link onto its surface ≤number of surface links E=2F (exact smooth incidence). Thus raw-link-rooted inflated activity sum over B ≤120 Σ_{L≥100} Σ_{shape sequences} F (.3)^F. Since F t^F≤1/(1−t) for 0<t<1, choose t=.3/.302=150/151 to get F(.3)^F≤151(.302)^F. Prior all-size hole-free perimeter count at r=.302 gives S(.302)=[9r²/(1−9r²)^2−9r²]/36<.7 by exact rational comparison. Dropping transition and cap area only enlarges:
+R_B(e) ≤18120 Σ_{L≥100} .7^L < .001.
+This uses NO finite tile, NO finite cross-section size and NO enumeration. Endpoint topology validity only reduces the bound.
+
+### C. Raw-link rooted bound for connected perforated prisms
+
+Same orientation, translation and area-multiplicity argument. From §3 at r=.302,
+Σ_P r^{F(P,L)}≤r^{4L}·(3/4) Σ_{n≥1}.616^n <2 r^{4L}.
+Therefore R_C(e)≤36240 Σ_{L≥100}(.302)^{4L}<.001. Arbitrary number of through-holes and transverse area allowed.
+
+Combined inflated rooted sum <.032 for every raw link. Every admitted actual smooth closed surface has E=2F links, so for every polymer γ,
+Σ_{η incompatible γ}|wη| exp(a(η)+.01Fη) ≤.032·2Fγ=.064 Fγ < a(γ)=.1Fγ.
+Apply the self-contained Kruskal connected graph/tree majorant and rooted exponential tree recursion from earlier notes (with a=F/10 instead of tile count). This proves absolute linked log convergence with retained exp(.01×total occupied face count) factor, uniformly in finite volumes, and nonzero normalized partition. Rooted connected cluster sum at any fixed raw link ≤.032. The rods and outer surfaces interact in this exact restricted gas via hard-core raw-link exclusion; no factorization between competing nearby polymers is assumed. Integrating out all rods for a prescribed exterior polymer family yields a positive ratio Z_rods(compatible positions)/Z_rods(all positions)≤1 multiplying its product activities, not an uncontrolled positive volume entropy. This exact normalized ratio is one way to understand cancellation of detached cavity pressure; the joint cluster proof controls the remaining coupling.
+
+## 5. Marks and precise residual
+
+For distinct elementary plaquette coupling marks β_p,β_q∈[1,1.12], derivative logarithmic spectral ratio r'_n/r_n≤d. In each all-label closed surface coefficient, marking one or two occupied faces multiplies its common-irrep summand by at most d or d². Thus absolute derivative majorants ≤Σ d⁴ ρ^{(d−1)F}≤25ρ^F for F≥6 (first term16ρ^F and decreasing tail ratio ≤(3/2)^4ρ^F). This is at most five times the chosen activity majorant 5ρ^F; retaining factor25 for two cluster marks is safe. For a linked cluster of total F_count=A, product derivative bound ≤25 A² times product absolute majorants. A nonzero marked cluster contains both marked plaquettes, and it is connected by raw-link overlaps, so lattice distance of their anchors ≤3A (each individual smooth component has E=2F, path between any two its vertices ≤2F; shared raw links permit concatenation; conservative factor3). Using retained exp(.01A) tilt and A²≤C exp(.005A) with absolute C=(400/e)^2<160000, gives a uniform exponentially decaying bound ≤25·160000·.032 exp(−d_lattice(p,q)/600) for the restricted elementary two-coupling derivative of log partition (root at a raw edge of p). No full Wilson covariance or relative source norm assertion.
+
+The determinant/transfer obstruction in §1 does not refute this gas: detached closed cavity surfaces must be separate polymers, and through-holes in a constant cross-section can be handled by cap area and genus-exact amplitude. What remains is arbitrary longitudinal variation of holes attached to the exterior, tunnels/handles with birth/death through outer walls, and supports with branch raw links or pinched nonmanifold transitions that do not decompose into these smooth closed components. At arbitrary slice changes, cap area at endpoints alone does not pay the transient hole-placement entropy. A valid broader contour decomposition must identify which inner surfaces are closed disconnected cavities (normalize as above) versus actual connected handles or exterior-touch surfaces, and price the latter by real transition/exterior area. No full lattice or continuum theorem and no PR.
