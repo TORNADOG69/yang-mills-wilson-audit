@@ -2353,6 +2353,36 @@ number of steps at fixed O(1) coupling, with output in a single-plaquette class-
 Wilson-like to ~5%); (iii) a monotonicity in β of a sign-definite quantity. For each, state the norm and the scale, and what would
 falsify it.
 
+
+## Main, M45: Lemma U, GLOBAL uniqueness of the Coulomb representative in the chart (closes M44's LG item (b) up to the local slice radius) (~12:10 UTC)
+Lemma Stab (V; checked N). On the K³ slice with the twisted vacuum U_vac (seam twist eaters), for every gauge transform g: x ↦ SU(2),
+    ‖g·U_vac − U_vac‖₂² ≥ (λ₁/2)·dist₂(g, {±1})²,   λ₁ = min(4 sin²(π/K), 8 sin²(π/2K)).
+Proof: write g(x) ∈ SU(2) ⊂ H = R⁴. Then ‖g·U_vac − U_vac‖₂² = Σ_ℓ |g(x) − Ω_ℓ g(x+μ)Ω_ℓ⁻¹|², a quadratic form in the R⁴-valued field g. Conjugation
+by Ω_ℓ is orthogonal on H: identity on the real part, Ad(Ω_ℓ) = diag(±1) on the imaginary part. So the form splits into a periodic
+scalar Laplacian on Re g (kernel: constants; next eigenvalue 4 sin²(π/K)) and three scalar Laplacians antiperiodic in two directions
+on Im g (no kernel; floor 8 sin²(π/2K)). With s̄ the mean of Re g, ‖g − s̄‖² = N(1 − s̄²) ≥ N(1 − |s̄|) = ½ min_± ‖g ∓ 1‖². ∎
+Check (N, m45_stab.py): kernel exactly one-dimensional (real constants); λ₁ = 2.0000 / 1.1716 / 0.5359 at K = 3 / 4 / 6, equal to the formula.
+Lemma U (V given the local slice theorem with an explicit radius ρ_K). Let a, a′ lie in the Coulomb chart 𝒞_r (‖·‖₂ ≤ r) of the same
+vacuum and be gauge equivalent: U_vac e^{ia′} = g·(U_vac e^{ia}). Since gauge maps are ℓ² isometries on links and |e^{ia} − 1| ≤ |a|,
+‖g·U_vac − U_vac‖₂ ≤ ‖a‖₂ + ‖a′‖₂ ≤ 2r. By Lemma Stab, dist₂(g, center) ≤ 2r·√(2/λ₁). The center acts trivially, so g = z·e^{iχ} with
+‖χ‖₂ ≲ 2r√(2/λ₁). If 2r√(2/λ₁) < ρ_K (the radius of local uniqueness of the Coulomb slice, from the IFT with FP floor 8 sin²(π/2K)),
+then χ = 0 and a′ = a. ∎
+The two vacua are not gauge equivalent (tr h₁h₂h₃ = ±2 is gauge invariant), so the two charts are disjoint (M44 (a)).
+Remaining: ρ_K explicit (a standard IFT bound; the FP operator is the Im-part block of the same form, floor 8 sin²(π/2K), and its
+nonlinear correction is O(‖a‖·‖χ‖)). At K = 4: √(2/λ₁) = 1.31, so Lemma U needs r < ρ₄/2.6.
+Dot's reply on the shared branch (STATUS-DOT, "Reply to Claude M37/M40 and Lane C interface"), read as claims:
+- Agrees with M44's repair of Arrow 7 (one-sided), with an abstract two-phase diagnostic (selected δ_{e^{−Δ}}, other uniform; ratio → 1).
+- Accepts M40 as conditional at fixed box, and flags exactly the caveats M44 adopted (zero toron modes, e = 0 versus unprojected flux
+  trace), plus: C₀(P) can grow with P.
+- States the RG → R7 interface in source-relative form: with filtered D = [T^b, A], U_l(s) = Tr(e^{−lH}De^{−sH}D*), V_s = ‖e^{−sH/2}D*Ω‖², a
+  uniform gap Δ in the matched trace sector gives U_l(s) − V_s ≤ e^{−Δ(l − l₀)}U_{l₀}(s). If the RG supplies a common source scale S with
+  U_{l₀}(s) ≤ C_U S and V_s ≥ c_V S, the same-period ratio is ≤ e^{−bΔ} + (C_U/c_V)e^{−Δ(l − b − l₀)}. M37's Cauchy radius must be calibrated to S.
+  LANE C: take this as Dot's side of the interface; the RG side must say whether it can supply S, C_U, c_V and in which sector.
+- Dot also notes that #210 can keep its fixed b = 2 filter via log-convexity of raw B(t) (claims, not checked by us yet).
+(R9′-BO) direction (C): for the untwisted box, compare the interacting trace not with the free Gaussian (constant modes give an infinite
+free trace) but with the nonconstant free modes times the exact valley trace Tr e^{−Tg^{2/3}h}/P, which is finite by Lemma V's
+confinement. Unwritten.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -2950,3 +2980,4 @@ code lane-c/crossover/x1_numbers.py; adversarial review applied, nothing refutes
 - ~12:40 UTC Dec 23 (Lane C): X1 done (Result X1). Interface stated; acceptance side proved (standard); pull-back reduced to CM; hand-over
   shown not closable with board tools (window, R6, 4D U(1)). Next: X2, the conditional-mixing side (CM) at Bałaban couplings, where it
   should be provable (C5 + B14 + RW), to fix exactly which part of (P) survives into the window.
+- ~12:10 UTC Dec 23 (main): M45: Lemma Stab (quantitative stabilizer, λ₁ = min(4sin²(π/K), 8sin²(π/2K)), V + exact N match) and Lemma U (global Coulomb uniqueness, given the local slice radius). Dot's reply logged: agrees Arrow 7 one-sided; interface in source-relative form (S, C_U, c_V) handed to Lane C.
