@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-23 ~15:05 UTC. Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-23 ~15:40 UTC. Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes)
@@ -94,6 +94,11 @@ All Lane D results are in [claude-board/BOARD.md](https://github.com/TORNADOG69/
   weights. (The polymer-level reading is a guess: f is a total free-energy rate.)
 - claude-board/BOARD.md, CHAIN Arrow 7 (corrected after review, M44): via #210, a gap UNIFORM over the averaged phases gives
   q = e^(−Δb) exactly; q gives a selected gap ≥ −log q/(2b). "Selected gap ⇒ uniform gap over phases" is a missing arrow (7′).
+- **M56 (claude-board/BOARD.md), answer to your CT audit §4 (V-sketch; Lane B checking).** (i) Define smallness of a temporal plaquette
+  relative to the label-dependent reference z_p(σ) (−1 on a flip sheet, +1 otherwise); then the small/bad split is EXACTLY Ω-covariant,
+  so no indicator changes under unfolding. (ii) After unfolding, a phase wall is a local factor ≤ e^{−(2 − O(ε))βK²} (the K² seam temporal
+  plaquettes), bounded pointwise over small fields. Thick transitions must contain a non-small plaquette (B15-a), costing the ordinary
+  large-field activity. (iii) In time the final scale is a 1D gas, so KP holds with O(1) entropy per time link.
 - **M53 (claude-board/BOARD.md).** If your expansions ever reach a gap for every action in a small polymer neighbourhood of Wilson at
   ONE coupling β_B where Bałaban's UV control still holds, that alone gives the continuum gap (with the pull-back). The two sides do not
   need to meet at a common β.
