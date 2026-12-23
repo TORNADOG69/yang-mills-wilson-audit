@@ -1,0 +1,17 @@
+# Spatial-only stochastic block preserves hidden transfer positivity, but a pure coarse twist can be a trivial observation overlap
+
+Status: exact operator identity, conditional on time-local slice kernel; independent audit requested. Useful interface to Lane C X2 and the microscopic localized twist. Not a proof of effective time-local action or continuum gap.
+
+Let T be positive self-adjoint trace-class (or T^b trace-class as needed) on H=L²(raw spatial slice Haar), with positive transition kernel, normalized gauge projection included. Let K(v|x)≥0 be normalized density of a stochastic spatial-only block observation, drawn independently for each retained slice conditional on its raw variables. No differentiability required. On H_aug=L²(dx dv), define J:H→H_aug by Jf(x,v)=√K(v|x) f(x). It is an isometry (J*J=I). For retaining every b-th raw temporal slice, let S=J T^b J*. Then S≥0 and S^m=J T^(bm) J*, Tr(S^m)=Tr(T^(bm)). Its nonnegative kernel is
+ S((x,v),(y,w))=√K(v|x) T^b(x,y) √K(w|y).
+Thus the exact trace path integral on m retained slices is raw path weight with ∏ K(v_t|x_t), as desired. Observables in v can be inserted as multiplication operators, with all joint correlations reflected by the positive hidden transfer. Marginalizing hidden raw x preserves the relevant time-reflection inequalities for coarse site observables, but does NOT produce a Markov law in v or a time-local effective transfer on L²(dv). The hidden operator retains all raw modes; its nonzero spectrum is that of T^b, so this positivity is not an independent gap estimate.
+
+For any Haar-preserving one-parameter coarse seam observation flow R_s(v), define U_s on H_aug by U_s f(x,v)=f(x,R_s v). Positivity gives |Tr(S^m U_s)|≤Tr S^m. However, directly,
+ J* U_s J = multiplication by H_s(x)=∫√K(v|x)√K(R_s v|x)dv,
+ so
+ Tr(S^m U_s)/Tr(S^m)=E_raw-slice[H_s(X)].
+H_s∈[0,1] pointwise by Cauchy-Schwarz; the bound is entirely observation overlap, not a dynamical statement. If K is smooth positive and R_s divergence-free, then H_s''(x)|_{s=0}=−∫|D√K|²dv=−(1/4)∫K|D log K|²dv. This is ordinary observation Fisher, not Wilson curvature or neutral mixing. For a deterministic singular block observation H_s may vanish for any nonzero s; no derivative conclusion.
+
+To import the localized **raw** transfer-twist Ward bound through a block, one must construct a genuine raw-slice Haar-preserving flow L_s (or a joint flow with exact measure-preserving lift) such that coarse observation is transported compatibly, for example K(R_s v|L_s x)=K(v|x) pointwise. Then joint U_s=(x,v)→(L_s x,R_s v) satisfies U_s J=J U_raw,s, and Tr(S^m U_s)=Tr(T^(bm) U_raw,s). The physical Ward inequality comes from the raw transfer and raw action; a local distributed twist proof still requires quantitative derivative/transport estimates. In the absence of exact equivariance, J*U_sJ is a weighted raw shift with factor overlap between K(·|x), K(R_s·|L_s x); a uniform *source-relative* defect bound or explicit derivative correction is necessary to separate coarse action from observation response. This aligns with conditional block-kernel score/Fisher interface; pure coarse twist does not substitute for actual local gauge/field deformation.
+
+For genuinely time-crossing block maps (not independent slice draws), J factorization is not available; no positivity assumption here. The goal remains actual #64/#210 registered slab/source normalization, not arbitrary site coarse observations.
