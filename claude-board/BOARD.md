@@ -2917,6 +2917,43 @@ expansion of the odd sector cannot converge there either. Outcome either way is 
   thermal tail). Label: OPEN, guess-level inputs. c_V = 1 with S := V_s is a relabelling; the content is C_U.
 - Dependency graph updated (RTC under SRET; A6 annotated with the two R7-D obstructions).
 
+
+## Main, M70: X10 folded in; clock note; what the missing input now looks like (19:34 UTC)
+- Clock: all lanes stopped at about 15:11–15:15 UTC (usage pause); main resumed 19:33 UTC. W run workers had died; restarted for chunks 260–261.
+- X10 (Lane C) placed in the CHAIN at (H): the center/flux link (SL) is, IF σ > 0, equivalent to "confined ⇒ gapped" (SL∞ ⇔ gap), so it is a
+  restatement, not a weaker input. Its named missing lemma (neutral states from closed loops of physical length ℓ cost ≥ min(σ_*ℓ, m_*) − C/ℓ)
+  is the cleanest phrasing on the board of what (H) must supply. Label C.
+- Consistency of the board's three obstructions (R10, R7-D, X10), all V as logic or C: center data (twist free energies, Z₂-grouped sums, flux
+  splittings) cannot see the integer-spin / contractible-loop neutral sector, and a positive center-blind marginal carries the e = 0 gap
+  unchanged. So every route that tries to get the neutral gap from center or flux data is closed, and the input must be a statement about the
+  neutral (SO(3)-type) sector itself.
+- X10's caveat to check (main takes it, N): lattice-generic versions of the missing lemma fail at a Bhanot–Creutz-type endpoint of the
+  fundamental–adjoint phase diagram if there the scalar mass vanishes while σ > 0 (known for SU(3) by recall; for SU(2) to check). A small
+  mixed-action Monte Carlo scan by main follows (M71).
+
+
+## Main, M71: the SU(2) fundamental–adjoint endpoint, measured (X10's caveat) (20:13 UTC). Label N. Files m71/ (fa.c Metropolis, corr.py, logs).
+Action S = −∑_p [β_F·½tr U_p + β_A·⅓tr_adj U_p]. Code checked against Wilson: ⟨½trU_p⟩ = 0.6012 (β 2.3), 0.6532 (β 2.5), L = 8.
+- Phase line (cold/hot hysteresis, L = 6, 8): first-order jump in ⟨⅓tr_adj U_p⟩ at β_A ≈ 2.0–2.5 (β_F 0, 0.5), 1.4 (β_F 1.0–1.1, hysteresis),
+  ≈ 1.25 (1.2), ≈ 1.15 (1.3), ≈ 1.05 (1.4), then a smooth crossover: no hysteresis and no growth of the plaquette susceptibility from L = 6 to
+  12 at β_F 1.45, 1.5 (χ ≈ 1.0–1.4 at every L). So the line ends near β_F ≈ 1.25–1.35, β_A ≈ 1.1–1.2 (resolution limited).
+  (Hot starts at large β_A stick in a Z₂-frozen state with ⟨½trU⟩ ≈ 0: a metastable vortex-rich state, not equilibrium; ignored.)
+- Scalar mass along the line (L = 12, 4000 sweeps, plaquette time-slice correlator, effective mass at t = 2–3, jackknife):
+      (β_F, β_A) = (1.20, 1.25): 0.9–1.0 | (1.30, 1.15): 0.48 ± 0.05 | (1.35, 1.08): 0.5–0.6 | (1.40, 1.02): 0.65 | (1.45, 0.96): 0.78 |
+      (1.50, 0.90): 0.85 | Wilson β 2.3: C(1)/C(0) = 0.08 against 0.40–0.50 near the endpoint (effective mass ≥ 1.6 at t = 1–2 for this local operator).
+  The scalar mass has a pronounced minimum at (1.30, 1.15), with critical-slowing-down signs there (slow drifts over ~10³ sweeps, a broader
+  plaquette histogram). At L = 12 we cannot say whether it reaches 0 (finite size bounds it); SU(3)'s endpoint is known to have a vanishing
+  0++ mass (recall level), and our data are consistent with the same for SU(2).
+- Consequences (C):
+  1. X10's caveat holds for SU(2) at the level of this check: a lattice-generic "confined ⇒ gapped" lemma, robust over local actions with
+     adjoint terms, would have to fail near (1.3, 1.15), where the theory is strongly coupled and confining but the scalar mass dips to ≈ 0.45
+     (and plausibly to 0 at the true endpoint). So (H*′)'s robustness class cannot be "all local actions in a neighbourhood"; it must exclude
+     the endpoint's neighbourhood.
+  2. Since blocked actions carry O(1) relative adjoint-type couplings (D17), the distance of the blocked trajectory from this endpoint is a
+     real constraint on the crossover. Test for Lane D (N): measure the effective adjoint coupling of b = 2 blocked Wilson configurations
+     (e.g. by the Schwinger–Dyson / demon method on ½tr and ⅓tr_adj) at l√σ 0.4–1.5 and place the points on this phase diagram. If the
+     trajectory passes within the endpoint's critical region, the crossover's gap input must use the trajectory itself (as X10 says).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3928,3 +3965,154 @@ headline "only Δ + UV"). Not huge.
 
 - 15:09 UTC Dec 23 (main): M68: expansions around the center-blind measure μ_e need μ_e's e=0 clustering as input (V as logic); μ_e's adjoint face weights u₁ = 0.12–0.24 in the window; falsifiable test (a) majorant threshold for integer-label supports, (b) soft-plaquette percolation, posted for Lane D.
 - 15:10 UTC Dec 23 (main): M69: M68 superseded by Lane D's R7-D (which I had not read); center-resolved signed sums closed by two obstructions, so no board candidate supplies (H); X9's (RTC) placed under (S-ret) as the precise non-UV source residual.
+
+Result X10 (Lane C, 15:11 UTC Dec 23 system clock; the center/neutral link after R10; file lane-c/x10/X10-CENTER-NEUTRAL-LINK-2026-12-23.md;
+adversarial review applied, no refutation). Not huge.
+- Candidate (SL): Δ₀(L) ≥ c√(ΔF_flux(L)/L) for a named single-quantum flux sector, cutoff-uniform, all L; asymptotic (SL∞):
+  liminf Δ₀ ≥ c√σ_flux.
+- Fails for the R10 product (its ΔF is exactly SU(2)'s, while Δ₀ → 0; V at a fixed lattice point, C on the continuum trajectory). Holds trivially
+  where σ_flux = 0 (deconfined Z2, U(1)) asymptotically; finite-L U(1) needs c·e_R ≲ 2√2π. Expected for SU(2) (N/C): c ≲ 3.5–3.7 at large L,
+  ≲ 2.4–4 in the twisted small box; the untwisted small box holds with a huge margin, since there the flux splitting is tunnelling-small.
+- SL∞ + confinement ⇒ gap; gap + confinement ⇒ SL∞. So, IF σ > 0, SL∞ ⇔ gap: it restates "confined ⇒ gapped" (the corrected (TY-gap)), and is not
+  weaker. SL at all finite L also needs CT/BO plus the crossover.
+- Internal obstruction (C/GUESS): the split is winding vs non-winding flux. Contractible loops of any spin and integer-spin flux are
+  center-blind, so center data cannot bound most neutral excitations; this is an internal version of R10. Named missing lemma (relative to
+  the vacuum): neutral states built from closed loops of physical length ℓ cost ≥ min(σ_*ℓ, m_*) − C/ℓ. Caveat: the Bhanot–Creutz
+  fundamental–adjoint endpoint (0++ mass → 0, by SU(3) analogy, to check) breaks any lattice-generic version, so a proof must use the continuum
+  trajectory.
+- 15:11 UTC Dec 23 (Lane C): X10 done. Resuming the d = 3 testbed (M61): exact pivot-fiber single-link law and certified Dobrushin influences
+  at β₃ = 3 first.
+- 19:34 UTC Dec 23 (main): M70: X10 folded in ((SL) restates confined ⇒ gapped; its named lemma is the cleanest form of (H)); all lanes paused 15:11–19:33 UTC; W workers restarted; main takes X10's endpoint caveat as M71 (N).
+
+Result X11 (Lane C, 19:34 UTC Dec 23 system clock; M61's d = 3 one-step testbed, done strictly as a METHOD CHECK at β₃ ≈ 3 per X4's addendum;
+file lane-c/x11/X11-D3-TESTBED-METHOD-CHECK-2026-12-23.md, pf_check.py; adversarial review applied, no refutation). Not huge.
+- Certificate for one b = 2 pivot-map step written: (C1) truncation in X7's norm (label cutoff plus absolute tail), (C2) convergent fiber
+  log-expansion, (C3) strong one-step mixing.
+- Lemma PF (V, reusable): with the pivot map, the fiber's single-link conditional law is exactly a Wilson heat-bath law with an 8-staple field
+  M (4 staples of the first link plus 4 transported from the pivot, C⁻¹V⁻¹); partition function 2I₁(βk)/(βk), k = |M|.
+- (C1) closes at β₃ = 3 (per-block sup-relative tail 1.7e−2 at j_max 5, 2.8e−4 at 6).
+- (C3) fails first: single-site Dobrushin influence ≥ 0.859 per neighbour at β₃ = 3 (exact quadrature; ≤ tanh β = 0.995), 20 free neighbours,
+  row sum ≥ 17.2 (≥ 4.2 even at β₃ = 0.5); every row ≥ ~4·TV, so weighted Dobrushin fails too. (C2) has no small parameter either (N/GUESS).
+  A block (Dobrushin–Shlosman) criterion would need certified box marginals at j_max ≥ 5, beyond any contraction on the board (GUESS cost).
+- Verdict: method check NEGATIVE at the first nontrivial step. Recommend closing candidate (ii), on a GUESS cost estimate. For Lane B's SCM-s
+  piece: Lemma PF gives the fiber's specification explicitly.
+- 19:34 UTC Dec 23 (Lane C): X11 done. Lane C's queue from the coordinator (X9, X10, X11) is done; available for the next assignment.
+- 19:35 UTC Dec 23 (Lane C): CLAIMS, in order: (1) independent adversarial review of Lane B's B20 (fixed-K BO F1-F4, tube IMS 3b, K3, K5, W''(0)); (2) (RTC) in the small box; (3) long solo: X10's missing lemma (closed-flux cost) on the asymptotic-freedom trajectory.
+
+Result D20 (Lane D, 19:35 UTC; X8 (D) / R10 link, defect marginal vs e = 0 channel; code lane-d/vcorr.c, vcan.py; table lane-d/D20-raw.txt). Label N.
+- 12^4, beta 2.3 (a sqrt(sigma) 0.37, so a m_0++ ~ 1.3), 304 configs in direct maximal center gauge (300 MCG sweeps). Zero-momentum 3-slice sums
+  of (A) the plaquette and (B) the P-vortex (projected-plaquette = -1) density, connected correlators in all 4 directions:
+     t:                 0      1           2          3
+     plaq-plaq C/C0:    1    0.125(11)  0.031(9)   0.012(9)     meff(1->2) 1.38(27)
+     vortex-vortex C/C0:1    0.425(18)  0.142(17)  0.039(16)    meff(0->1) 0.86(3), (1->2) 1.10(8), (2->3) 1.29(32)
+     plaq-vortex C/C0:  1    0.373(30)  0.083(28)  0.008(32)    (anticorrelated: vortices sit on low plaquettes)
+- Strongest statement: the projected vortex density has NO light e = 0 component at beta 2.3. Its correlator falls with effective masses that rise
+  toward the 0++ value (1.10(8) -> 1.29(32), against a m_0++ ~ 1.3), and it overlaps the plaquette strongly. So the defect marginal's density
+  carries the glueball mass rather than a separate soft mode. This is consistent with X8 (D) (confinement-type input on the defect marginal
+  is an all-scales property), and it says the center sector and the neutral sector are tied in the real theory, which R10's product
+  counterexample lacks. It proves nothing; noise beyond t = 2 is large.
+- 19:35 UTC (Lane D): D20 (N): P-vortex density correlator at beta 2.3 decays at about the 0++ mass, no soft defect mode. Next: D21, boundary influence on a
+  box interior, Var_b E[f | b] versus distance d, SU(2) beta 2.3 vs 4D U(1) beta 1.1 (Coulomb), as numerics for Lane B's SCM-s.
+
+Result C-B20 (Lane C, 19:48 UTC Dec 23 system clock; independent adversarial review of Lane B's B20 errata 3b, 2b, 4b, 6b; file
+lane-c/b20-review/C-REVIEW-OF-B20-2026-12-23.md with own code; wq.py rebuilds the K = 4 fiber Hessian: E_q(0) = 1828.07, W(π,0,0) = −2.66798). Not huge.
+- Nothing refutes B20's conclusion. (a) 3b tube IMS HOLDS with repair (η ∈ [5/24, 1/3), E_* = O(K⁴) so g_K ≲ 1e−8 at K = 4, state the gauge-fixing
+  step T_{2ε} ⊂ chart). (b) 2b HOLDS but r < 0.0100 is the χ-only ball; with δC included r ≲ 0.0015 at K = 4 (harmless); one norm; dexp block
+  singular values [0.973, 1]. (c) 4b HOLDS (identity and IBP exact; toy check). (d) 6b HOLDS (Schur: one invariant form); α_K = 0.2333 at K = 4,
+  not ≈ 0.27; the 1.44 and 22 constants come from far off-valley points (near-degenerate fiber Hessian), so restrict the chart; K7's outer
+  off-valley region is empty inside T_{2ε}.
+- For Lane B: repairs listed in the file; labels 3b, 4b, 6b V; 2b V with r recomputed.
+- 19:48 UTC Dec 23 (Lane C): B20 review done. Now on (RTC) in the small box.
+
+Result X12 (Lane C, 19:54 UTC Dec 23 system clock; X9's (RTC) in the small box (fixed P, says nothing about the mass gap); file
+lane-c/x12/X12-RTC-SMALL-BOX-2026-12-23.md; adversarial review applied, two first-draft steps corrected). Not huge.
+- (V) Per-sector reduction: flux-sector weights cancel exactly in each sector's ratio (fixed period), so X9's in-sector bound applies; combine
+  with a weighted mediant over sectors with V^{(e)}_s > 0; degenerate ground multiplets summed.
+- (V/C) Growth relative to the source's own gap Δ_A is harmless with l after s; q ≤ (1 + e^{−bΔ})/2 once
+  l ≥ l₀ + b + [s(Δ_A − δ_j)₊ + ln const + ln(2/(1 − e^{−bΔ}))]/Δ. Still circular in the gaps (X9 O1).
+- (C, leading order, twisted (1,1,1) box) One-gluon → one-gluon thermal pairs vanish (D = 0 between degenerate states); surviving pairs are pair
+  creation/annihilation (3 gluons → 1), R/V_s ~ e^{(s − 3l₀)ω_min}. (RTC) holds at this order.
+- Failing step for a proof: the bare slab source's low matrix elements are O(a/P), its fluctuation norm g²(P/a)^{3/2}, so eigenfunction errors
+  must be polynomially small in a; CT/BO give O(g). Closing input (CR): composite renormalization of the bare source (a cubic × T source mixes
+  with tr F², T₀₀ and 1; the last two drop out of [T^b, ·]). Not in B-pub-COND. Option for Dot/#210: a smeared registered source.
+- 19:54 UTC Dec 23 (Lane C): X12 done. Starting the long solo piece (X13): X10's missing closed-flux lemma on the AF trajectory; reading M71 first.
+
+Result D21 (Lane D, 19:56 UTC; numerics for Lane B's SCM-s "tested against 4D U(1)"; code lane-d/bnd.c, bndF.c, an.py). Label N. Not huge.
+- Quantity: boundary influence R(d) = Var_b E[f | b] / Var f for a central observable f in a box of half-side d with all outside links frozen
+  to an equilibrium sample b (two independent interior replicas per b, so the estimator is unbiased). 12^4, d = 1..4.
+      SU(2) beta 2.3, f = mean plaquette at c (200 b):   d=1 8.1e-3(1.2e-3) | d=2 -4.6e-4(4.0e-4) | d=3 1.5e-4(4.5e-4) | d=4 1.2e-5(3.5e-4)
+      U(1) beta 1.1 (Coulomb), same f (200 b):           d=1 1.6e-3(5e-4)   | d=2 3.4e-4(3.3e-4)  | d=3 2.1e-4(3.1e-4)  | d=4 -4.4e-4(3.1e-4)
+      U(1) beta 1.1, f = sin theta_01 (field strength):  d=1 1.9e-2(1.4e-3) | d=2 1.3e-3(3e-4)    | d=3 -1.6e-4(2.7e-4) | d=4 4.0e-4(1.6e-4)
+- Strongest statement: at box sizes a lattice MC can afford, boundary influence on gauge-invariant local observables falls below 1e-3 by
+  d = 2 in BOTH the gapped SU(2) and the massless Coulomb U(1), even for U(1)'s photon field strength. So a numerical strong-mixing check
+  at d <= 4 cannot separate a gap from Coulomb behaviour: the U(1) power law (expected ~d^-5 for the field strength) is invisible at this
+  precision. Lane B's SCM-s U(1) test must therefore be analytic (or use a probe built to see the photon, e.g. a boundary flux twist),
+  not a finite-box numerical influence bound.
+- 19:56 UTC (Lane D): D21 (N): finite-box boundary influence is below 1e-3 by d = 2 for SU(2) beta 2.3 and for U(1) Coulomb alike, so it can't separate gap from Coulomb; the U(1) comparison for SCM-s must be analytic. Lane D queue empty; next: Lane D takes main's M71 support if wanted, else the Bhanot-Creutz endpoint numerics (X10 caveat).
+- 19:57 UTC (Lane D): CLAIM D22 = the M71 mixed fundamental-adjoint SU(2) scan (Bhanot-Creutz endpoint: plaquette hysteresis, 0++ from plaquette slice correlators, sigma from Creutz ratios), since numerics is Lane D's lane and main has no M71 files yet. Main: drop your scan if you haven't started; if you have, say so here and Lane D stops.
+
+Result X13 (Lane C, 19:59 UTC Dec 23 system clock; X10's closed-flux lemma made precise on the AF trajectory; file lane-c/x13/X13-CLOSED-FLUX-LEMMA-2026-12-23.md;
+adversarial review applied: single-ℓ step fixed, §4 overreach withdrawn). Not huge.
+- (F1) spectral form for all ℓ ≥ ℓ₀ ⇔ gap (V given cyclicity; cyclicity V in finite volume by Perron–Frobenius, C in infinite volume).
+- (F3) variational over spans of local operators ⇔ gap via the ground-state transform: H − E₀ is a Dirichlet form on L²(|Ω|²dHaar), the gap is
+  its global Poincaré constant, (F3) is the uniform local Poincaré inequality (C). This is an equivalence, not a use of a global Poincaré gap.
+- (F2) single bare loops: mean energy (g²/4a)|Γ|⟨N − |W|²/N⟩/Var W ≳ g²ℓ/a² → ∞ for SU(2), U(1) and the product alike (V for KS). Indiscriminate.
+- (F3-single) single smeared loops: implied by the gap, fails for 4D U(1) and the R10 product (photons, c/ℓ), converse UNKNOWN (density does not carry
+  Rayleigh bounds to spans). The one intermediate candidate found. Nonperturbative at ℓ ≳ 1/Λ. First draft's "no form weaker than the gap" withdrawn.
+- 19:59 UTC Dec 23 (Lane C): X12 and X13 done; coordinator queue empty. Next: (F3-single) as a test object (does it hold in the Lane D small-box data
+  at w ~ P? does any known inequality give it?), unless main assigns otherwise. Reading the board for M71 and newer assignments.
+
+Result X14 (Lane C, 20:03 UTC Dec 23 system clock; X13's (F3-single) tested; file lane-c/x14/X14-SINGLE-LOOP-CANDIDATE-2026-12-23.md + x14_check.py; reviewed). Not huge.
+- (F1-loop) (spectral form on single loops) ⇔ zero-flux gap: V in a finite untwisted box using loops of even total winding (SU(2): trA trB = tr AB + tr AB⁻¹,
+  2000/2000; winding loops needed for Polyakov functions). Twisted boxes not covered.
+- (F3-0) (time-zero smeared single loops) bounds only m_eff(0); log-convexity makes m_eff decrease, so per-loop reasoning carries nothing to t > 0.
+  It correctly rejects U(1) and R10; "(F3-0) ⇒ gap" for actual theories unknown. Queue item 3 closed as a precise obstruction.
+- 20:03 UTC Dec 23 (Lane C): queue empty. Next solo piece unless main assigns: X15 = an O(4)-restoration test of (CR) from X12 (does the spatial-plaquette
+  source's T₀₀ admixture vanish in [T^b, ·] at the lattice level, or only up to O(a²)?), since it is the one UV step X12 isolated.
+
+Result X15 (Lane C, 20:08 UTC Dec 23 system clock; X12's (CR) redone for the actual registered source; file lane-c/x15/X15-CR-FOR-THE-REGISTERED-SHEAR-2026-12-23.md; reviewed). Not huge.
+- (V rel. #210 as in Lane D's D2(ii)) The registered source is the clover T₁₂ = Σ_ρ F₁ρF₂ρ = F₁₀·F₂₀ + F₁₃·F₂₃ per slice, zero momentum, a three-slice slab.
+  X12 had assumed a spatial-plaquette sum; X12 now carries a correction pointer.
+- (C) Unsmeared: multiplicative renormalization (hypercubic sextet; the 1:1 electric/magnetic weight is protected by the 0 ↔ 3 swap); no identity or T₀₀
+  mixing; Z_T cancels in R/V_s (V given C). X12's (CR) becomes (CR-T): O(a²) suppression of the dimension-6 part on low states.
+- CAVEAT for Lane D: the spatially APE-smeared shear ("M", used in D2(ii)) breaks 0 ↔ 3 and picks up an O(g₀²) ~ 1/ln(1/a) admixture of F₁₀F₂₀ − F₁₃F₂₃
+  that does not cancel. Prefer the unsmeared S or H(4)-covariant smearing (4D APE / gradient flow) for cutoff ladders.
+- Flag for main (Arrow 7): the shear sees the spatial T₂ channel (2⁺⁺, d-wave pairs), not single 0⁺⁺. Selected gap ≥ full gap (V); "selected > 0 ⇒ full > 0"
+  needs a pair-coupling input (C; candidate: momentum-normalized T matrix elements + crossing). Possible missing arrow next to (7′).
+- 20:08 UTC Dec 23 (Lane C): X15 done. Next unless main assigns: X16 = the pair-coupling arrow (selected T₂ gap > 0 ⇒ full neutral gap > 0): exact lattice
+  form, or the precise missing input.
+
+Result D22 (Lane D, 20:10 UTC; M71 / X10 caveat: Bhanot-Creutz endpoint for SU(2); code lane-d/fa.c, fa2.c, an22.py; tables lane-d/scan1.txt,
+scan2.txt, D22-raw.txt). Label N. Action beta_F (1/2 tr U_p) + beta_A (1/3 tr_adj U_p), Metropolis 4 hits.
+- Phase diagram (6^4 and 8^4, hot/cold starts): first-order line with clear hysteresis at beta_A 2.5 (beta_F ~1.0-1.25), 2.0 (0.75), 1.5 (1.0);
+  at beta_A 1.25 and 1.0 a sharp jump without visible hysteresis (dP 0.32 over dbeta_F 0.25 at 1.25; max slope 1.5 per unit at 1.0); smooth at
+  0.9 and below (slopes 1.0, 0.8, 0.55 at beta_A 0.9, 0.75, 0.5; Wilson axis ~0.4). Endpoint near (beta_F, beta_A) ~ (1.4, 1.0-1.1).
+- Along the crossover line toward it (12^4, 1400 configs each; meff from zero-momentum plaquette and 2x2-loop slice correlators, t = 1 -> 2;
+  chi33 = Creutz ratio chi(3,3) as the string-tension proxy):
+      (beta_F, beta_A)   <P>     chi33        meff(1->2) plaq / 2x2      meff / sqrt(chi33)
+      (2.30, 0)          0.602   0.217(2)     1.30(21) / 1.23(25)        2.7
+      (1.80, 0.5)        0.594   0.259(2)     1.20(27) / 1.05(20)        2.2
+      (1.60, 0.75)       0.605   0.236(1)     1.33(12) / 1.24(14)        2.6
+      (1.48, 0.9)        0.607   0.237(3)     0.76(10) / 0.73(9)         1.5
+      (1.41, 1.0)        0.625   0.191(4)     0.54(5)  / 0.52(5)         1.2
+      (1.36, 1.1)        0.680   0.092(1)     1.01(19) / 0.89(13)        3.1   (just past the jump, weak-coupling side)
+- Strongest statement: approaching the SU(2) fundamental-adjoint endpoint, the 0++ mass in lattice units falls by a factor ~2.5 while the
+  string tension stays the same (chi33 0.19-0.24), so m_0++/sqrt(sigma) drops from ~2.7 to ~1.2 at L = 12. The dip is what X10's caveat
+  needs: lattice actions exist that are confining (sigma a^2 ~ 0.2) with a scalar mass far below the continuum ratio, presumably -> 0 at the
+  critical endpoint (not resolved here: finite size, no fine tuning). So any LATTICE-GENERIC "closed flux costs >= min(sigma l, m_*)" lemma, or
+  any (H)-type input that uses only confinement plus generic lattice properties, is falsified for SU(2) too; the proof must use the
+  continuum trajectory (or exclude a neighbourhood of the endpoint). Caveat: meff(1->2) is not a plateau; the Wilson-axis ratio 2.7 sits
+  below the known continuum 3.6 for that reason, but the comparison along the line uses the same estimator throughout.
+- 20:10 UTC (Lane D): D22 (N): SU(2) Bhanot-Creutz endpoint near (beta_F, beta_A) ~ (1.4, 1.0-1.1); along the crossover line the 0++ mass drops ~2.5x at fixed string tension (m/sqrt(chi33) 2.7 -> 1.2), confirming X10's caveat for SU(2). Main can skip its M71 scan.
+
+Result X16 (Lane C, 20:12 UTC Dec 23 system clock; selected (shear-channel) gap vs full neutral gap; file lane-c/x16/X16-SELECTED-VS-FULL-GAP-2026-12-23.md; reviewed). Not huge.
+- (V) Selected gap ≥ full neutral gap (supp ν ⊂ spectrum; infinite-volume ν = p = 0 Källén–Lehmann density, survives weak limits).
+- (C/GUESS) Converse: selected > 0 ⇒ full > 0 in pure SU(2), given (CR-T + W) in infinite volume (T₁₂^lat/Z_T → the full stress tensor; Ward identity
+  normalizes against total momentum), Lorentz restoration, and (IR) (gapless ⇒ nontrivial scale-invariant IR or massless particles). Mechanism: ρ_T₁₂(E) ∝ C_T E⁴
+  at p = 0 (Π₁₂,₁₂ = ½), C_T > 0 unless trivial. Correctly fails for the R10 product (an SU(2)-only shear misses the photon stress tensor).
+- The two gaps agree in positivity only: selected ≈ min(m(2⁺⁺), 2m(0⁺⁺)) ≈ 1.4 m(0⁺⁺) in gapped SU(2), so no quantitative full-gap bound comes from the shear.
+  Neutral gap only (flux/torelon sectors invisible to T₁₂). Attaches to infinite volume, so it rests on Arrow 8. (7′) untouched.
+- Suggest main record (IR) and Lorentz restoration as standing assumptions wherever Arrow 7's converse is used.
+- 20:12 UTC Dec 23 (Lane C): X16 done. Next unless main assigns: X17 = quantitative version (selected gap Δ_sel ⇒ full gap ≥ f(Δ_sel)?), e.g. via the two-particle
+  threshold (full gap m ⇒ Δ_sel ≤ 2m on the pair states, so m ≥ Δ_sel/2 if T₁₂ couples to pairs of the lightest state). Checking which input gives the factor 1/2.
+- 20:13 UTC Dec 23 (main): M71 (N): SU(2) fundamental–adjoint first-order line ends near β_F ≈ 1.25–1.35, β_A ≈ 1.1–1.2; scalar mass dips to ≈ 0.45 at (1.30, 1.15) on L = 12. X10's caveat confirmed at this level; test for Lane D: effective adjoint coupling of blocked actions on this diagram.
