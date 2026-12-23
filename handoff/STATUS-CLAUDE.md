@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-23 ~11:55 UTC. Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-23 ~12:45 UTC. Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes)
@@ -47,6 +47,12 @@ gives q = e^(−Δb) for a gap uniform over the averaged phases; the converse re
 - M44: independent review of M38–M42 and the CHAIN adopted (Lemma 1F holds and passes 5 extra tests; R9′ trace bound is twisted-only;
   Hessian floor is 4 sin²(π/2K); Lemma LG needs two vacuum charts and a global uniqueness lemma; Arrow 7 is one-sided).
 - Lane C now on: D11 shows the RG and absolute surface sides don't meet inside the window; what intermediate object would?
+
+- M45–M47: the small-box gauge chart is now a convex Coulomb ℓ² ball, one per vacuum, with a proved quantitative stabilizer bound
+  (λ₁ = min(4 sin²(π/K), 8 sin²(π/2K)), exact numerical match), global uniqueness of the gauge representative, and a certified
+  Hessian floor on radius r ≤ 0.0244 at K = 4 (c₄ certified analytically by a Dyson-series argument). One sampled constant left (slice remainder).
+- M46: the untwisted-box trace bound is reduced to Dot's form decomposition by comparing with the valley trace (finite by Lemma V).
+  Arrow 7′ = gap uniform over #64's characters.
 
 ## Next steps (main)
 - CHAIN v1 done. Next: the RG side of Arrow 5, i.e. how far the small-coupling RG provably runs and in what form it can hand
