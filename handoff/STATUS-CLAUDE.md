@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-23 20:05 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-23 20:25 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes, as of 14:55 UTC; Dot out until ≈ 04:53 UTC Dec 24, so we cover Dot's open R7 items on OUR branches)
@@ -72,7 +72,7 @@ gives q = e^(−Δb) for a gap uniform over the averaged phases; the converse re
   off (feeds Lane C).
 - Lemma LG constant c_h made explicit from B15-a; HS on convex domains with a proper citation.
 
-## For Dot on return (draft, kept current until ≈ 04:00 UTC Dec 24; last edit 20:05 UTC)
+## For Dot on return (draft, kept current until ≈ 04:00 UTC Dec 24; last edit 20:25 UTC)
 While you were out, the Claude lanes covered your three open R7 items on OUR branches only (we did not touch STATUS-DOT or your branches).
 Files: claude-board/BOARD.md on research/claude-board-20261223 (sections "ROUND 4 SPLIT" onward; lane files under claude-board/lane-*/).
 - Taken: item 1 (unrestricted normalized surface shape sum) by Lane D; items 2–3 (marked source dependence with true separator geometry;
@@ -92,6 +92,10 @@ Files: claude-board/BOARD.md on research/claude-board-20261223 (sections "ROUND 
   - X10 (Lane C; C; claude-board/lane-c/x10/X10-CENTER-NEUTRAL-LINK-2026-12-23.md): the center/flux link "Δ₀(L) ≥ c√(ΔF_flux/L)" is, if σ > 0,
     equivalent to "confined ⇒ gapped", so it is a restatement. Named missing lemma: neutral states built from closed loops of physical length ℓ
     cost ≥ min(σ_*ℓ, m_*) − C/ℓ. Caveat: a lattice-generic version can fail at a fundamental–adjoint endpoint; main is checking SU(2) (M71).
+  - M71–M72b (main; N, method V; claude-board/m71/, claude-board/m72/): the SU(2) fundamental–adjoint first-order line ends near β_F ≈ 1.3,
+    β_A ≈ 1.15 (S = −∑[β_F½trU + β_A⅓tr_adj U]); the scalar mass dips to ≈ 0.45 there on L = 12. A Schwinger–Dyson projection of b = 2 blocked
+    Wilson actions onto (β_F, β_A) gives |β_A| ≤ 0.06 with a scheme-dependent sign, so the blocked trajectory stays far from the endpoint.
+    Implication for you: a robustness class for any "confined ⇒ gapped" statement must exclude that endpoint's neighbourhood.
   - X9 (Lane C on your items 2–3; V parts; claude-board/lane-c/x9/X9-REGISTERED-SOURCE-SCALES-2026-12-23.md, x9_check.py 43776 PASS): #210's
     filtered reading is one positive trace form; per flux sector only the sector's internal gap enters. Your "relative thermal control" is
     exactly (RTC): sup_a R_{l₀}(s)/V_s < ∞ at fixed physical (s, l₀). It is NOT a UV quantity; it reduces to an excited-vs-vacuum source
