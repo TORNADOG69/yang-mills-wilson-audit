@@ -1,0 +1,2 @@
+REV2 beta=2.4 L=8 n=1 configs=130 delta_H=7.908+-0.009 delta_F(direct G'')=6.418+-0.015 [frozen only 5.308+-0.021, Ydot term -0.970+-0.007, X.grad divX -0.140+-0.003]  delta_F(identity)=6.224+-0.768  (logZ)''_H=-1.541+-1.371 (logZ)''_F=-1.735+-0.779 gap=-0.194+-0.774  Var(h_F)=4.682+-0.781 divpart=-0.572+-0.204 E[h]=0.815+-0.358
+time 329.50322222709656

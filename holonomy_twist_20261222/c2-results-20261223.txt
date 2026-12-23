@@ -1,0 +1,60 @@
+PT beta=1.0 L=4 T=4 alpha=0.000 frame=B    E[G'']=  -1.0140+-0.0047  Var(G')=   0.9985+-0.0311  (logZ)''= -0.0155+-0.0318
+PT beta=1.0 L=4 T=4 alpha=0.000 frame=P    E[G'']=  -3.5300+-0.0105  Var(G')=   3.4405+-0.1000  (logZ)''= -0.0895+-0.0998
+PT beta=1.0 L=4 T=4 alpha=0.000 frame=S4   E[G'']=  -0.9059+-0.0044  Var(G')=   0.8945+-0.0302  (logZ)''= -0.0114+-0.0299
+PT beta=1.0 L=4 T=4 alpha=0.000 frame=H    E[G'']=  -0.7897+-0.0035  Var(G')=   0.7871+-0.0244  (logZ)''= -0.0026+-0.0248
+PT beta=1.0 L=4 T=4 fd-check max rel dev h vs 2h = 1.70e-07  time=47s
+PT beta=3.0 L=4 T=4 alpha=0.000 frame=B    E[G'']=  -9.1977+-0.0074  Var(G')=   7.2947+-0.3184  (logZ)''= -1.9030+-0.3180
+PT beta=3.0 L=4 T=4 alpha=0.000 frame=P    E[G'']= -17.9749+-0.0365  Var(G')=  16.2963+-0.4785  (logZ)''= -1.6786+-0.4666
+PT beta=3.0 L=4 T=4 alpha=0.000 frame=S4   E[G'']=  -4.9499+-0.0135  Var(G')=   3.0080+-0.0954  (logZ)''= -1.9418+-0.1009
+PT beta=3.0 L=4 T=4 alpha=0.000 frame=H    E[G'']=  -4.8831+-0.0085  Var(G')=   2.8378+-0.1086  (logZ)''= -2.0453+-0.1131
+PT beta=3.0 L=4 T=4 fd-check max rel dev h vs 2h = 3.77e-07  time=50s
+PT beta=2.4 L=4 T=4 alpha=0.000 frame=B    E[G'']=  -6.6888+-0.0081  Var(G')=   4.6829+-0.1466  (logZ)''= -2.0059+-0.1453
+PT beta=2.4 L=4 T=4 alpha=0.000 frame=P    E[G'']= -15.1078+-0.0314  Var(G')=  13.1067+-0.3690  (logZ)''= -2.0011+-0.3669
+PT beta=2.4 L=4 T=4 alpha=0.000 frame=S4   E[G'']=  -4.1383+-0.0065  Var(G')=   2.7765+-0.0975  (logZ)''= -1.3618+-0.0976
+PT beta=2.4 L=4 T=4 alpha=0.000 frame=H    E[G'']=  -3.9590+-0.0047  Var(G')=   2.4327+-0.0790  (logZ)''= -1.5263+-0.0793
+PT beta=2.4 L=4 T=4 fd-check max rel dev h vs 2h = 2.55e-07  time=58s
+PT beta=6.0 L=4 T=4 alpha=0.000 frame=B    E[G'']= -21.3242+-0.0102  Var(G')=  16.0241+-0.9745  (logZ)''= -5.3001+-0.9750
+PT beta=6.0 L=4 T=4 alpha=0.000 frame=P    E[G'']= -25.4914+-0.0687  Var(G')=  20.1187+-0.6306  (logZ)''= -5.3727+-0.5990
+PT beta=6.0 L=4 T=4 alpha=0.000 frame=S4   E[G'']=  -8.1885+-0.0148  Var(G')=   2.9723+-0.1002  (logZ)''= -5.2162+-0.0958
+PT beta=6.0 L=4 T=4 alpha=0.000 frame=H    E[G'']=  -8.3199+-0.0132  Var(G')=   3.0734+-0.1300  (logZ)''= -5.2465+-0.1270
+PT beta=6.0 L=4 T=4 fd-check max rel dev h vs 2h = 4.23e-07  time=59s
+PT beta=1.0 L=6 T=6 alpha=0.000 frame=B    E[G'']=  -1.5182+-0.0041  Var(G')=   1.5705+-0.0536  (logZ)''=  0.0522+-0.0533
+PT beta=1.0 L=6 T=6 alpha=0.000 frame=P    E[G'']=  -8.9602+-0.0157  Var(G')=   8.7666+-0.2299  (logZ)''= -0.1936+-0.2315
+PT beta=1.0 L=6 T=6 alpha=0.000 frame=S4   E[G'']=  -1.4865+-0.0035  Var(G')=   1.5241+-0.0442  (logZ)''=  0.0376+-0.0439
+PT beta=1.0 L=6 T=6 alpha=0.000 frame=H    E[G'']=  -1.1877+-0.0028  Var(G')=   1.2379+-0.0425  (logZ)''=  0.0502+-0.0426
+PT beta=1.0 L=6 T=6 fd-check max rel dev h vs 2h = 5.55e-07  time=151s
+PT beta=3.0 L=6 T=6 alpha=0.000 frame=B    E[G'']= -13.7753+-0.0057  Var(G')=  11.3643+-0.6148  (logZ)''= -2.4110+-0.6145
+PT beta=3.0 L=6 T=6 alpha=0.000 frame=P    E[G'']= -50.2125+-0.0561  Var(G')=  47.1128+-1.4327  (logZ)''= -3.0997+-1.4371
+PT beta=3.0 L=6 T=6 alpha=0.000 frame=S4   E[G'']=  -7.9252+-0.0101  Var(G')=   5.8203+-0.2744  (logZ)''= -2.1049+-0.2751
+PT beta=3.0 L=6 T=6 alpha=0.000 frame=H    E[G'']=  -7.3017+-0.0058  Var(G')=   5.2677+-0.3649  (logZ)''= -2.0339+-0.3658
+PT beta=3.0 L=6 T=6 fd-check max rel dev h vs 2h = 9.81e-07  time=162s
+PT beta=2.4 L=6 T=6 alpha=0.000 frame=B    E[G'']= -10.0106+-0.0069  Var(G')=   8.6004+-0.3761  (logZ)''= -1.4101+-0.3761
+PT beta=2.4 L=6 T=6 alpha=0.000 frame=P    E[G'']= -41.2463+-0.0429  Var(G')=  40.2538+-1.4659  (logZ)''= -0.9924+-1.4619
+PT beta=2.4 L=6 T=6 alpha=0.000 frame=S4   E[G'']=  -6.6710+-0.0061  Var(G')=   5.8331+-0.3146  (logZ)''= -0.8379+-0.3146
+PT beta=2.4 L=6 T=6 alpha=0.000 frame=H    E[G'']=  -5.9351+-0.0038  Var(G')=   4.8803+-0.2980  (logZ)''= -1.0548+-0.2976
+PT beta=2.4 L=6 T=6 fd-check max rel dev h vs 2h = 7.77e-07  time=176s
+PT beta=6.0 L=6 T=6 alpha=0.000 frame=B    E[G'']= -31.9845+-0.0057  Var(G')=  24.8628+-1.1349  (logZ)''= -7.1217+-1.1352
+PT beta=6.0 L=6 T=6 alpha=0.000 frame=P    E[G'']= -72.1122+-0.0986  Var(G')=  64.9633+-2.0091  (logZ)''= -7.1489+-2.0330
+PT beta=6.0 L=6 T=6 alpha=0.000 frame=S4   E[G'']= -12.3072+-0.0141  Var(G')=   7.3130+-0.2604  (logZ)''= -4.9943+-0.2535
+PT beta=6.0 L=6 T=6 alpha=0.000 frame=H    E[G'']= -12.0826+-0.0094  Var(G')=   6.0471+-0.1963  (logZ)''= -6.0355+-0.1957
+PT beta=6.0 L=6 T=6 fd-check max rel dev h vs 2h = 1.21e-06  time=169s
+PT beta=1.0 L=8 T=8 alpha=0.000 frame=B    E[G'']=  -2.0310+-0.0031  Var(G')=   1.9638+-0.0883  (logZ)''= -0.0672+-0.0872
+PT beta=1.0 L=8 T=8 alpha=0.000 frame=P    E[G'']= -16.9814+-0.0174  Var(G')=  16.7978+-0.3874  (logZ)''= -0.1836+-0.3856
+PT beta=1.0 L=8 T=8 alpha=0.000 frame=S4   E[G'']=  -2.1798+-0.0036  Var(G')=   2.0902+-0.0774  (logZ)''= -0.0896+-0.0772
+PT beta=1.0 L=8 T=8 alpha=0.000 frame=H    E[G'']=  -1.5898+-0.0024  Var(G')=   1.5479+-0.0613  (logZ)''= -0.0419+-0.0610
+PT beta=1.0 L=8 T=8 fd-check max rel dev h vs 2h = 1.54e-06  time=510s
+PT beta=2.4 L=8 T=8 alpha=0.000 frame=B    E[G'']= -13.3376+-0.0064  Var(G')=  11.2827+-0.5157  (logZ)''= -2.0549+-0.5184
+PT beta=2.4 L=8 T=8 alpha=0.000 frame=P    E[G'']= -82.8996+-0.0449  Var(G')=  83.0049+-2.1780  (logZ)''=  0.1053+-2.1766
+PT beta=2.4 L=8 T=8 alpha=0.000 frame=S4   E[G'']=  -9.8219+-0.0054  Var(G')=   8.6327+-0.3116  (logZ)''= -1.1892+-0.3122
+PT beta=2.4 L=8 T=8 alpha=0.000 frame=H    E[G'']=  -7.9178+-0.0037  Var(G')=   6.3191+-0.3203  (logZ)''= -1.5987+-0.3215
+PT beta=2.4 L=8 T=8 fd-check max rel dev h vs 2h = 1.83e-06  time=491s
+PT beta=6.0 L=8 T=8 alpha=0.000 frame=B    E[G'']= -42.6510+-0.0053  Var(G')=  31.1486+-1.9301  (logZ)''=-11.5024+-1.9326
+PT beta=6.0 L=8 T=8 alpha=0.000 frame=P    E[G'']=-154.9528+-0.1049  Var(G')= 159.1552+-4.8830  (logZ)''=  4.2024+-4.8559
+PT beta=6.0 L=8 T=8 alpha=0.000 frame=S4   E[G'']= -18.2497+-0.0238  Var(G')=  13.4581+-0.4352  (logZ)''= -4.7917+-0.4324
+PT beta=6.0 L=8 T=8 alpha=0.000 frame=H    E[G'']= -16.1111+-0.0112  Var(G')=   9.6600+-0.7109  (logZ)''= -6.4512+-0.7116
+PT beta=6.0 L=8 T=8 fd-check max rel dev h vs 2h = 3.50e-06  time=533s
+PT beta=3.0 L=8 T=8 alpha=0.000 frame=B    E[G'']= -18.3639+-0.0053  Var(G')=  14.7466+-1.1166  (logZ)''= -3.6173+-1.1170
+PT beta=3.0 L=8 T=8 alpha=0.000 frame=P    E[G'']=-103.4497+-0.0562  Var(G')= 103.9163+-3.1763  (logZ)''=  0.4666+-3.1669
+PT beta=3.0 L=8 T=8 alpha=0.000 frame=S4   E[G'']= -11.7684+-0.0115  Var(G')=   9.0465+-0.3755  (logZ)''= -2.7219+-0.3797
+PT beta=3.0 L=8 T=8 alpha=0.000 frame=H    E[G'']=  -9.7574+-0.0061  Var(G')=   6.8189+-0.5194  (logZ)''= -2.9385+-0.5214
+PT beta=3.0 L=8 T=8 fd-check max rel dev h vs 2h = 1.68e-06  time=551s

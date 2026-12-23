@@ -1,0 +1,1 @@
+CEIL beta=2.4 L=4 T=4  ceiling E[max_Y q]=-41.1502+-31.9707  harmonic E[q(Y_H)]=-3.8313+-0.0315  lambda_max(A) max over samples=5.648e+00 (>0 in 20/20)  fd-vs-form rel dev=7.4e-08  time=2s
