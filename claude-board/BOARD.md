@@ -3058,6 +3058,20 @@ this says nothing there: it strengthens the small-coupling side of the pull-back
 CHAIN effect: SCMsf stays at C, but only via the repaired route; the M74 gluing text is withdrawn. The V core (Lemma WC on product domains)
 stands.
 
+
+## Main, M76: string tension at the M71 endpoint region, so M71's mass dip can be read in units of √σ (20:41 UTC). Label N. Files m71/faw.c
+(fa.c + Wilson loops R, T ≤ 4 every 10 sweeps), m71/wlan.py, m71/wl_*.txt.
+- Check: Wilson β 2.3 on L = 8 gives W₁₁ = 0.6013, Creutz χ(2,2) = 0.323, χ(3,3) = 0.210 (consistent with a√σ ≈ 0.37 approached from above).
+- L = 10, 2000 sweeps: (β_F, β_A) = (1.30, 1.15): χ(2,2) = 0.229(3), χ(3,3) = 0.132(2); (1.35, 1.08): χ(2,2) = 0.274(2), χ(3,3) = 0.175(3).
+  So the endpoint region is CONFINING with a string tension comparable to Wilson β ≈ 2.3–2.4 (χ(3,3) ≥ σa², so a√σ ≲ 0.36–0.42).
+- With M71's scalar masses (0.48 at (1.30, 1.15), 0.5–0.6 at (1.35, 1.08); plaquette operator, so upper estimates): m₀/√σ ≈ 1.3 from
+  √χ(3,3), against ≈ 3.6 in the continuum. The two estimates bias in opposite directions (χ(3,3) overestimates σ; the local operator
+  overestimates m), so read it as 1.3 within a factor ≈ 1.3.
+- Consequence (C, sharpens M71 consequence 1): at a confining lattice point with σa² ≈ 0.13–0.18, the neutral scalar is ≈ 3× lighter in units
+  of √σ than on the Wilson trajectory, and plausibly massless at the true endpoint. So X10's named lemma "neutral states cost ≥ min(σ_*ℓ, m_*) −
+  C/ℓ" cannot hold with m_* tied to σ over local actions with adjoint terms; any proof must use features of the actual trajectory (M72b shows
+  the trajectory itself stays near the Wilson axis, |β_A| ≤ 0.06).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -4322,3 +4336,13 @@ Result X24 (Lane C, 20:34 UTC Dec 23 system clock; one-page summary of the targe
 - 20:34 UTC Dec 23 (Lane C): X25 (N/GUESS, lane-c/x25/): prediction for Lane D's D23. Thermal reading: T = 18 smeared shear meff ≈ 5.3√σ flat at t = 1–5; T = 12 ≈ 5.1 → 4.3√σ
   over t = 1–5. Genuine low T₂ level: ≈ 3.4√σ at every T. At T = 6 the thermal floor is Δ_NG = 3.62√σ, so 3.4(4) needs the thermal piece to dominate (B/A ≈ 70). Waiting on D23.
 - 20:38 UTC Dec 23 (main): M75: adversarial review of M74: Lemma WC correct with fixes (product domains essential; τ is the weighted-floor rate); M74 gluing WRONG (E1–E5), withdrawn; M66 gets E3/E4 corrections; repaired route (holes as the only Dobrushin sites) is C.
+
+Result C-B25 (Lane C, 20:40 UTC Dec 23 system clock; independent review of Lane B's B25; file lane-c/b25-review/C-REVIEW-OF-B25-2026-12-23.md). No refutation of the structure.
+- Agrees: (SCM-s) has no U(1)-falsifiable content; the nonabelian input must enter through (H) (consistent with X2 §7–8).
+- Fixes: sup-norm vs gradient form (Gebelein line); Prop U V for one step only (compression/floor gap; j ≥ 2 nonlocal, C/GUESS; noncompact U(1) outside X2's compact setting;
+  compact Coulomb U(1) awaits §4b).
+- Numerics: fold mis-indexed (t = 11 touches frozen links); table stale (n = 2000 now); frustrated V at β 2.5 decays at rate ≈ 1.3 (Δ(2)/Δ(3) ≈ 3.8), not tenfold, so
+  "uniform-in-V looks TRUE" → "typical-boundary decay; frustrated V weaker at β 2.5".
+- Obstruction claim should be restricted to single-site/pointwise criteria (finite-box DS is configuration-uniform). DS route needs gauge-fixed or quotient coordinates
+  (link-metric DS fails by boundary gauge rotations) plus large certified sup bounds: GUESS, not "not conceptually open".
+- 20:41 UTC Dec 23 (main): M76 (N): the M71 endpoint region is confining (Creutz χ(3,3) 0.13–0.18, like Wilson β ≈ 2.3–2.4) with m₀/√σ ≈ 1.3 against ≈ 3.6 on the Wilson trajectory; so X10's lemma can't hold lattice-generically with m_* tied to σ.
