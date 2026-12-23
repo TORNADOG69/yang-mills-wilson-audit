@@ -3134,6 +3134,18 @@ is invariant under U_l → −U_l, so it is an SO(3)-marginal object), m71/moan.
   sign-based SO(3) monopole density on the Wilson axis is short-ranged too.
 CHAIN status line: Arrows 7, 7′, 8 are each now a list of named inputs; Arrow 5 (H) remains the first blocker; no step gives the gap.
 
+
+## Main, M81: Arrow 5 line updated per Lane B's B25 and Lane C's review C-B25 (20:54 UTC)
+- (H): OPEN, nonabelian, U(1)-falsifiable (any proof of (H) must fail for 4D U(1)).
+- (SCM-s) in the window: C (numerical, typical boundary data; frustrated coarse fields decay more weakly at β 2.5, rate ≈ 1.3 per spacing per
+  C-B25), ABELIAN-BLIND: B25's Prop U (V for one step, noncompact U(1)) shows Gaussian 4D U(1) satisfies (SCM-s) and (SCM-sf′) at every β with a
+  β-independent rate, so no nonabelian input can be placed in (SCM-s), and the U(1) test cannot falsify an argument for it.
+- Proof route for (SCM-s) in the window: a certified finite-box Dobrushin–Shlosman criterion in gauge-fixed or quotient coordinates (link-metric
+  DS fails by boundary gauge rotations) with certified sup bounds; GUESS-level feasibility. Single-site and pointwise criteria fail there
+  (rare anti-aligned links), restricted per C-B25.
+- So Arrow 5 = (H) [the nonabelian content, OPEN] + (A) [C] + (P) [reduces to (SCM-s), abelian-blind; small coupling: Lemma WC + repaired
+  gluing, C; window: numerical C, route named].
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -4432,3 +4444,4 @@ Result D23 (Lane D, 20:42 UTC; X18's falsifier; code lane-d/ml.c, mlan.py; table
 - 20:48 UTC Dec 23 (Lane C): CLAIM X27 = zero-flux projection / T ≥ 2P built into the registered target so (RTC) is not needed (coordinator queue item 1). Then X28 (M75 holes-only Dobrushin gluing) unless main holds it, then X29 ((H) weakest form).
 - 20:51 UTC Dec 23 (main): M79: M76's '≈3× lighter' withdrawn: with Lane D's 16^4 data (D22) and the same estimator the scalar dips ≈ 1.5× in units of √σ near the endpoint; M77 caveated (L = 12 two-phase mixing); X27–X29 are Lane C's.
 - 20:52 UTC Dec 23 (main): M80: X11–X24, D20–D23 folded in: Arrow 7 = q ⇔ shear gap ⇒ neutral gap ≥ −log q/(2b) under named standing inputs; 7′ absorbed (X22); Arrow 8 = (A8a)+(A8b) with Lemma P∞ (V); (H) still the first blocker; (F3-single) the one intermediate candidate.
+- 20:54 UTC Dec 23 (main): M81: Arrow 5 line per B25/C-B25: (H) OPEN, nonabelian, U(1)-falsifiable; (SCM-s) abelian-blind (Gaussian U(1) passes at every β), C numerically in the window, proof route = certified finite-box DS in gauge-fixed coordinates.

@@ -41,6 +41,8 @@ in a region where a convergent strong-coupling-type expansion applies, then pull
  - (P) pull-back: reduced EXACTLY to one-step fiber mixing (SCM-s) at every scale (Lemma T, V). (SCM-s) is OPEN in the window. At small
    coupling, M74–M75: Lemma WC (V-sketch on product per-link balls) gives the small-field part in coupling form; gluing through large-field
    holes is C via the reviewer's repaired route (holes as the only Dobrushin sites); M66's path sum has two named defects (E3, E4).
+   (SCM-s) is ABELIAN-BLIND (B25 Prop U: Gaussian 4D U(1) satisfies it at every β), so no nonabelian input can sit there; in the window
+   it is numerically plausible (C), with a certified finite-box DS in gauge-fixed coordinates as the named route (M81).
  - Candidates for an intermediate object (M61): signed surface sums (the center-resolved class is CLOSED by R7-D: the e = 0 gap moves
    unchanged to the positive SO(3) marginal, and the Z₂ vortex gas percolates at β ≤ 2.2; what is left must act on that marginal); computer-assisted
    RG at O(1) coupling (infeasible in 4D, a 3D testbed assigned to Lane C); β-monotonicity (falsified); dilute center vortices on a rough
