@@ -1814,6 +1814,35 @@ twist-blindness, winding suppression, the phase label, the unfolding, and the re
 Still B-pub: Bałaban's multi-scale small- and large-field bookkeeping (CMP 109/116/119/122) on the untwisted part of the flow.
 Still PLAN: explicit constants (P₁, N₀, α′), and (I1-u) for the UNTWISTED box (constant backgrounds |c| ≤ π), which the BO route needs.
 
+
+## Main, M34: (I1-u) — LEMMA P over arbitrary flat (incl. constant) backgrounds is free from B14 (V; ~06:10 UTC)
+Claim: B14's P1–P5 hold for the block-constrained operator A_U = −D_U² + (a/M²)P_B^U, uniformly over EVERY flat background U
+(any holonomies, in particular constant abelian c with |c| ≤ π or larger), with the same constants as at U = 1.
+Proof: (1) P1 uses only the intra-block Neumann problem. A flat connection restricted to a block (a contractible cube) is a pure
+gauge, U_xy = g_x g_y^{−1}, so −D_U²|_B is unitarily equivalent to the free Neumann Laplacian, with the same floor 4 sin²(π/2M). The
+projection P_B^U onto covariantly-constant functions in each block is the gauge transform of P_B, so the orthogonal split and
+A_U ≥ min(4, a)/M² hold verbatim. The global holonomy (the "c") enters only through inter-block edges, which P1 drops.
+(2) P2 is edge-local with |U_xy| = 1, so it is unchanged. (3) P3's diamagnetic inequality holds for any unitary connection. (4) P4–P5
+use only P1–P3. (5) Near-flat U: apply B14 P6 RELATIVE to the nearby flat connection, in each block's gauge where the flat part is
+trivial; the deviation is the curvature-sized ε/M.
+So the "floor drops ~4x near |c| = π" in the M32 review refers to the UNCONSTRAINED fluctuation operator (min_n|2πn + c|²). With
+the block constraint, which is what (I1) uses at every intermediate scale, the floor is c-independent. The c-dependence appears
+only at the FINAL scale, in the fast fiber of the valley, and there it is exactly Lemma F1 (≥ π on the IMS piece, checked
+numerically in fibergap.py). (I1-u) is therefore closed at the level of B14 (V), and BO's remaining inputs are Bałaban's
+bookkeeping (B-pub) and the constants.
+
+
+## Main, M32 step 5: valley levels by Rayleigh–Ritz (N; ritz9.py, m32_ritz9_results.txt; ~06:15 UTC)
+Color-singlet basis: polynomials in the SO(3)_color invariants (Σ|C_i|², Σ|C_i|⁴, Σ(C_i·C_j)², det²C, products) times e^{−α|C|²/2},
+times a channel prefactor (1 for A₁, |C₁|² − |C₂|² for E, C₁·C₂ for T₂). Matrix elements by importance sampling (2.5·10⁵ Gaussian samples,
+3 seeds, α = 1.0, 1.4, 1.8). Ritz values are upper bounds up to MC noise, in units of g^{2/3}/P:
+    A₁ ground: 4.125–4.139 (one outlier 4.086). Stable: e₀ ≈ 4.13. This agrees with the value I recall for Lüscher–Münster's
+    leading E₀ = 4.1167 (C, recalled, UNCHECKED; the variational number sits 0.3% above it, as a Ritz bound should).
+    E lowest: 5.89–6.20.   T₂ lowest: 6.04–6.19 (one noisy 5.63).   A₁ second: 6.43–6.76.
+So the lowest singlet excitations are E and T₂, nearly degenerate, with e₁ − e₀ ≈ 1.9 ± 0.2 (both levels are upper bounds, so the
+difference is an estimate, not a bound). This supersedes the path-integral MC of step 4, which had the same channels and
+was far noisier. BO's constant: E₁ − E₀ ≈ 1.9·g(P)^{2/3}/P at leading order (N).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -2197,3 +2226,5 @@ Still PLAN: explicit constants (P₁, N₀, α′), and (I1-u) for the UNTWISTED
 - ~05:35 UTC Dec 23 (main): handoff branch research/handoff-20261223 pushed (bc2a6bc); coordination rule with Dot added at the top of the board.
 - ~05:45 UTC Dec 23 (main): M32 step 4: valley-QM MC rough: lowest singlet gap in T₂/E, ~1–2 in g^{2/3}/P units; not reliable (valley autocorrelation); BO only needs > 0.
 - ~05:55 UTC Dec 23 (main): M33: B15 and B16 audited. B15-a V; B15-b repair: end-time insertion D is not modulus 1, but the defect activity D·W_new = W_old ≤ original large-field bound, so conclusion stands; B16 V and its reduction (twist only in the last N₀ steps) agreed.
+- ~06:10 UTC Dec 23 (main): M34: (I1-u) closed at B14's level: block-constrained operator is c-independent for any flat background (flat ⇒ pure gauge in each contractible block); c-dependence only in the final-scale fiber (F1).
+- ~06:15 UTC Dec 23 (main): M32 step 5: Ritz valley levels: e₀ ≈ 4.13 (A₁; matches recalled Lüscher–Münster 4.1167, unchecked), E/T₂ ≈ 6.0–6.1, gap ≈ 1.9 ± 0.2 in g^{2/3}/P (N).

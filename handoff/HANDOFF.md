@@ -58,14 +58,13 @@ repaired after review). These are small-period results only. They do not reach l
   E₁ − E₀ = (g^{2/3}/P)[(e₁ − e₀) + O(g^{2/3})] in e = 0, via momentum conservation, Coulomb gauge, Agmon and IMS
   localization to the 8 center images, then a Feshbach reduction (operator lemmas F1–F4). The fiber-gap lemma's free
   part is checked (N).
-  Named open hypothesis: (I1-u), LEMMA P over constant abelian backgrounds |c| ≤ π (Lane B's B15).
-  Missing number: the valley gap e₁ − e₀ of the 9-variable singlet h (Lüscher–Münster 1984 not accessible; MC in
-  `board/valley9.py` was running).
+  (I1-u) closed at B14's level (M34: the block-constrained operator is independent of any flat background).
+  Valley levels by Ritz (M32 step 5, N): e₀ ≈ 4.13 (A₁), E/T₂ ≈ 6.0–6.1, gap ≈ 1.9 ± 0.2 in units g^{2/3}/P
+  (`board/ritz9.py`). Literature check of Lüscher–Münster NPB 232 (1984) still welcome.
 
 ## Next steps, in order
-1. (I1-u): LEMMA P over constant abelian backgrounds with explicit floor min_n|2πn + c|² (Lane B B15).
-2. Valley gap e₁ − e₀ of h = ½|p|² + ½Σ|C_i × C_j|² in the singlet sector: run `board/valley9.py` with more statistics,
-   or get Lüscher–Münster NPB 232 (1984) 445.
+1. Explicit constants (P₁, N₀, α′) for CT and BO; Bałaban's bookkeeping on the untwisted part of the flow (B-pub, re-read).
+2. Confirm the valley levels against Lüscher–Münster NPB 232 (1984) 445 (Ritz gives e₀ ≈ 4.13, gap ≈ 1.9).
 3. Explicit constant α′ in LEMMA P for the 1-form operator (B14 P2 + P4d) (Lane C C5); one-loop floor correction and a
    rough P₁ (C6).
 4. Numerics: twisted vs untwisted small-box e = 0 gaps on a fixed-P cutoff ladder (Lane D D7, D8, D9). Predictions:
