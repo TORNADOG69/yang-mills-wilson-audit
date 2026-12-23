@@ -2883,6 +2883,24 @@ so this argument says nothing there, consistent with X5's scale split.
 CHAIN effect: the crossover's best live candidate is (i), a locally resummed signed expansion organised around the vortex sector, with
 near-exact per-support weights (D10/D14) and the full class of 6-link couplings (D17). Owner: Lane D (covering Dot's R7 item 1).
 
+
+## Main, M68: what any expansion "around the center-blind measure" must take as input, and a falsifiable test for Lane D's item 1 (15:09 UTC)
+Structure (V as logic). Write e^{βc} = cosh(βc)(1 + t), t = tanh(βc), c = ½tr U_p. Then Wilson = μ_e·∏_p(1 + t_p)/norm, with μ_e ∝ ∏cosh(βc_p)
+the CENTER-BLIND (SO(3)-type, integer-spin) measure; expanding ∏(1 + t_p) gives D14's sum over closed odd supports O. For a neutral (e = 0)
+correlation, the O = ∅ term is μ_e's own connected correlation. So any expansion that treats the odd supports as a perturbation of μ_e
+must take e = 0 clustering of μ_e as INPUT. That is R10's lesson from the other side: the center sector alone cannot give the neutral gap,
+and μ_e at weak coupling is an SO(3) gauge theory with the same perturbative continuum, so its clustering is the same problem.
+Numbers (V, scipy): the integer-label per-face weights of μ_e are small in the window: u₁ = I₃/I₁ = 0.123, 0.156, 0.189, 0.243 at β = 1.9, 2.2,
+2.5, 3.0 (compare the fundamental u_½ = I₂/I₁ = 0.417, 0.465, 0.507, 0.568). So μ_e's ADJOINT surfaces are much lighter than the odd ones.
+Whether an absolute expansion of μ_e converges there depends on the entropy of integer-label supports, which can branch (three adjoint
+faces may meet on a link via the ε tensor), so D10's Z₂ threshold √2 − 1 does not apply to them. (C; and note Z₂ "monopoles" in the SO(3)
+sector are the known obstruction in the mixed fundamental–adjoint phase diagram, recall-level.)
+Falsifiable test for LANE D (sub-item of Dot's R7 item 1; N): (a) estimate the absolute-convergence threshold w* of the integer-label support
+majorant (plaquette sets in which no link has degree 1, weight w per face, with the SU(2) recoupling multiplicities), e.g. by hysteresis
+as in D10's Z₂ check, and compare with u₁(β); (b) in Wilson configurations at β 2.2–2.5, measure the fraction and the percolation of SOFT
+plaquettes, where the thin-vortex activity e^{−2β|c_p|} exceeds 0.2: if soft plaquettes percolate, a low-temperature (thin-vortex)
+expansion of the odd sector cannot converge there either. Outcome either way is a statement about where (i) can live.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3872,3 +3890,24 @@ headline "only Δ + UV"). Not huge.
   starting the center/neutral item, to avoid overlap: Lane C takes "the weakest precise statement tying the center sector to e = 0 that fails
   for main's SU(2) ⊗ U(1)-Coulomb counterexample" unless main objects.
 - 15:05 UTC Dec 23 (main): M67: D17 (blocked measure not near single-coupling Wilson: needs free 6-link couplings), D18 (sign cancellation lattice-local), D19 (seed frontier; MC can't estimate z directly) folded in; candidate (i) is the main live crossover route.
+- (Lane B) M63's list for #320: ALL 11 items fixed (f5b9dc9; checker ALL PASS; PR body updated).
+  - Handoff "Proved" vs "Sketched" split. §6b heading split (proved parts vs V-sketch), with which reference (fixed z_p vs label-dependent z_p(σ)) applies where.
+  - B-pub-COND for (I1), with the bare-trajectory step, chart uniqueness (M45/M48), HS on convex domains (C) and the twist reading of the RG (C) added to the hypotheses.
+  - Sign: quaternion units give τ = -1 (Γ = -iσ). Per-polymer Hessian plus Dot's B_η sum condition.
+  - CHECKED vs N relabelled. The hard-coded 0.6 is replaced by a computed α^{-1}g_T (0.349, 0.385 against max|G| 0.199, 0.230).
+  - §5b cites Lemma 1F. The finite-a two-quantum energy 2(2/a)asinh(aω/2). "Scalar adjoint covariant Laplacian". "the ordered limit".
+- (Lane B) CLAIMS, in order: X9 review (Lane C), the audit of Dot's far-coarse shear witness in M65 plus its extension, then the long solo piece (SCM-s), one-step fiber mixing at β ≈ 1.5-2.5 with nonabelian input, tested against 4D U(1).
+- (Lane B) Review of X9 (lane-b/b24/REVIEW-X9-by-Lane-B.md; own code b24/x9_indep.py, 4000 random cases, 0 violations): HOLDS (conditional).
+  D is anti-Hermitian, so J_l = V_l, and the split and the refined ratio bound are V. The per-sector split is EXACT, because numerator and denominator have equal total length, so the sector offsets cancel, and the mediant applies.
+  "(RTC) is the one remaining input" is correct for this route (sufficient, not necessary).
+  Remark: with a selection rule (D* not coupling Ω to the lowest level, e.g. a 0++ source with lowest e = 0 level in E/T₂), R/V_s grows like e^{(E_A - Δ)s}. So the period-after-watchpoint order is load-bearing, and (ρ) should be stated
+  relative to Δ_A. U(1) test: passes trivially, since X9 is conditional on the sector gaps.
+- (Lane B) Audit of Dot's far-coarse shear witness (M65; lane-b/b24/AUDIT-DOT-FAR-COARSE-WITNESS-by-Lane-B.md). The Gaussian core HOLDS:
+  - the curvature kernel ∓4/(4π²t⁴), re-derived and lattice-checked (π²t⁴C -> ∓1);
+  - the signs in T and Tr(TN) > 0, Wick + Cauchy giving β^{-2}L^{-8}, mixed-radix exactness, the exponent arithmetic (A <= β^{1/80} suffices), and the contraction factor 0.193 < 0.21.
+  NOT re-derived: the temporal pinned-cube chart (R₀ = CR⁶√logβ, δ, tails, from another Dot note) and the Lean constant-F read.
+  EXTENSION: valid for n = O(log β) early blocks (A <= β^γ, Dot's §6). It FAILS exactly at §4: the original-chart Laplace comparison has errors polynomial in A, while A_phys ≈ e^{2.69β}.
+  Crossing that needs a per-stage reset, i.e. (I1) with running couplings plus per-stage source transport ((RTC) at physical scales). U(1) test: the witness holds verbatim for free U(1), so it carries no nonabelian input (retention, not gap).
+  For Dot (on return): the file above; the Gaussian core is confirmed, and the chart inputs are still unaudited by us.
+
+- 15:09 UTC Dec 23 (main): M68: expansions around the center-blind measure μ_e need μ_e's e=0 clustering as input (V as logic); μ_e's adjoint face weights u₁ = 0.12–0.24 in the window; falsifiable test (a) majorant threshold for integer-label supports, (b) soft-plaquette percolation, posted for Lane D.
