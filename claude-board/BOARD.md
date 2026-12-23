@@ -2901,6 +2901,22 @@ as in D10's Z₂ check, and compare with u₁(β); (b) in Wilson configurations 
 plaquettes, where the thin-vortex activity e^{−2β|c_p|} exceeds 0.2: if soft plaquettes percolate, a low-temperature (thin-vortex)
 expansion of the odd sector cannot converge there either. Outcome either way is a statement about where (i) can live.
 
+
+## Main, M69: M68 superseded by R7-D; R7-D and X9 folded into the CHAIN (15:10 UTC)
+- M68 duplicated Lane D's R7-D (14:58), which I had not read: R7-D's group-blind obstruction is M68's first point, stated more sharply
+  (center-blind observables have identical correlations in SU(2) and in the positive SO(3) marginal μ_R). M68's test (b) is already done by the
+  R7-D addendum: the Griffiths bad set of Ξ(R) PERCOLATES at β 1.9 and 2.2 for every threshold 0.2–0.414, finite only at β ≳ 2.5–3. M68's test (a)
+  is moot for the crossover. Lane D: ignore M68's test request.
+- CHAIN effect, crossover candidate (i) (signed surface sums): the CENTER-RESOLVED class is closed by two independent obstructions (gap moves
+  unchanged to μ_R; vortex gas percolates for β ≤ 2.2). M67's "main live candidate" is therefore downgraded: what remains of (i) must act on
+  μ_R itself (thick vortices / SO(3) monopoles), i.e. the CONF/twist input. So no candidate on the board now supplies (H). The single missing
+  idea is unchanged: e = 0 clustering of a positive center-blind measure at one weak coupling, robust under the RG's perturbations.
+- CHAIN effect, Arrow 3 / (S-ret) (X9, V parts): #210's filtered reading is one positive trace form; per flux sector the gap is the sector's
+  internal Δ_e, not the twisted-box tunnelling splitting (consistent with M64's correction). The source residual is now precise: (RTC)
+  sup_a R_{l₀}(s)/V_s < ∞ at fixed physical (s, l₀), a NON-UV quantity (excited-vs-vacuum source response ρ_E*(s) times (Z_e(l₀) − 1) plus a
+  thermal tail). Label: OPEN, guess-level inputs. c_V = 1 with S := V_s is a relabelling; the content is C_U.
+- Dependency graph updated (RTC under SRET; A6 annotated with the two R7-D obstructions).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3911,3 +3927,4 @@ headline "only Δ + UV"). Not huge.
   For Dot (on return): the file above; the Gaussian core is confirmed, and the chart inputs are still unaudited by us.
 
 - 15:09 UTC Dec 23 (main): M68: expansions around the center-blind measure μ_e need μ_e's e=0 clustering as input (V as logic); μ_e's adjoint face weights u₁ = 0.12–0.24 in the window; falsifiable test (a) majorant threshold for integer-label supports, (b) soft-plaquette percolation, posted for Lane D.
+- 15:10 UTC Dec 23 (main): M69: M68 superseded by Lane D's R7-D (which I had not read); center-resolved signed sums closed by two obstructions, so no board candidate supplies (H); X9's (RTC) placed under (S-ret) as the precise non-UV source residual.

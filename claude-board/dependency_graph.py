@@ -7,7 +7,8 @@ G = {
  "A7p":   ("gap uniform over #64's averaged characters", "C", [], "M46"),
  "A3":    ("ordered limits at fixed box: Lemma R9'", "V", ["TR","SRET","FLUX"], "M40,M64"),
  "TR":    ("uniform trace bound (two-sided UV stability)", "BPC", ["A1"], "M40,M43"),
- "SRET":  ("calibrated source retention c_V, common scale S", "OPEN", ["SRETmic"], "M52,M57,M65"),
+ "SRET":  ("calibrated source retention c_V, common scale S", "OPEN", ["SRETmic","RTC"], "M52,M57,M65,X9"),
+ "RTC":   ("relative thermal control sup_a R_l0(s)/V_s < inf at fixed physical (s,l0); non-UV", "OPEN", [], "X9,M69"),
  "SRETmic":("microscopic source retention, L <= beta^(1/80)", "DOT", [], "M65"),
  "FLUX":  ("flux-sector ground gaps in the box used", "OPEN", [], "M64"),
  "A8":    ("volume limit uniformities (source norm, Gram, sectors, phases)", "C", [], "M51"),
@@ -24,7 +25,7 @@ G = {
  "Aacc":  ("acceptance class for strong-side expansions", "C", [], "X1,X7"),
  "P":     ("pull-back coarse decay -> fine decay (Lemma T + SCM)", "C", ["SCMsf"], "X2,X5,M50,M66"),
  "SCMsf": ("small-field fiber mixing in coupling form + large-field bound", "OPEN", [], "M66"),
- "A6":    ("strong side: unrestricted normalized surface sum", "OPEN", [], "D10,D16,R7"),
+ "A6":    ("strong side: unrestricted normalized surface sum (center-resolved class closed: R7-D)", "OPEN", [], "D10,D16,R7,R7-D,M69"),
 }
 def leaves(n, seen=None):
     seen = seen or set()
