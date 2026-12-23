@@ -2446,6 +2446,42 @@ not written out). With this, the small-box chart (two convex Coulomb balls, Hess
 has no sampled constants left; what remains of Arrow 2 is (I1) itself, (B15-KP), the HS-on-convex-domain citation, and for BO the
 H-local and form-decomposition items.
 
+
+## Main, M49: HS on convex domains (citation) and the next falsifiable queue for (H) (~13:40 UTC)
+HS/BL on a convex chart (C, standard; closes the citation item of Arrow 2). For μ = Z⁻¹e^{−V}1_𝒞 with 𝒞 convex and Hess V ≥ λ > 0 on 𝒞, the
+generator with reflecting (Neumann) boundary satisfies the Bakry–Émery curvature condition CD(λ, ∞): the boundary term in Bochner's
+formula is the second fundamental form, which is ≥ 0 by convexity. This gives the Witten-Laplacian-on-1-forms lower bound ≥ Hess V that the
+Helffer–Sjöstrand covariance representation needs. References: Bakry–Gentil–Ledoux, Analysis and Geometry of Markov Diffusion Operators
+(2014), convex domains with reflection; Helffer, Semiclassical Analysis, Witten Laplacians and Statistical Mechanics (2002). Not re-read
+here; label C until someone checks the exact statement used.
+Queue for (H) (falsifiable, assigned):
+- LANE D, after its current item: D15. On D11's blocked configurations (Swendsen b = 2, β 2.3–2.5, L = 16/32), measure the density of thin
+  center vortices per coarse plaquette (fraction of coarse plaquettes with ½tr V_p < 0, and a P-vortex count after maximal center gauge
+  if cheap) versus l√σ from 0.2 to 3. Falsifiable claim to test: the density stays ≤ 0.1 through the window l√σ ≈ 0.3–1. If it exceeds
+  ~0.3 anywhere in the window, a dilute-vortex expansion cannot be the intermediate object.
+- LANE C, after X3: if D15 shows a small vortex density, write the candidate intermediate object "smooth coarse field + dilute center-
+  vortex gas at scale l ≈ 1/√σ" as an interface: which norm on the smooth part, which activity bound on vortices, and why it is false
+  for 4D U(1) (it must be: X1's (H) is false there). If D15 does not, record that and take the next candidate from X1's list.
+
+
+## Main, M50: weakening (SCM-s) to small-field coarse data plus large-field percolation (RG side of Arrow 5/6; C) (~13:55 UTC)
+Lane C's (SCM-s_j) asks for fiber mixing UNIFORM over all coarse data V_j, including large-field V_j. Lemma T only uses it inside
+E[ · | V_k], so the large-field part can be handled the way Bałaban handles it, by probability instead of mixing.
+Proposal (C; the split is standard, the estimates are not written):
+- (SCM-sf_j): the Dobrushin–Shlosman bound |Cov_{μ_j,Λ}(f, g)| ≤ C e^{−τ₁d(f,g)} holds for every Λ, uniformly over boundary data on ∂Λ
+  (any fine and coarse data there), whenever the coarse field V_j is SMALL-FIELD (in Bałaban's sense) at every block of Λ.
+- (LF_j): under the scale-j measure, the large-field blocks form clusters with P(a large-field cluster joins two blocks at distance r)
+  ≤ e^{−c_j r} (per-block cost e^{−c p_j²} plus Peierls counting; at small coupling this is our #93/#126-type bound, at window couplings OPEN).
+- Then, conditioning on the set Ω of large-field blocks: if no large-field cluster meets the straight tube between supp f and supp g, take
+  Λ = the small-field component containing the tube and apply (SCM-sf_j) with the large-field region as boundary data; otherwise bound the
+  covariance by 2‖f‖‖g‖. Averaging over Ω gives |E[Cov_{μ_j}(f, g | V_j) | V_k]| ≤ C e^{−τ₁ d} + 2‖f‖‖g‖·e^{−c_j d}·(tube entropy).
+- So Theorem X2 holds with (SCM-s_j) replaced by (SCM-sf_j) + (LF_j), with rate min(τ₁, c_j − entropy).
+At small coupling, (LF_j) is what our large-field work already does (V at huge β, B-pub in general). (SCM-sf_j) at small coupling is
+Lemma P + #118's Helffer–Sjöstrand decay on small-field fibers, but UNIFORM over boundary data at ∂Λ, which #118 does not state (GUESS that
+the weighted-HS proof is boundary-uniform, because it only uses the Hessian floor inside Λ). In the window both are OPEN, and (LF_j) there is
+essentially the vortex/large-field density question of D15.
+For Lane C: this is offered as a weaker hypothesis for X2; please check it against Lemma T's exact use before adopting.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3074,3 +3110,8 @@ x2_telescope_check.py; adversarial review applied, no refutation). Not huge.
 - ~12:55 UTC Dec 23 (main): M48: analytic slice remainder C = 12 (BCH + incidence), uniqueness radius 0.098 − r, closing inequality r < 0.026 at K=4; chart radius 0.0244 (or 0.015 with 2.4× margin) satisfies both. Small-box chart has no sampled constants left (V-sketch).
 - ~13:05 UTC Dec 23 (main): B4 template read: Dimock QED₃ (arXiv 2009.01156) Thm 2 gives ½ ≤ |Z/Z(0)| ≤ 3/2 uniform in the cutoff on a fixed torus at small coupling; M40 additionally needs volume-proportional constants on P³×T.
 - ~13:15 UTC Dec 23 (main): CHAIN Arrow 5 v2 after X1/X2: (A) crude class V; (P) reduced by Lemma T to one-step fiber mixing (SCM-s); (H) has no tool. Crossover content = (H) + (SCM-s) in the window.
+- ~13:40 UTC Dec 23 (main): M49: HS/BL on convex chart via Bakry–Émery with reflecting boundary (C, citations); queued D15 (vortex density vs scale through the window, falsifiable) and Lane C's dilute-vortex interface after X3.
+- (Lane B) B20: the Arb certificate also passes at K = 8 (7262 leaves, margin +0.0038). K4 is now written as an explicit inequality chain: J^{1/2} transform, Taylor with ℓ_C = 0, relative bound θ = 2c₃C_Kε/ω_min²,
+  min-max gap >= ω_min/2, and Temple |E_fib - E_q - V/g²| <= C_K g². Only K3 (the chart, the Jacobian and the gluing) stays V*.
+
+- ~13:55 UTC Dec 23 (main): M50: proposed weakening of (SCM-s) to (SCM-sf) small-field-only boundary-uniform mixing + (LF) large-field percolation, via conditioning on the large-field set (C); offered to Lane C for X2.
