@@ -1,16 +1,30 @@
 # A conditional theorem at FIXED SMALL twisted box size (SU(2), 4D lattice): what is proved, what is assumed
 
 **Status, read first.**
-- This is NOT a mass gap result and NOT a solution of the Yang-Mills problem. It concerns a fixed small spatial box T³_P with 't Hooft
-  twist m = (1,1,1), infinite Euclidean time, and the continuum limit a -> 0 at fixed P. Its target is E₁ - E₀ >= c/P in the e = 0
-  (center-neutral) sector.
-- It is a CONDITIONAL theorem. The unproved input is (I1): Bałaban-type renormalization-group control with observables, twisted boundary
-  conditions and bounds local in time. That is a program, reduced below to standard machinery (as published, not re-proved here) plus
-  Lemma P, which IS proved here.
-- It says nothing about large P (section 7). Going from small to large P needs the crossover through intermediate coupling (the β ≈ 1
-  wall) and twist-insensitivity (confinement).
-- Labels: PROVED = proof in this file, elementary; CHECKED = numerics in the checker; B-pub = Bałaban as published, not re-proved;
-  C = literature; GUESS.
+- This is NOT a mass gap result and does not solve the Yang-Mills problem. Its geometry is a fixed small spatial box T³_P with 't Hooft twist
+  m = (1,1,1) and infinite Euclidean time. Its target is a FIXED-a VACUUM gap: E₁ - E₀ >= c/P in the e = 0 sector, with c independent of a, for P <= P₁.
+- Even fully proved, it would NOT give the user's ordered limit (a -> 0 first at finite period, then period -> ∞) for the filtered thermal source
+  ratio. An exact positive-transfer model has a uniform vacuum gap and yet a cutoff-first filtered source ratio -> 1 (Dot's audit, item 12 of our
+  review). It also says nothing about large P (section 7).
+- PROVED here (elementary, explicit constants):
+  - the two classical vacua A₀^± and the center-flip structure;
+  - the exact twisted quadratic spectrum, with the finite-a transfer energy 2 asinh(√λ/2) accounted for (quadratic gap >= 3.95/P);
+  - per-scale block coercivity of the scalar/per-color operator;
+  - Lemma P for the scalar (per-color) operator, including near-flat backgrounds with ε <= 1/√72 at d = 4;
+  - the final-scale phase-label lemma (ε <= 1/(4K²)) and the Ω₁ unfolding;
+  - twist-blindness of large-field bounds;
+  - CT as an implication FROM the hypotheses below.
+- NOT proved, stated as hypotheses:
+  - (I1) Bałaban-type multiscale RG with twist, local in time, in an ANALYTIC-TUBE norm so that Hessians are controlled (I1-H);
+  - (I1-S): sources from a DENSE algebra of original fine slice functions;
+  - (I2-nl): a uniform nonlinear gauge-fixed Hessian floor on a convex chart, including Faddeev-Popov and cutoff terms;
+  - a normalized anchored KP bound for the Ω-even defect gas;
+  - an explicit P₁;
+  - the 1-form (link-averaged) version of Lemma P.
+  Much of (I1) is Bałaban as published (B-pub), not re-proved here.
+- Labels: PROVED = proof in this file; CHECKED = numerics in the checker; B-pub = published, not re-proved; C = literature; GUESS.
+- Independent audits: main's M29/M33/M34 and Dot's CT audit (branch research/dot-ct-bo-audit-20261223). Every point of the latter was checked, and the
+  repairs are adopted (lane-b B19 on the project board).
 
 ## 1. Setting
 - SU(2) Wilson action on (aZ/LZ)³ × aZ, with P = La. Spatial twist m = (1,1,1): twisted plaquettes z_p = -1 at x_i = x_j = L-1 in each plane (i,j).
@@ -24,7 +38,7 @@
 - Representative: the twist eater with U_i = Γ_i = iσ_i on the wrapping links, giving τ = -1.
 - A single Ω_j swaps τ. A pair Ω_jΩ_k preserves each class, compensated by the constant gauge transformation Ad(Γ_l).
 - So the ground states are |+⟩ ± |-⟩ with e = 0 and e = (1,1,1), split only by Q = ½ tunnelling (C: García Pérez, González-Arroyo, Snippe,
-  van Baal). The e = 0 sector has a UNIQUE classical vacuum.
+  van Baal). The e = 0 sector is a quantum sector: it contains exactly one of the two tunnelling-split combinations of the two classical vacua.
 
 ## 3. Quadratic order (PROVED; CHECKED)
 - At A₀, the adjoint field decouples by color: color a is periodic in direction a and antiperiodic in the other two.
@@ -50,11 +64,13 @@ In background-Feynman gauge at the flat twisted background, with Hess = (1/g²) 
       and drop out of the real part, so no UV operator norm enters.
   (iii) By Lax-Milgram in the energy norm of Δ + M^{-2}: |G(x,y)| <= α^{-1}g_T e^{-μ dist/M} with α = (c - ε_μ)/(1 + c) and g_T = sup(Δ + M^{-2})^{-1}(x,x)
       <= C_d. The same holds for ∇G and ∇∇G.
-  (iv) The coarse operator Q̃GQ̃*/M² is bounded above by 1/c, below by a uniform tent constant, and its kernel and inverse decay.
-  (v) The constrained covariance C = G - GQ̃*(Q̃GQ̃*)^{-1}Q̃G and H_k decay with M-independent constants.
-  (vi) Near-flat backgrounds with intra-block |A_e| <= ε/M keep all of this with c -> c_U = min(2, a) - 2dε² - adε. This needs ε < ε₀, the positive
-      root (ε₀ = 0.118 at d = 4, a = 4). An earlier draft said ε <= 1/(4√d) with c -> ½c - 1/8, which is wrong at d = 4. Alternatively, build P_B from U
-      itself (covariant block averages): then only the -2dε² loss remains. Blocks must be aligned (no wrap or twist plaquette inside a block) and M < L.
+  (iv) The coarse operator Q̃GQ̃*/M² is bounded above by 1/c and below by max(1/(4dM + a), tent constant) (Cauchy-Schwarz with v = Q̃*u covers small M,
+      where interior tents vanish). Its kernel and inverse decay.
+  (v) The constrained covariance C = G - GQ̃*(Q̃GQ̃*)^{-1}Q̃G and H_k decay at rate γ₀ = ½ min(μ, μ') per block (the kernel convolution costs rate), with
+      M-independent constants. Periodic sides must be >= M, and blocks aligned.
+  (vi) Near-flat backgrounds with intra-block |A_e| <= ε/M keep all of this with floor [½ min(4,a) - (2d + ad²)ε²]/M² (Dot's sharper form of the correction; an
+      earlier draft's ε <= 1/(4√d) was wrong at d = 4). At d = 4, a = 4 the floor is >= 1/M² for ε <= 1/√72 = 0.118. Blocks must be aligned and M < L. This is the
+      SCALAR (per-color) operator. The 1-form operator with link averages is a separate open item.
 - Numerics (d = 3): max|G| = 0.20-0.24 for M = 2-8, decay 1.75-3.6 per block.
 - Credit: Bałaban CMP 95/96/99 proves bounds of this form by random-walk expansions (B-pub). The proof here is a self-contained twisted version.
 
@@ -65,8 +81,13 @@ In background-Feynman gauge at the flat twisted background, with Hess = (1/g²) 
        <= e^{-c/g_K²} per block. Reduction: long-time locality follows from Lemma P (PROVED here) plus polymer bookkeeping with a large block
        factor (B-pub; also our earlier PRs at huge β); observables enter as analytic sources (standard). The twist is local, by the seam-gauge
        lemma of an earlier PR; winding polymers are suppressed.
-  (I2) [PROVED, sections 2-4] On each of the TWO convex small-field components around A₀^± the Hessian floor holds. A₀^± are exchanged by Ω_j.
-- Proof of (I1) + (I2) ⇒ E₁ - E₀ >= c/P in the e = 0 sector, for P <= P₁:
+  (I1-H) [OPEN] (I1) holds in a norm analytic in a complex tube of radius r uniform in a, T and the coarse field, so Hess R <= 2ε/r² (a sup norm alone
+       does not control Hessians: R = ε cos Nx).
+  (I1-S) [OPEN] (I1) carries sources from a dense algebra of ORIGINAL fine slice functions (local Wilson-loop polynomials are dense at fixed a).
+       Coarse observables alone could miss a slow invisible mode.
+  (I2-q) [PROVED, sections 2-4] The quadratic Hessian floor at A₀^±, which are exchanged by Ω_j.
+  (I2-nl) [OPEN] A uniform nonlinear gauge-fixed floor on a convex chart around each A₀^±, including Faddeev-Popov and cutoff terms.
+- Proof of (I1, I1-H, I1-S) + (I2-q, I2-nl) + a normalized anchored KP bound for the Ω-even defect gas ⇒ E₁ - E₀ >= c/P in the e = 0 sector, for P <= P₁:
   - Helffer-Sjöstrand + Combes-Thomas on each convex component (smooth cutoff, as in our earlier small-field PRs). Brascamp-Lieb alone gives
     only variances.
   - A phase-labelled two-gas Kotecký-Preiss expansion in the effectively 1D geometry. Phase flips are tunnelling events, hence large-field
@@ -77,7 +98,7 @@ In background-Feynman gauge at the flat twisted background, with Hess = (1/g²) 
   - Without the restriction to Ω-even functions, "E₁ - E₀" would be the exponentially small tunnelling splitting and the statement would be false.
 
 ## 6b. Final-scale two-vacuum gas and large fields with the twist (PROVED, given (I1)'s small/large split)
-- Phase label. If every plaquette of a time slice satisfies |U_p - z_p| <= ε <= 0.37/K² (K³ blocks at the final scale), then the wrap holonomies
+- Phase label. If every plaquette of a time slice satisfies |U_p - z_p| <= ε <= 1/(4K²) (K³ blocks at the final scale), then the wrap holonomies
   satisfy |[h_i,h_j] + 1| <= K²ε = δ and |½ tr h₁h₂h₃| >= 1 - 7δ². So the phase sgn τ is gauge invariant. It cannot change across a slab whose
   plaquettes are all small. Phase flips are therefore large-field polymers.
 - Unfolding. Applying the center flip Ω₁ on each '-' time interval maps the Ω₁-even correlations exactly onto a single-phase gas, with flip-defect
@@ -97,7 +118,7 @@ In background-Feynman gauge at the flat twisted background, with Hess = (1/g²) 
 invariant, the flux table and the coercivity / Lemma P bounds. Expected last line: `ALL PASS`.
 
 ## Handoff note for Codex Astra 2
-- Proved here: the phase-label lemma and the Ω₁ unfolding (section 6b); twist-blindness of large-field bounds; the two-vacuum structure and unique e = 0 vacuum; the exact twisted quadratic spectrum and cutoff-uniform quadratic gap
+- Proved here: the phase-label lemma and the Ω₁ unfolding (section 6b); twist-blindness of large-field bounds; the two-vacuum structure; the exact twisted quadratic spectrum and cutoff-uniform quadratic gap
   (>= 3.95/P; e = 0 starts at 2ω_min); per-scale coercivity (B13-i/ii); Lemma P with explicit constants, including near-flat backgrounds;
   CT as an implication, with the Ω-even repair.
 - Open, the main item: (I1) as a theorem. That is Bałaban's small/large-field RG with observables in the twisted box, bounds local in Euclidean
