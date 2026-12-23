@@ -86,3 +86,35 @@ with TemporaryDirectory() as d:
     print('PASS: full corner circuit count 85784150016')
     print('ALL EXACT CHECKS PASS')
 
+    # Edge-disjoint adjoint feasibility and exact insertion slack.
+    edges=[(u,v) for u in range(8) for v in range(u+1,8) if u//2!=v//2]
+    counts=[0]*5
+    for mask,c,z,n4,n6 in rows:
+        deg=[0]*8
+        for j,(u,v) in enumerate(edges):
+            if mask>>j&1:
+                deg[u]+=1
+                deg[v]+=1
+        old=Q(z)*Q(2,3)**n4*Q(1,3)**n6
+        choices=[(u,v) for j,(u,v) in enumerate(edges) if not (mask>>j&1) and deg[u] and deg[v]]
+        def walk(i,used,a,R):
+            if a:
+                counts[a]+=1
+                lhs=(old*R)**2
+                assert lhs < 18**a*Q(98,25)**c
+                if a==1:
+                    assert lhs < 9*Q(98,25)**c
+            for j in range(i,len(choices)):
+                u,v=choices[j]; bits=(1<<u)|(1<<v)
+                if used&bits: continue
+                m,n=deg[u]//2,deg[v]//2
+                assert 1<=m<=2 and 1<=n<=2
+                r=Q((40 if m==n==1 else 28)*m*n,(m+2)*(n+2))
+                walk(j+1,used|bits,a+1,R*r)
+        walk(0,0,0,Q(1))
+    assert counts==[0,5668,16233,12792,1354]
+    assert Q(508,2000)*Q(98,25)<Q(996,1000)
+    assert Q(3*189*18,16000)<Q(638,1000)
+    assert Q(3*189*9,16000)<Q(319,1000)
+    print("PASS: 36047 exact edge-disjoint local adjoint comparisons and global constants")
+
