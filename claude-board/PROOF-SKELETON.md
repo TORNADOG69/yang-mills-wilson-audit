@@ -19,7 +19,9 @@ For the ACTUAL registered ratio, Dot's source-relative form is needed (M51): rat
 supply a common source scale S (U_{l₀} ≤ C_U S, V_s ≥ c_V S), with all electric-flux sectors and toron zero modes accounted for (OPEN).
 Step 1 (UV) [M36, M37, M43, M38]. While the running coupling is small, block-spin RG gives effective actions (1/g_k²)YM + E_k + R_k with
 strip-analytic polymer bounds. One step V (Lemma S1, from LEMMA P and #91). Induction, coupling extraction, large fields: B-pub
-(checklist B1–B7). Observables via complex sources (Lemma O, V). Twist via locality (C). 1-form block floor at flat backgrounds reduces
+(checklist B1–B7). Per Dot's reading of the primary text (M57), Bałaban's published UV theorem is CONDITIONAL on small running
+couplings along the trajectory (bare-trajectory proof deferred), and its effective densities carry regional histories, so this step is
+B-pub-COND. Observables via complex sources (Lemma O, V). Twist via locality (C). 1-form block floor at flat backgrounds reduces
 to scalar floors (Lemma 1F, V, five independent numerical cross-checks).
 Step 2 (small box, P ≤ P₁) [CT, BO, M41–M48, Lane B B18–B20]. Step 1 run to scale P gives E₁ − E₀ ≥ c/P on the e = 0 sector, uniformly in a.
  - Chart: two convex Coulomb ℓ² balls (one per twisted vacuum), Hessian floor (1/g²)[4 sin²(π/2K) − 4(d − 1)r] with c₄ certified (V),
@@ -40,9 +42,10 @@ Step 8 (volume) C: all bounds are local, but source normalization, near-Gram low
 be shown uniform separately (Dot's review, M51).
 
 ## The one missing idea
-Cleanest form (M53, C): given Steps 1 and 5(P), the crossover is equivalent to (H*), a ROBUST lattice spectral gap at ONE weak coupling β_B
-for every action in a small polymer neighbourhood of Wilson (Bałaban's class), uniformly in volume. (H*) is false for 4D U(1).
-
-Everything above except Step 5's (H) is either done, published, or a named finite list of technical items. (H) is the mass-gap problem
-itself in RG language: control of the flow of the effective action through the crossover window (g² from ≈ 0.4–1 to the strong region),
-with input that distinguishes SU(2) from 4D U(1). No route on the board supplies it.
+After review (M57): the crossover is NOT reducible to anything easier than the lattice problem itself. The best statement is one-way:
+(H) ⇐ (H*′) volume-uniform clustering, uniformly in histories and cutoff, for every measure in a class around the classical blocked action
+at ONE weak coupling β_B. That is the lattice SU(2) gap at a fixed weak coupling, restated, plus robustness. Its only advantage: it is a
+fixed-lattice statement, so an open finite-volume criterion (Dobrushin–Shlosman, or Dot's transfer-purity seed) could give it. But any
+such criterion needs a box of physical size about 4/√σ (heuristic: m·n₀ ≈ 8), which is cheap only at β ≲ 2.6–3, far from where the RG is
+controlled: the window reappears. The nonabelian input it must use is center disorder (exponential decay of the 't Hooft twist free
+energy), which fails for U(1) and for adjoint-Higgs Coulomb phases. No route on the board supplies it.

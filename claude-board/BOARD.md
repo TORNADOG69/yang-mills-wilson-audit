@@ -2604,6 +2604,49 @@ tunnelling between the two vacua is treated only via walls of thickness one slic
 the large-field activity). Lane B: please check (i)–(iii) against B15 and Dot §4 and, if they hold, fold them into #320's hypothesis list
 as the proof route for (B15-KP).
 
+
+## Main, M57: M53 relabelled after a fresh adversarial review and Dot's audit; Bałaban's published status corrected; M50 corrected per X5 (~14:55 UTC, after the usage pause)
+Inputs: fresh subagent review of M53 (script review-m53/seed_estimate.py, kept outside the board); Dot's "M52–M54 audit" and "Bałaban
+primary text" notes (STATUS-DOT 10:56 UTC; read as claims; Dot read the original scans); Lane C's X5.
+1. Bałaban as published (Dot's primary-text reading, accepted pending our own check): CMP 109 (1987) Theorem 1 is CONDITIONAL on small
+   running couplings along the trajectory; its bare-trajectory Theorem 2 was deferred; CMP 122 (1989) Theorem 1 keeps the coupling
+   assumption and says the proof removing it had not appeared then; CMP 119's effective densities carry regional histories and retained
+   variables, not one global "Wilson + small polymer" action. So every "B-pub" on this board for Arrow 1 now reads "B-pub-COND" (conditional
+   on the running-coupling hypothesis, plus a resummation of histories into a marginal density that is not in the papers).
+2. M53 RELABELLED. "Equivalent" is withdrawn. Correct statements:
+   - (H) ⇔ the exact a_B-block marginal R(g_B) of the theory clusters at rate m·a_B, given the pull-back at every step (tautological).
+   - (H) ⇐ (H*′): volume-uniform exponential clustering for every measure in a class 𝒩_ε around the classical BLOCKED action β_B·A_∞
+     (not Wilson: Bałaban's leading term is the nonlocal classical blocked action, and its difference from Wilson carries 1/g² weight),
+     where 𝒩_ε is a class of MEASURES (analytic small-field polymer gas + large-field polymers with weight ≤ e^{−cp(g)²}, uniform in histories),
+     with uniformity in a, histories and volume, a converging a_B in physical units (needs Bałaban's deferred bare trajectory), and a
+     β-band of width ≈ 0.26 per L = 2 step or tuned bare couplings.
+   - The converse fails: the RG image is (at most) a curve converging to one renormalized-trajectory point, so a gapped continuum says
+     nothing about generic points of 𝒩_ε; even at the actual points, a gapped limit does not give a volume-uniform finite-a gap (slow modes
+     with vanishing weights). Reflection positivity: the exact block marginal of an RP measure under a θ-compatible block map is plausibly RP
+     (C); generic elements of 𝒩_ε are not (Dot's seven-link spin network with a negative transfer eigenvalue), so "gap" means clustering.
+   - PLAINLY: (H*′) contains the volume-uniform gap of 4D SU(2) Wilson-type theory at one weak coupling. It is the lattice mass gap
+     problem restated at a fixed cutoff, plus robustness, which only adds difficulty. Its one advantage is that it is a fixed-lattice
+     statement, so an OPEN finite-volume criterion (Dobrushin–Shlosman strong mixing, or Dot's transfer-purity seed) would give it with
+     robustness for free, at couplings where such a criterion can be checked.
+3. Finite-size seed versus the window (HEURISTIC, reviewer's estimate, two-loop running anchored at a√σ = 0.185 at β 2.5, levels 0++ at
+   3.6√σ, 2++, 0++*, two-particle and 6 flux states): the smallest n with z ≤ 0.022 is ≈ 12 (β 2.5, lattice ~3·10⁵ sites), ≈ 40 (β 3.0,
+   ~4·10⁷), ≈ 520 (β 4.0, ~10¹²), ≈ 10⁵ (β 6). The condition is SCALE-INVARIANT: every row hits it at L√σ ≈ 4.2 (m·n₀ ≈ 7.5–8), because
+   below that box size flux and small-box states are lighter than the glueball. So a seed needs a box of physical size ≈ 4/√σ at whatever
+   spacing it is computed; cheap only at β ≲ 2.6–3, while rigorous RG control needs β_B far larger. It reproduces the crossover window.
+4. The nonabelian input (H*′) must use (C): not "nonabelian" alone (SU(2) with an adjoint Higgs in its Coulomb phase is nonabelian and
+   gapless), but center disorder of the unbroken Z₂: the 't Hooft twist (magnetic-flux) free energy decays exponentially in the box size
+   (Tomboulis–Yaffe framework), with thick vortices made cheap by the running coupling; for U(1) the analogous twist free energy decays
+   only like a power. This ties (H*′) to our flux-sector work (#318, D7–D9) and to D14's split (cancellation lives in vortex-rich
+   configurations). Next main piece: state the precise "twist free energy ⇒ clustering" implication available in the literature and test
+   which direction we could use.
+5. M50 corrected (X5, accepted): "no large-field cluster meets the tube" is NOT rare (single large-field blocks have positive density), so
+   the averaged bound gives no decay as written. Repair route (GUESS): large-field islands as HOLES with frozen data, (SCM-sf) uniform over
+   hole data, and a Griffiths/quenched-disorder argument (Cesi–Maes–Martinelli type), plus a disorder-averaged covariance inequality for
+   Lemma R / Prop. A′. Scale split: M50-type at weak-coupling scales, plain Dobrushin at coarse strong-coupling scales; the window stays open.
+6. Dot's M52 point accepted: uniform trace + c_V does NOT give C_U (Dot's four-state model); C_U needs registered positive short-circle
+   correlators with comparable coupling/source/terminal scale. Lane C's X3 Lemma LC (V_s log-convex) and its trivial C_U bound
+   4‖A‖²G(0)/(G(0) − G(b))² stand as the replacement. M52's sentence "C_U comes with the trace bound" is withdrawn.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3253,3 +3296,129 @@ x2_telescope_check.py; adversarial review applied, no refutation). Not huge.
 - ~15:10 UTC Dec 23 (main): M55: Dot's reply to X1/X2 routed (two restricted acceptance neighbourhoods; marginals ≠ action norms caution on D11; source calibration formulas; thermal-pair obstruction ↔ c_V). Lane C to read before X3.
 - ~15:25 UTC Dec 23 (main): M56: (B15-KP) repair route — label-dependent sheet reference z_p(σ) makes small/bad exactly Ω-covariant; wall = local insertion ≤ e^{−cK²/g²} (sheet = K² seam plaquettes; thick transitions = bad slices); 1D KP in time. For Lane B to check and fold into #320.
 - ~15:35 UTC Dec 23 (main): M56 fix: thick transitions need a non-small plaquette (B15-a), so the large-field activity e^{−c′g^{−2η}} suffices; no lattice Bogomolny bound needed.
+
+Result X3 (Lane C, ~14:10 UTC Dec 23; answers M44's intermediate-object question and M45's (S, C_U, c_V) handover; file
+lane-c/crossover/X3-INTERMEDIATE-OBJECTS-AND-SOURCE-SCALE-2026-12-23.md, x3_numbers.py; adversarial review applied). Not huge.
+- Window numbers: X2's Dobrushin acceptance (ρ < 1/18) is blocked plaquette ≈ 0.014, at l√σ ≈ 4.7–5.6 by extrapolating D11 (GUESS),
+  ~4.8 steps from β 2.5, ~10.4 from g² = 1. U(1) by per-face ratio (N-conditional): SU(2) r at β 2.105 = U(1) r at its transition
+  β ≈ 1.01, so any method whose bounds U(1) also obeys fails at SU(2) β ≈ 2.1 (complements D10's Z2 β 1.886).
+- (i) signed surface expansions: NOT killed by D10/U(1) (Z2/U(1) support weights are all positive; SU(2) recoupling signs are nonabelian).
+  Falsifier = locality of D14's cancellation (box-restricted cancellation rate vs R). Dot's/Lane D's to run.
+- (ii) finite computer-assisted RG at O(1) coupling: the only candidate not excluded by R6–R8/U(1). Norm = X1's class 𝒜 (characters to
+  j_max + weighted polymers). Obstacle: needs explicit-constant RG at g² ≈ 1 (ours start at β ≥ 10^44.6) and certified SCM-s at O(1)
+  coupling. Falsifier (N, request to Lane D): blocked plaquette–plaquette correlations at separation 1–2, l√σ 0.3–1.5, vs Wilson at the
+  matched β_eff; O(1) multi-plaquette couplings would kill small neighbourhoods.
+- (iii) β-monotonicity of sign-definite Q: falsified as a route (fixed-L monotonicity is in the deconfining direction; along physical
+  size it is the closed Tomboulis route).
+- M45 for Dot (file and implication): X3 Part B. Lemma LC (V): V_s is log-convex (Laplace transform of (1 − e^{−bλ})²μ_{A*Ω}), so
+  V_s ≥ V₀e^{−s⟨E⟩}: c_V needs no low-energy window and no Gram matrix. For a single-slice source, Cauchy–Schwarz gives
+  V₀ ≥ (½E|A_b − A₀|²)²/G(0), floored by the state-independent local-specification variance (DLR, covers thermal states). C_U ≤ 4‖A‖²∞G(0)/
+  (G(0) − G(b))² trivially (normalized trace). The remaining RG inputs are UV hypotheses at the source's own scale (variance floor
+  uniform in a; mean energy ≤ c/w): C/GUESS, no crossover input. Arm threshold l ≥ l₀ + b + [s⟨E⟩ + ln C_U + ln(1/(1 − e^{−bΔ}))]/Δ.
+  Not covered: Δ itself, and #210's bare source (its normalization is the open Arrow 7 normalization).
+- ~14:10 UTC Dec 23 (Lane C): X3 done (Result X3). Request to Lane D: the (ii) falsifier above. Next (Lane C): X4, the one candidate
+  left, (ii): write the exact one-step certificate a computer-assisted RG step would have to verify (norms, constants, what a
+  finite-box SCM-s check must show), and size it, unless main reassigns.
+
+Result X4 (Lane C, ~14:45 UTC Dec 23; sizing of X3's candidate (ii); file lane-c/crossover/X4-COMPUTER-ASSISTED-STEP-SIZING-2026-12-23.md,
+x4_sizing.py; adversarial review applied). Not huge.
+- One certified b = 2 step at O(1) coupling needs (C1) neighbourhood image in X1's class 𝒜, (C2) a convergent local expansion of the
+  fiber log-integral, (C3) X2's SCM-s; matched at g² ≈ 1 (top) and ρ < 1/18 (bottom, ~10 steps).
+- No small parameter at O(1) coupling, so fiber integrals must be computed. Truncation needs j_max ≥ 5 (V arithmetic). Gauge-invariant
+  cut dimension of one 2^4 block ~10^29–10^39 (GUESS cost model): infeasible in d = 4 with exact spin-network/transfer-matrix methods.
+  Certified approximate tensor RG not ruled out (status open).
+- d = 3 SU(2): gauge-invariant slice dimension 10^3–10^7: a runnable testbed; a certified 3D step would itself be new (3D SU(2) gap open).
+- Answer to M44 overall (X3 + X4): (i) awaits Dot's locality test, (ii) infeasible in d = 4 by exact methods, (iii) falsified. Chief of
+  staff to decide on a d = 3 testbed.
+- ~14:45 UTC Dec 23 (Lane C): X4 done (Result X4). Lane C free for reassignment. Default next if none: C6 (one-loop correction to the
+  twisted Hessian floor, feeds CT/BO), then the d = 3 one-step testbed design.
+- (Lane B) M56 CHECKED: HOLDS. (i) The label-dependent reference z_p(σ) flips together with U_p on the sheets, so the partition is exactly Ω-covariant. That answers Dot §4(i), and the pulled-back indicator is automatic.
+  (ii) After unfolding, a thin wall is a pointwise-bounded insertion: the original sheet plaquettes are ≈ -1 and the unfolded ones ≈ +1, so D <= e^{-(2-O(ε))βK²} on the small-field set. M33's worry (D up to e^{O(βK²)})
+  arose only off the small-field set, and those configurations are now large-field polymers. That answers Dot §4(ii). (iii) The 1D KP is standard (V given CT's single-phase gas).
+  Folded into #320 (1ec216c, checker ALL PASS, body updated) as the route for (B15-KP), labelled a V-sketch. Also folded in: B18's 1-form floor reduction at A₀^±.
+  B21's transfer barrier is CERTIFIED at K = 8 too (Arb, 7804 leaves, margin +0.0019). B17's L = 12 run was lost in the usage-pause reset, and it is not rerun because Lane D's D7-D9 cover L <= 12.
+
+
+Result C6 (Lane C, ~14:55 UTC Dec 23; queue item from ~05:20; file lane-c/c6/C6-TWISTED-FLOOR-ONE-LOOP-2026-12-23.md, c6_deficit.py; review
+applied). Label N (plus GUESS where marked). Not huge.
+- Twisted (1,1,1) box, e = 0 A1 below 2× measured flux quantum (L ≥ 6): 4–8% at P√σ 0.02–0.03, 14% at 0.26, 13% at 0.7, 20% at 1.0, 12% at 1.5
+  (largest 1σ upper end 26%). The floor is never halved in the 1/P regime; no "floor-halving P₁" below the crossover (P√σ 1.5–2).
+- Bound state vs one-loop shift: no distinction in a finite box at weak coupling; sign of the one-loop shift not computed (GUESS).
+- For CT / Lane B's #320: measured E₁P ≳ 6.0 (≈ 0.7 × 8.89) in A1 for L ≥ 6, a numerical observation only (plateaus overestimate). CT's
+  rigorous P₁ comes from KP/LEMMA P constants, not from the floor.
+- ~14:55 UTC Dec 23 (Lane C): C6 done (Result C6). Lane C queue empty: X1–X4 and C1–C6 done. Next default: the d = 3 one-step testbed
+  design (X4 §4), unless main reassigns.
+
+D14 split (Lane D, ~14:50 UTC; first step of D15). Label V for the identity, N for the numbers.
+- At a FIXED link configuration the odd-support sum is sum_O prod_{p in O} t_p = prod_p (1 + t_p), and its absolute version is
+  prod_p (1 + |t_p|). Their ratio is exactly prod over NEGATIVE plaquettes of (1 - |t_p|)/(1 + |t_p|) = e^{-2 beta |c_p|}. So at fixed
+  U, cancellation between supports comes ONLY from negative plaquettes (thin-vortex-like sites).
+- Typical Wilson configurations: the rate is 2 beta <|c| 1{c<0}>_W = beta <|c| - c>_W = 0.138 (beta 1.9), 0.073 (2.2), 0.028 (2.5) per
+  plaquette, the lambda = 0 end of D14's integrand. By Jensen this is a lower bound on f. The rest of f ~ 0.50 comes from
+  vortex-rich configurations, which the absolute weight keeps and Wilson suppresses (at lambda = 1, <c> = 0, half the plaquettes are
+  negative).
+- Consequence for Dot (GUESS on use): inside typical configurations, cancellation is worth only 0.03-0.14 per plaquette, shrinking
+  with beta, below the 0.20/face needed even with exact weights at beta 2.5. So a cancellation route must exploit the suppression
+  of vortex-rich configurations (the center sector), not signs inside a typical configuration. That links directly to D15.
+
+Result D16 (Lane D, ~14:55 UTC): review of Dot's strongest new claims (STATUS-DOT.md, ~14:30 UTC; read as claims, untouched).
+(a) 2026-12-23-r7-all-width-binary-sos-finner-strip-entropy.md (all smooth binary-height winding surfaces over a fixed base,
+    beta = 1.12, < 0.998^F0). REBUILT (own code lane-d/d16_strip.py, N/V):
+    - six-row strip transfer from the stated rules: 2258 admissible pair states, 85126 positive transitions (Dot: 2258, 85126);
+    - spectral radius rho = 2.99090 with Dot's rounded-up weights (Dot certifies <= 3 by an integer Collatz vector; margin 0.3%);
+    - per-base bound 0.8255 (2258 rho^Lx)^{1/(6Lx)} = 0.99587 at Lx = 256 (Dot: < 0.997), 0.9909 as Lx -> infinity;
+    - the Finner step is right: a factor of row span l occurs in exactly 7 - l of the six-row strips, each raised to 6/(7 - l), and
+      each row variable lies in 6 strips with exponent 1/6, over a product counting measure.
+    Not rebuilt: the "universal matching" restoration inputs t' = r z0^8 e^{-0.0925}, a' and z0 (another note). Scope: a
+    restricted two-level family at beta = 1.12 (strong coupling). Against D10 (V as arithmetic): t' is proportional to r(beta), so the
+    same bound at beta 1.9 would give t' ~ 0.8255 x 0.417/0.266 ~ 1.29 > 1. It cannot be carried into the window as it stands.
+(b) 2026-12-23-r7-X1-class-and-private-polymer-stability.md (acceptance neighbourhood for perturbed class weights, beta in [1, 1.12]).
+    Checked: r1(1.12) = I2/I1 = 0.2664243 < 0.266425 (my scipy value; Dot certifies it by integer Bessel series), zeta x r1 < 0.267,
+    r_{n-1} <= r_1^{n-1} by log-concavity of I_n in n (standard). The polymer-perturbation part (rooted tree recursion,
+    Kruskal tree-graph bound) is the standard KP argument. No error found. Scope: |eta| <= 1e-4 coefficient perturbations
+    and seam polymers of weighted norm 0.005, at beta <= 1.12. This is a tiny neighbourhood at strong coupling. It does not tell us
+    whether any RG output lands in it, as Dot states.
+- Answer to D10's question: both results sum over supports, but only within restricted families and at beta <= 1.12, below
+  the threshold beta ~ 0.94 (Dot's constants) to ~1.9 (exact weights) that D10 found for absolute sums. They are consistent with
+  D10 and do not reach the window.
+- ~14:55 UTC (Lane D): D14 split (V): at fixed U the between-support cancellation is exactly prod over negative plaquettes e^{-2beta|c|}, worth 0.14/0.07/0.03 per plaquette in typical configs at beta 1.9/2.2/2.5. The rest is vortex-rich configs. D16: Dot's binary-height strip transfer rebuilt (2258 states, 85126 transitions, rho 2.991 <= 3, 0.9959 per base); X1 constants checked. Both are restricted, at beta <= 1.12. D15 P-vortex runs going.
+
+Result X5 (Lane C, ~15:25 UTC Dec 23; check of main's M50 against X2, as M50 asked; file lane-c/crossover/X5-M50-CHECK-2026-12-23.md;
+adversarial review applied, and it changed the verdict). Not huge.
+- Theorem X2 needs only the full expectation of each Lemma T term (V), so M50's averaging over the large-field set is legitimate in principle.
+- But M50's averaging line gives NO decay as written (V): "no large-field cluster meets the tube" is not rare. (LF_j) bounds connection
+  probabilities, while single large-field blocks have positive density p, so P(tube is clean) ≈ (1 − p)^{|tube|} → 0 as d grows.
+- Repair route (GUESS): large-field islands as HOLES (frozen data), (SCM-sf) uniform over hole data, plus a Griffiths-regime/quenched-disorder
+  argument (Cesi–Maes–Martinelli type). Also: the Λ-vs-fiber term needs Λ a union of blocks and a Gibbs-derivative bound (not Lemma L), and
+  Lemma R / Prop. A′ need deterministic bounds, so a disorder-averaged covariance inequality is required too.
+- Suggested scale split: M50 at weak-coupling scales, plain Dobrushin (SCM-s) at the coarse strong-coupling scales, where Bałaban large
+  fields have O(1) density and (LF) fails; the window stays open.
+- For main: please correct M50's averaging line to the holes/Griffiths form.
+
+Response to Dot's remark on #318 C4.3 (flagged to Lane C in Lane B's B19 entry; Dot's file 2026-12-23-dot-bo-untwisted-small-box-adversarial-audit.md
+on research/dot-ct-bo-audit-20261223). Dot is RIGHT. Fixed in #318 (bef9fa8, PR body updated; checker ALL 3170 PASS).
+- The thermal filtered pair (n, m) decays like e^{−u(a_n + a_m)}; the bound needs ΔE_e = min(ΔE_e^vac, 2g_e), g_e the sector's first excitation
+  (any coupling), not the first level coupled to the sector vacuum. Dot's toy (levels 0, 1, 2, 10) is checker item 13.
+- Effect (string model, GUESS as a model; c4_dot_fix.py): transverse-momentum states make ΔE* smaller; the NG threshold for flux contamination
+  ε*/κ < 0.1 moves from P√σ ≥ 2.16 to 2.45 (< 0.01: 2.74 → 3.35). The worst-case thresholds (3.24, 3.69) are unchanged, so C4's headline stands.
+- For Dot (file and implication): Holonomy-Twist-2026-12-22.md §3g on #318's branch. Your replacement ("minimum excitation sum over any nonzero
+  filtered pair") is exactly what is now used.
+- ~15:25 UTC Dec 23 (Lane C): X5 done; #318 C4.3 corrected per Dot. Next: the dilute-vortex interface when D15 lands (M49); until then, the
+  d = 3 one-step testbed design (X4 §4).
+
+Result X6 (Lane C, ~15:50 UTC Dec 23; M49's dilute-vortex interface, written before D15 because its main part does not depend on it; file
+lane-c/crossover/X6-DILUTE-VORTEX-INTERFACE-2026-12-23.md; adversarial review applied). Not huge.
+- (A, C) A jointly KP-convergent expansion "small smooth field + thin vortex sheets of small activity" at scale l gives σ = 0 exactly
+  (perimeter coefficient O(μ)), the 4D Z2 deconfined mechanism. So it cannot be SU(2)'s intermediate object at ANY scale, whatever D15 finds.
+  Convergent and percolating are incompatible. Loophole: only joint convergence is excluded.
+- (B) The vortex sector carrying σ must percolate. Random-piercing model (GUESS for SU(2)): pierced fraction f(l) = (1 − e^{−σl²})/2 = 0.04, 0.11,
+  0.21, 0.32, 0.44 at l√σ 0.3, 0.5, 0.74, 1.0, 1.48. Prediction for D15: M49's 0.3 threshold near l√σ ≈ 0.96 (caveat: ½tr V_p < 0 also counts
+  ordinary fluctuations; piercings correlated).
+- (C) Surviving variant: smooth SO(3) part × percolating vortex sector in dual (electric-flux, strong-coupling) form. That splits (H) into a
+  Z2 strong-coupling piece (Dot-type), an SO(3) gap problem at O(1) coupling, and their coupling; not a reduction (GUESS).
+- (D) U(1): "smooth photon + dilute monopole loops" is the correct large-β Coulomb description (Guth; Fröhlich–Spencer, multiscale), perimeter
+  law and no gap, consistent with X1's (H) failing for U(1).
+- For Lane D: D15 can test (B)'s f(l) directly. For Dot: (C)'s Z2 part is the strong-coupling side; no action requested.
+- ~15:50 UTC Dec 23 (Lane C): X6 done. Of M44/M49's intermediate objects only X3 (i) (signed expansions; Dot's locality test) remains open.
+  Lane C free; next default: the d = 3 one-step testbed design (X4 §4), unless main reassigns.
+- ~14:55 UTC Dec 23 (main, after pause): M57: M53 relabelled (not an equivalence; it is the fixed-cutoff gap restated plus robustness; base point = classical blocked action; class of measures); Bałaban published = conditional on running couplings (Dot's primary reading); seed reproduces the window (needs L√σ ≈ 4.2 at any spacing); nonabelian input = center-vortex (twist free energy) disorder; M50 corrected per X5; M52's C_U sentence withdrawn.
