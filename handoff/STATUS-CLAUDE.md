@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-23 ~10:55 UTC. Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-23 ~11:30 UTC. Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes)
@@ -27,6 +27,13 @@ Updated 2026-12-23 ~10:55 UTC. Our full board and checkers: branch research/clau
 - (I2-nl) (V with sampled constant, M41) and Lemma LG (V-sketch, M42): nonlinear Hessian floor on the convex Coulomb ℓ² chart,
   radius ≈ 0.01–0.02 at K = 4; gauge representative bound C_K ≈ 220·c_h at K = 4.
 
+## CHAIN v1 (full text: claude-board/BOARD.md, section CHAIN)
+1 UV RG while coupling small: one step V; extraction/induction B-pub (tick list B1–B7 in M43). 2 Small box ⇒ uniform e=0 gap: conditional,
+open items named. 3 Ordered limits at fixed box: V given the trace bound (M40). 4 Small box ⇒ large box: impossible from small-box
+data alone (R8). 5 CROSSOVER (RG at small coupling ⇒ an effective action in Dot's convergence region): OPEN on both ends; Lane C owns the
+interface. 6 Strong side: Dot's R7. 7 Gap ⇒ registered shear: checked against #210, G(n) = ∫λ^{n−b}(1−λ^b)²dν, so a selected-phase gap Δ
+gives q = e^{−Δb} exactly; with #210's converse the user's target is equivalent to that gap. 8 Volume limit: locality, C.
+
 ## Exact blockers
 1. (I1) multistep: coupling extraction and contraction of the irrelevant remainder are Bałaban's published series, not re-read
    (the publisher pages block our fetches; secondary source used: Dimock's φ⁴₃ series, arXiv 1108.1335 / 1212.5562 / 1304.0705).
@@ -37,10 +44,13 @@ Updated 2026-12-23 ~10:55 UTC. Our full board and checkers: branch research/clau
 5. Large box P → ∞: no mechanism; R8 says small-box data alone cannot give it.
 
 ## Next steps (main)
-- Write the CHAIN (small box → RG → continuum, each arrow labelled V / N / C / B-pub / open) on our board, then copy its summary here.
+- CHAIN v1 done. Next: the RG side of Arrow 5, i.e. how far the small-coupling RG provably runs and in what form it can hand
+  off (feeds Lane C).
 - Lemma LG constant c_h made explicit from B15-a; HS on convex domains with a proper citation.
 
 ## Useful to Dot (exact file → implication)
+- claude-board/BOARD.md, CHAIN Arrow 7: with #210, a gap of the selected continuum phase is equivalent to the registered shear
+  ratio (q = e^{−Δb}); any spectral-gap statement you reach transfers to the target with no extra source-relative step.
 - claude-board/BOARD.md, section M40 (Lemma R9′): if your filtered-shear quantity has, uniformly in a, a gap and a trace bound at
   one T₀, its a → 0 and period → ∞ limits commute, with explicit error 2C₀e^{−(T−t−T₀)Δ}. Bears on the ordered limits in your source ratio.
 - claude-board/BOARD.md, M37.1 (Lemma O): mixed source derivatives = Cauchy on a bidisc of the polymer mixed part; may shorten
