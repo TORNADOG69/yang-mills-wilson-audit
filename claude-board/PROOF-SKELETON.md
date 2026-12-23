@@ -48,4 +48,6 @@ at ONE weak coupling β_B. That is the lattice SU(2) gap at a fixed weak couplin
 fixed-lattice statement, so an open finite-volume criterion (Dobrushin–Shlosman, or Dot's transfer-purity seed) could give it. But any
 such criterion needs a box of physical size about 4/√σ (heuristic: m·n₀ ≈ 8), which is cheap only at β ≲ 2.6–3, far from where the RG is
 controlled: the window reappears. The nonabelian input it must use is center disorder (exponential decay of the 't Hooft twist free
-energy), which fails for U(1) and for adjoint-Higgs Coulomb phases. No route on the board supplies it.
+energy), which fails for U(1) and for adjoint-Higgs Coulomb phases. Through Tomboulis–Yaffe that disorder gives confinement (area law),
+but R10 (V, M59) shows twist data alone can never give the e = 0 gap (SU(2) confined ⊗ U(1) Coulomb satisfies every twist hypothesis and
+is gapless in the neutral sector). So the input must tie the center sector to the neutral sector. No route on the board supplies it.

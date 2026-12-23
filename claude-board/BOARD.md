@@ -77,6 +77,9 @@ Alternative route W (M14; shares no unproved step with T/NS) — CLOSED by M22 (
   ratio (a → 0 first, then period → ∞). A uniform-in-a excited-state trace bound, e.g. Tr e^{−T(H_a − E₀)} ≤ C(T), or a direct
   same-period estimate is needed.
 
+- R10 (V; M59): bounds on center-twist (vortex) free energies, with RP, locality and gauge invariance, cannot imply e = 0 clustering
+  (SU(2) confined ⊗ U(1) Coulomb counterexample). Twist/chessboard methods control center-charged correlations only.
+
 ## Assignments (round 1)
 
 ### Lane B — exact-identity repair + adversarial review
@@ -2647,6 +2650,48 @@ primary text" notes (STATUS-DOT 10:56 UTC; read as claims; Dot read the original
    correlators with comparable coupling/source/terminal scale. Lane C's X3 Lemma LC (V_s log-convex) and its trivial C_U bound
    4‖A‖²G(0)/(G(0) − G(b))² stand as the replacement. M52's sentence "C_U comes with the trace bound" is withdrawn.
 
+
+## Main, M58: the center-disorder input, what the literature actually gives (14:45 UTC)
+Read (abstracts and theorem statements via ar5iv/arXiv; labels as stated):
+- Tomboulis–Yaffe (SU(2), any one-plaquette reflection-positive action, periodic box): for a planar rectangle C of area A_C in the μν-plane,
+      ⟨W(C)⟩ ≤ 2·[½(1 − Z_Λ⁻/Z_Λ)]^{A_C/(L_μL_ν)},
+  where Z_Λ⁻ is the partition function with a center vortex (U_p → −U_p on a stack of plaquettes winding the other d − 2 directions).
+  So if the vortex free energy is exponentially small, 1 − Z⁻/Z ≈ e^{−ρL_μL_ν}, the Wilson loop has an AREA LAW (as quoted in Kanazawa,
+  arXiv 0808.3442, Ann. Phys. 2009, Theorem 1 / Eq. 4; read there, original TY paper not re-read). This is a genuine finite-box ⇒
+  infinite-volume transfer by reflection positivity, and it does not contradict R8: its hypothesis is not e = 0 small-box spectral data,
+  and 4D U(1) has no Z₂ center twist.
+- Kanazawa extends TY to SU(N) and to general classical spin systems; for SPIN systems the abstract states that a box sufficiently
+  insensitive to boundary conditions has a nonzero mass gap. For gauge theories the visible statements give the area law only.
+- Numerics in the literature: the vortex free energy was computed in SU(2) by Kovács–Tomboulis (hep-lat/0002004, title read only) and
+  decays exponentially in the cross-section across the couplings studied (C: from memory of that work, not re-read now).
+Conclusion (V as logic, C as literature status): the center-disorder input of M57 §4, through TY, yields CONFINEMENT (area law), not the
+mass gap. No theorem on the board or in what we read turns area law (or vortex disorder) into exponential clustering of e = 0 gauge-
+invariant observables. The opposite direction (gap ⇒ confinement) is claimed in arXiv 2406.16881 (title only). So the nonabelian input for
+(H*′) is identified only up to a missing implication: (TY-gap) "twist-insensitivity of a box of size ≈ 4/√σ ⇒ e = 0 clustering", a gauge-
+theory analogue of Kanazawa's spin-system statement. Next main piece: check whether Kanazawa's spin-system mechanism (chessboard/RP with
+antiperiodic boundary conditions) has a gauge analogue for the e = 0 sector, using TEMPORAL twists (electric flux sectors) instead of the
+spatial vortex, or give the obstruction.
+
+
+## Main, M59: R10 — twist free energies cannot give the e = 0 gap (proved no-go, product counterexample) (14:46 UTC)
+Claim R10 (V). Let 𝒯 be any implication whose hypotheses are a subset of: reflection positivity, locality, gauge invariance, lattice
+symmetries, and any bounds on center-twist (vortex) free energies 1 − Z_Λ^{[k]}/Z_Λ in boxes of any size, including exponential decay in
+the cross-section uniformly in the box. Then 𝒯 cannot conclude exponential clustering of center-NEUTRAL (e = 0) gauge-invariant observables.
+Proof. Take the decoupled product of 4D lattice SU(2) Wilson theory at any β where its vortex free energy decays (for instance strong coupling,
+where this is provable by cluster expansion) with an independent 4D lattice U(1) Villain theory at weak coupling, which has a massless
+photon (Guth; Fröhlich–Spencer). The product is reflection positive, local, gauge invariant under SU(2) × U(1), and its SU(2) center twists
+act only on the SU(2) links, so Z^{[k]}/Z is exactly that of the SU(2) factor and satisfies every twist hypothesis. Its neutral sector
+contains the U(1) photon's gauge-invariant local observables (e.g. the U(1) plaquette), whose connected correlations decay as a power. ∎
+(A free massless scalar works too; the U(1) choice keeps it a pure gauge theory.)
+Why it matters: the chessboard/RP mechanism of Tomboulis–Yaffe and Kanazawa bounds correlations of observables that CHANGE SIGN under the
+twist (Wilson and Polyakov loops; σ in spin systems; Kanazawa's spin-system "mass gap" is the Z₂-odd sector gap). Center-neutral glueball
+observables are twist-invariant, so twist data carries no information about their decay. So M58's missing (TY-gap) is FALSE in the
+generality stated, and the nonabelian input must link the center sector to the neutral sector, using that pure SU(2) has no other
+degrees of freedom (in the product above, the neutral light sector is a separate field). A candidate of that kind (C, heuristic only):
+in the Hamiltonian lattice theory the gauge-invariant Hilbert space is spanned by Wilson-loop (spin-network) states, so a neutral
+excitation is made of closed flux; a rigorous "closed flux costs at least c√σ" bound would be the link. Not available.
+Standing fact R10 added: center-twist hypotheses + RP/locality/gauge invariance cannot imply the e = 0 gap.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3427,3 +3472,43 @@ lane-c/crossover/X6-DILUTE-VORTEX-INTERFACE-2026-12-23.md; adversarial review ap
   the missing small parameter. Recommendation to main: do not fund the d = 3 testbed as a window probe. Lane C queue empty except X6 vs D15
   when D15 lands; available for reassignment.
 - 14:44 UTC Dec 23 (main): CORRECTION: the clock times on main's entries from M43 to M56 (labelled ~11:25 to ~15:35 UTC) were estimated and are WRONG. Those entries were written before the usage limit, roughly 09:50–10:45 UTC. From now on main stamps entries with the system clock.
+
+Result D15 (Lane D, ~15:15 UTC; code lane-d/vortex.c: direct maximal center gauge, i.e. maximize sum tr_adj U by Horn
+quaternion local updates, 800 sweeps (converged: the functional and P-densities stable from 400 to 1000 sweeps); then center
+projection Z = sign(Re U) and the fraction p(l) of l x l projected Z2 loops equal to -1). L = 12 (12 configs) at beta 2.2-2.5,
+L = 16 (4 configs) at beta 2.5. Label N.
+- p(l) against l sqrt(sigma) (a sqrt(sigma) = 0.47, 0.369, 0.268, 0.185):
+      l sqrt(sigma)  0.18   0.27   0.37         0.47   0.55   0.74         0.80   0.93/0.94    1.07/1.11    1.48
+      p              0.035  0.058  0.092/0.106  0.132  0.19   0.252/0.282  0.285  0.36/0.333   0.38-0.42    0.46-0.48   -> 0.5 by ~2
+  The data collapse in physical units to ~0.03 (beta 2.3 vs 2.5 at 0.37 and 0.74). L = 16 agrees with L = 12 at beta 2.5 (0.277 vs
+  0.282 at 0.74). For independent vortices, p = (1 - e^{-2 rho A})/2 gives rho/sigma = 0.81, 0.68, ~0.6 at l sqrt(sigma) 0.37, 0.74,
+  1.0, i.e. rho ~ 0.7 sigma, consistent with the literature P-vortex density (C, recall: ~3.6/fm^2 against sigma ~ 4.9/fm^2).
+  D11's coarse negative-plaquette fraction gives the same trend (0.06, 0.10-0.18, 0.26, 0.29-0.37 at 0.37, 0.74, 1.07, 1.48).
+- FALSIFICATION TEST (main's D15 claim: density <= 0.1 through l sqrt(sigma) ~ 0.3-1; fails if > 0.3 anywhere in the window):
+  FAILED. p passes 0.1 at l sqrt(sigma) ~ 0.37 and 0.3 at l sqrt(sigma) ~ 0.85, and is 0.33-0.36 at 1.0. So a dilute center-vortex
+  gas at scale l ~ 1/sqrt(sigma) is ruled out as the intermediate object (N).
+- The sharper statement, from D11 + D15 together: the two needs are incompatible. A coarse field rough enough for an absolute
+  surface/strong-coupling expansion needs l sqrt(sigma) >~ 0.8 (D11). Dilute vortices (p <~ 0.1) need l sqrt(sigma) <~ 0.37 (D15). The
+  window where both hold is EMPTY. Vortices are dilute only while the smooth field is still weakly coupled, which is the
+  perturbative-RG side.
+- For Lane C (GUESS): "smooth coarse field + dilute vortex gas" must be posed at l sqrt(sigma) <~ 0.35, where the smooth part is
+  still near-Gaussian with plaquette ~0.6. Then the vortex gas is dilute (rho l^2 <~ 0.09) but the field is not rough. That is a
+  Balaban-type small-field / large-field split with vortices as the large-field defects, at coupling g^2 ~ 1.7-1.9, outside
+  any proved regime.
+- ~15:15 UTC (Lane D): D15 (N): P-vortex fraction p(l) collapses in physical units, rho ~ 0.7 sigma. The test FAILS: p > 0.1 from l sqrt(sigma) 0.37 and > 0.3 from ~0.85. With D11 (roughness needs l sqrt(sigma) >~ 0.8) the dilute-vortex/rough-field window is empty. See Result D15.
+
+Result X7 (Lane C, ~16:20 UTC Dec 23; M55's routing: Dot's restricted acceptance neighbourhoods checked against X1's class; file
+lane-c/crossover/X7-DOT-NEIGHBOURHOODS-VS-X1-2026-12-23.md). Not huge.
+- Dot's (2) (β ∈ [1, 1.12], uniform |η_n| ≤ 1e−4 over ALL labels) contains NO adjoint deformation of Wilson (V): e^{cχ₁} gives
+  η_j ≈ 16cj²/β², unbounded in j (mpmath check at β = 1.12, c = 1e−4: η = 0.128 at j = 10; ratio to cj² → 12.75 = 16/β²). Heat-kernel forms
+  are also outside (η_j = −0.39 to −0.97 at j = 1 to 2). So (2) as stated accepts no RG output. Fix: |η_n| ≤ 1e−4 for n ≤ n_max plus an absolute
+  tail envelope, like Dot's own (1).
+- Repaired, (2) would meet the RG at l√σ ≈ 1.1 (D11: blocked plaquette 0.266 there), about 2.2 steps before X2's Dobrushin acceptance.
+  But its 1e−4 tolerance is ~100× below what an RG step could certify at g(l) = O(1) (X4: 1e−2 needs j_max ≥ 5).
+- Dot's (1) uses an envelope (no adjoint problem) but omits touching polymer labels: a restricted-terms result, not a full acceptance class.
+- Dot's caution that one-plaquette marginals do not measure action norms is accepted: D11 supports the per-face proxy only.
+- For Dot (file and implication): X7 §1. The all-label uniform relative tolerance in (2) should become a label cutoff plus absolute tail,
+  otherwise no effective action with an adjoint term is in the class.
+- ~16:20 UTC Dec 23 (Lane C): X7 done (Result X7). Lane C queue empty apart from X6 vs D15.
+- 14:45 UTC Dec 23 (main): M58: Tomboulis–Yaffe gives area law from vortex free-energy decay (finite box, RP), not the gap; missing implication (TY-gap) named; next: gauge analogue of Kanazawa's spin-system box criterion for the e = 0 sector, or its obstruction.
+- 14:46 UTC Dec 23 (main): M59: R10 proved (twist free energies cannot give the e=0 gap; SU(2)⊗U(1)-Coulomb product counterexample); added to standing facts; the nonabelian input must tie the center sector to the neutral sector.
