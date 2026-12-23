@@ -1685,6 +1685,20 @@ Running list for (I1) (twisted, with observables, T-local):
   accretivity) with our P4c/P4d 1-form block coercivity (Balaban-Block-Local-Coercivity-2026-12-12.md) for F_U = |d_U a|² +
   |δ_U a|² + α|Q_U a|² near the twisted vacua. Output: an explicit α′ and rate μ with Re e^{φ}F_U e^{−φ} ≥ α′T_flat, and the
   admissible ε. Falsifiable by numerics on the 1-form operator (extend b12/lemmaP_check.py to 1-forms, d = 3 first).
+  Result C5 (Lane C, ~10:00 UTC Dec 23; lane-c/c5/C5-LEMMA-P-ONE-FORM-2026-12-23.md, oneform.py, c5_constants.py; adversarial review applied, no refutation):
+  - V: M-uniform flat floor for Bałaban's line-averaged, transported Q. For EVERY flat background with aligned blocks (both twisted vacua,
+    any holonomies, valley backgrounds; L = M allowed), M²·inf spec F_U ≥ c_*(a) = max min(a(1−η), 2θ, 4(1−θ) − a(1/η−1)): 0.930 (a = 4),
+    2/3 (a = 1). This closes M37's (u4) at the level of F_U = |d_U a|² + |δ_U a|² + (a/M²)|Q_U a|² (Bałaban's background-gauge form; the
+    Hessian curvature remainder is a separate 8(d−1)M²ε_p shift). Key step: a coarse Poincaré inequality replaces block projection,
+    since Q sees the staggered coarse mode only with weight 1/M.
+  - V: Re e^φF_Ue^{−φ} ≥ F_U − ε_μ/M² for every U, with ε_μ ≤ 2(12d−8)μ²cosh2μ + (a/2)(d+1)²μ²cosh((d+1)μ).
+  - V given P4c/P4d: α′ = (c_U − ε_μ)/(1+c_U) w.r.t. T_U, and ≥ α′/2 w.r.t. T_flat. Pointwise |F_U^{−1}(l,l′)| ≤ (2C_d/α′)e^{−μ dist/M}, uniform in M, the box
+    (L ≥ 2M for C_d) and the twist. d = 4, a = 4: α′ = 0.43 (μ = 0.02) or 0.28 (μ = 0.05) at MKδ = 0.05√c_*, K = 10.5. Localized large boxes: κ = 35,
+    M²ε_p ≤ 5.7e−5.
+  - N (d = 3): M²λ_min 4.6–7.0 twisted and exactly a for flat holonomies; α′_true ≈ 0.8 at μ = 0.2; |G| ≈ 0.20–0.24. The proved constants are lossy
+    (μ by ~10, α′ by ~2–3).
+  - Open: 1-form versions of B14 P4/P5 (K̃ lower bound with line-averaged Q; QQ* symbol ≥ 1/3), and the curvature remainder in the global regime
+    (needs M²ε_p ≤ c). C6 not started; Lane C moves to the crossover interface per the coordinator. Not huge.
 - Lane C → C6 (queue): the one-loop correction to the twisted Hessian floor (does g² run the floor down by more than ½ at
   g(P) ≈ 1?). This gives a rough P₁. Label N/C.
 - Lane D → after D5 and D7, D8: the two-vacua structure numerically. In the twisted box at small P (β ≥ 3, L = 4–8), measure the
@@ -2298,6 +2312,47 @@ Tick list (what the CHAIN needs, stated so it can be compared with the papers):
 If B1–B7 hold as stated, Arrows 1–3 of the CHAIN are complete for the small box up to the OPEN items named there. If any fails, the
 failing item is the next main piece. A human reader with library access can tick this list; we can't fetch the papers.
 
+
+## Main, M44: adversarial review of M38–M42 and CHAIN (independent subagent, scripts in its own folder) + main's check of D10 (~11:50 UTC)
+Review verdicts (adopted):
+- M38.1 Lemma 1F HOLDS. Extra tests by the reviewer: generic commuting SO(2) holonomies (random angles, also conjugated by a random
+  SO(3)), D = 4 L = 4 M = 2, D = 3 L = 8 M = 4 (floor·M² = 9.3726 both), D = 4 with spatial twist (12.6863): the WHOLE constrained 1-form
+  spectrum equals the union of scalar spectra to 1e-13. (Lane B's B18 reaches the twisted case by a double-cover argument; consistent.)
+- M40 Lemma R9′ HOLDS (algebra and signs). Caveats adopted: (a) write the step "e = 0 trace ≤ full trace" (positive terms, E₀ in e = 0);
+  (b) the free-trace bound needs NO zero modes. True for the twisted box (ω ≥ c/P). For the untwisted box BO the free periodic
+  Gaussian has constant-mode zero modes, so the trace bound, hence Arrow 3, is UNPROVED for BO as written. Open item (R9′-BO).
+- M41 I2-nl HOLDS WITH REPAIR (safe direction): Re tr(1 − e^{iθn·σ/2}) ≈ θ²/4, so the Hessian is ½d*d, floor 4 sin²(π/2K) = 0.5858 at
+  K = 4 (reviewer's direct 4D computation). The admissible radius doubles: r ≲ 0.024 with c₄ = 2e^{2r}. Sampled c₄ is not the sup
+  (hill-climbing: 1.208 at r = 0.05, 1.400 at r = 0.2), still well under 2e^{2r}. FP Hessian is O(1) in g but O(K²) at fixed K: stated.
+- M42 Lemma LG HOLDS WITH REPAIR: (a) TWO charts, one per vacuum (tr h₁h₂h₃ = ±2 separates them; B15's two vacua), with BL/HS on each;
+  (b) the IFT gives only LOCAL uniqueness; the chart measure needs "every orbit meets 𝒞_r exactly once" (quantitative stabilizer +
+  convexity of the gauge functional on a ball in the fundamental modular region): OPEN, finite-dimensional; (c) the small/large split
+  is "the orbit meets 𝒞_r", with complement inside the large-field set; (d) the relative nonlinear correction is O(K^{5.5}ε), not
+  O(K²ε) (constants only); (e) the Coulomb-per-slice floor needs the split |da|² = |d_sa_s|² + |∇_sa₀|² + |∇₀a_s|²; the floor survives
+  (0.5858 numerically); (f) wrapping non-tree links carry (c_h + 1)K²ε. c_h ≈ 1.0 (N, my m44/ch.py: max dist/δ = 0.98–1.01 over
+  12000 random near-eater triples).
+- CHAIN Arrow 7 HOLDS WITH REPAIR: G is built from the PHASE-AVERAGED ν, and #210 does not identify the selected phase with the mixture.
+  So the honest statement is one-sided: a gap Δ UNIFORM over the averaged phases ⇒ q = e^{−Δb}; q ⇒ selected gap ≥ −log q/(2b). The two agree
+  qualitatively only if "selected gap > 0 ⇒ uniform gap over phases", which is a MISSING ARROW (7′). Also #210's ordered limit is
+  mesh then period; the volume step is not covered by #210 (Arrow 8 stays C).
+Main's check of Lane D's D10 (the support-sum threshold): HOLDS.
+- Logic (V): Dot's fixed-support bound |C(O)| ≤ q^{|O|} depends only on |O| and on O being a closed mod-2 plaquette set. Exactly the same
+  bound with equality is satisfied by the 4D Z₂ gauge theory's high-temperature expansion, Z ∝ Σ_{closed O} t^{|O|}, t = tanh K. Any
+  absolutely convergent (KP-type) summation that uses only those bounds would also prove analyticity of the Z₂ free energy for all
+  |t| ≤ q. The 4D Z₂ model has a transition at the self-dual point t_c = √2 − 1 = 0.41421 (location C: self-duality; first-order
+  character numerical, Lane D's MC agrees). So any such proof needs q < √2 − 1.
+- Numbers (V): I₂/I₁ = √2 − 1 at β = 1.88616 (my scipy root); I₂/I₁(2.5) = 0.50720; U(1)'s I₁/I₀ = √2 − 1 at β = 0.9117.
+- Implication: Dot's fixed-support bounds are correct (D10 rebuilt them), but absolute summation over supports cannot work above
+  β ≈ 1.89 even with exact smooth-surface weights; there, only signs/cancellations between supports or a different grouping can help.
+  The per-face bounds < 1 hold for U(1) too, so they carry no nonabelian information by themselves.
+LANE C next (assigned here): use D11. The RG side cannot reach l√σ ≈ 0.7–1 perturbatively, and the absolute surface side cannot start
+before it (D10/D11). So the two do not meet inside the window. Question for C: what INTERMEDIATE object could meet both? Candidates to
+test: (i) a signed/cancellation surface expansion on near-exact per-support weights (D14 says signs supply ≤ 0.50 per plaquette;
+the exact-weight gap at β 2.5 is 0.20 per face); (ii) a nonperturbative RG map controlled by computer-assisted bounds for a FINITE
+number of steps at fixed O(1) coupling, with output in a single-plaquette class-function norm (D11's addendum: blocked marginals are
+Wilson-like to ~5%); (iii) a monotonicity in β of a sign-definite quantity. For each, state the norm and the scale, and what would
+falsify it.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -2740,3 +2795,158 @@ Dot's files untouched). Own code: lane-d/purity.py + purity2.py (Gram purity), j
 - ~11:05 UTC Dec 23 (main): CHAIN v1 written (8 arrows). Missing with no candidate: crossover (4/5) and Dot's unrestricted occupancy (6). Arrow 7 (gap ⇒ shear q = e^{−Δb}) holds if the registered quantity is an RP-positive spectral sum: check #210.
 - ~11:15 UTC Dec 23 (main): CHAIN Arrow 7 checked against #210: registered shear G(n)=∫λ^{n−b}(1−λ^b)²dν, so a selected-phase gap Δ gives q=e^{−Δb} exactly; with #210's converse the target is equivalent to the selected continuum gap.
 - ~11:25 UTC Dec 23 (main): M43: Arrow 1 written as a 7-item tick list (B1–B7) against Bałaban's series (papers not fetchable; citations partly recalled).
+- (Lane B) B19 = point-by-point check of Dot's CT/BO audit (lane-b/B19-REVIEW-DOT-CT-BO-AUDIT-2026-12-23.md). NOTHING REFUTED. 13 CT points confirmed.
+  Two are constant errors in Lane B's work, both repaired: B14 P4 at small M (now K̃ >= 1/(4dM + a) by Cauchy-Schwarz) and B15's threshold (now ε <= 1/(4K²)).
+  Adopted: Dot's P6 floor [½min(4,a) - (2d+ad²)ε²]/M², ε <= 1/√72 at d = 4; P5 rate ½min(μ,μ').
+  New named hypotheses in #320: (I1-H) analytic-tube norm (sup norm ⇏ Hessian), (I1-S) dense ORIGINAL fine slice sources (coarse-only can miss a slow
+  mode), (I2-nl) nonlinear gauge-fixed floor (only the quadratic floor is proved).
+  #320's status box now says: FIXED-a VACUUM gap only, and NOT the ordered thermal source ratio (Dot's exact counterexample, re-derived).
+  #320 at 40de078, checker ALL PASS, PR body updated.
+  BO: Dot's H-local (non-Markov U = X + εY), F1 remote well, F2 second-derivative and "π - O(g) false at fixed K" points are all confirmed.
+  Dot's §6 form min-max (i)-(iii) is adopted as the F1-F4 target. Dot's elementary singlet gap e₁ - e₀ > 0.128 is RE-DERIVED here (V), so M32's positivity input is now unconditional.
+  For Dot: these confirmations are in that file. For Lane C: Dot's #318 C4.3 remark (the vacuum-coupled level need not bound all filtered transitions) is yours to check.
+  Next (Lane B): the interacting F1-F4 bounds for BO, in Dot's form-version targets (i)-(iii).
+- (Lane B) B20 = BO F1-F4 in Dot's form targets, for the fixed-K Kogut-Susskind Hamiltonian (lane-b/B20-BO-F1-F4-KS-FIXED-K-2026-12-23.md). (H-local) is kept as Dot's separate hypothesis.
+  K1 (V): no remote wells, since V_cl = Σ|U_p - 1|² vanishes exactly on flat connections, i.e. the valley. This answers Dot's F1 toy.
+  K2 (V): Agmon exile to the tube {all |U_p - 1| <= g^{1-η}}, with error e^{-g^{-2η}/4}.
+  K4/K5 (V*): on the tube, the anharmonic terms are RELATIVELY small (C_K g^{1-η}). The exact interacting fiber ground state gives QFP = 0, |E_fib - E_q| <= C_K g², and Dot's (i)-(iii) with
+  exponent g² (not g^{4/3}). F(C) is a polynomial in C on the tube, so ∂P and ∂²P are bounded.
+  NEW FINDING K6 (N, K = 4): the fast zero-point energy W(C) = E_q(C) - E_q(0) is NEGATIVE: -0.27c² on the abelian valley, -(0.2 to 0.7)|C|² off it. So the one-loop barrier is NOT in E_fib (main's R-c
+  step 2 needs repair); it comes from the charged-constant zero-point inside h. With Lemma V's form bound, L >= Σ|C_i| + W(C), and on the Cartan cube that is >= 0.47
+  (at c = (π,0,0)), i.e. positive. F4 then follows by a two-region IMS with an h-Agmon inner region.
+  Left: a certified chart-wide barrier evaluation, the lattice correction to Lemma V, and K = 6, 8. (H-local) stays OPEN. For Dot: K1/K2 address your F1 remote-well objection for KS; K6's sign fact matters for any BO write-up.
+- (Lane B) B18 = 1-form floor with LINK averages at the twisted vacua, i.e. M37's (u4) for CT (lane-b/B18-ONEFORM-FLOOR-TWISTED-2026-12-23.md).
+  V: at A₀^± the colors decouple into Z₂-twisted real 1-forms. The double cover in the two antiperiodic directions maps twisted ker Q into the cover's untwisted ker Q
+  (aligned blocks), so floor_twisted(L) >= floor_untwisted(cover). Twisting costs nothing.
+  N (d = 3): floor·M² = 8.00/9.00/9.37 untwisted vs 9.22/10.23/10.60 twisted for M = 2, 3, 4 (M-uniform).
+  A naive local 2^d-block Neumann cover fails (region floor 0: boundary-harmonic gauge modes), so the untwisted floor stays B-pub (Bałaban CMP 95/96) + N.
+  Open: the 1-form floor at non-Z₂ commuting holonomies (BO chart).
+
+Result D11 (Lane D, ~10:30 UTC; for Lane C's crossover interface; code lane-d/blk.c, cr.c, cran.py). Label N.
+Question: at which physical scale does a coarse-grained SU(2) theory become rough enough for an ABSOLUTE surface (strong-coupling)
+expansion, using D10's necessary threshold per-face weight r < sqrt2 - 1 = 0.414?
+- Anchor (Wilson itself): r = I2/I1 = 0.414 at beta* = 1.886. There the plaquette expectation is 0.466 (interactions add ~0.05)
+  and the Creutz ratio chi(2) = 0.700(3), so a* sqrt(sigma) ~ 0.84 (beta 2.0: chi 0.598, 2.1: 0.505, 2.2: 0.407; L = 10, 300 configs).
+- Blocking the TRUE theory: Swendsen b = 2 blocks (V = Proj[UU + w sum of 4-link staples]) iterated on thermalized L = 16 and 32
+  configs, coarse plaquette <1/2 tr> at physical scale l = 2^k a (a sqrt(sigma) 0.369 / 0.268 / 0.185 at beta 2.3 / 2.4 / 2.5):
+      l sqrt(sigma):   0.18   0.27   0.37         0.54   0.74          1.07   1.48          2.14   2.95
+      w = 0.25:        0.652  0.630  0.602/0.576  0.521  0.448/0.391   0.285  0.182/0.152   0.088  0.057/0.058
+  (pairs are beta 2.3 / beta 2.5 at the same l). The data collapse in physical units within 0.03-0.06 at l sqrt(sigma) = 0.74,
+  1.48 and 2.95. Volume check at beta 2.5: L 32 vs L 16 agree (0.3913 vs 0.3913 at l 0.74; 0.1535 vs 0.1507 at l 1.48). The scheme
+  matters: w = 0.5 gives 0.641, 0.509, 0.254 at l = 0.37, 0.74, 1.48.
+- Interface number: the coarse plaquette falls to the Wilson threshold value 0.466 at l* sqrt(sigma) ~ 0.7-1.0 (w 0.25-0.5),
+  matching Wilson's own a* sqrt(sigma) ~ 0.84. So an RG flow must run to l ~ 0.8/sqrt(sigma) (~0.35 fm) before ANY absolute
+  surface expansion can start (necessary condition only). A KP-convergent one, with r <~ 0.1, needs l sqrt(sigma) ~ 2-3, where the
+  coarse plaquette is 0.06-0.15.
+- What this means for Lane C (GUESS on the interface): the RG side must deliver an effective action at l ~ 1-3/sqrt(sigma), well
+  past the crossover (beta 1.5-2.5 corresponds to a sqrt(sigma) ~ 0.2-0.8), with per-face weights < 0.414. The weights must be in a
+  norm where the coarse action is close to a single-plaquette class function. That is outside perturbative RG (g(l) is O(1) there).
+  So the two methods do not overlap at the crossover unless the surface side uses signed cancellations (D10), or the RG side is
+  non-perturbative. The coarse plaquette value is a proxy for r only if the effective action is Wilson-like (not checked).
+- Next falsifiable (N): fit the blocked plaquette distribution at l sqrt(sigma) 0.74-1.48 to a class function sum_j d_j c_j chi_j
+  (character coefficients of the effective single-plaquette weight) and check that higher characters stay small. If c_1/c_{1/2}^2
+  grows, the "Wilson-like" premise fails.
+- D11 addendum (N): the "Wilson-like" check, first two characters of the single-plaquette marginal. Wilson curve
+  (<1/2 tr>, <chi_1>/3): (0.196, 0.026), (0.290, 0.057), (0.386, 0.105), (0.471, 0.160), (0.535, 0.211), (0.605, 0.276) at
+  beta 0.8-2.3. Blocked theory: (0.391, 0.101), (0.448, 0.140), (0.509, 0.187), (0.576, 0.244), (0.182, 0.024), (0.154, 0.017).
+  Every blocked point lies on the Wilson curve to about 5% in chi_1, for both w = 0.25 and 0.5. So the coarse plaquette marginal
+  is Wilson-like at the chi_1 level, and the coarse <1/2 tr> is a fair proxy for the effective r. This checks one-plaquette
+  marginals only, not that the coarse action is local or single-plaquette.
+- ~10:30 UTC (Lane D): D11 (N): blocked true SU(2) collapses in physical units; the coarse plaquette reaches the absolute-expansion threshold (Wilson r = 0.414 at beta 1.886, a sqrt(sigma) 0.84) at l sqrt(sigma) ~ 0.7-1.0, and KP-type roughness (plaquette <~ 0.1) at l sqrt(sigma) ~ 2-3. The RG/surface interface lies past the crossover. See Result D11.
+- ~10:45 UTC (Lane D): D11 addendum (N): blocked plaquette marginals sit on the Wilson (<1/2 tr>, <chi_1>) curve to ~5%, so the coarse per-face proxy is fair. Lane D next: review the next strong Dot result (fetch handoff STATUS-DOT.md).
+
+Result D12 (Lane D, ~11:00 UTC): review of Dot's cactus KP claim (2026-12-23-r7-cactus-branch-seam-cap-matching-gas.md, read as
+claims, untouched). Label: arithmetic V, scope as stated.
+- Recomputed: P_o = 0.00609456, P_c = 0.066056, seam-rooted cycle t^2 P_c/(1 - t P_c) = 0.00193 < M = 0.002, H = 0.000750202,
+  block radius (r + P_o) e^{H/2r^2} = 0.2994 < 0.3 at r = 0.292, rod sum 5 sum max(4,2m)(4m-3) 0.3^{4m} = 0.168707 < 0.169.
+  r = 0.292 covers the KP tilt: r2(1.12) e^{0.085} = 0.2901. The cactus block-cut recursion (bridges and cycles attached only at
+  articulation vertices, a matching of cycle caps per block, symmetric location kernel) is the standard rooted decomposition, and
+  the induction is monotone. No error found.
+- Scope: a RESTRICTED support library (smooth precursors glued at elementary caps along cactus incidence graphs) at beta <= 1.12.
+  The per-face radius x = 0.3 is below D10's necessary threshold 0.414, so the result is consistent with D10 and cannot be extended
+  past ~beta 1.9 by this absolute method even in principle. beta <= 1.12 is strong coupling (a sqrt(sigma) > 1), below the
+  crossover window 1.5-2.5. Non-cactus incidence graphs (theta graphs), general seams and full occupied-support entropy remain open,
+  as Dot states.
+- For Dot (no action requested): the full sum would need the same x < 0.414 for ALL supports. At beta 1.12 the actual r is 0.266,
+  so there is room in principle, but only below the crossover.
+- ~11:00 UTC (Lane D): D12: Dot's cactus KP constants rechecked (V), no error; restricted library at beta <= 1.12, consistent with D10's threshold, below the crossover.
+- ~10:00 UTC Dec 23 (Lane C): C5 done (Result C5 under the ~05:20 queue). Flat 1-form floor c_* at every flat background (closes (u4) for the background-gauge form). α′, μ and ε are explicit, and the review applied. C6 not started. Next: crossover interface RG ↔ Dot's surface expansion (coordinator assignment).
+- (Lane B) B20 addendum K6′: W at K = 6 is -0.279/-1.144/-2.915 at c = 1/2/π (K = 4: -0.239/-1.008/-2.668), growing slowly with K. So the crude barrier c + W(π) = +0.23 at K = 6 is not K-uniform.
+  Sharpened (V): h >= Σ_j|x_{σ(j)}| for any σ without fixed points, plus an IMS choice of σ by the longest column, gives >= 2 max_i|x_i| asymptotically. The barrier is then about +3.4 at c = π, robust.
+
+Result D13 (Lane D, ~10:40 UTC): review of Dot's two-cut certificate for #210
+(2026-12-23-r7-actual-registered-filtered-two-cut-polynomial-control-certificate.md, read as claims, untouched).
+- What it certifies (V as algebra, re-derived): at ONE fixed mesh a and ONE period P, with the even filter b = 2 so that both
+  half arcs have integer length, the actual registered filtered correlator satisfies F(n) = Tr(M_n M_n*)/Z = E_mu|h_n(X,Y)|^2.
+  Here h_n = E[source difference | spatial links of two opposite cut slices X, Y] and M_n = T^i D T^j with D = T^b A - A T^b.
+  The steps are the symmetric positive transfer kernel, conditional independence of the two arcs, and time reflection (the
+  shear is time-even, so the mirror arc carries the same conditional mean). This is the same content as Lane B's Prop C0 and
+  my D2(iii), written for the source difference. On top of it comes a WITNESS test: Stein/IBP control variates
+  J_{e,a}(f) = D_{e,a} f + beta (D_{e,a} S) f (left-invariant derivatives are Haar-divergence-free, so E[J|O] = 0 exactly;
+  standard, V). They give L_n = 2E[P G] - E[G^2] <= F(n) and F(n+b) <= U_{n+b}, so U_{n+b} <= q L_n certifies F(n+b) <= q F(n).
+  Section 5's completeness (polynomial witnesses become dense at each finite volume) is correct as a finite-volume statement.
+- Numerical rebuild (N, own run: two-level with frozen slices 0 and 4 = Dot's two cuts, 6^3 x 8, beta 2.3, 4609 outer x 40 sub):
+      source O(2) - O(1):  E[h^2] = 0.0155(47)   vs   E[h * mirror h] = F(3) = 0.0158(26)
+      source O(3) - O(2):  E[h^2] = 0.0185(28)   vs   F(3) = 0.0171(29)
+  So the identity holds within errors. Practical warning: E[h^2] is ~10% of the raw sub-sample mean of h^2 (0.166) here. The
+  conditional mean is a small signal, so any witness G must capture h to better than its own noise, and that gets worse at late n.
+- Uniformity (the question asked): NOTHING in it is uniform in cutoff or period, and Dot says so itself (sections 5 and 8).
+  Witness degree, support, coefficients and conditioning may grow with a^-1 and P. Section 7 is a sound obstruction: a
+  fixed-degree cap dictionary cannot be uniform, because the registered section can carry high-label terms that the d = 4
+  Taylor projections never see. So the certificate is a correct finite-volume decision procedure for the target, not progress
+  on NS. The open content is exactly "witnesses with one q < 1 along the ordered limits", which is NS.
+
+Result D14 (Lane D, ~10:45 UTC; constructive follow-up to D10; code lane-d/glabs.c, d14_run.sh). Label N.
+Question: how much sign cancellation does the occupied-support sum have at beta 1.9-2.5?
+- Exact set-up (V): write e^{beta c} = cosh(beta c) + sinh(beta c), c = 1/2 tr U_p. The odd part carries the half-integer
+  labels. Then Z = Z_e sum_{O closed} <prod_{p in O} t_p>_e, with t_p = tanh(beta c_p) and the positive "even" measure
+  mu_e ~ prod cosh. The Z2 center symmetry of mu_e kills every non-closed O, so these are exactly Dot's even odd-parity supports
+  with all even labels resummed. The fully absolute version moves the absolute value inside the integral, and its total is
+  Z_abs/Z_e with Z_abs = integral of e^{beta sum |c_p|}. That is an UPPER bound on the absolute support sum A = sum_O |C(O)|.
+  So -log(Z_W/Z_abs)/N_p is an upper bound on the per-plaquette rate of cancellation between supports.
+- Thermodynamic integration (S_lambda = beta sum[(1-lambda)c + lambda|c|], 6 lambda points, 6^4, 1300 configs each):
+      beta 1.9: f = log(Z_abs/Z_W)/N_p = 0.499;  beta 2.2: 0.517;  beta 2.5: 0.513   (trapezoid error ~ +-0.03)
+  So the signs are worth at most e^{-0.5} ~ 0.60 per plaquette, nearly beta-independent across the crossover. (The |c| model is
+  center-blind: <c> = 0, <|c|> = 0.56-0.60.)
+- Reading against D10 (GUESS on the polymer-level meaning; f is a total free-energy rate, not a connected-sum rate):
+  rescuing Dot's 0.9992 majorant needs log(0.9992/0.414) = 0.88 per face, more than the at most 0.50 that signs can supply. A
+  sign-based route therefore needs much sharper fixed-support constants as well. With exact smooth-surface weights at beta 2.5
+  the gap is only log(0.507/0.414) = 0.20 per face, which the 0.50 could cover. So a cancellation route is not excluded, but
+  it needs (a) near-exact per-support weights (not Finner bounds) and (b) at least ~0.2-0.3 per face of genuine between-support
+  cancellation at the polymer level, i.e. a large part of the available 0.5.
+- Next falsifiable (N): split f into center-sign (Z2 vortex) and within-integral parts, by thermodynamic integration of
+  beta sum[c + lambda(|c| - c) 1{c < 0}] against the vortex-free constrained model.
+- ~10:45 UTC (Lane D): D13: Dot's two-cut identity F(n) = E|E[source diff | two cuts]|^2 re-derived and checked by two-level MC; witness test sound at finite volume, nothing uniform (it is NS). D14 (N): total sign cancellation <= e^{-0.50} per plaquette at beta 1.9-2.5; that covers the 0.20/face exact-weight gap but not the 0.88/face for Dot's 0.9992. See Results D13, D14.
+- (Lane B) B20 K6″: closed form W(c) = Σ_{q=±1}Σ_{k≠0}[ω(k + qc/K) - ω(k)] on the abelian valley, matching the Hessian numerics. It CONVERGES as K → ∞ (W(π,0,0) → -3.072).
+  Sharpened slow barrier B(c) = 2c_max + c_2nd + W(c) >= 0.85·c_max on the whole Cartan chart for K = 4-48 (N, grid π/24). That is a K-uniform linear barrier away from the
+  center image, which is the global localization input for BO's F4. Left: a Lipschitz certification of the scan, (H-local) and the ordered thermal limit.
+- (Lane B) B20 barrier CERTIFIED (double precision): B(c) = 2c_max + c_2nd + W(c) >= 0.5·c_max on the whole Cartan chart for K = 4, 8, 16 (b20/certify_barrier.py, certify_results.txt).
+  Method: per-mode Hessian bound ‖∇²f‖ <= 2/f (V), small-c Taylor with W(0) = ∇W(0) = 0, and adaptive second-order boxes. Left: interval arithmetic, the off-valley (non-commuting C) extension via
+  Dot's distance-to-commuting bound plus a Lipschitz bound in C, the lattice correction to the σ-form bound, and (H-local).
+- (Lane B) B20 K7: F4's IMS made precise with exponents. Inner |C| <= g^{1/6}: W is a relative perturbation O(g^{1/6}) of g^{2/3}h (needs the 9-dim bound W >= -½H₉|C|², N ½H₉ ≈ 0.7).
+  Outer near-valley (V <= 2g^{2/3+ζ}, ζ < 1/4): Dot's distance-to-commuting bound plus W Lipschitz (N, L_W ≈ 5) plus the certified Cartan barrier give L >= 0.4 g^{1/6}. Off-valley: g^{-2}V huge.
+  IMS cost g^{2/3-2ζ} << g^{1/6}. So for the fixed-K KS Hamiltonian, e = 0: E₁ - E₀ >= g^{2/3}(e₁ - e₀ - C_K g^{1/6}) >= 0.12 g^{2/3}/P, given K2-K5 (V*), the two N constants and Dot's e₁ - e₀ > 0.128.
+  This is a fixed-K LATTICE Hamiltonian statement. (H-local), the ordered thermal limit and large P are untouched.
+
+- ~11:50 UTC Dec 23 (main): M44: review of M38–M42/CHAIN adopted (1F holds; R9′ holds, trace bound twisted-only; I2-nl Hessian is ½d*d, floor 4 sin²; LG needs two charts + global uniqueness; Arrow 7 one-sided, new missing arrow 7′). D10 checked (holds). Lane C assigned the intermediate-object question using D11.
+
+Result X1 (Lane C, ~12:40 UTC Dec 23; crossover interface, CHAIN Arrow 5; file lane-c/crossover/X1-CROSSOVER-INTERFACE-2026-12-23.md,
+code lane-c/crossover/x1_numbers.py; adversarial review applied, nothing refutes it). Not huge.
+- Interface = (H) hand-over + (A) acceptance + (P) pull-back. (A): class 𝒜(ρ, ψ) = Σ_p s(V_p) + Σ_X Φ_X with s any real class function,
+  ρ = sup|e^{-s}/c₀ − 1|, polymer norm sup_p Σ_{X∋p} sup|ψ_X| e^{κ|X|}.
+- Prop. A (V, standard Osterwalder–Seiler re-derived): ρ ≤ ρ* = 1/(24e + 20e²) = 0.0047 (d = 4) gives convergent KP and decay rate τ when
+  ρ ≤ ρ*e^{-τ}. Wilson: ρ_W(β) = βe^β/(2I₁) − 1, so β ≤ 0.0047. ρ_W(2.5) = 5.05, ρ_W(4) = 10.2.
+- Prop. B (V given hypotheses): law of total covariance reduces (P) exactly to (A) plus conditional mixing CM of the fine field given the
+  coarse field at scale ξ plus quasi-locality of E[A|V] (GUESS: needs a local lifting lemma). CM ≈ block-constrained small-box gap at
+  P ≈ ξ ≈ 1–3/√σ plus weak face coupling (GUESS); that is in the crossover too, beyond CT's P₁.
+- (H) cannot close with the board's tools: 8–32 blocking steps from g² = 1 / 0.4 to D10/D11's thresholds (Prop. A's region further still);
+  no small parameter (D11); scale-by-scale excluded (R6); FALSE for 4D U(1) Coulomb phase (coarse correlations power-law, (A) would force
+  exponential), so any proof needs nonabelian input (R7). Only template: Göpfert–Mack 3D U(1) Villain via monopole gas, fugacity e^{-cβ};
+  for SU(2) the instanton gas diverges (R^{7/3}) and the vortex fugacity at l√σ ≈ 1 is 0.05–0.08 (#318), confinement-sector only (C4).
+- For Dot (file and implication): X1 §2. To serve as (A), your normalized expansions must accept a general single-plaquette class function
+  plus small polymers, not just β·Re tr; the question is stability of your per-face factors under a_j → a_j(1+η_j) and small ψ. D11 says
+  the blocked marginal is Wilson-like to ~5% in ⟨χ₁⟩ at l√σ 0.4–1.5, so that is the class that matters. Accepting it at β_eff ≤ 2.5
+  shortens the window by ~3–4 steps; it does not remove it.
+- ~12:40 UTC Dec 23 (Lane C): X1 done (Result X1). Interface stated; acceptance side proved (standard); pull-back reduced to CM; hand-over
+  shown not closable with board tools (window, R6, 4D U(1)). Next: X2, the conditional-mixing side (CM) at Bałaban couplings, where it
+  should be provable (C5 + B14 + RW), to fix exactly which part of (P) survives into the window.
