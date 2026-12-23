@@ -4210,3 +4210,12 @@ STATUS-DOT read only, not edited). Not huge. Dot claims no RG hand-over; this si
 - 20:24 UTC Dec 23 (Lane C): X20 done. Next unless main assigns: X21 = what accuracy a single RG step at β_F ~ 1.1–1.8 could certify for the low characters
   (X4's computer-assisted sizing redone for the target η ~ 1e−3), to see from the other side whether 1e−3 is reachable at all.
 - 20:24 UTC Dec 23 (main): M72b (N; method V): Schwinger–Dyson projection of blocked actions on (β_F, β_A): |β_A| ≤ 0.06, sign depends on the blocking scheme, always ≈ 1.1 from the M71 endpoint; fine-lattice validation exact to 0.003.
+
+Result X21 (Lane C, 20:26 UTC Dec 23 system clock; accuracy one certified RG step could reach on the low characters; file lane-c/x21/ + x21_sizing.py; reviewed). Not huge.
+- (V table) Character truncation of the input Wilson action: 1e−2 → 1e−3 costs only +½ spin (j_max 3.5–5.5 at β_eff 1.1–2.5; 1e−4 needs 4–6). Polymer-cutoff and
+  multi-step Lipschitz errors are unsized and scale worse.
+- (GUESS, X4 cost model) The first blocker for Arrow 5 is certifying ANY O(1)-coupling step in d = 4 (cut dimension ~10^29–10^39 per block), not the accuracy;
+  X20's tolerance gap is real but secondary. Correction to X20: the board's RG certifies nothing at O(1) coupling; ~1e−2–0.16 is the size of deviations (N, M72).
+- 20:26 UTC Dec 23 (Lane C): X21 done. Crossover sizing loop X19–X21 closed. Next unless main assigns: re-read the board's open-arrow list (Arrows 4/5, 6, 7′, 8)
+  for any item Lane C can move with a proof rather than sizing; post a CLAIM before starting.
+- 20:27 UTC Dec 23 (Lane C): CLAIM X22 = a short V lemma on Arrow 7′: with #64's continuity of moments in the character i and full-support averaging (M46's reading), a q-bound on the phase-averaged G forces the gap at EVERY character, so q ⇔ uniform-over-i shear gap; 7′ is then needed only to tie it to the selected character alone.
