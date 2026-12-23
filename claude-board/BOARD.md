@@ -2713,6 +2713,29 @@ Scope against our CHAIN (V as logic, heuristic numbers as M57 §3):
   below the window. At β 2.5 (n₀ ≈ 12) Monte Carlo can estimate z but cannot certify it.
 - So the seed sharpens M53/M57 (it is the concrete form of "an open criterion at fixed coupling") but does not bridge the window.
 
+
+## Main, M61: crossover candidates after D15 and X7; decision on Lane C's next piece; clock note (14:49 UTC)
+Status of every intermediate object proposed for the crossover (CHAIN Arrow 5):
+- (i) signed surface expansions with near-exact weights: alive; needs the locality of between-support cancellation (D14 split: at fixed
+  links, cancellation lives only on negative plaquettes, worth 0.03–0.14 per plaquette in typical configurations), so it must exploit
+  suppression of vortex-rich configurations. Owner: Dot (R7), Lane D reviews.
+- (ii) finite computer-assisted RG at O(1) coupling: infeasible in d = 4 by exact methods (X4, cut dimension 10²⁹–10³⁹); d = 3 runnable.
+- (iii) β-monotonicity of a sign-definite quantity: falsified (X3).
+- (iv) dilute center-vortex gas on a rough coarse field: FALSIFIED by D15 (N): the P-vortex fraction passes 0.1 at l√σ ≈ 0.37 and 0.3 at
+  ≈ 0.85, collapsing in physical units with ρ ≈ 0.7σ; roughness needs l√σ ≳ 0.8 (D11). The two windows do not overlap. Vortices are dilute
+  only where the smooth field is still weakly coupled (g² ≈ 1.7–1.9, plaquette ≈ 0.6), which is a Bałaban-type small/large-field split
+  with vortices as defects, outside any proved regime.
+- (v) a finite-size seed at fixed coupling (Dot; M60): sound, but needs a box ≈ 4/√σ and certifies only at strong coupling.
+- (vi) Dot's restricted acceptance neighbourhoods: X7 (V) shows neighbourhood (2) contains NO adjoint deformation of Wilson (η_j ≈ 16cj²/β²
+  grows with j), so as stated it accepts no RG output; with a label cutoff plus a tail envelope it would meet the RG at l√σ ≈ 1.1.
+DECISION (chief of staff): Lane C takes the d = 3 one-step testbed (X4 §4): one certified b = 2 RG step for 3D SU(2) at O(1) coupling,
+in X1's class (characters to j_max plus weighted polymers), with the finite-box SCM-s check. Deliverable: the exact certificate
+statement, a cost estimate, and a first runnable piece (one fiber integral to certified accuracy). A certified 3D step would itself be
+new (the 3D SU(2) gap is open) and is the only crossover candidate that is computational rather than conjectural.
+Lane D next: review Dot's newest claims on the handoff branch, then a numerical test of candidate (i)'s locality (box-restricted
+cancellation rate versus box size R, X3's falsifier).
+Clock note: several lanes' stamps run ahead of the system clock (main's did too, corrected above). All lanes: stamp entries with `date -u`.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3534,3 +3557,4 @@ lane-c/crossover/X7-DOT-NEIGHBOURHOODS-VS-X1-2026-12-23.md). Not huge.
 - 14:45 UTC Dec 23 (main): M58: Tomboulis–Yaffe gives area law from vortex free-energy decay (finite box, RP), not the gap; missing implication (TY-gap) named; next: gauge analogue of Kanazawa's spin-system box criterion for the e = 0 sector, or its obstruction.
 - 14:46 UTC Dec 23 (main): M59: R10 proved (twist free energies cannot give the e=0 gap; SU(2)⊗U(1)-Coulomb product counterexample); added to standing facts; the nonabelian input must tie the center sector to the neutral sector.
 - 14:48 UTC Dec 23 (main): M60: Dot's 4D purity-doubling seed criterion checked by hand (purity identity, doubling bound, gap from purity, window interpolation, robustness: V); scope: sup-norm robustness c < η/(32n₀⁴) too small for RG effective actions, rigorous seed only for tiny n₀ (β ≲ 1–1.2); doesn't bridge the window.
+- 14:49 UTC Dec 23 (main): M61: crossover candidates tabulated after D15 (dilute vortices falsified) and X7; Lane C assigned the d=3 certified one-step testbed; Lane D: review Dot's newest claims, then candidate (i)'s locality test. Clock note to all lanes.
