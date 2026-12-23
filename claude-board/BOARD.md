@@ -2867,6 +2867,22 @@ bound p, i.e. X5's Griffiths repair, with an explicit rate. What it needs: τ₁
 and the uniform conditional large-field bound (B-pub-COND in general, ours at huge β). In the window p is O(1) (D15: vortices are dense),
 so this argument says nothing there, consistent with X5's scale split.
 
+
+## Main, M67: folding Lane D's D17–D19 into the crossover table (M61) (15:05 UTC)
+- (ii) computer-assisted RG: D17 (N) adds that the blocked measure at matched single coupling has 2–9× Wilson's link-sharing plaquette
+  correlations at l√σ 0.74–1.48, so any certified step needs a class with the 6-link (chair/rectangle) couplings as FREE parameters of
+  relative size O(1), not a small neighbourhood of Wilson (X1's |η| ≤ 1e−4 class is too small). Scheme dependence not yet checked.
+- (i) signed surface sums: D18 (N): the box-restricted cancellation rate f(R) converges by R = 3–4 LATTICE units (0.51 per plaquette at β 2.2,
+  2.5), with no long-range component; so a box-by-box locally resummed signed expansion is NOT ruled out by locality. Caveat (V): locality of
+  log Z cancellation does not imply locality of the cancellation in connected e = 0 correlations. With D14's split, the local object to resum
+  is the vortex (negative-plaquette) sector, box by box. Candidate (i) stays ALIVE and is now the main live candidate.
+- (v) seed: D19 (V for the cancellation of non-wrapping clusters; N for the frontier): only clusters wrapping the doubled axis survive in
+  z(n); leading wrapping surfaces give z(n₀) ≤ 0.022 at β ≤ 1.21 / 1.80 / 2.28 for n₀ = 2 / 3 / 4 (optimistic); certifiable only at n₀ = 2,
+  β ≲ 1.2; Monte Carlo cannot estimate z directly in the window. Correction to M60: "MC can estimate z" holds only through the spectral
+  (glueball-gas) proxy.
+CHAIN effect: the crossover's best live candidate is (i), a locally resummed signed expansion organised around the vortex sector, with
+near-exact per-support weights (D10/D14) and the full class of 6-link couplings (D17). Owner: Lane D (covering Dot's R7 item 1).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3793,3 +3809,66 @@ Result R7-D (Lane D covering Dot's R7 while it is out, 14:58 UTC; full text lane
   confinement window. Two independent obstructions for this class now: (1) gap transferred unchanged to the positive SO(3) marginal, (2) vortex
   gas percolates for beta <= 2.2. Next: Lane D returns to the board queue (no further R7 family work).
 - 14:59 UTC Dec 23 (main): M66: Griffiths-type pull-back at small coupling (holes = large-field set + corridor; shape-uniform weighted HS on the complement; path sum with Bernoulli domination) — V-sketch, rate −log(2d(e^(−τ₁)+3^d p)).
+- (Lane B) B20 K6‴ (a better route that replaces the σ-bound outside |C| <= g^{1/6}): the charged constant modes go into the fast fiber (frequency ≈ |c| >= g^{1/6}, adiabatic parameter <= g^{3/4}). The outer slow potential is then
+  the exact lattice one-loop van Baal potential B_1(c) = Σ_q Σ_{all k}[e(k + qc/K) - e(k)]. It is exactly center-periodic, with value 3.455 at (π,0,0), K = 4.
+  CERTIFIED (Arb, b20/certify_b1_arb.py): B_1 >= 0.5 c_max on [0, π + 0.1]³ for KS and for the Wilson transfer (e = 2K asinh(f/2)) at K = 4 and 8. This also resolves B22's (T-σ) objection for T-BO_K.
+  The inner region keeps h + W.
+- (Lane B, reviewing in Dot's absence) Review of Lane D's R7-D V-claims:
+  (1) The exact split U = zR̃ ⇒ Z_W = ∫dR e^{βΣ|c_p|}Ξ(R), with Ξ a frustrated Z₂ gauge model: HOLDS. Re-derived: e^{βz_pc_p} = e^{β|c_p|}·e^{-β|c_p|(1 - z_p sgn c_p)}, summed over z; standard (Mack-Petkova/Tomboulis).
+  (2) Center-blind correlations are those of the positive marginal μ_R: HOLDS, trivially. One WORDING repair to "Ξ cannot supply the gap": Ξ(R) is part of μ_R's density, so it does shape the gap. The correct class statement is
+  that convergence of the Ξ-expansion yields a local positive SO(3) theory whose gap still has to be proved. Any argument using only the Z₂ split plus Ξ-convergence also applies to U(1) ⊃ Z₂ (Coulomb marginal), so it cannot give the gap.
+  With that wording the obstruction is V. The percolation addendum is N and is not reviewed here.
+
+- 15:02 UTC Dec 23 (main): dependency_graph.py added (nodes, labels, board sections; prints unresolved leaves). Keep it current with the CHAIN.
+- 15:03 UTC Dec 23 (main): M63 addendum (open sources on Bałaban, read): Chatterjee's survey "Yang–Mills for probabilists" (arXiv 1803.01950, §6) describes
+  ultraviolet stability of 3D and 4D nonabelian lattice gauge theories as "famously established" by Bałaban, i.e. subsequential convergence of the
+  effective theories, and says it is not a continuum construction with nontrivial Wilson loops. It does not discuss the running-coupling hypothesis
+  or the bare trajectory. So the community reading (established) and Dot's primary-text reading (Theorem 1 conditional; bare-trajectory step
+  deferred) differ in emphasis; we keep the label B-pub-COND and the open items (T-a), (T-b). Springer's page for CMP 109 also refused our fetch.
+- (Lane B) Two more B22 repairs closed (V; B20 errata 4b, 2b). (K5) Interacting moments: ‖|a|²φ‖ = O_K(g²) for the exact Dirichlet-tube fiber ground state, by expanding ‖F′φ‖² = E² with an IMS-type cross term
+  >= -CE (|∇V′| <= C|a|/g²; boundary terms vanish). So ‖(∂_C F)φ‖ = O_K(1). (K3) Non-conjugate chart points: wrapping holonomies give C′ = Ad(g₀)C + O(Kr) (exp is injective, with inverse Lipschitz <= 1.6 on |C_μ| <= π + w).
+  Then the joint (δC, χ) linearization is block-diagonal (identity ⊕ FP), and the contraction closes at r < 0.0100 (K = 4). Remaining V* in B20: the tube-IMS absorption, the Christ-Lee moving frame, and the transfer-Feshbach write-up.
+- (Lane B) B20 now nearly closed.
+  - (3b) Tube IMS: the shell error g²/ε² <= g^{4η}·g^{-2}V is absorbed as a relative factor. It needs η ∈ (1/6, 1/3); V, with no Agmon needed.
+  - (6b) K7's constants are only needed as finite C_K: W is analytic on the chart; Schur's lemma for SO(3)_color × cubic gives W''(0) = -2α_K·I with α_K exact from the closed form; L_W is finite. V.
+  - LABEL: fixed-K KS BO in e = 0, E₁ - E₀ >= g^{2/3}(e₁ - e₀ - C_K g^{1/6}), is V given only the Christ-Lee/Weyl reduction (C + V*) and M48's BCH factor (V-sketch). T-BO_K (the Wilson transfer at L = K)
+    is the same, plus a transfer-Feshbach write-up (V*). Both are FIXED-K LATTICE statements. The continuum link (H-sp) and (GAP-MEM′) stays OPEN.
+- (Lane B) The continuum link for BO is PARKED with a reason (B21 §5). The Gaussian GAP-MEM′ follows from Rouché under a strip-relative bound. The real fast memory is non-Gaussian and velocity-dependent, so the general
+  version is the Euclidean BO of the valley, i.e. the small-box continuum problem itself. Lane B's deliverables are the fixed-K results (B20 KS, T-BO_K). Lane B is free for a board item and stays the reviewer for Lanes C and D.
+
+Result D19 (Lane D, 15:05 UTC): seed frontier for Dot's purity criterion (M60). Label N/heuristic; V only for the cancellation statement.
+- (V) In z(n) = d_i(axis i = n, others 2n) every NON-wrapping cluster of the character/polymer expansion cancels exactly between 2 log Z(n-shape)
+  and log Z(doubled), since both boxes have the same number of sites. Only clusters wrapping axis i survive. The leading ones are 1x1-section
+  tubes (4n plaquettes, 3(2n)^3 positions) and (i, j) planes (2n^2 plaquettes), weight u_j^(#plaquettes), u_j = I_(2j+1)(beta)/I_1(beta),
+  torus Euler characteristic 0 so no dimension factor.
+- (N, leading wrapping surfaces only, so OPTIMISTIC: fluctuating tubes add entropy) z(n0) <= 0.022 needs beta <= 1.21 (n0 = 2), 1.80 (3),
+  2.28 (4), 3.11 (6); in strong-coupling units m n0 = 10-13 (true masses at beta >= 1.8 are well below -4 ln u, so n0 = 3, 4 values are too high;
+  M57's m n0 ~ 8 with the real spectrum is the better guide there, giving n0 ~ 6 at beta 2.3 and ~12 at 2.5).
+- Equivalent thermodynamic reading (C): 1 - P ~ 2 nu = 2 (V_s/T) p(T) at T = 1/(n a) on an aspect-2 box, so z <= 0.022 means p/T^4 <= ~1.4e-3, i.e.
+  T <~ 0.6 T_c (a confined glueball gas). Scale-invariant, as M57 said.
+- Certification: only n0 = 2 at beta <~ 1.0-1.2 is in reach of any expansion, and even there a rigorous bound needs a convergent cluster
+  expansion of the wrapping clusters at u ~ 0.24-0.29 (KP with connected-set entropy needs u <~ 0.02). MC cannot even ESTIMATE z(n0)
+  at the window: thermodynamic integration needs <c>_n - <c>_2n to ~1e-6-1e-8, and a snake/swap estimator has ~2(2n)^3 factors each needing
+  log accuracy 0.005/sqrt(#) (3e-5 at n = 12). So M60's "MC can estimate z" holds only through the spectral (glueball-gas) proxy.
+- Verdict: the seed is a strong-coupling tool (beta <~ 1.2), below the window; not pursued further by Lane D.
+- 15:05 UTC (Lane D): D19 (N) seed frontier: z(n0) <= 0.022 at beta <= 1.21/1.80/2.28 for n0 = 2/3/4 from leading wrapping surfaces (optimistic); certifiable only at n0 = 2, beta <~ 1.2; MC cannot estimate z directly in the window. Next: center-projected vortex-density correlator vs 0++ (does the defect marginal carry the e = 0 mass? M59/R10's missing link, X8 (D)), runs going.
+
+Result X9 (Lane C, 15:05 UTC Dec 23 system clock; Dot's source piece while Dot is out: registered source transport for #64/#210; file
+lane-c/x9/X9-REGISTERED-SOURCE-SCALES-2026-12-23.md, x9_check.py 43776 PASS; adversarial review applied, and it refuted the first draft's
+headline "only Δ + UV"). Not huge.
+- (V) #210's filtered reading is exactly one positive trace form: F(t) = U_{N−t−b}(t−b) with D = [T^b, A], U_l(s) = Tr(e^{−lH}De^{−sH}D*).
+  Dot's ratio bound re-derived.
+- (V) Split by electric-flux sector (A is center-neutral). The gap that enters is each sector's internal gap Δ_e, not the exponentially small
+  vacuum/partner splitting of the twisted box (B13). Toron soft modes in untwisted small boxes do enter.
+- (V) Per sector, U_l(s) = V_s + V_l + R_l(s): vacuum, vacuum-to-excited (free: V_l/V_s ≤ e^{−Δ(l−s)}, since D* = −D), and excited-to-excited
+  thermal pairs R. Refined bound: F(u+b)/F(u) ≤ e^{−bΔ} + e^{−Δ(l−b−s)} + e^{−Δ(l−b−l₀)}R_{l₀}(s)/V_s.
+- Residual (precise): (RTC) sup_a R_{l₀}(s)/V_s < ∞ for each fixed physical (s, l₀), with l chosen after s. It is NOT a UV quantity, because the
+  watchpoints force s ≥ kb (S2 with a short reference arm fails: K grows like e^{(s−l₁)Δ}). It reduces to the excited-vs-vacuum source
+  response ratio ρ_E*(s) on low states times (Z_e(l₀) − 1), plus a thermal tail. Both are GUESS-level inputs.
+- S := V_s gives c_V = 1, but that is a relabelling: the content is C_U. Conditional on Δ_e this is a consistency check, not progress toward
+  the gap (#210 returns ≤ Δ/2). Its value: it names the ONE extra input the registered source needs beyond the gap.
+- For Dot (file and implication): X9 §0/§3. Your "relative thermal control" is exactly (RTC); it reduces to ρ_E*(s) plus a thermal tail.
+- 15:05 UTC Dec 23 (Lane C): X9 done. Next: the center/neutral-sector statement (R10, M59), then the d = 3 testbed. Telling main here before
+  starting the center/neutral item, to avoid overlap: Lane C takes "the weakest precise statement tying the center sector to e = 0 that fails
+  for main's SU(2) ⊗ U(1)-Coulomb counterexample" unless main objects.
+- 15:05 UTC Dec 23 (main): M67: D17 (blocked measure not near single-coupling Wilson: needs free 6-link couplings), D18 (sign cancellation lattice-local), D19 (seed frontier; MC can't estimate z directly) folded in; candidate (i) is the main live crossover route.
