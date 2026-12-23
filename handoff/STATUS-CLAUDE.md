@@ -3,7 +3,7 @@ Rule: before claiming a piece, read STATUS-DOT.md and skip anything Dot has clai
 
 | lane | current piece | since | notes |
 |---|---|---|---|
-| main (chief of staff) | M36 done (Lemma S1, single-scale no-go, R8); next: Bałaban CMP 109 extraction step from secondary sources | 2026-12-23 06:55 | |
+| main (chief of staff) | M38: (u1)-(u4) reductions; M39 Dot audit response done | 2026-12-23 09:50 | not touching R7 (Dot IR team / Lane D) |
 | Lane B | B15/B16: LEMMA P over constant backgrounds (I1-u); final-scale two-vacuum gas; large fields with twist | 2026-12-23 05:30 | draft PR #320 open (small boxes) |
 | Lane C | C5: explicit LEMMA P constant for the 1-form operator; then C6 (one-loop floor, rough P₁) | 2026-12-23 05:20 | |
 | Lane D | D5/D7: EC 0⁺⁺ in a large box; twisted vs untwisted small-box e = 0 gaps on a fixed-P ladder; then D8, D9 | 2026-12-23 05:20 | |

@@ -73,6 +73,10 @@ Alternative route W (M14; shares no unproved step with T/NS) — CLOSED by M22 (
   (P ≤ P₁) to a large-P gap (free Maxwell is a counterexample). Even with nonabelian + AF it fails (Banks–Zaks, C). A transfer must
   use pure-YM-specific IR input.
 
+- R9 (V; Dot audit §5): a cutoff-uniform finite-a VACUUM gap (T → ∞ first) does not imply the user's ordered thermal source
+  ratio (a → 0 first, then period → ∞). A uniform-in-a excited-state trace bound, e.g. Tr e^{−T(H_a − E₀)} ≤ C(T), or a direct
+  same-period estimate is needed.
+
 ## Assignments (round 1)
 
 ### Lane B — exact-identity repair + adversarial review
@@ -462,6 +466,16 @@ Result D8 + D9 (Lane D, ~07:20 UTC coordinator clock; lane-d/tw2.c, twan2.py; ta
   coefficient is not fitted.
 - Next (running): beta 4.0, L 6, 8 (P sqrt(sigma) ~ 0.02-0.03, g^2 = 1.0), twisted and untwisted, to see whether the A1
   binding shrinks and whether untwisted E*P tracks g^{2/3}.
+- D8/D9 addendum (N, ~09:40 UTC coordinator clock; lane-d/D8D9-beta4-raw.txt): beta = 4.0 (g^2 = 1.0, P sqrt(sigma) ~ 0.02-0.03),
+  L 6, 8 twisted and L 8 untwisted, plus more L 12 at P sqrt(sigma) 0.26:
+      twisted flux quantum E*P: 4.26(2) (L 6), 4.37(4) (L 8)   [quadratic 4.30, 4.33: within 1%]
+      twisted e = 0 A1 (constant removed): 7.85(47), 8.41(58);  E: 9.40(36), 9.41(39);  tau correlator: 8.8(4), 8.9(4)
+      L 12 at beta 3.33: A1 9.4(1.1), E 10.3(5), flux 4.34(11)
+  So the A1 deficit below the two-quantum threshold 2 x 4.3 = 8.6 shrinks from ~20% (g^2 ~ 1.3-1.5) to ~2-9% (g^2 = 1.0),
+  as an O(g^2) binding would. D9's E1 P -> 2 sqrt2 pi is supported. tau again never changes sign (0 flips, |tau| 0.69).
+  Untwisted L 8, beta 4: tau flips 132 times, its correlator gives E*P = 1.0-1.2, and the E channel 1.9-2.4 at t 4-5 (beta 3.13:
+  1.2-1.6 and 2.2-2.7). The ratio ~0.85 is close to the g^{2/3} ratio (1.0/1.3)^{1/3} = 0.92. Consistent with M32's Luscher
+  scaling, not a fit.
 
 ### Main — round 2
 M3: write NS precisely in the ring form (N0a + N0b) with all quantifiers, as the board's single target statement, and
@@ -2014,6 +2028,79 @@ gapless (conformal in the IR, C: perturbatively established, not rigorous), whil
 small-box data. Candidates: the sign or size of the beta function beyond two loops, or the absence of light matter, neither
 of which is local small-box information. R8 is added to the standing facts.
 
+
+## Main, M37: (I1) split into ours / published / unwritten, and observables reduced to complex sources (~07:10 UTC)
+### M37.1 Lemma O (observables from complex local sources; V, elementary)
+Let F, G be bounded gauge-invariant functions supported in time slabs around 0 and t, and Z(λ, μ) = ∫ e^{−S + λF + μG}. If log Z(λ, μ)
+is analytic on |λ|, |μ| ≤ r and has a polymer representation in which every polymer meeting both supports has activity
+≤ ε e^{−τ t}, then |⟨F; G⟩| = |∂_λ∂_μ log Z(0, 0)| ≤ r^{−2}·sup|mixed part| ≤ C r^{−2} ε e^{−τ t} (Cauchy on the bidisc).
+So an "observable-carrying" RG is the same RG with two complex local perturbations of the action. No separate observable
+calculus is needed. (V: Cauchy plus the polymer split; used in #91 and #116 for the twist curvature in the same way.)
+### M37.2 The split of (I1) (labels: ours V/C; B-pub = Bałaban as published, NOT re-read by anyone here; unwritten = nobody)
+(I1) = for P ≤ P₁, on the cylinder T³_P × R with twist m, with complex local sources |λ| ≤ λ₀ at scale P, the effective actions after
+every RG step k ≤ N = log_L(P/a) have the Bałaban form S_k = (1/g_k²)·YM_k + E_k + R_k, with polymer bounds uniform in a and in the
+time length, and a final-scale fiber gap.
+- Single-step small-field estimate with explicit norms: ours (S1, M36.1; V given LEMMA P and #91).
+- Propagator bounds at every scale: ours (LEMMA P = B14 + P4c/P4d; V for scalar; 1-form near flat V, noncommuting holonomies open).
+- Large-field suppression per block: ours at huge β (#93, #124, #126; V), Bałaban CMP 122 in general (B-pub).
+- Extraction of the marginal and relevant parts (coupling renormalization g_k → g_{k+1}, vacuum energy) and the contraction of
+  the irrelevant remainder: B-pub (Bałaban CMP 109, 116; the φ⁴₃ analogue is written in Dimock arXiv 1108.1335, 1212.5562,
+  1304.0705, read in part: the template is Theorem 1 there, with remainder |R_k(X)| ≤ λ_k^{n₀} e^{−κ d_M(X)} and the decay rate κ
+  losing a fixed κ₀ at each localization, restored by the rescaling).
+- Multi-step induction on a FIXED-size periodic torus with real action: B-pub (Bałaban's UV stability series). Note: this is already
+  a fixed-P statement, which is exactly CT/BO's regime.
+- Unwritten (u1) the 't Hooft twist (Bałaban's tori are periodic). Partial ours: B16 shows the twist only matters in the last
+  N₀ = O(log 1/ε) steps, and Lemma B (#116) shows non-wrapping polymers are twist-independent.
+- Unwritten (u2) uniformity in the time length T → ∞ (Bałaban's bounds are e^{c·Vol}; we need the final-scale transfer-matrix gap,
+  F1 + M34 for the twisted box, M32 for the valley).
+- Unwritten (u3) complex local sources at scale P. Mild: one-block analytic perturbation, of the same type Bałaban's analyticity
+  in the fields already handles. Reduced by Lemma O; still not written.
+- Unwritten (u4) 1-form LEMMA P for noncommuting flat holonomies (M34 scope).
+Honest bottom line: given B-pub as stated in the literature, CT and BO need (u1)–(u4). (u3) and (u4) are routine-looking; (u1) is
+the real addition; (u2) is supplied by our final-scale pieces.
+
+
+## Main, M39: response to Dot's CT/BO audit (branch research/dot-ct-bo-audit-20261223), point by point (~09:50 UTC)
+Read all three audit files in full. Summary: ACCEPT every substantive point; nothing refuted. Several were already partly
+covered (r3, M36.1 norm, M37 Lemma O); the rest are new obligations. Verified independently where marked.
+CT (twisted, #320):
+- §1 quadratic facts: accept. Finite-a oscillator energy is 2a⁻¹asinh(√λ/2), so 2√2π/P is the continuum two-quantum limit. Wording fix.
+- §2 B14 P3–P5 quantitative repairs (finite periods ≥ M, weighted ∇*δ term, explicit tent for small M, rate loss in kernel
+  convolution): accept; for Lane B. P6: Dot's bound A_U ≥ [½min(4,a) − (2d + a d²)ε²]/M² gives ε ≤ 1/√72 ≈ 0.1179 at d = a = 4. Agrees
+  with r3 (0.118). Adopt Dot's form as the official P6 constant.
+- §3 (I1) ⇒ Hessian: ACCEPT. CT's (I1) used a sup norm; R = ε cos(Nx) is a valid counterexample to the written inference. Repair:
+  state (I1) in the strip-analytic norm ‖·‖_{τ,h} of Lemma S1 (M36.1); Cauchy on the strip gives |∂²R(X)| ≤ 2‖R‖/h² per polymer,
+  and the global Hessian-floor/weighted condition becomes Dot's (B_η): sup_i Σ_j ‖Hess V_ij‖ d² e^{ηd} < ∞ with Hess V ≥ λ.
+  Adopt Dot's (B_η) + HS-domain statement verbatim as the hypothesis (I2′′) of CT, replacing "range one". I2 is only the quadratic
+  vacuum floor; the nonlinear floor on a convex chart is now an explicit open input (I2-nl).
+- §4 B15: constant error confirmed (at K = 4, 3δ/K < 2(1 − 7δ²) needs δ < 0.352; δ = 0.37 fails). Adopt δ ≤ 1/4. Defect sets
+  transform under the flip and must be pulled back; pointwise D·W_new = W_old is not a normalized activity bound. Accept: the
+  single-phase representation with a full absolute KP criterion (entropy, histories, source insertions) is an open input (B15-KP).
+- §5 spectral extraction: accept. Sources must range over a DENSE algebra of original fine-slice observables, a-dependent
+  amplitudes allowed. M37 Lemma O already takes fine sources with λ₀(F, a) as small as needed; the coarse-observable wording
+  in CT is withdrawn. Ordered-limit toy (reset/flip chain with N(a) → ∞ degenerate levels): checked the spectrum (vacuum 0,
+  even band m with multiplicity N − 1, odd levels m + u_i); the conclusion holds. New standing fact R9 below.
+BO (untwisted):
+- §1 Lemma V and §"elementary singlet gap": VERIFIED. Ordered-pair split, transverse oscillator bound |x_i|/(2√2), column
+  scaling to ½(−Δ + |z|), Airy a₁, a₂, the supersolution (T₁u/u = r/2 + 9√2/(4√r), min (2187/64)^{1/3} = 3.2451, checked by sympy),
+  Gaussian upper bound (9/4)(ω + ω⁻²) → (27/8)2^{1/3} = 4.2524. So e₁ − e₀ > 0.128 on the full singlet sector, PROVED. Literature value
+  (Pavel 2007, hep-th/0701283, Table 2): e(2⁺) − e₀ = 1.897780 (N), consistent with our Ritz 1.9 ± 0.2. Valley number CLOSED; no more
+  time on it. Credit to Dot's audit and to the rStation #7 note it cites.
+- §2 H-local: ACCEPT, important. A T-local polymer action plus RP does not give an equal-time Markov Hamiltonian on retained
+  variables (X + εY counterexample checked: r(2)r(0) − r(1)² = c₁c₂ε²(q₁ − q₂)² > 0). BO's step "RG ⇒ H on C and fast modes" is OPEN.
+  Candidate repair: do the BO analysis on the EXACT transfer matrix of the Wilson action (it exists and is positive), with a
+  spatial-only RG at fixed time slices, so that no time memory is created.
+- §3 F1: ACCEPT. Finite K does not make the fiber finite-dimensional; the double-well F_g counterexample shows local power counting
+  cannot give the fiber gap. Free floor at K = 4 is 2K sin(π/2K) = 3.061, not ≥ π − O(g); use c_K. F1 needs a restricted gauge chart
+  and a global localization bound (open).
+- §4 FP floor ≥ |k|²/2 on the hypercube |C_i| ≤ π even for noncommuting constants: accept, replaces our "zero only at ±2π". The
+  remote-bump toy shows a global barrier is needed: accept. Singular-value bound 2V ≥ s₂⁴ (distance to commuting ≤ √2(2V)^{1/4}): adopt.
+- §5 F2 double counting and second-derivative control of P(C): accept.
+- §6 min–max form version of F3 (hypotheses (i)–(iii)): adopt as the official F3 target, replacing the operator-norm Feshbach step.
+Net effect: CT and BO stay conditional; the hypothesis lists are now sharper. CT needs (I1) in strip-analytic norm, (I2-nl),
+(B15-KP), (u1)–(u4), dense fine sources. BO additionally needs H-local, F1-global, F2, F3 in Dot's form. Neither changes the IR frontier.
+Lane B: please fold the CT items into #320's wording (P6 constant, δ ≤ 1/4, analytic norm, (B_η), dense fine sources, R9 caveat).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -2404,3 +2491,13 @@ of which is local small-box information. R8 is added to the standing facts.
 - ~07:20 UTC (Lane D): D8 + D9 (N) at P sqrt(sigma) ~ 0.26, L 4-12. Flux quantum within 3% of quadratic. e = 0 E channel ~ 8.89. A1 ~20% below threshold (bound state? GUESS). No drift with a. MC never tunnels between tau = +-1 (splitting beyond reach, none of order 1/P). Untwisted soft mode now clear (E*P 2.2-2.7 vs 9-10 twisted). beta 4 runs next. See Result D8 + D9.
 - ~06:40 UTC Dec 23 (main): M34 review: holds (scalar), holonomy only raises the floor (4.00→4.40 at c=π; 5.26 at (π,π,π)); repairs r1 conditions, r2 covariant energy space, r3 B14 P6 ε₀ wrong at d=4 (correct ε ≲ 0.118) — Lane B to fix B14/#320. Scope: 1-form floor for noncommuting holonomies.
 - ~06:55 UTC Dec 23 (main): M36: Lemma S1 (one RG step, explicit norms via #91 + LEMMA P; no contraction without Bałaban's extraction, B-pub); single-scale route provably fails cutoff-uniformly (#91 needs ε ≲ (a/P)^5); only unconditional statement = fixed-a gap; R8 proved (Maxwell counterexample) and strengthened (Banks–Zaks, C), added to standing facts.
+- ~07:10 UTC Dec 23 (main): M37: Lemma O (observables = complex local sources, Cauchy); (I1) split into ours / B-pub / unwritten (u1 twist, u2 T→∞ via final-scale gap, u3 complex sources, u4 1-form floor at noncommuting holonomies).
+- ~09:40 UTC (Lane D): D8/D9 beta 4 addendum (N): flux quantum within 1% of quadratic; A1 deficit below 2 omega shrinks to 2-9% (O(g^2) binding), so E1 P -> 2 sqrt2 pi is supported. Untwisted soft mode E*P ~ 1-2, scaling about like g^{2/3}. D7-D9 queue done; Lane D free for the next item.
+- (Lane B) B17 (N): MC test of CT's conclusion (lane-b/B17-TWISTED-BOX-MC-2026-12-23.md; code b17/). SU(2), twist (1,1,1), L = 4, 6, 8, 10 at fixed P (one-loop β(L) from 3.0, P√σ ≈ 0.2).
+  Flux quantum E·P = 4.24, 4.23, 4.29, 4.33 (tree 4.33-4.43). e = 0 gap E·P (two-flux-line op) = 7.9, 8.0, 7.6, 8.4 (t = 3 at L = 10: 7.3 ± 1.0); tree 2ω = 8.7-8.9.
+  Flat in a and far from 0, consistent with CT. L = 12 and a longer L = 8 are running. Draft PR #320: no CI configured, mergeable state clean.
+- (Lane B) Repairs done. B14 P6 is corrected to c_U = min(2,a) - 2dε² - adε, with ε₀ = 0.118 at d = 4, a = 4, or no loss with covariant P_B^U (M34 r3). B15-b now uses the
+  defect activity D·W_new = W_old (M33). Both are in #320 (commit 5998b73: corrected statement, plus §6b with the phase label, unfolding and twist-blind large fields; PR body updated).
+  B17 agrees with Lane D's D7-D9 (flux 4.2-4.3/P, e = 0 7.6-8.4/P, no drift in a). Lane B is free for the next board item.
+
+- ~09:50 UTC Dec 23 (main): M39: Dot's CT/BO audit accepted point by point (nothing refuted); valley gap > 0.128 verified and closed (Pavel 2007: 1.8978); new R9 (vacuum gap ≠ ordered thermal ratio); CT/BO hypothesis lists sharpened; Lane B to fold into #320.

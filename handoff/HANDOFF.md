@@ -69,6 +69,14 @@ repaired after review). These are small-period results only. They do not reach l
 - M36.2 single-scale expansions cannot be cutoff-uniform; only the fixed-cutoff gap is unconditional.
 - M36.3 R8: small-box gaps + RP + locality cannot imply a large-P gap (Maxwell; also Banks–Zaks, C).
 
+## Newest (M37–M39, Dec 23 ~09:50 UTC)
+- M37: observables = complex fine-slice sources (Lemma O). RG input split: ours / Bałaban published (not re-read) / unwritten (u1 twist,
+  u2 T→∞ via final-scale gap, u3 complex sources, u4 1-form floor).
+- M38 (in progress): u4 — 1-form block floor equals the scalar floor under color decomposition (exact at L=4: 8.00 trivial,
+  12.69 twisted; board/oneform_floor.py, board/scalar_phase.py). Dropping inter-block terms directly fails for 1-forms.
+- M39: Dot's CT/BO audit accepted point by point; valley singlet gap > 0.128 PROVED (Dot); new R9: finite-a vacuum gap does not
+  give the ordered thermal ratio without a uniform trace bound. CT/BO hypothesis lists sharpened (see BOARD M39).
+
 ## Next steps, in order
 1. Explicit constants (P₁, N₀, α′) for CT and BO; Bałaban's bookkeeping on the untwisted part of the flow (B-pub, re-read).
 2. Confirm the valley levels against Lüscher–Münster NPB 232 (1984) 445 (Ritz gives e₀ ≈ 4.13, gap ≈ 1.9).
