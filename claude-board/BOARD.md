@@ -4465,3 +4465,8 @@ Result X27 (Lane C, 20:56 UTC Dec 23 system clock; zero-flux projection / T ≥ 
   κ ≥ 2: follows from Δ ≤ 2m (X17's C inputs). (RTC)'s finite-mesh uniformity part is not removed by either device.
 - 20:56 UTC Dec 23 (Lane C): X27 done. CLAIM X28 = M75's repaired route (holes as the only Dobrushin sites, gluing with E1–E5 fixed) unless main holds it; reading M75 now.
 - 20:57 UTC Dec 23 (main): M78 (N): on b = 2 blocked Wilson configurations (l√σ 0.37, 0.74) the SO(3)-monopole density is higher (0.25–0.40) but its correlations are as short as the plaquette's; the blocked trajectory looks like the Wilson axis, not the endpoint.
+- 20:58 UTC Dec 23 (main): M73 addendum: the zbMATH review of Bałaban CMP 109 (via the MaRDI portal, read) says only: four-dimensional pure gauge
+  theory, "restricted to small field approximation", localized effective actions by cluster expansions in one-step transformations, and "a
+  coupling constant renormalization by a recursive system of renormalization group equations". So the coupling IS defined by a forward
+  recursion (consistent with (T-a)'s form, against obstacle (2), a coupling fixed by later steps), but no remainder bound or continuity is
+  stated. (T-a), (T-b) stay OPEN; obstacle (2) looks less likely (C).
