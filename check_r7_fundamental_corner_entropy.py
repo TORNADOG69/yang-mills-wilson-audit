@@ -118,3 +118,136 @@ with TemporaryDirectory() as d:
     assert Q(3*189*9,16000)<Q(319,1000)
     print("PASS: 36047 exact edge-disjoint local adjoint comparisons and global constants")
 
+    # Independent dense triangle calibration via direct matching enumeration.
+    tri_cpp=r'''#include <array>
+#include <vector>
+#include <iostream>
+#include <cassert>
+#include <cstdint>
+using namespace std;
+using U=uint64_t;using Pair=pair<int,int>;using Matching=vector<Pair>;
+vector<Pair> edges;vector<int> inc[8];vector<Matching> choices[8];vector<Pair> missing;
+int pp[24],sz[24],comp;
+vector<Pair> undo;
+int findr(int x){while(pp[x]!=x)x=pp[x];return x;}
+void join(int a,int b){a=findr(a);b=findr(b);if(a==b)return;if(sz[a]<sz[b])swap(a,b);undo.push_back({b,sz[b]});pp[b]=a;sz[a]+=sz[b];--comp;}
+void rollback(size_t k){while(undo.size()>k){auto [b,s]=undo.back();undo.pop_back();sz[pp[b]]-=s;pp[b]=b;++comp;}}
+void gen(int v,const vector<int>&x,int mask,Matching a){if(!mask){choices[v].push_back(a);return;}int j=__builtin_ctz(mask);int m=mask^(1<<j);for(int k=j+1;k<(int)x.size();k++)if(m>>k&1){a.push_back({x[j],x[k]});gen(v,x,m^(1<<k),a);a.pop_back();}}
+U Z=0,K[3]={0,0,0},N=0;
+void go(int v){if(v==8){N++;U w=1ull<<(2*comp);Z+=w;for(int t=0;t<3;t++){auto [u,z]=missing[t];int n=0;for(int i:inc[u])for(int j:inc[z])n+=findr(i)==findr(j);assert(n%4==0);K[t]+=w*(n/4);}return;}for(auto&a:choices[v]){size_t q=undo.size();for(auto [i,j]:a)join(i,j);go(v+1);rollback(q);}}
+int main(){int mask=7733247,e=0;for(int u=0;u<8;u++)for(int v=u+1;v<8;v++)if(u/2!=v/2){if(mask>>e&1){int j=edges.size();edges.push_back({u,v});inc[u].push_back(j);inc[v].push_back(j);}else missing.push_back({u,v});e++;}assert(edges.size()==21&&missing.size()==3);for(int i=0;i<8;i++)gen(i,inc[i],(1<<inc[i].size())-1,{});comp=edges.size();for(int i=0;i<comp;i++)pp[i]=i,sz[i]=1;go(0);cout<<"N="<<N<<" Z="<<Z<<" K="<<K[0]<<","<<K[1]<<","<<K[2]<<"\n";assert(Z==573078528ULL);for(int i=0;i<3;i++)assert(K[i]==915451904ULL);}
+'''
+    tri_f=Path(d)/'triangle.cpp'
+    tri_f.write_text(tri_cpp)
+    tri_exe=Path(d)/'triangle'
+    run(['g++','-O3','-std=c++17',str(tri_f),'-o',str(tri_exe)],check=True)
+    print(run([str(tri_exe)],check=True,capture_output=True,text=True).stdout.strip())
+    # Exact cyclic cancellation bound for at most three adjoint corners.
+    from itertools import combinations
+    Zdense,Kdense=573078528,915451904
+    assert Q(9*Kdense,16*Zdense)<Q(9,10)
+    def L(m,n):
+        z=min(m,n)
+        return Q(3*z,z+2)
+    kcounts=[0]*4
+    caps={1:Q(382,1000),2:Q(86,100),3:Q(291,100)}
+    dense_cases=0
+    for mask,c,z,n4,n6 in rows+[(0,0,1,0,0)]:
+        deg=[0]*8
+        for j,(u,v) in enumerate(edges):
+            if mask>>j&1:
+                deg[u]+=1
+                deg[v]+=1
+        old=Q(z)*Q(2,3)**n4*Q(1,3)**n6
+        base=old*old/Q(98,25)**c
+        missing=[(u,v) for j,(u,v) in enumerate(edges) if not (mask>>j&1)]
+        for k in (1,2,3):
+            for S in combinations(missing,k):
+                a=[0]*8
+                for u,v in S:
+                    a[u]+=1
+                    a[v]+=1
+                if any(a[i]==1 and not deg[i] for i in range(8)): continue
+                kcounts[k]+=1
+                R=[L(deg[u]//2,deg[v]//2) for u,v in S]
+                lam=[L(deg[u]//2+a[u]-1,deg[v]//2+a[v]-1) for u,v in S]
+                assert all(x<=2 for x in lam)
+                if k==3 and mask==7733247:
+                    assert z==Zdense and len(missing)==3
+                    R=[Q(9,10)]*3
+                    dense_cases+=1
+                total=sum(lam,Q(0))
+                M=R[0] if k==1 else (total+sum((r*max(Q(0),total-l-1) for r,l in zip(R,lam)),Q(0)))/k
+                assert base*M*M<caps[k]
+    assert kcounts==[0,5668,30753,111099] and dense_cases==1
+    for k,U in caps.items():
+        assert Q(567,1000)**k*U<Q(810,1000)**k
+    print("PASS: exact cyclic cancellation comparisons 5668 singles / 30753 pairs / 111099 triples; coefficient .996^F .810^A")
+
+    # Four-adjoint cyclic-subset density slack; independent dense-cycle replay.
+    cal_cpp=r'''#include <array>
+#include <vector>
+#include <iostream>
+#include <cassert>
+#include <cstdint>
+using namespace std;
+using U=uint64_t;using Pair=pair<int,int>;using Matching=vector<Pair>;
+vector<Pair> edges;vector<int> inc[8];vector<Matching> choices[8];vector<Pair> missing;
+int pp[24],sz[24],comp;
+vector<Pair> undo;
+int findr(int x){while(pp[x]!=x)x=pp[x];return x;}
+void join(int a,int b){a=findr(a);b=findr(b);if(a==b)return;if(sz[a]<sz[b])swap(a,b);undo.push_back({b,sz[b]});pp[b]=a;sz[a]+=sz[b];--comp;}
+void rollback(size_t k){while(undo.size()>k){auto [b,s]=undo.back();undo.pop_back();sz[pp[b]]-=s;pp[b]=b;++comp;}}
+void gen(int v,const vector<int>&x,int mask,Matching a){if(!mask){choices[v].push_back(a);return;}int j=__builtin_ctz(mask);int m=mask^(1<<j);for(int k=j+1;k<(int)x.size();k++)if(m>>k&1){a.push_back({x[j],x[k]});gen(v,x,m^(1<<k),a);a.pop_back();}}
+U Z=0,K[24]={},N=0;
+void go(int v){if(v==8){N++;U w=1ull<<(2*comp);Z+=w;for(int t=0;t<(int)missing.size();t++){auto [u,z]=missing[t];int n=0;for(int i:inc[u])for(int j:inc[z])n+=findr(i)==findr(j);assert(n%4==0);K[t]+=w*(n/4);}return;}for(auto&a:choices[v]){size_t q=undo.size();for(auto [i,j]:a)join(i,j);go(v+1);rollback(q);}}
+int main(int argc,char**argv){int mask=stoi(argv[1]),e=0;for(int u=0;u<8;u++)for(int v=u+1;v<8;v++)if(u/2!=v/2){if(mask>>e&1){int j=edges.size();edges.push_back({u,v});inc[u].push_back(j);inc[v].push_back(j);}else missing.push_back({u,v});e++;}assert(!missing.empty());for(int i=0;i<8;i++)gen(i,inc[i],(1<<inc[i].size())-1,{});comp=edges.size();for(int i=0;i<comp;i++)pp[i]=i,sz[i]=1;go(0);cout<<N<<" "<<Z;for(size_t i=0;i<missing.size();i++)cout<<" "<<K[i];cout<<"\n";}
+'''
+    cal_f=Path(d)/'cycle.cpp';cal_f.write_text(cal_cpp);cal_exe=Path(d)/'cycle'
+    run(['g++','-O3','-std=c++17',str(cal_f),'-o',str(cal_exe)],check=True)
+    calibrations={
+        7733247:(573078528,915451904,Q(900,1000)),
+        7863679:(110688768,165302272,Q(841,1000)),
+        3407871:(106421760,170070016,Q(899,1000)),
+        1048575:(103583232,173334528,Q(942,1000)),
+    }
+    for mask,(z,K,u) in calibrations.items():
+        vals=list(map(int,run([str(cal_exe),str(mask)],check=True,capture_output=True,text=True).stdout.split()))
+        assert vals[1]==z and all(j==K for j in vals[2:]) and len(vals[2:]) in (3,4)
+        assert Q(9*K,16*z)<u
+    # all R_B>=0; U stores rational upper bounds on each lower-order insertion.
+    counts4=[0]*5
+    for mask,c,z,n4,n6 in rows+[(0,0,1,0,0)]:
+        deg=[0]*8
+        for j,(u,v) in enumerate(edges):
+            if mask>>j&1:deg[u]+=1;deg[v]+=1
+        old=Q(z)*Q(2,3)**n4*Q(1,3)**n6
+        missing=[(j,e) for j,e in enumerate(edges) if not (mask>>j&1)]
+        U={0:Q(1)}
+        baseface=Q(254,1000)**c*old*old
+        if c: assert baseface < Q(999,1000)**c
+        for k in range(1,5):
+            for S in combinations(missing,k):
+                sm=sum(1<<j for j,e in S);a=[0]*8
+                for j,(u,v) in S:a[u]+=1;a[v]+=1
+                if any(a[v]==1 and not deg[v] for v in range(8)):
+                    U[sm]=Q(0);continue
+                counts4[k]+=1
+                if k==1:
+                    u,v=S[0][1]
+                    M=calibrations[mask][2] if mask in calibrations else L(deg[u]//2,deg[v]//2)
+                else:
+                    lam=[L(deg[u]//2+a[u]-1,deg[v]//2+a[v]-1) for j,(u,v) in S]
+                    total=Q(0)
+                    for sub in range((1<<k)-1):
+                        coeff=Q(0);ms=0
+                        for i,(j,e) in enumerate(S):
+                            if sub>>i&1:coeff-=1;ms|=1<<j
+                            else:coeff+=lam[i]
+                        if coeff>0:total+=coeff*U[ms]
+                    M=total/k
+                U[sm]=M
+                assert baseface*Q(567,1000)**k*M*M < Q(999,1000)**(c+k)
+    assert counts4==[0,5668,30753,111099,298104]
+    print("PASS: four-corner density slack all 298104 quadruples, exact triangle and four-cycle calibration counts")
+
