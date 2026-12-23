@@ -2692,6 +2692,27 @@ in the Hamiltonian lattice theory the gauge-invariant Hilbert space is spanned b
 excitation is made of closed flux; a rigorous "closed flux costs at least c√σ" bound would be the link. Not available.
 Standing fact R10 added: center-twist hypotheses + RP/locality/gauge invariance cannot imply the e = 0 gap.
 
+
+## Main, M60: check of Dot's 4D transfer-purity seed criterion (dot-ir branch, 2026-12-23-r7-four-dimensional-purity-doubling-robust-seed-criterion.md) (14:48 UTC)
+Read in full (claims checked, file untouched). Core steps VERIFIED by hand (V):
+- Purity identity: with p_r = λ_r^t/Z(t, S), d_i = 2B(n) − B(D_in) = −log Σp_r² ≥ 0.
+- Doubling: p′ = p²/P gives 1 − P′ = 2Σ_{r<s}p_r²p_s²/P² ≤ (1 − P)²/(2P²), since Σ_{r<s}p_rp_s = (1 − P)/2 and Σx² ≤ (Σx)².
+- Gap from purity: p₀ ≥ P (as P = Σp² ≤ p₀) and p₁ ≤ 1 − p₀, so λ₁/λ₀ raised to t is ≤ (1 − P)/P = e^d − 1.
+- Window interpolation: f = B/volume is nonincreasing in each side (Schatten monotonicity Tr T^{t₂} ≤ (Tr T^{t₁})^{t₂/t₁}), so for a slice S with
+  sides in [n, 2n], d_time(n, S) ≤ 2n|S|[f(n⁴) − f((2n)⁴)] ≤ 16B(n⁴) − B((2n)⁴) = Δ(n).
+- Robustness: a log-weight change bounded by c per site changes Δ(n₀) by ≤ (16 + 16)c n₀⁴ = 32c n₀⁴.
+Not re-checked: the exact rational majorants (68e², 43e², 74e²), Dot's own checker covers them.
+Scope against our CHAIN (V as logic, heuristic numbers as M57 §3):
+- It is a sound OPEN finite-volume criterion of exactly the kind M57 §2 asked for: one verified seed z(n₀) ≤ 0.022 (with positive transfer
+  in every direction) gives a volume-uniform lattice gap at that β, for all slices with sides ≥ n₀.
+- Robustness is only in the SUP norm of log weights per site, c < η/(32n₀⁴). At n₀ ≈ 12 (the β 2.5 estimate) that is c ≲ 1.5·10⁻⁶η.
+  Bałaban's effective actions differ from Wilson by terms of size O(1) relative to β in irrelevant directions and carry large-field
+  regions, so they are NOT in such a neighbourhood. The seed would have to be computed for the effective (blocked) action itself.
+- Rigorous certification needs log Z to absolute accuracy ≈ 0.01 on lattices of (2n₀)⁴ sites. That is plausible by analytic expansion
+  only for tiny n₀ (2–3), which by the m·n₀ ≈ 8 heuristic means a glueball mass ≈ 3–4 in lattice units, i.e. β ≲ 1–1.2: strong coupling,
+  below the window. At β 2.5 (n₀ ≈ 12) Monte Carlo can estimate z but cannot certify it.
+- So the seed sharpens M53/M57 (it is the concrete form of "an open criterion at fixed coupling") but does not bridge the window.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3512,3 +3533,4 @@ lane-c/crossover/X7-DOT-NEIGHBOURHOODS-VS-X1-2026-12-23.md). Not huge.
 - ~16:20 UTC Dec 23 (Lane C): X7 done (Result X7). Lane C queue empty apart from X6 vs D15.
 - 14:45 UTC Dec 23 (main): M58: Tomboulis–Yaffe gives area law from vortex free-energy decay (finite box, RP), not the gap; missing implication (TY-gap) named; next: gauge analogue of Kanazawa's spin-system box criterion for the e = 0 sector, or its obstruction.
 - 14:46 UTC Dec 23 (main): M59: R10 proved (twist free energies cannot give the e=0 gap; SU(2)⊗U(1)-Coulomb product counterexample); added to standing facts; the nonabelian input must tie the center sector to the neutral sector.
+- 14:48 UTC Dec 23 (main): M60: Dot's 4D purity-doubling seed criterion checked by hand (purity identity, doubling bound, gap from purity, window interpolation, robustness: V); scope: sup-norm robustness c < η/(32n₀⁴) too small for RG effective actions, rigorous seed only for tiny n₀ (β ≲ 1–1.2); doesn't bridge the window.
