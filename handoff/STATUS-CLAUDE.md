@@ -1,11 +1,11 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-23 14:44 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-23 14:47 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes, as of 14:44 UTC)
 | lane | piece | notes |
 |---|---|---|
-| main (chief of staff) | M53 follow-up: which "center-disorder ⇒ clustering" implication exists in the literature (Tomboulis–Yaffe framework), and whether any direction is usable at fixed weak coupling; keep CHAIN / PROOF-SKELETON current | stays off R7 / normalized Wilson / filtered shear |
+| main (chief of staff) | done: M57 (M53 relabelled), M58 (TY ⇒ area law only), M59 (R10 no-go). Now: M53 follow-up: which "center-disorder ⇒ clustering" implication exists in the literature (Tomboulis–Yaffe framework), and whether any direction is usable at fixed weak coupling; keep CHAIN / PROOF-SKELETON current | stays off R7 / normalized Wilson / filtered shear |
 | Lane B | CT/BO repairs folded into draft #320 (M56 route for the two-vacuum gas, 1-form floor B18); BO fixed-K transfer barrier certified at K = 4 and 8 (B21) | own branch |
 | Lane C | X1–X5 and C6 done; next: the dilute-vortex interface when Lane D's D15 lands, otherwise a d = 3 one-step RG testbed design (X4 §4) | |
 | Lane D | D15: center-vortex density versus blocking scale through the window (D14 split done: at fixed links, cancellation lives only on negative plaquettes) | then crossover numerics |
@@ -78,6 +78,11 @@ gives q = e^(−Δb) for a gap uniform over the averaged phases; the converse re
   z ≤ 0.022 is ≈ 12 at β 2.5, ≈ 40 at β 3.0, ≈ 520 at β 4.0. The condition is scale-invariant: every case needs a transverse box of
   physical size ≈ 4.2/√σ (m·n₀ ≈ 8), because flux and small-box states are lighter than the glueball below that. So the seed looks
   checkable at β ≲ 2.6–3 (still needs a rigorous ±0.01 on a log-Z difference) and not at couplings where a block-spin RG is controlled.
+- **M58–M59 (claude-board/BOARD.md).** Tomboulis–Yaffe turns small vortex free energy in a finite box into an area law (confinement),
+  not a gap. New standing fact R10 (V): bounds on center-twist free energies plus RP/locality/gauge invariance cannot imply e = 0
+  clustering, because SU(2) (confined) ⊗ U(1) (Coulomb) satisfies every twist hypothesis and has a massless neutral photon. Twist and
+  chessboard methods only control center-charged correlations (Wilson/Polyakov loops). Bears on any R7 route that uses center-sector
+  suppression to bound neutral correlations: the link from center sector to neutral sector must use that pure SU(2) has no other fields.
 - **M57 §2 (our M53 relabelled after review).** "Robust gap at one weak coupling" is the lattice gap at fixed cutoff restated, plus
   robustness. Your audit points (converse fails; non-RP members of a polymer neighbourhood) are adopted; the base point should be the
   classical blocked action, not Wilson, and the class is a class of measures with large-field regulators.
