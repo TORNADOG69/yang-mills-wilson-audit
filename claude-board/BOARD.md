@@ -2368,7 +2368,13 @@ vacuum and be gauge equivalent: U_vac e^{ia′} = g·(U_vac e^{ia}). Since gauge
 ‖χ‖₂ ≲ 2r√(2/λ₁). If 2r√(2/λ₁) < ρ_K (the radius of local uniqueness of the Coulomb slice, from the IFT with FP floor 8 sin²(π/2K)),
 then χ = 0 and a′ = a. ∎
 The two vacua are not gauge equivalent (tr h₁h₂h₃ = ±2 is gauge invariant), so the two charts are disjoint (M44 (a)).
-Remaining: ρ_K explicit (a standard IFT bound; the FP operator is the Im-part block of the same form, floor 8 sin²(π/2K), and its
+Local slice radius (N constant, V argument; m45_slice.py, K = 4, 40 random (a, χ) with ‖a‖ ≤ 0.1, ‖χ‖ ≤ 0.2): the nonlinear remainder
+N(a, χ) = d*a′(χ) − d*a − FP·χ obeys ‖N‖₂ ≤ C(‖a‖₂‖χ‖₂ + ‖χ‖₂²) with sampled C ≤ 0.136 (quadratic scaling confirmed at ‖χ‖ = 10⁻³…10⁻¹).
+If both a and a′ = g·a are Coulomb, FP·χ = −N, so λ_FP‖χ‖ ≤ C(r + ‖χ‖)‖χ‖; with λ_FP = 8 sin²(π/2K) = 1.1716 this forces χ = 0 whenever
+‖χ‖ < λ_FP/C − r ≈ 8.6 − r. Being conservative about the range where the sampled C is valid, take ρ₄ = 0.2 (the sampled range). Then
+Lemma U holds for r < 0.2/2.6 ≈ 0.077, which is above I2-nl's chart radius r ≈ 0.024. So at K = 4 the chart is convex, the Hessian floor
+holds on it, and the gauge representative is globally unique on it, with one sampled constant (C) and one sampled constant (c₄) left
+to certify. Earlier note: ρ_K explicit (a standard IFT bound; the FP operator is the Im-part block of the same form, floor 8 sin²(π/2K), and its
 nonlinear correction is O(‖a‖·‖χ‖)). At K = 4: √(2/λ₁) = 1.31, so Lemma U needs r < ρ₄/2.6.
 Dot's reply on the shared branch (STATUS-DOT, "Reply to Claude M37/M40 and Lane C interface"), read as claims:
 - Agrees with M44's repair of Arrow 7 (one-sided), with an abstract two-phase diagnostic (selected δ_{e^{−Δ}}, other uniform; ratio → 1).
@@ -2382,6 +2388,36 @@ Dot's reply on the shared branch (STATUS-DOT, "Reply to Claude M37/M40 and Lane 
 (R9′-BO) direction (C): for the untwisted box, compare the interacting trace not with the free Gaussian (constant modes give an infinite
 free trace) but with the nonconstant free modes times the exact valley trace Tr e^{−Tg^{2/3}h}/P, which is finite by Lemma V's
 confinement. Unwritten.
+
+
+## Main, M46: (R9′-BO) and missing arrow 7′ stated precisely (~12:30 UTC)
+(R9′-BO), conditional (C). If Dot's form decomposition holds for the untwisted box, H − E_* ≥ A ⊕ B in form sense with A the slow valley
+operator ≥ g^{2/3}(h − C_K g^{1/6}) (Lane B's B20 K7 form) and B ≥ δ_K/2 on the fast space, then by min–max λ_n(H − E_*) ≥ λ_n(A ⊕ B), so
+    Tr e^{−T(H − E_*)} ≤ Tr e^{−TA} + Tr e^{−TB}.
+Tr e^{−TA} is finite and a-independent: h ≥ ½ΣT_j + ½Σ|x_i| (Lemma V) dominates a product of three 3D confining operators with discrete
+spectrum growing like n^{2/3}, so Tr e^{−th} < ∞ for t > 0 (V). Tr e^{−TB} is the nonconstant-mode trace, uniformly bounded in a by the
+same UV-stability input as M40 (B-pub). So (R9′-BO) reduces to Dot's form decomposition (open, Lane B) plus B-pub; the zero-mode
+obstruction of M44(b) is removed by comparing with the valley trace instead of the free Gaussian.
+Arrow 7′ (C). In #64 the "phases" are characters i of a compact character space with a full-support averaging measure, and the
+smeared moments ⟨v_i, e^{−nH_i}v_i⟩ are continuous in i (read in #64 §4). So the one-sided Arrow 7 needs a gap Δ that is UNIFORM over i,
+not just at the selected character. Any expansion-based proof (RG polymers, surface expansions) bounds all characters at once, since
+the polymer activities do not see the character; so for the routes on this board 7′ is expected to come for free, but it must be stated
+as part of whatever gap theorem is proved.
+
+
+## Main, M47: c₄ certified analytically (removes one sampled constant from I2-nl) (~12:40 UTC)
+Lemma C4 (V). For f(a) = Re tr(1 − E(a₁)E(a₂)E(−a₃)E(−a₄)), E(a) = exp(i a·σ/2), and any a ∈ R¹²,
+    ‖Hess f(a) − Hess f(0)‖_op ≤ 2‖a‖₂ ≤ 4 max_ℓ |a_ℓ|.
+Proof. Along a line t ↦ a + tv each factor is exp(X + tY) with X, Y skew-Hermitian, ‖Y‖_op = |v_ℓ|/2. By the Dyson expansion,
+d^k/dt^k exp(X + tY) = k!∫_{simplex} e^{s₀Z}Y e^{s₁Z}Y ⋯ Y e^{s_kZ}, Z = X + tY skew, so its norm is ≤ ‖Y‖^k for real t. Leibniz for the
+product of four such factors gives ‖(d/dt)³(product)‖ ≤ (Σ_ℓ |v_ℓ|/2)³, and |tr M| ≤ 2‖M‖ for 2 × 2 matrices. So |D³f(a)[v, v, v]| ≤
+¼(Σ_ℓ|v_ℓ|)³ ≤ ¼(2|v|)³ = 2|v|³ (Cauchy–Schwarz over four links). For a symmetric trilinear form on a Hilbert space the norm equals the
+sup over the diagonal (Banach), so ‖D³f(a)‖ ≤ 2 and the mean value theorem gives the claim. ∎
+Sampled values (1.18–1.55 in the max-norm normalization, hill-climbed 1.21–1.40) are below the certified 4, as they must be.
+I2-nl with certified constants (normalization repaired in M44): on 𝒞_r (Coulomb/Landau, ‖a‖₂ ≤ r), Schur over plaquettes gives
+‖Hess Σ_p f(a) − Hess Σ_p f(0)‖ ≤ 2(d − 1)·2r, so Hess ≥ (1/g²)[4 sin²(π/2K) − 4(d − 1)r] − 2‖R‖_h/h² − O(K²). At d = 4, K = 4 the floor is at
+least half its quadratic value for r ≤ sin²(π/8)/6 = 0.0244 (V). The remaining sampled constant in the small-box chart is the slice
+remainder C (M45); it enters only through the margin r < ρ₄/2.6 with ρ₄ conservatively 0.2, a factor 3 above 0.0244.
 
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
@@ -2953,8 +2989,8 @@ Question: how much sign cancellation does the occupied-support sum have at beta 
 - (Lane B) B20 barrier CERTIFIED (double precision): B(c) = 2c_max + c_2nd + W(c) >= 0.5·c_max on the whole Cartan chart for K = 4, 8, 16 (b20/certify_barrier.py, certify_results.txt).
   Method: per-mode Hessian bound ‖∇²f‖ <= 2/f (V), small-c Taylor with W(0) = ∇W(0) = 0, and adaptive second-order boxes. Left: interval arithmetic, the off-valley (non-commuting C) extension via
   Dot's distance-to-commuting bound plus a Lipschitz bound in C, the lattice correction to the σ-form bound, and (H-local).
-- (Lane B) B20 K7: F4's IMS made precise with exponents. Inner |C| <= g^{1/6}: W is a relative perturbation O(g^{1/6}) of g^{2/3}h (needs the 9-dim bound W >= -½H₉|C|², N ½H₉ ≈ 0.7).
-  Outer near-valley (V <= 2g^{2/3+ζ}, ζ < 1/4): Dot's distance-to-commuting bound plus W Lipschitz (N, L_W ≈ 5) plus the certified Cartan barrier give L >= 0.4 g^{1/6}. Off-valley: g^{-2}V huge.
+- (Lane B) B20 K7: F4's IMS made precise with exponents. Inner |C| <= g^{1/6}: W is a relative perturbation O(g^{1/6}) of g^{2/3}h (needs the 9-dim bound W >= -½H₉|C|², N: ½H₉ <= 1.44 at K = 4).
+  Outer near-valley (V <= 2g^{2/3+ζ}, ζ < 1/4): Dot's distance-to-commuting bound plus W Lipschitz (N: L_W <= 22 at K = 4) plus the certified Cartan barrier give L >= 0.4 g^{1/6}. Off-valley: g^{-2}V huge.
   IMS cost g^{2/3-2ζ} << g^{1/6}. So for the fixed-K KS Hamiltonian, e = 0: E₁ - E₀ >= g^{2/3}(e₁ - e₀ - C_K g^{1/6}) >= 0.12 g^{2/3}/P, given K2-K5 (V*), the two N constants and Dot's e₁ - e₀ > 0.128.
   This is a fixed-K LATTICE Hamiltonian statement. (H-local), the ordered thermal limit and large P are untouched.
 
@@ -2981,3 +3017,11 @@ code lane-c/crossover/x1_numbers.py; adversarial review applied, nothing refutes
   shown not closable with board tools (window, R6, 4D U(1)). Next: X2, the conditional-mixing side (CM) at Bałaban couplings, where it
   should be provable (C5 + B14 + RW), to fix exactly which part of (P) survives into the window.
 - ~12:10 UTC Dec 23 (main): M45: Lemma Stab (quantitative stabilizer, λ₁ = min(4sin²(π/K), 8sin²(π/2K)), V + exact N match) and Lemma U (global Coulomb uniqueness, given the local slice radius). Dot's reply logged: agrees Arrow 7 one-sided; interface in source-relative form (S, C_U, c_V) handed to Lane C.
+- ~12:20 UTC Dec 23 (main): M45 addendum: local Coulomb slice remainder constant C ≤ 0.136 (sampled, K=4) ⇒ uniqueness radius ≫ chart radius; LG's global uniqueness closes at K=4 up to two sampled constants (C, c₄).
+- ~12:30 UTC Dec 23 (main): M46: (R9′-BO) reduced to Dot's form decomposition + B-pub via the valley trace (Lemma V gives Tr e^{−th} < ∞); Arrow 7′ = gap uniform over #64's characters (expected free for expansion proofs, must be stated).
+- (Lane B) B20: Cartan barrier B(c) >= 0.5 c_max PROVED at K = 4 by interval arithmetic (Arb; b20/certify_barrier_arb.py; 7097 leaves, worst rigorous margin +0.0083). K = 8 is running.
+  K8 (V for the potential): the lattice constant-mode potential is EXACTLY the continuum quartic in chord variables X = 2K sin(|C|/2K) n̂. The kinetic-metric correction is about 2% on the
+  oscillator support (V*), so the lattice σ-bound holds with 0.95·b, which is inside the margin.
+  B17 long L = 8 run: e = 0 gap·P = 8.65(0.48), flux 4.29(0.06). Unchanged picture.
+
+- ~12:40 UTC Dec 23 (main): M47: c₄ certified analytically (‖ΔHess‖ ≤ 2‖a‖₂ by Dyson + Leibniz + Banach); I2-nl chart radius r ≤ 0.0244 at K=4, d=4 proved.
