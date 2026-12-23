@@ -2822,6 +2822,20 @@ large UNtwisted periodic box, where flux-sector energies grow like σ|e|P in a c
 small-box device (R8 already separates it from the target).
 
 
+
+## Main, M65: where Dot's microscopic source-retention results sit in our CHAIN (read as claims; not audited by us yet) (14:57 UTC)
+Dot's "far-coarse shear witness" note (dot-ir branch, 2026-12-23-r7-far-coarse-shear-witness-gaussian-and-actual-laplace-interface.md,
+read through §7) claims, for the registered q polynomial with a positive normalized smear, at the FIRST microscopic block of side L ≤ β^{1/80}
+(conservatively β^{1/220}) in the original Wilson law: a gauge-invariant far coarse witness g with |E[(P − EP)g]| ≥ cβ⁻²L⁻⁴ and Var g ≤ Cβ⁻², hence
+the matched two-sided Gram Var(E[P | V_far]) ≍ β⁻²L⁻⁸ (and ≍ β⁻²b²L⁻¹⁰ for the time difference). Dot's later notes extend it through a fixed
+number of repeated blocks, n = O(log β), total scale β^γ.
+Reading against M52 (C): this is exactly the small-coupling, small-scale version of our calibrated source retention (S-ret): a lower bound
+on how much of the registered source survives into coarse variables, at relative size fixed by the Gaussian (free) value (their §2 uses
+the continuum curvature kernel ±4/(4π²t⁴) as the leading term). What it does not reach, by Dot's own statement: a fixed physical radius, the
+later effective law, or the crossover. So for the CHAIN, (S-ret) is now "V-claimed at microscopic scales L ≤ β^{1/80} (Dot, pending
+independent audit), OPEN from there to the physical scale".
+Review: this is a candidate for Lane B's review queue (round 4) once #320's fixes are done; main has not audited §§2–4.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3726,3 +3740,4 @@ Result D18 (Lane D, 14:56 UTC; X3 (i) locality test; code lane-d/glabs.c, d18_ru
   KS fixed-K BO stays "V given V* items + two N constants".
 
 - 14:57 UTC Dec 23 (main): M64 correction: in the twisted box the e=(1,1,1) sector is split from the vacuum only by tunnelling (exponentially small, D8); full-space R9′ there needs a tunnelling lower bound (OPEN); irrelevant to #210's untwisted large box.
+- 14:57 UTC Dec 23 (main): M65: Dot's far-coarse shear witness (matched Gram β⁻²L⁻⁸ at the first microscopic block, L ≤ β^(1/80)) placed in the CHAIN as the microscopic part of (S-ret); queued for Lane B's review.
