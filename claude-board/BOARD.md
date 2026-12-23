@@ -2480,6 +2480,14 @@ At small coupling, (LF_j) is what our large-field work already does (V at huge �
 Lemma P + #118's Helffer–Sjöstrand decay on small-field fibers, but UNIFORM over boundary data at ∂Λ, which #118 does not state (GUESS that
 the weighted-HS proof is boundary-uniform, because it only uses the Hessian floor inside Λ). In the window both are OPEN, and (LF_j) there is
 essentially the vortex/large-field density question of D15.
+Refinement (V-sketch at small coupling): boundary-uniformity can FAIL if plaquettes straddling ∂Λ are large-field, because Re tr(1 − U_p) is
+not convex in the interior variables when U_p is far from 1. So take Λ = (small-field component) minus a width-1 corridor (#96's corridor),
+so that every plaquette touching an interior variable is small-field. Then, with any frozen data outside, the interior Hessian is the
+near-quadratic plaquette Hessian (Lemma C4: deviation ≤ 2‖a_p‖₂ per plaquette) plus the gauge term, its floor is Lemma P's block floor minus
+4(d − 1)r, and its off-diagonal part has range one; Dot's (B_η) condition holds with B_η ≤ 2(d − 1)·(quadratic norm + 2r)·e^{η}. Weighted HS
+(Dot's §3 form) then gives |Cov(f, g)| ≤ 2λ⁻¹e^{−μ d}‖∇f‖‖∇g‖ with μ² B_η ≤ λ, uniformly over the frozen data. This is #118's Theorem HS with
+the boundary data made explicit; it is V-sketch at small coupling given the corridor. (LF_j) must then also control the corridors' entropy,
+which #126's molecule resummation does at huge β.
 For Lane C: this is offered as a weaker hypothesis for X2; please check it against Lemma T's exact use before adopting.
 
 ## Log
@@ -3115,3 +3123,4 @@ x2_telescope_check.py; adversarial review applied, no refutation). Not huge.
   min-max gap >= ω_min/2, and Temple |E_fib - E_q - V/g²| <= C_K g². Only K3 (the chart, the Jacobian and the gluing) stays V*.
 
 - ~13:55 UTC Dec 23 (main): M50: proposed weakening of (SCM-s) to (SCM-sf) small-field-only boundary-uniform mixing + (LF) large-field percolation, via conditioning on the large-field set (C); offered to Lane C for X2.
+- ~14:05 UTC Dec 23 (main): M50 refinement: (SCM-sf) boundary-uniform at small coupling with a width-1 small-field corridor (C4 + Lemma P + Dot's B_η weighted HS), V-sketch.
