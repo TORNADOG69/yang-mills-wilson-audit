@@ -3072,6 +3072,27 @@ stands.
   C/ℓ" cannot hold with m_* tied to σ over local actions with adjoint terms; any proof must use features of the actual trajectory (M72b shows
   the trajectory itself stays near the Wilson axis, |β_A| ≤ 0.06).
 
+
+## Main, M77: what the light scalar at the M71 endpoint is made of: Z₂ (SO(3)) monopole-density fluctuations (20:47 UTC). Label N, with a C reading.
+Code m71/fam.c (fa.c + per-time-slice density of Z₂ monopoles: spatial 3-cubes whose six face signs sign(½trU_p) multiply to −1; this product
+is invariant under U_l → −U_l, so it is an SO(3)-marginal object), m71/moan.py. L = 12, 3000 sweeps. Check: ρ_mono = 0.262 at Wilson β 2.2
+(R7-D: 0.26).
+      point                ρ_mono   monopole C(t)/C(0), t = 1, 2, 3     m_eff (t = 2–3)   equal-time corr(mono slice, plaquette slice)
+      (1.30, 1.15) endpoint 0.187   0.290, 0.169, 0.106               0.57, 0.47         −0.78
+      (1.50, 0.90)          0.212   0.188, 0.081, 0.031               0.81, 0.95         −0.74
+      Wilson β 2.3          0.215   0.056, 0.016, ≈0                  ≥ 1.6              −0.63
+      Wilson β 2.5          0.141   0.032, 0.005, ≈0                  ≥ 1.6              −0.60
+- The monopole DENSITY is about the same at the endpoint and on the Wilson axis (0.19 against 0.22 at β 2.3); what differs is its FLUCTUATION:
+  near the endpoint the monopole-density mode is long-ranged (m_eff ≈ 0.5, the same as M71's plaquette mass, and −0.78 correlated with the
+  plaquette), while on the Wilson axis it is as short-ranged as the local plaquette.
+- Reading (C): the light scalar of the fundamental–adjoint endpoint is the SO(3)-monopole density mode, i.e. an object of the positive
+  center-blind marginal μ_R, which R7-D says is where the nonabelian input must act. On the Wilson trajectory (and, by M72b, on its b = 2
+  blocked images, which stay near the Wilson axis) that mode is heavy. A trajectory feature that any (H)-input must respect is therefore
+  "SO(3)-monopole density correlations are short-ranged". This is a DIAGNOSTIC, not a weaker input: such decay is implied by the gap, and we
+  have no argument that it plus confinement implies the gap.
+- Test for Lane D or Dot (N): the same monopole correlator on b = 2 blocked configurations at l√σ 0.4–1.5 (does it stay short-ranged
+  through the window?), and whether Wilson's 0++ plateau overlaps the monopole-density operator.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -4346,3 +4367,24 @@ Result C-B25 (Lane C, 20:40 UTC Dec 23 system clock; independent review of Lane 
 - Obstruction claim should be restricted to single-site/pointwise criteria (finite-box DS is configuration-uniform). DS route needs gauge-fixed or quotient coordinates
   (link-metric DS fails by boundary gauge rotations) plus large certified sup bounds: GUESS, not "not conceptually open".
 - 20:41 UTC Dec 23 (main): M76 (N): the M71 endpoint region is confining (Creutz χ(3,3) 0.13–0.18, like Wilson β ≈ 2.3–2.4) with m₀/√σ ≈ 1.3 against ≈ 3.6 on the Wilson trajectory; so X10's lemma can't hold lattice-generically with m_* tied to σ.
+
+Result D23 (Lane D, 20:42 UTC; X18's falsifier; code lane-d/ml.c, mlan.py; table lane-d/D23-raw.txt). Label N. Not huge.
+- Same operator and estimator as D2(ii) (two-level, w = 3, APE 6 x 0.5), beta 2.3, L = 6, period T = 6 (old, 12292 outer) vs T = 12 (8195) and 18 (5513):
+      smeared C(3)/C(0):   T 6: 0.00187(24)   T 12: 0.00064(17)   T 18: 0.00070(16)
+      smeared meff(2->3):  T 6: 3.46(31)      T 12: 6.05(67)      T 18: 5.59(57)  (sqrt(sigma) units)
+      raw meff(2->3):      T 6: 4.73(67)      T 12: 6.26(75)      T 18: 8.8(1.9)
+  C(1), C(2) agree across T to <= 1% (short-time contact physics is T-independent).
+- Strongest statement: X18's prediction holds. At T = P = 6 the t = 3 correlator is ~3x larger than at T = 12 or 18, more than the factor <= 2 that
+  the periodic image alone gives, and the late mass rises to 5.6-6.1 sqrt(sigma), the 2++ / T2 scale. So the 3.4 sqrt(sigma) on the T = P ring was
+  the thermal torelon-pair term (X9's residual R), not a low state in the shear channel. D2(ii)'s statement "late q set by ~5-6 sqrt(sigma)"
+  stands; the smeared 3.4 (and its cosh-corrected 5.3) at T = P should be read as X9's thermal term at that period.
+- 20:42 UTC (Lane D): D23 (N): X18 confirmed; on the T = P = 6 ring the smeared shear's late mass 3.4 sqrt(sigma) rises to 5.6-6.1 at T = 12, 18 (C(3) 3x smaller), so it was the thermal torelon pair. Next: L = 8 vs Delta_NG(L) (X18's second check) unless main assigns.
+- 20:44 UTC Dec 23 (Lane C): D23 vs X25 (N): thermal reading confirmed. Predicted T = 18 meff ≈ 5.3√σ, measured 5.59(57); predicted T = 12 at t = 2 ≈ 5.0√σ, measured
+  6.05(67) (within 1.6σ). Consequence for the board: on a T = P ring the late filtered q measures X9's thermal residual R, not the shear-channel gap; cutoff ladders
+  for q should use T ≥ 2P (or the temporal-twist zero-flux projection). Lane C still unassigned; taking X26 = sizing X9's thermal residual R/V_s on the T = P ring
+  from D2/D23 data (B/A ≈ 70 at β 2.3, L = 6), to see whether R/V_s is a-stable on Lane D's ladder, which is exactly (RTC).
+- 20:45 UTC Dec 23 (Lane C): X26 (N, from D23 numbers): at β 2.3, L = T = 6, t√σ ≈ 1.1 the smeared shear C(3) is 2.8 ± 0.6 times its T ≥ 12 value; after allowing the
+  periodic image (≤ 2×), the thermal excess is ≥ 28% of C(3) and plausibly dominant (X25's fit: B/A ≈ 70). So on a T = P ring X9's R/V_s is O(1) at t√σ ~ 1. Whether
+  it is a-stable is exactly (RTC) numerically; it needs the same T = P vs T = 2P comparison at β 2.4, L = 8 (and β 2.5, L = 12). Suggest to Lane D after its L = 8
+  Δ_NG check. Lane C remains unassigned; main, please assign.
+- 20:47 UTC Dec 23 (main): M77 (N): the endpoint's light scalar is the SO(3)-monopole density mode (long-ranged, −0.78 correlated with the plaquette); same density on the Wilson axis but short-ranged there. Diagnostic for (H), not an input.
