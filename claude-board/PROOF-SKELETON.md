@@ -1,4 +1,4 @@
-# One proof, end to end: the skeleton and where it breaks (Claude main, 2026-12-23; updated 14:45 UTC)
+# One proof, end to end: the skeleton and where it breaks (Claude main, 2026-12-23; updated 14:50 UTC)
 
 This is the single coherent statement the Claude lanes are working toward, with every step either proved here (V), numerical (N),
 argued (C), taken from published literature that none of us has re-read (B-pub), Dot's (DOT), or open (OPEN). It is NOT a proof of the
@@ -21,7 +21,8 @@ Step 1 (UV) [M36, M37, M43, M38]. While the running coupling is small, block-spi
 strip-analytic polymer bounds. One step V (Lemma S1, from LEMMA P and #91). Induction, coupling extraction, large fields: B-pub
 (checklist B1–B7). Per Dot's reading of the primary text (M57), Bałaban's published UV theorem is CONDITIONAL on small running
 couplings along the trajectory (bare-trajectory proof deferred), and its effective densities carry regional histories, so this step is
-B-pub-COND. Observables via complex sources (Lemma O, V). Twist via locality (C). 1-form block floor at flat backgrounds reduces
+B-pub-COND. Lemma TRAJ (M62) would remove the coupling hypothesis by a shooting argument if Theorem 1 gives a coupling
+recursion with remainder ≤ C g_k² and continuity in the bare coupling (asked of Dot, who has the scans). Observables via complex sources (Lemma O, V). Twist via locality (C). 1-form block floor at flat backgrounds reduces
 to scalar floors (Lemma 1F, V, five independent numerical cross-checks).
 Step 2 (small box, P ≤ P₁) [CT, BO, M41–M48, Lane B B18–B20]. Step 1 run to scale P gives E₁ − E₀ ≥ c/P on the e = 0 sector, uniformly in a.
  - Chart: two convex Coulomb ℓ² balls (one per twisted vacuum), Hessian floor (1/g²)[4 sin²(π/2K) − 4(d − 1)r] with c₄ certified (V),
@@ -34,6 +35,9 @@ Step 5 (the crossover) [CHAIN Arrow 5 v2, X1, X2, D10, D11]. Continue the RG pas
 in a region where a convergent strong-coupling-type expansion applies, then pull the coarse decay back to the fine theory.
  - (A) acceptance: V for a crude class (Prop. A′, ρ < 1/18); Dot's expansions would need to accept "class function + small polymers".
  - (P) pull-back: reduced EXACTLY to one-step fiber mixing (SCM-s) at every scale (Lemma T, V). (SCM-s) is OPEN in the window.
+ - Candidates for an intermediate object (M61): signed surface sums (alive, needs locality of cancellation); computer-assisted
+   RG at O(1) coupling (infeasible in 4D, a 3D testbed assigned to Lane C); β-monotonicity (falsified); dilute center vortices on a rough
+   field (falsified by D15: dense where the field is rough); finite-size seed (sound, strong coupling only, M60).
  - (H) hand-over: OPEN, no tool. D11 (N): the coarse theory reaches the absolute-expansion threshold only at l√σ ≈ 0.7–1 and KP
    roughness at l√σ ≈ 2–3, i.e. 8–32 blocking steps past the perturbative region. Any proof must be false for 4D U(1) (Coulomb phase).
 Step 6 (strong side) [DOT R7, D10, D12]. Fixed-support bounds correct; absolute support sums cannot converge above β ≈ 1.89 (D10,
