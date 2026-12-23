@@ -37,7 +37,8 @@ Step 5 (the crossover) [CHAIN Arrow 5 v2, X1, X2, D10, D11]. Continue the RG pas
 in a region where a convergent strong-coupling-type expansion applies, then pull the coarse decay back to the fine theory.
  - (A) acceptance: V for a crude class (Prop. A′, ρ < 1/18); Dot's expansions would need to accept "class function + small polymers".
  - (P) pull-back: reduced EXACTLY to one-step fiber mixing (SCM-s) at every scale (Lemma T, V). (SCM-s) is OPEN in the window.
- - Candidates for an intermediate object (M61): signed surface sums (alive, needs locality of cancellation); computer-assisted
+ - Candidates for an intermediate object (M61): signed surface sums (the center-resolved class is CLOSED by R7-D: the e = 0 gap moves
+   unchanged to the positive SO(3) marginal, and the Z₂ vortex gas percolates at β ≤ 2.2; what is left must act on that marginal); computer-assisted
    RG at O(1) coupling (infeasible in 4D, a 3D testbed assigned to Lane C); β-monotonicity (falsified); dilute center vortices on a rough
    field (falsified by D15: dense where the field is rough); finite-size seed (sound, strong coupling only, M60).
  - (H) hand-over: OPEN, no tool. D11 (N): the coarse theory reaches the absolute-expansion threshold only at l√σ ≈ 0.7–1 and KP
@@ -57,3 +58,8 @@ controlled: the window reappears. The nonabelian input it must use is center dis
 energy), which fails for U(1) and for adjoint-Higgs Coulomb phases. Through Tomboulis–Yaffe that disorder gives confinement (area law),
 but R10 (V, M59) shows twist data alone can never give the e = 0 gap (SU(2) confined ⊗ U(1) Coulomb satisfies every twist hypothesis and
 is gapless in the neutral sector). So the input must tie the center sector to the neutral sector. No route on the board supplies it.
+X10 sharpens this: the flux link "Δ₀ ≥ c√(ΔF_flux/L)" is, if σ > 0, equivalent to "confined ⇒ gapped". Cleanest phrasing of the missing
+lemma: neutral states built from closed loops of physical length ℓ cost ≥ min(σ_*ℓ, m_*) − C/ℓ, on the continuum trajectory. It cannot be
+lattice-generic: M71 (N) finds the SU(2) fundamental–adjoint first-order line ending near β_F ≈ 1.3, β_A ≈ 1.15, where the scalar mass dips
+to ≈ 0.45 on L = 12 in a confining, strongly coupled theory (plausibly to 0 at the true endpoint, as for SU(3)). Blocked actions carry O(1)
+adjoint-type couplings (D17), so whether the blocked trajectory passes near that endpoint is a real constraint on the crossover (test queued).
