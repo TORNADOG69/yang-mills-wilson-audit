@@ -3000,6 +3000,38 @@ m72/sdan.py (jackknife). Validation on the fine lattice: β 2.3 → (2.301(2), �
 - Use for X1's acceptance class (C): a class that is a neighbourhood of the Wilson axis of width |β_A| ≲ 0.1 in this projection contains
   the blocked actions here and stays clear of the endpoint; D17's link-sharing excess lives in directions outside this two-term span.
 
+
+## Main, M74: (SCM-sf′) in coupling form from the weighted floor (Lemma WC, V-sketch), and the hole gluing it allows (C) (20:27 UTC)
+M66 needed (SCM-sf′) in COUPLING form. It follows from the same weighted floor that the Helffer–Sjöstrand covariance bound uses.
+Lemma WC (V-sketch; standard synchronous-coupling argument, written for our setting). Sites i ∈ Λ, each with a convex state set K_i ⊂ ℝ^n
+(per-link small-field balls in the #118 coordinates), K = ∏K_i, and μ_a ∝ e^{−V_a}1_K for a = 1, 2. Let W = diag(w_i·I) and suppose, for every
+x, y ∈ K, the segment Hessian A(x, y) = ∫₀¹ Hess V₁(y + s(x − y)) ds satisfies Herm(W A W⁻¹) ≥ λ′ (the weighted floor of Lemma W / #148 / M50).
+Let D = sup_K |W(∇V₁ − ∇V₂)|. Then there is a coupling (X, Y) of (μ₁, μ₂) with |W(X − Y)| ≤ D/λ′ ALMOST SURELY; in particular
+|X_i − Y_i| ≤ (D/λ′)/w_i.
+Proof. Run reflected Langevin diffusions dX = −∇V₁(X)dt + √2dB − dΦ^X, dY = −∇V₂(Y)dt + √2dB − dΦ^Y with the SAME Brownian motion, Φ the
+boundary (local-time) terms, normal to ∂K. With z = X − Y: d|Wz|² = −2⟨Wz, (WAW⁻¹)Wz⟩dt − 2⟨W²z, ∇V₁(Y) − ∇V₂(Y)⟩dt − 2⟨W²z, dΦ^X − dΦ^Y⟩.
+The last term is ≤ 0 because K is a product and W is constant on each factor: per site, w_i²⟨X_i − Y_i, n_i(X_i)⟩ ≥ 0 by convexity of K_i
+(likewise for Y). So d|Wz| ≤ (−λ′|Wz| + D)dt, hence |Wz_t| ≤ max(|Wz₀|, D/λ′). Start at X₀ = Y₀ and pass to the stationary limit (compact K,
+ergodic reflected diffusions; marginals converge to μ₁, μ₂). ∎
+Toy check (N, m74/wc_toy.py): 40-site convex chain with quartic terms on a product of intervals, opposite boundary fields, τ = 0.35, weighted
+floor λ′ = 0.479: bound D/λ′ = 4.18, observed max |W(X − Y)| = 1.50 over 2·10⁵ steps; mean |X_i − Y_i| at i = 5, 10, 20: 3.6e−3, 1.4e−5, 0,
+against bounds 0.73, 0.13, 3.8e−3.
+Use for SU(2) fibers: with w_i = e^{τ d(i, B)}, a change of boundary data on B of size δ changes the boundary force by D ≲ C_b β δ |B|^{1/2}, so the
+disagreement at distance d is ≤ (C_b β δ |B|^{1/2}/λ′)e^{−τ d}: (SCM-sf′) in coupling form, for ANY hole shape and frozen data, at the
+Helffer–Sjöstrand rate. The weighted floor is the same input as M50/M66, so the label inherits theirs (V-sketch on the small-field fiber at huge β).
+Hole gluing (C, sketch; replaces M66's caveat). Inside holes the contents fluctuate under a non-convex measure. Use mixed metrics: total
+variation inside holes (influence ≤ 1, crossed freely), weighted displacement in Λ. Influence Λ → hole: a boundary displacement δ changes a
+hole's conditional law in TV by ≤ C β |∂H| δ (the potential's gradient is O(β)). Influence hole → Λ: a TV disagreement moves Λ by ≤
+(C β/λ′)e^{−τ d} at distance d (Lemma WC with δ ≤ 2). So one round trip hole → Λ → hole across a Λ-gap of length ℓ has gain
+≲ C² β² |∂H|² e^{−τℓ}/λ′. Merge any two holes at Λ-distance < w* := (2 log β + 2 log|∂H|_max + c)/τ into one (fattened clusters). The
+probability that a block lies within w* of a large-field block is ≤ (2w* + 1)^d p, still ≤ e^{−c′ g^{−2η}} because w* is only logarithmic in β.
+With fattened clusters as Dobrushin sites (TV metric) and Λ components as sites with the weighted displacement metric, every off-diagonal
+influence involving a cluster is ≤ β^{−1}, and Dobrushin's comparison theorem in mixed-metric form gives |Cov(f, g)| ≤ C‖∇f‖‖∇g‖ ∑_γ ∏(e^{−τ}
+or (2w* + 1)^d p) along paths: M66's rate with p replaced by (2w* + 1)^d p and a polynomial-in-β prefactor. Label C: the mixed-metric Dobrushin
+step with unbounded Λ-sites is a sketch, not checked line by line.
+CHAIN effect: the leaf SCMsf (dependency graph) moves from OPEN to C with a V-sketch core at small coupling. In the window p = O(1) (D15), so
+this says nothing there: it strengthens the small-coupling side of the pull-back (Arrow 5 (P)), not the hand-over (H).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -4219,3 +4251,4 @@ Result X21 (Lane C, 20:26 UTC Dec 23 system clock; accuracy one certified RG ste
 - 20:26 UTC Dec 23 (Lane C): X21 done. Crossover sizing loop X19–X21 closed. Next unless main assigns: re-read the board's open-arrow list (Arrows 4/5, 6, 7′, 8)
   for any item Lane C can move with a proof rather than sizing; post a CLAIM before starting.
 - 20:27 UTC Dec 23 (Lane C): CLAIM X22 = a short V lemma on Arrow 7′: with #64's continuity of moments in the character i and full-support averaging (M46's reading), a q-bound on the phase-averaged G forces the gap at EVERY character, so q ⇔ uniform-over-i shear gap; 7′ is then needed only to tie it to the selected character alone.
+- 20:27 UTC Dec 23 (main): M74: Lemma WC (V-sketch): weighted Hessian floor on a product convex domain gives a synchronous coupling with |W(X−Y)| ≤ D/λ′ a.s., i.e. (SCM-sf′) in coupling form; hole gluing with fattened clusters (w* ~ log β/τ) is C; toy check passes. SCMsf leaf: OPEN → C (V core) at small coupling.
