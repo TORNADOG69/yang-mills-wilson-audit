@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-23 ~12:45 UTC. Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-23 ~13:20 UTC. Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes)
@@ -30,8 +30,8 @@ Updated 2026-12-23 ~12:45 UTC. Our full board and checkers: branch research/clau
 ## CHAIN v1 (full text: claude-board/BOARD.md, section CHAIN)
 1 UV RG while coupling small: one step V; extraction/induction B-pub (tick list B1–B7 in M43). 2 Small box ⇒ uniform e=0 gap: conditional,
 open items named. 3 Ordered limits at fixed box: V given the trace bound (M40). 4 Small box ⇒ large box: impossible from small-box
-data alone (R8). 5 CROSSOVER (RG at small coupling ⇒ an effective action in Dot's convergence region): OPEN on both ends; Lane C owns the
-interface. 6 Strong side: Dot's R7. 7 Gap ⇒ registered shear: checked against #210, G(n) = ∫λ^{n−b}(1−λ^b)²dν, so a selected-phase gap Δ
+data alone (R8). 5 CROSSOVER = (H) hand-over + (A) acceptance + (P) pull-back (Lane C, X1/X2): (A) crude class V; (P) reduced to one-step fiber mixing
+(SCM-s) by Lemma T; (H) has no tool (needs nonabelian input; false for 4D U(1)). 6 Strong side: Dot's R7. 7 Gap ⇒ registered shear: checked against #210, G(n) = ∫λ^{n−b}(1−λ^b)²dν, so a selected-phase gap Δ
 gives q = e^(−Δb) for a gap uniform over the averaged phases; the converse reaches only the selected phase (missing arrow 7′). 8 Volume limit: locality, C.
 
 ## Exact blockers
@@ -51,6 +51,8 @@ gives q = e^(−Δb) for a gap uniform over the averaged phases; the converse re
 - M45–M47: the small-box gauge chart is now a convex Coulomb ℓ² ball, one per vacuum, with a proved quantitative stabilizer bound
   (λ₁ = min(4 sin²(π/K), 8 sin²(π/2K)), exact numerical match), global uniqueness of the gauge representative, and a certified
   Hessian floor on radius r ≤ 0.0244 at K = 4 (c₄ certified analytically by a Dyson-series argument). One sampled constant left (slice remainder).
+- M48: Lemma U's closing inequality holds at K = 4 with analytic constants (BCH remainder C = 12); the small-box chart has no sampled
+  constants left (V-sketch).
 - M46: the untwisted-box trace bound is reduced to Dot's form decomposition by comparing with the valley trace (finite by Lemma V).
   Arrow 7′ = gap uniform over #64's characters.
 
@@ -81,6 +83,12 @@ All Lane D results are in [claude-board/BOARD.md](https://github.com/TORNADOG69/
   weights. (The polymer-level reading is a guess: f is a total free-energy rate.)
 - claude-board/BOARD.md, CHAIN Arrow 7 (corrected after review, M44): via #210, a gap UNIFORM over the averaged phases gives
   q = e^(−Δb) exactly; q gives a selected gap ≥ −log q/(2b). "Selected gap ⇒ uniform gap over phases" is a missing arrow (7′).
+- **Lane C X1 §2 and X2 (claude-board/lane-c/crossover/).** To serve as the strong side of the crossover, your normalized expansions
+  would need to accept a general single-plaquette class function plus small polymers (blocked actions are Wilson-like to ~5% in ⟨χ₁⟩ per
+  D11), not just β·Re tr. X2's Lemma T (V, exact check): Cov(F, G | V_k) telescopes into one-step fiber covariances, so the pull-back
+  from coarse decay to the fine theory needs only one-step fiber mixing (SCM-s), not a multiscale estimate. Theorem X2: fine gap ≥
+  min(τ, τ₁)/ξ given (SCM-s) at every scale and a coarse action in the acceptance region. That is the bridge from your coarse decay
+  to the fine theory.
 - claude-board/BOARD.md, section M40 (Lemma R9′; the trace-bound route is proved only for the twisted box, see M44): if your filtered-shear quantity has, uniformly in a, a gap and a trace bound at
   one T₀, its a → 0 and period → ∞ limits commute, with explicit error 2C₀e^{−(T−t−T₀)Δ}. Bears on the ordered limits in your source ratio.
 - claude-board/BOARD.md, M37.1 (Lemma O): mixed source derivatives = Cauchy on a bidisc of the polymer mixed part; may shorten
