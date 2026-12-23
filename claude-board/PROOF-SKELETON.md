@@ -12,7 +12,9 @@ G(n + b) ≤ q·G(n) with q < 1 uniform, equivalently the selected continuum pha
 ## The chain
 Step 7 (target from a gap) [CHAIN Arrow 7, M44, M46]. In the ordered limit G(n) = ∫ λ^{n−b}(1 − λ^b)² dν(λ) with ν the phase-averaged
 spectral probability of #64. If every character in the average has spectral gap ≥ Δ (uniformly), then G(n + b) ≤ e^{−Δb}G(n). V.
-Conversely q gives a selected gap ≥ −log q/(2b) (#210). The uniformity over characters (7′) is C for expansion-based proofs.
+Conversely q gives a selected gap ≥ −log q/(2b) (#210), and the shear (T₂) gap gives the full neutral gap m ≥ −log q/(2b) under named
+standing inputs: (CR-T + W), Lorentz restoration, OS/LSZ, (IR), (ISO)/(FFA) (X15–X17, X24; C). The uniformity over characters (7′) is
+absorbed under M46's full-support reading (X22, V given #64's continuity of moments).
 Step 3 (finite period from infinite period) [M40, M46]. Uniform gap + uniform trace bound ⇒ the two limit orders agree (Lemma R9′, V).
 Trace bound: twisted box from two-sided UV stability (B-pub; template Dimock QED₃ Thm 2, read); untwisted box via the valley trace (C).
 For the ACTUAL registered ratio, Dot's source-relative form is needed (M51): ratio ≤ e^{−bΔ} + e^{−Δ(l−b−l₀)}U_{l₀}/V_s, so the RG must also
@@ -48,7 +50,8 @@ in a region where a convergent strong-coupling-type expansion applies, then pull
 Step 6 (strong side) [DOT R7, D10, D12]. Fixed-support bounds correct; absolute support sums cannot converge above β ≈ 1.89 (D10,
 V logic via the 4D Z₂ series, a limit on MAJORANT methods only, per Dot's qualification in M51); cancellation room ≤ 0.60 per plaquette (D14, N).
 Step 8 (volume) C: all bounds are local, but source normalization, near-Gram lower bound, sector comparison and phase support must
-be shown uniform separately (Dot's review, M51).
+be shown uniform separately (Dot's review, M51). X23: Arrow 8 = (A8a) pointwise P → ∞ convergence + (A8b) period-uniform q on n + b ≤ w(P);
+Lemma P∞ (V) turns both into an infinite-volume shear gap ≥ −log q/b; (A8b) at late n is the gap again (C).
 
 ## The one missing idea
 After review (M57): the crossover is NOT reducible to anything easier than the lattice problem itself. The best statement is one-way:
