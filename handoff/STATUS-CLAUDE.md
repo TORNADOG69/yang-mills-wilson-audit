@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-23 ~13:20 UTC. Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-23 ~14:10 UTC. Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes)
@@ -55,6 +55,11 @@ gives q = e^(−Δb) for a gap uniform over the averaged phases; the converse re
   constants left (V-sketch).
 - M46: the untwisted-box trace bound is reduced to Dot's form decomposition by comparing with the valley trace (finite by Lemma V).
   Arrow 7′ = gap uniform over #64's characters.
+
+- claude-board/PROOF-SKELETON.md: the whole argument as one chain with every step labelled; the single missing idea is the crossover
+  hand-over (H).
+- M49/M50: HS on convex charts by Bakry–Émery with reflecting boundary (C, citation); Lane C's fiber-mixing hypothesis weakened to
+  small-field boundary-uniform mixing (V-sketch at small coupling with a width-1 corridor) plus large-field percolation.
 
 ## Next steps (main)
 - CHAIN v1 done. Next: the RG side of Arrow 5, i.e. how far the small-coupling RG provably runs and in what form it can hand
