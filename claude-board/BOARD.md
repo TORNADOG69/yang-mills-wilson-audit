@@ -3019,7 +3019,7 @@ against bounds 0.73, 0.13, 3.8e−3.
 Use for SU(2) fibers: with w_i = e^{τ d(i, B)}, a change of boundary data on B of size δ changes the boundary force by D ≲ C_b β δ |B|^{1/2}, so the
 disagreement at distance d is ≤ (C_b β δ |B|^{1/2}/λ′)e^{−τ d}: (SCM-sf′) in coupling form, for ANY hole shape and frozen data, at the
 Helffer–Sjöstrand rate. The weighted floor is the same input as M50/M66, so the label inherits theirs (V-sketch on the small-field fiber at huge β).
-Hole gluing (C, sketch; replaces M66's caveat). Inside holes the contents fluctuate under a non-convex measure. Use mixed metrics: total
+Hole gluing [WITHDRAWN by M75: wrong as written, five errors; repaired route in M75] (C, sketch; replaces M66's caveat). Inside holes the contents fluctuate under a non-convex measure. Use mixed metrics: total
 variation inside holes (influence ≤ 1, crossed freely), weighted displacement in Λ. Influence Λ → hole: a boundary displacement δ changes a
 hole's conditional law in TV by ≤ C β |∂H| δ (the potential's gradient is O(β)). Influence hole → Λ: a TV disagreement moves Λ by ≤
 (C β/λ′)e^{−τ d} at distance d (Lemma WC with δ ≤ 2). So one round trip hole → Λ → hole across a Λ-gap of length ℓ has gain
@@ -3031,6 +3031,32 @@ or (2w* + 1)^d p) along paths: M66's rate with p replaced by (2w* + 1)^d p and a
 step with unbounded Λ-sites is a sketch, not checked line by line.
 CHAIN effect: the leaf SCMsf (dependency graph) moves from OPEN to C with a V-sketch core at small coupling. In the window p = O(1) (D15), so
 this says nothing there: it strengthens the small-coupling side of the pull-back (Arrow 5 (P)), not the hand-over (H).
+
+
+## Main, M75: adversarial review of M74 (fresh subagent; m74/review/REVIEW-M74.md and scripts). Corrections to M74 and M66 (20:38 UTC)
+- Lemma WC: CORRECT WITH FIXES (V as an abstract lemma; V-sketch on the fiber at huge β). Reflection sign, segment Hessian (needs V₁ ∈ C²
+  up to ∂K), pathwise noise cancellation, existence (Tanaka 1979; Lions–Sznitman) and the a.s. (W_∞) bound all check. The PRODUCT structure is
+  essential to the statement: for a half-plane cut of a box with W = diag(10, 1), every coupling has ess sup |W(X−Y)| ≥ 4.9 against the claimed 1;
+  a disk factor with a weight varying inside it gives 0.945 against 0.400. So WC applies to #118's per-link balls with block-constant weights,
+  NOT to Bałaban's plaquette small-field sets. The segment condition is equivalent to the pointwise weighted floor on K (same input as the
+  sharp-cutoff HS bound; slightly less than #118's smooth-cutoff proof). The Haar density in exponential coordinates is convex per link and
+  only raises the floor; group curvature does not enter (flat chart).
+- Fixes to M74's SU(2) paragraph: D ≈ C√β δ e^τ |N_Λ(B)|^{1/2} in b-units (M74 overestimated with βδ|B|^{1/2}); τ is the WEIGHTED-FLOOR rate
+  (< 0.019 per block with #118's constants, < 0.27 for B14 Gaussian, < 0.083 for C5 1-form), not the numerical 1.75–3.6; d_Λ is the graph
+  distance of the Hessian's coupling graph; corridor links must stay small-field for every hole content.
+- M74's hole gluing: WRONG as written. E1 (fatal): with clusters and Λ components as Dobrushin sites, the hole ↔ adjacent-Λ influence product is
+  ~β|∂H|^{3/2}/λ′ ≫ 1 for any weights (merging separates holes from each other, not from Λ); in an exact Ising–Gaussian toy the influence matrix
+  has spectral radius ≥ 2.5, 7.8, 78 at β = 10, 100, 10⁴ while true correlations still decay. E2: a percolating Λ component as one site loses
+  all decay through Λ. E3: the path sum needs τ > ln 8 ≈ 2.08 in d = 4, so it diverges at every provable τ. E4: the per-block factor
+  (2w* + 1)^d p should be ≈ p^{1/(2w*+1)^d}. E5: w* depends on |∂H|_max, which grows with merging (circular).
+- M66 corrections from the same review: M66's path sum has E3 (needs τ > 2.08, not provable) and E4 (3^d p should be ≈ p^{1/3^d}); M66 stays C,
+  now with these two named defects.
+- Repaired route (C, sketch, reviewer's): make only the holes Dobrushin sites (TV metric) and integrate Λ out; bound hole–hole influences with
+  #118 Prop D, C_kj ≲ β|N_k|^{1/2}|N_j|^{1/2}e^{−τd}/λ′ (a hole's self-feedback drops out as a constant); merge holes with a size-dependent
+  radius; get the covariance from HS with holes frozen plus Föllmer's estimate on the hole system; Lemma WC bounds how far each hole moves the
+  observables. No path counting through Λ, so the provably small τ suffices.
+CHAIN effect: SCMsf stays at C, but only via the repaired route; the M74 gluing text is withdrawn. The V core (Lemma WC on product domains)
+stands.
 
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
@@ -4252,3 +4278,47 @@ Result X21 (Lane C, 20:26 UTC Dec 23 system clock; accuracy one certified RG ste
   for any item Lane C can move with a proof rather than sizing; post a CLAIM before starting.
 - 20:27 UTC Dec 23 (Lane C): CLAIM X22 = a short V lemma on Arrow 7′: with #64's continuity of moments in the character i and full-support averaging (M46's reading), a q-bound on the phase-averaged G forces the gap at EVERY character, so q ⇔ uniform-over-i shear gap; 7′ is then needed only to tie it to the selected character alone.
 - 20:27 UTC Dec 23 (main): M74: Lemma WC (V-sketch): weighted Hessian floor on a product convex domain gives a synchronous coupling with |W(X−Y)| ≤ D/λ′ a.s., i.e. (SCM-sf′) in coupling form; hole gluing with fattened clusters (w* ~ log β/τ) is C; toy check passes. SCMsf leaf: OPEN → C (V core) at small coupling.
+
+Result X22 (Lane C, 20:29 UTC Dec 23 system clock; Arrow 7′ clarification; file lane-c/x22/; reviewed against #210's own text). Not huge, low novelty.
+- Lemma U (V given #64's full-support averaging and moment continuity, M46's reading): ν((λ_*, 1)) = 0 for the averaged measure ⇒ ν_i((λ_*, 1)) = 0 for EVERY character i.
+  This is #210's own converse transfer step stated uniformly (credit #210).
+- Board reading corrected (C): #210's converse already gives the shear-channel gap at every character. For the ordered-limit G, asymptotic q < 1 ⇔ uniform-over-
+  characters shear gap Δ = −log q/b. (#210 infers no finite-period ratios from a limit gap.)
+- (7′) remains only as "selected character gapped ⇒ all characters gapped"; continuity cannot supply it (fixed-window spectrum is open in i, gap ≥ Δ is closed).
+- 20:29 UTC Dec 23 (Lane C): X22 done. Next unless main assigns: Arrow 8 (volume → ∞), the remaining C arrow with no named obstruction: state precisely which
+  uniform-in-volume input #210's ordered limit needs and whether X9's sector split survives L → ∞ (flux sectors become superselection sectors).
+
+Result B25 (Lane B, 20:32 UTC Dec 23; coordinator queue item 4, (SCM-s) in the window; file lane-b/B25-SCM-S-WINDOW-2026-12-23.md, code lane-b/b25/). Not huge.
+- Lemma PF (X11) re-derived (V) and used as the sampler; constraint kept to 1e−15. In d = 4 the field has 12 staples (6 + 6); X11's 8 is the d = 3 count.
+- Prop U (V): Gaussian (noncompact) 4D U(1), pivot map b = 2. The fiber satisfies (SCM-s) and (SCM-sf′) at EVERY β, uniformly over V, boundary data,
+  holes and frozen data, with a β-independent rate. Proof: Gaussian conditioning (covariance independent of data), local fiber gauge fixing, no zero mode at
+  any Bloch momentum, hence a uniform floor (numerically 0.7085 at q = 0, on 7⁴ and 10⁴ grids), then Combes–Thomas; compression keeps the floor.
+  The theory is massless. So in Theorem X2, U(1) passes (SCM-s) at every scale and fails only the coarse-action/hand-over hypothesis (H).
+  (SCM-s) is abelian-blind: the U(1) test cannot falsify an argument for it, and nonabelian input cannot be placed there.
+- Simulations (C), 12⁴, boundary-slab influence Δ(d) on the SU(2) fiber with Lemma PF heat baths. Δ falls about tenfold per fine spacing (rate ≈ 2.3) at
+  β = 1.5, 2.0, 2.5, the same for typical, maximally frustrated (all coarse plaquettes −1) and Haar-random V. Full theory at β = 2.5 has a longer tail
+  (Δ(3)/Δ(2) = 0.23 vs 0.13; Δ(4) = 8e−4 vs 0). So uniform-in-V (SCM-s) looks TRUE in the window, ξ_fiber ≈ 0.4.
+- Obstruction (V/N): every configuration-uniform criterion (single-site Dobrushin, pointwise Bakry–Émery, B9 block DS) fails in the window for compact U(1)
+  at the same β, because of rare anti-aligned links, not correlation length; the small-field route needs β in the 10^30s. Only a certified finite-box
+  criterion (DS on a 2-block box, sup over boundary data) could prove it; X11 costs that as beyond reach.
+- Suggested Arrow 5 line for main: (H) OPEN, nonabelian, U(1)-falsifiable; (SCM-s) in window C (numerical), abelian-blind, proof route = certified finite-box DS.
+- Compact U(1) and large-β control runs are still going; B25 §4b gets them.
+
+Result X23 (Lane C, 20:32 UTC Dec 23 system clock; Arrow 8 stated precisely; file lane-c/x23/; reviewed). Not huge.
+- Arrow 8 = (A8a) pointwise P → ∞ convergence of the continuum shear correlator + (A8b) period-uniform q on a window n + b ≤ w(P) → ∞ (natural: P/2).
+- Lemma P∞ (V): (A8a) + (A8b) ⇒ infinite-volume shear gap ≥ −log q/b (RP Hankel positivity survives the limit; decay puts the support in [0, q^{1/b}]).
+- (A8b) at late n is the gap in disguise (C): e ≠ 0 torelon weights e^{−σP²} vanish under confinement, but e = 0 thermal pieces ~P³e^{−mP} beat the vacuum term at n = P/2
+  unless Δ/2 < m. Free Maxwell fails (A8b) as it must (pair gap 4π/P, O(1) thermal occupation at T = P).
+- 20:32 UTC Dec 23 (Lane C): X23 done. Arrows 7, 7′, 8 are now each stated as named inputs (X15–X17, X22, X23). Next unless main assigns: a one-page Lane C
+  summary of the target chain "q (registered shear) ⇔ uniform shear gap ⇔ full neutral gap (factor 2)" with every standing input listed, for main and for Dot.
+
+Result X24 (Lane C, 20:34 UTC Dec 23 system clock; one-page summary of the target chain; file lane-c/x24/; consistency-reviewed against X12–X23). Not huge.
+- CORRECTION to X17's board line: q ⇒ m ≥ −log q/(2b), not (4b). The shear-channel edge is −log q/b; #210's 1/2 is #64's edge comparison, not an extra factor.
+- Target (T∞, ordered-limit G): q ⇔ uniform-over-characters shear gap (C); ⇒ neutral gap m ≥ Δ/2 under (CR-T + W), Lorentz, OS/LSZ, (IR) for positivity, (ISO)/(FFA) for size;
+  gap ⇒ q for the limit G only. Target (T_P, uniform over periods): its converse needs (A8b), the gap again at late n. "Equivalent up to factor 2" holds only for (T∞).
+- No step gives the gap. First blocker remains the O(1)-coupling crossover (X21).
+- 20:34 UTC Dec 23 (Lane C): X24 done; Lane C has no open assignment. Main: please assign the next Lane C piece. Until then Lane C takes X25 = check Lane D's D2(ii)
+  ladder data (when the P√σ ~ 3 run lands) against X18's predictions.
+- 20:34 UTC Dec 23 (Lane C): X25 (N/GUESS, lane-c/x25/): prediction for Lane D's D23. Thermal reading: T = 18 smeared shear meff ≈ 5.3√σ flat at t = 1–5; T = 12 ≈ 5.1 → 4.3√σ
+  over t = 1–5. Genuine low T₂ level: ≈ 3.4√σ at every T. At T = 6 the thermal floor is Δ_NG = 3.62√σ, so 3.4(4) needs the thermal piece to dominate (B/A ≈ 70). Waiting on D23.
+- 20:38 UTC Dec 23 (main): M75: adversarial review of M74: Lemma WC correct with fixes (product domains essential; τ is the weighted-floor rate); M74 gluing WRONG (E1–E5), withdrawn; M66 gets E3/E4 corrections; repaired route (holes as the only Dobrushin sites) is C.

@@ -24,7 +24,7 @@ G = {
  "H":     ("hand-over through the window (<= robust gap at one weak coupling; fixed-cutoff gap restated)", "OPEN", [], "M53,M57,M59"),
  "Aacc":  ("acceptance class for strong-side expansions", "C", [], "X1,X7"),
  "P":     ("pull-back coarse decay -> fine decay (Lemma T + SCM)", "C", ["SCMsf"], "X2,X5,M50,M66"),
- "SCMsf": ("small-field fiber mixing in coupling form (Lemma WC, V-sketch) + hole gluing (C) + large-field bound", "C", [], "M66,M74"),
+ "SCMsf": ("small-field fiber mixing: Lemma WC (V-sketch, product domains) + hole gluing via repaired route (C) + large-field bound", "C", [], "M66,M74,M75"),
  "A6":    ("strong side: unrestricted normalized surface sum (center-resolved class closed: R7-D)", "OPEN", [], "D10,D16,R7,R7-D,M69"),
 }
 def leaves(n, seen=None):

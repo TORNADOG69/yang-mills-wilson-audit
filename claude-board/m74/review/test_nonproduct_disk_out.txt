@@ -1,0 +1,1 @@
+disk factor, weight diag(10,1) on ONE factor: |W(Pc1-Pc2)| = 0.945 vs claimed bound |W(c1-c2)| = 0.400
