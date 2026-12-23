@@ -1,0 +1,5 @@
+U(1) d=3 Wilson beta=2.0: beta_eff along MK flow: 2.000 1.347 0.666 0.161 0.001 0.000 0.000 0.000
+U(1) d=3 Wilson beta=4.0: beta_eff along MK flow: 4.000 2.500 1.468 0.737 0.206 0.003 0.000 0.000
+U(1) d=3 Wilson beta=8.0: beta_eff along MK flow: 8.000 4.450 2.578 1.507 0.765 0.225 0.005 0.000
+U(1) d=3 Wilson beta=16.0: beta_eff along MK flow: 16.000 8.404 4.521 2.607 1.525 0.779 0.234 0.005
+U(1) d=3 Wilson beta=32.0: beta_eff along MK flow: 32.000 16.388 8.475 4.549 2.620 1.534 0.785 0.238

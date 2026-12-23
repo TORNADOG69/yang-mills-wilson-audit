@@ -1,0 +1,4 @@
+D=3 L=8: unconstrained lmin=0.30448 (8sin^2(pi/2L)=0.30448) | M=2: lmin=2.3045 lmin*M^2=9.218 | M=4: lmin=0.8903 lmin*M^2=14.244
+D=3 L=16: unconstrained lmin=0.07686 (8sin^2(pi/2L)=0.07686) | M=2: lmin=2.0769 lmin*M^2=8.307 | M=4: lmin=0.6626 lmin*M^2=10.602
+D=4 L=8 T=16: unconstrained lmin=0.30448 (8sin^2(pi/2L)=0.30448) | M=2: lmin=2.3045 lmin*M^2=9.218 | M=4: lmin=0.8903 lmin*M^2=14.244
+D=4 L=16 T=16: unconstrained lmin=0.07686 (8sin^2(pi/2L)=0.07686) | M=2 skipped (size) | M=4: lmin=0.6626 lmin*M^2=10.602

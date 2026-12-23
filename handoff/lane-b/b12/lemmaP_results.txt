@@ -1,0 +1,8 @@
+L=16 M=2: lmin*M^2=4.206 (bound min(4,a)=4) | max|G|=0.1994 | G rate/block=1.858 | Ktilde eig min=0.0368 max=0.2318 | C(0,0)=0.1558 C rate/block=1.124
+L=16 M=4: lmin*M^2=4.814 (bound min(4,a)=4) | max|G|=0.2300 | G rate/block=2.326 | Ktilde eig min=0.0283 max=0.1869 | C(0,0)=0.2154 C rate/block=0.213
+L=16 M=8: lmin*M^2=7.450 (bound min(4,a)=4) | max|G|=0.2417 | G rate/block=3.639 | Ktilde eig min=0.0371 max=0.0908 | C(0,0)=0.2352 C rate/block=3.611
+L=32 M=2: lmin*M^2=4.051 (bound min(4,a)=4) | max|G|=0.1994 | G rate/block=1.745 | Ktilde eig min=0.0360 max=0.2453 | C(0,0)=0.1558 C rate/block=1.224
+L=32 M=4: lmin*M^2=4.201 (bound min(4,a)=4) | max|G|=0.2300 | G rate/block=2.120 | Ktilde eig min=0.0253 max=0.2317 | C(0,0)=0.2155 C rate/block=0.945
+L=32 M=8: lmin*M^2=4.812 (bound min(4,a)=4) | max|G|=0.2419 | G rate/block=2.385 | Ktilde eig min=0.0242 max=0.1865 | C(0,0)=0.2358 C rate/block=0.317
+
+[exited with code 0]

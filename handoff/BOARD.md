@@ -1,0 +1,2152 @@
+# Proof-dependency board (live). Spec: handoff/user-spec-2026-12-23.md
+
+Chief of staff: main YM thread. Created 2026-12-22 ~19:45 UTC (Dec 23 ~1:15 AM IST). Every lane reads this board,
+takes the assignment under its name, and writes its result back as: strongest verified statement, exact
+obstruction, next falsifiable assignment. Edit only your own row's "Result" lines plus the log at the bottom
+(re-read before writing; keep edits small). The frontier claims in the spec are HANDOFF CLAIMS: each must be
+reconstructed from artifacts or the actual Wilson measure before anything depends on it.
+
+Labels: V = verified here (proof re-derived or exact check rerun), C = claimed in a PR/handoff, not re-verified,
+N = numerical only, F = free/Gaussian model only, X = refuted, O = open. Forbidden as unproved steps: a global
+scalar Poincaré gap, quotient concentration, vacuum dominance, uniform decay.
+
+## Target chain
+
+    G  continuum mass gap, physical units, cutoff → 0 then period → ∞ then volume → ∞ (ordered limits #64/#210)
+    ⇐ T  actual registered filtered Wilson shear: cutoff- and period-uniform q < 1 at a fixed physical increment,
+         arbitrarily late pre-midpoint separations, correct reference normalization (#55, #64, #210)
+    ⇔ T' source-relative: I ≥ δ·Dnear, δ independent of cutoff and period, I = Dnear − Dfar,
+         Dnear = E|h|², Dfar = E|E[h|B]|², h = actual signed near-cut forecast, B = far-cut data,
+         PLUS the same-period reading/normalization bridge (N0 below)
+
+Alternative route W (M14; shares no unproved step with T/NS) — CLOSED by M22 (its open piece is its own output (A_c) in one-step form):
+    G ⇐ (#128 §2 window, c < 2c₀ = 5.38, V) + (weak-coupling multistep RG, Bałaban UV stability, C/program)
+      + (A_c) a priori ξ ≤ C e^{2.773β} at all β ⇐ SS-M_cap along the MK flow, m(ρ) ≥ ½ min(m(Mρ), M₀) [O; consistent
+      with every test M7–M13; rigorous base u < 0.033] . Open piece: SS-M_cap at intermediate coupling (β ≈ 1 up to β_RG).
+
+| node | statement | status | source | depends on |
+|---|---|---|---|---|
+| N0 | same-period reading/normalization bridge: T' ⇒ T with the actual #64 phase-averaged quantifiers | C (#210 criterion V for watchpoint; bridge for T' not reconstructed) | #210, #237, #282 | — |
+| N1 | reflection-cycle with five neighbouring cut widths: cutoff-uniform loss ≥ c·P_phys⁻² at fixed period | C; no artifact in PRs #1–#319 (searched titles/bodies 20:58 UTC), so it came from the user's other session and must be re-derived. Main's reading (GUESS): the filter weight (1−λ^b)² ≈ (bE)² at the lowest isotropic-torus level E ~ 2π/P_phys gives exactly a P⁻² floor, i.e. N1 is the finite-size level spacing, which is why free Maxwell saturates it (N1x) | handoff | reflection positivity |
+| N1x | free Maxwell with the full filtered shear satisfies every input of N1 and has no uniform δ | C (abelian obstruction; #232 FU10 is V for the shear chain) | handoff, #232 | — |
+| N2 | adaptive one-sided conditional electric score: I ≥ c β⁻² Σ_x E|E[D_x h | B]|² | C | handoff; candidates #265, #273, #275, #313, #319 | conditional score frame |
+| N2* | MISSING: Wilson-specific relative lower bound Σ_x E|E[D_x h|B]|² ≥ c' β² δ Dnear, cutoff/period uniform | O | — | must use nonabelian input (N1x) |
+| N3 | action-preserving SU(2) angular update, audited local comparison H_ang ≥ c/(1+β)·H_full | C | #254, #257, #258 | — |
+| N3t | tensorization over disjoint masks: compressed angular circuit Q, I − Qⁿ ≥ ½(I − Rᵏ), n = O((1+β)k) | C | handoff | N3 |
+| N3* | MISSING: fixed fractional loss of the actual h under k = O(a⁻²) heat-bath circuit steps | O | — | warning: see R1 |
+| N4 | harmonic bridge detector g = W/y cancels independent spectator contributions exactly | C | handoff; #285? #292? | — |
+| N4* | MISSING: actual Wilson weighted innovation lower bound for g | O | — | |
+| N5 | flat frozen separator keeps topological holonomy effects at zero local bank curvature; local-curvature-only resummation invalid | C (obstruction) | #292, #294, #299, #301 | — |
+| N5a | paired twists cancel for center-neutral local sources | C | #292/#299 | |
+| N5* | MISSING: control of single-twist normalized sector weights | O | #299 (equality of sector weights open) | |
+
+## Standing route facts (verified here, use freely)
+
+- R1 (V, #317 Prop LZ + lane-b/LANGEVIN-ROUTE-2026-12-22.md): routes through a Glauber/Langevin/heat-bath time scale
+  lose a square: a local dynamics gap γ ~ (am)² (z = 2), and Lieb–Robinson locality converts γ to a spatial rate
+  only linearly in γ. Any N3* argument must show its k = O(a⁻²) loss for h is not a disguised global dynamics gap
+  (forbidden hypothesis), and must say where nonabelian input enters (U(1) has the same local comparisons).
+- R2 (V, #317 + lane-b/GRADIENT-WALL.md (GW)): vacuum-slice Poincaré constant on gauge-invariant functions is
+  1/(2aβΔ) in Kogut–Susskind: any "Poincaré for π" step is the gap restated.
+- R3 (V, #232 FU10): U(1) free Maxwell meets every structural input of the shear chain and is gapless.
+- R4 (V, #318 + #128 correction 0eafc59): a continuous gauge-invariant twist exists (boundary holonomy, endpoint =
+  center vortex). Fixed-frame substitution loses the abelian cancellation exactly (O(βL) curvature).
+- R5 (V, review of #290–#316): strip/finite-cube gaps (#300–#308, #315) are fixed-width only; q = .474 local bound
+  unproved; not continuum progress. Do not spend on it.
+
+- R6 (V as logic, C for the 3D U(1) inputs; M22, M24, B10): any ONE-STEP comparison of the true theory with an explicit coarse
+  map (MK and its Tomboulis variants), whose iteration yields an a priori mass or string-tension bound, fails for 3D U(1)
+  at weak coupling. There MK flows to strong coupling polynomially, while the true scales are exponentially suppressed
+  by monopoles. So such a comparison can hold only with input that excludes extra nonperturbative suppression (H3). For
+  4D SU(2) that input is the scaling of the conclusion. Do not spend on one-step MK-type comparisons without naming that
+  input.
+
+## Assignments (round 1)
+
+### Lane B — exact-identity repair + adversarial review
+Assignment B1: reconstruct N2 from the actual artifacts (#313, #275, #273, #265, #319) as a self-contained
+statement with all hypotheses; re-derive it; find the exact constant's β- and cutoff-dependence; decide V or X.
+Then attack N2*: is Σ_x E|E[D_x h|B]|² ≥ c'β²δ Dnear false in free Maxwell (expected yes, by N1x)? If yes, write
+the exact abelian counterexample and name the term where SU(2) differs.
+Result B1 (Lane B, 2026-12-22 ~22:10 UTC; full text lanes-20261221/lane-b/B1-N2-RECONSTRUCTION-2026-12-23.md):
+- Strongest verified statement (V, every beta and cutoff). N2' holds for any slice function h = f(X) and any far data B:
+  I >= E Var(h|X^c) >= Lambda^-1 Σ_x E|E[D_x h|X^c]|² >= Lambda^-1 Σ_x E|E[D_x h|B]|², with Lambda <= 18β.
+  Proof: local specification + Haar IBP + Bessel + information identity Cov(S) = -E Hess log rho. This is stronger than
+  the claimed β^-2, and no adaptive or one-sided conditioning is needed. No artifact states N2, so this is the reconstruction.
+- Exact obstruction (V Gaussian, C SU(2) via GW). N2 is one-slice. E Var(h|X^c)/D = (1-rho²)/(1+rho²) ~ a·w exactly,
+  so the RHS of N2 is O(a)·Dnear. Hence N2* AS STATED (cutoff-uniform δ) is X: false for every theory, gapped SU(2)
+  included. The correct form telescopes over the b/a slices: I >= Lambda^-1 Σ_j Σ_x E|E[D_x h_j|X_j^c]|² (V). What it
+  needs is N2**: Σ_x E|E[D_x h_j|X_j^c]|² >= c a β E_* D(h_j) uniformly, which is the source-relative gap (R2).
+- Maxwell (V, exact): N2-sum is an equality mode by mode, and 1-q(t) ~ 3b/t -> 0 since <w>_t = 3/(2t).
+  SU(2) differs only in the source spectral weight near E = 0. Lemma NL removes one-gluon terms, but the two-gluon
+  continuum still reaches 0 perturbatively, so the difference has to be nonperturbative.
+- Correction (22:25 UTC): in the Gaussian chain the multi-slice Cramér–Rao bound with the optimal smeared field is EXACT
+  (it equals I), so smeared families do beat the one-slice ceiling. The content is then only the source spectrum.
+  Next falsifiable assignment: none independent of the source-relative gap; Lane B rotates to N4.
+
+### Lane C — geometry + unconventional hypotheses
+Assignment C1: N5 and N5*. Use your #318 holonomy-twist family as the tool: express the single-twist normalized
+sector weight of #299 as a ratio Z(α)/Z(0)-type quantity in the registered geometry, and test (by MC at β = 1, 2.4)
+whether it is cutoff-stable at fixed physical size. Write the exact identity linking N5a's paired cancellation to
+the evenness Z(α) = Z(−α). Unconventional hypotheses welcome; label each GUESS.
+Result (Lane C, 2026-12-22 ~22:00 UTC; #318 head a1e3397, §3d; two adversarial reviews applied):
+- Strongest verified statement (V):
+  - Prop B: #292's B_H(I,gI)/B_H(I,I) = Z(π)/Z(0) for the #318 holonomy family, with the projected kernel.
+  - Prop T: for a time-type twist, Z_b/Z_0 = Tr(U_gT^P)/Tr T^P = E_{μ_P}[T^P(V,gV)/T^P(V,V)] = (1−r)/(1+r), where r is the exact electric-flux ratio. Pointwise, T^P(V,gV) ≤ T^P(V,V).
+  - Prop D: Z(α0,αT) depends only on the two holonomy classes. N5a (paired center twists cancel) is Ω-invariance of kernel and source; Z(α0+π,αT+π)=Z(α0,αT) is its special case.
+  - (N) ΔF(π) is consistent with cutoff stability on a fixed-physical-size ladder at L√σ≈1: 3.07±0.14 (β=2.4, L=4), 3.00±0.26 (2.5, 6), 2.55±0.30 (2.6, 8). At fixed β=2.4 it falls with L: 3.07, 1.93, 1.51 for L=4–8.
+- Exact obstruction: N5* needs pointwise off-diagonal weights T(U,gV)/T(U,V) under the two-cut law, not their torus average. For configuration-independent frames, Jensen bounds on ΔF(π) cost O(βL) (Prop G). (N) The true curvature is a cancellation of two O(L) terms (§3b), so uniform control (ii), r ≤ 1−δ, looks like a free-energy statement (heuristic).
+- Next falsifiable assignment: GUESS G1, that ΔF(π) at fixed L√σ is cutoff-stable and → 0 as L√σ→∞. Test it on a 4-point ladder at two physical sizes with ≥10k sweeps (falsified if it drifts with β at fixed L√σ). Then measure the pointwise off-diagonal weight on the actual two-cut law at β=2.4.
+
+### Lane D — non-Abelian dynamics + wall numerics
+Assignment D1: measure the two MISSING ratios on the actual Wilson measure, β = 1, 2.3, 2.5 (and one cutoff ladder
+at fixed physical period): (i) ρ_E = β⁻² Σ_x E|E[D_x h|B]|² / Dnear for the registered near-cut forecast (N2*),
+and (ii) the fractional loss 1 − ‖Rᵏh‖²/‖h‖² at k = c·a⁻² heat-bath circuit steps (N3*). Report cutoff/period
+dependence with errors. Same runs on U(1) as the control (R3). These are N-labelled; they decide which MISSING
+node to prove first.
+Result: (empty)
+
+### Main (chief of staff) — multiscale/RG + review
+Assignment M1: N3* versus R1. Determine exactly what "fixed fractional loss of h in k = O(a⁻²) steps" implies and
+whether it is equivalent to a source-relative gap (allowed) or forces a global dynamics gap (forbidden). Then
+reconstruct N3/N3t from #254/#257/#258.
+Assignment M2: N0, reconstruct the same-period bridge from #210/#237/#282 for T'.
+Result M1 (2026-12-22 20:05 UTC):
+- Strongest verified statement (V, elementary). Let R be any product of heat-bath (or any μ-preserving) updates of
+  links outside B. Then E[R^k h | B] = E[h | B] for all k (each update resamples from μ(e | rest) with B in "rest",
+  so it preserves μ(·|B)). Hence ‖R^k h‖² ≥ Dfar and
+      loss_k := Dnear − ‖R^k h‖² ≤ I,   and   I = loss_k + ‖R^k h − E[h|B]‖².
+  So "fixed fractional loss θ in k steps" (N3*) implies I ≥ θ Dnear (T'), with no global gap and no other hypothesis.
+  This is the sense in which N3* is a legitimate sufficient route.
+- Exact obstruction. The route has no slack: loss_k ≤ I for every k, so N3* is at least as hard as T' itself; the
+  dynamics can only reveal I, never create it. Its content is entirely "how much of h the far-cut data B cannot
+  predict". Also loss_k = Σ_{j<k} E_R(R^j h) ≥ k·E_R(R^k h) (R reversible positive), so with k = O(a⁻²) the needed
+  input is: the evolved R^k h keeps Dirichlet energy ≥ θ a² Dnear, i.e. h does not become B-measurable on the
+  diffusive time scale. That is T' again, phrased dynamically.
+- On R1 (forbidden global gap): not forced. Frozen B on both sides makes the restricted dynamics a Dirichlet-slab
+  problem; for the free field the slab gap is ≥ (πa/w)² uniformly in the transverse volume (w = slab width), which
+  matches k = O(a⁻²). GUESS for the gauge case: frozen-boundary slab heat bath has gap ≍ (a/w)² on gauge-invariant
+  functions, uniformly in L (U(1) included, so it carries no nonabelian input and cannot be where δ comes from).
+- Next falsifiable assignment: (i) Lane D's D1(ii) measures loss_k/Dnear; by the identity it must sit below
+  I/Dnear and converge to it, which is a consistency check on their I estimate. (ii) Prove or refute the
+  frozen-slab gap GUESS for U(1) in the registered slab geometry (if it fails, N3* is strictly harder than T').
+  (iii) The nonabelian input must enter through I itself (N2*, N4*, N5*), not through the dynamics.
+Result M2, partial (2026-12-22 20:20 UTC):
+- Strongest verified statement (V). Infinite period (vacuum sector, Doob chain P = ψ⁻¹T̂ψ, π = ψ²Haar), b even:
+  put W = SΩ, g = (1 − T̂^b) T̂^{(u−b)/2} W and h = g/ψ (a slice function). Then F(u) = ‖h‖²_π = Dnear and
+  F(u+b) = ‖P^{b/2}h‖²_π = E|E[h(X₀) | X_{b/2}]|² = Dfar with B = σ(X_{b/2}) (by the Markov property, equivalently
+  all data at times ≥ b/2). So q(u) = F(u+b)/F(u) = 1 − I/Dnear exactly, and T ⟺ T' with δ = 1 − q, at P = ∞.
+- Exact obstruction. The registered order is mesh → 0 first at FIXED period, then period → ∞ (#64/#210). On the ring a
+  single far slice is not a Markov cut: B(t) = Tr(S T^t S T^{P−t})/Z is a Hilbert–Schmidt pairing, and the two-cut
+  reduction of #237 (D(u+b)/D₀ ≤ r + rη₀ + η₁ with conditional covariances c_t, collars at both cuts) is what replaces
+  the identity. N0 = the statement that the ring's two-cut version reproduces 1 − q = I/Dnear up to η-terms that
+  vanish uniformly in the cutoff at each fixed late watchpoint. Not yet reconstructed (next step: read #237 §§2–4 and
+  #282 and state the η-terms exactly).
+- Ring formalism to use (from #282 §1, V by reading): at even P, H = P/2, K = T^H, J = T^s A T^r (marked cell of
+  length ℓ, guards s, r ≥ 1), the two antipodal cut slices (x, y) have law μ = K(x,y)²Haar/Z, and the marked forecast
+  is m = J/K = E[insertion | both cuts]. #282 §4: moving one cut inward changes the marginal to K_{H−1}K_{H+1}/Z
+  (unequal arcs), so ordinary conditional Jensen does not import same-period bounds. The ring T' must be stated for
+  m under μ with B = the far cut alone (or a far collar), and the bridge to F(u+b)/F(u) has to pass through this
+  unequal-arc change of measure. That is the precise content of N0.
+- Update 20:40 UTC (V by re-derivation). On the ring, conditioning on the near cut X₀ = x turns the ring into a
+  Markov bridge (Doob transform with T^{P−t}(·, x)), so the correct same-period B is TWO-cut (near and far collar),
+  and averaging bridge quantities over x with weight T^P(x,x)/Z gives back ring traces. In that frame #237's
+  decomposition is the bridge: D(t) = D̂(t) + c_t, D̂(t) = E[E(A|Z)E(B'_t|Z)], c_t = E Cov(A, B'_t | Z), and
+  #237 eq. (1) D(u+b)/D₀ ≤ r + rη₀ + η₁ (r = D̂(u+b)/D̂(u), |c_{u+ib}| ≤ η_i D₀) is elementary and correct
+  (D(u+b) ≤ r(D₀ − c_u) + |c_{u+b}|). So N0 splits into: (N0a) the forecast-product ratio r < 1, which is the ring
+  form of T' with D̂ in place of Dfar; (N0b) conditional covariances η₀, η₁ small at both readings, controlled by
+  collars as |c_t| ≤ √(V_t(A)V_t(B'_t)) (#237 §2, V by reading). Known obstruction (#237 §3, C): agreement at one
+  reading can be exact and still misleading, so N0b must be proved at BOTH readings with the same retained Z.
+  Status: N0 = N0a + N0b, both O; neither is implied by the P = ∞ identity because #64's torus is isotropic (spatial
+  side = period), so thermal/finite-size corrections need not vanish without a gap.
+- Next falsifiable assignment: compute, in the exact Gaussian ring model of #237 §3, the gap between the ring ratio
+  F(u+b)/F(u) and 1 − I/Dnear defined with two-cut B, as a function of P; if it does not vanish as P → ∞ at fixed
+  u/P, the T' formulation needs a different B on the ring.
+
+
+### Literature scout (subagent when runtime allows)
+Assignment L1: primary literature on (a) source-relative / innovation lower bounds in lattice gauge theory,
+(b) Glauber dynamics for lattice gauge theory beyond strong coupling, (c) 't Hooft electric-flux free energies
+(Tomboulis–Yaffe) as a route to source-relative lower bounds. Report citable statements only.
+Result L1, first pass (main, 2026-12-22 20:55 UTC; read via abstracts/PDF text, not refereed checks):
+- arXiv 2606.19362 (Faizal–Shabir, June 2026, unrefereed) claims a reflection-positive construction of 4D SU(N) YM
+  with gap and confinement. Visible rigorous content: strong-coupling polymer convergence, area law, transfer gap for
+  β ≤ β₁, β₂ (Thms 3.1–3.3, classical); a gauge-covariant finite-range decomposition (Thm 4.1). The interacting RG steps
+  assume an "admissible class" with L∞ curvature bounded on blocks and Kotecký–Preiss small activity (§4.5–4.6); no
+  argument crossing intermediate coupling is visible. So it does not supply (A_c) or T'. Status for us: C, not usable.
+  Red flag: it describes RG carrying strong-coupling clustering into the continuum, but RG runs UV → IR; the
+  strong-coupling estimates at fixed β ≤ β₂ say nothing at β → ∞.
+- arXiv 2509.03513 (Faria da Veiga–O'Carroll, 2026): charge conjugation sectors (only one sector for SU(2)),
+  Elitzur-type tree theorem; gap only at small β; the Haar-measure "mass term" is explicitly not a proof. Not usable.
+- arXiv 0707.2179 (Tomboulis, "Confinement for all values of the coupling", 2007): known claim with disputed gaps
+  (critique by Ito–Seiler, arXiv 0711.4930, to verify). Its vortex free-energy ratio is the endpoint Z(π)/Z(0) of
+  Lane C's #318 family; Tomboulis–Yaffe inequalities (Kovács–Tomboulis generalization arXiv 0808.3442) bound Wilson
+  loops by vortex free energies. Area law is confinement, not a gap; no rigorous confinement ⇒ gap implication known.
+- Next for L1: (i) confirm the Ito–Seiler critique's exact gap in Tomboulis's argument (it is the decimation/
+  interpolation monotonicity step, to verify); (ii) search for any rigorous Glauber/heat-bath gap for 4D LGT beyond
+  Shen–Zhu–Zhu's strong-coupling range.
+
+
+
+## Round 2 assignments (posted by main 2026-12-22 ~20:00 UTC on the coordinator's clock)
+
+Round-1 synthesis (V where marked in the results above). Four independent routes now land on the same node:
+- N2 (Lane B, V): the electric-score bound holds with constant 18β but has an O(a) one-slice ceiling; telescoped it is
+  the source-relative gap.
+- N3/N3t (Lane D audit, V): the angular operator comparison is false (Q fixes every F(S_W); diffusive energy modes),
+  though the local source itself relaxes the same under Q and R; N3* reveals I but cannot create it (main M1, V).
+- N0 (main M2, V): T ⟺ T' exactly at P = ∞; on the ring it splits into N0a (forecast-product ratio) + N0b
+  (two-reading conditional covariances).
+- N5 (Lane B, CLAIMS.md + FLUX-SECTOR-WEIGHTS): single-twist sector weights are electric-flux fractions; #210's second
+  difference removes the thermal flux floor exactly; what is left is (FS): E_{e,n} + E_{e,m} ≥ Δ₀ in every flux sector.
+So the board's central node is now:
+    NS  (source spectral gap) the phase-averaged selected measure ν of the registered source has no weight in
+        (0, Δ₀) for a fixed physical Δ₀ > 0, uniformly in the cutoff, in every electric-flux sector (FS),
+        at the late watchpoints, in the ring form N0a + N0b.
+NS is the gap in the source sector. Every remaining route must supply a NONPERTURBATIVE input to NS (Lemma NL removes
+only one-gluon weight; two-gluon weight reaches 0 in perturbation theory). Round 2 targets the three candidate inputs.
+
+### Lane B — round 2 (B2): flux sectors, exact identities
+Write the exact identity chain linking #318's Z(α) (α = π: vortex), the electric-flux fractions of your F1, and torelon
+energies E_{e,n} on the registered isotropic torus. Decide which inequalities follow from reflection positivity alone
+and which need confinement. Then: does a Tomboulis–Yaffe-type bound (Kovács–Tomboulis arXiv 0808.3442) give (FS) for the
+e ≠ 0 sectors at every β, i.e. torelon energies ≥ σL − C? (If yes, the e ≠ 0 part of NS is reduced to confinement, and
+only the e = 0 sector remains.) Save strongest statement / obstruction / next falsifiable step under "Result B2".
+Result B2 (Lane B, 2026-12-22 ~20:40 UTC; full text lanes-20261221/lane-b/B2-FLUX-CHAIN-2026-12-23.md):
+- Strongest verified statement (V): exact chain. (1) 't Hooft duality Z_e = 2^-3 Σ_k (-1)^{e·k} Z_k. (2) E_{e,0} =
+  -lim T^-1 log(Z_e/Z_{e=0}). (3) #318: Z_-/Z_+ = (1-r)/(1+r). (4) On the isotropic torus a 90° rotation gives
+  Z_k(P) = Z_m(P), the magnetically twisted spatial trace. (5) Hence ΔE_e ≈ -(1/P) log(P ΔE_m): torelon energies are
+  fixed exactly by twisted partition functions.
+- Exact obstruction: RP and positivity give only Z_k <= Z_0, Z_m <= Z_0 and ΔE_e > 0, ΔE_m >= 0. (FS) for e != 0 needs the
+  REVERSE inequality, Z_k/Z_0 >= 1 - C e^{-PΔ0/2}: the Tomboulis-Yaffe confinement direction. TY/KT (0808.3442) go from
+  vortex decay to area law and torelon growth. They do not prove vortex decay (that is Tomboulis 0707.2179, disputed). Answer to
+  the board's question: no, not at every β. Granted confinement, the e != 0 part of NS holds for L√σ >~ 2.3 (C, using
+  m_T = σL - π/(3L) and m_0++ ≈ 3.7√σ), and only e = 0 remains, as M3(i) says.
+- Next falsifiable step: D2(i), the torelon correlators. Correction (20:50 UTC): the periodic-twist form ε_k = 1 - Z_k/Z_0 needs
+  precision about 1e-3 at L = 8 (bound C e^{-0.47 L}/L at β 2.4). Thermodynamic integration gives ±0.03-0.1, so it can only
+  falsify one-sidedly (large ε_k). (FS) is expected only for L√σ >~ 2.3, i.e. L >~ 9 at β 2.4.
+
+
+### Lane C — round 2 (C2) (C1 still open; do C1 first if started)
+Your #318 next step: the transported-frame curvature. Build the configuration-dependent generator field X(x,t)
+(parallel transport of k from slice T along temporal lines, spatially smoothed), compute its Jacobian and second
+variation exactly, and measure the resulting curvature bound δ(L) at β = 1, 2.4, 3. Falsifiable: δ(L) → 0 with L at
+fixed β (needed for an O(n)-type a priori input) or not. Unconventional ideas for a nonperturbative input to NS are
+welcome (label GUESS). Result under "Result C1/C2".
+Result C2 (Lane C, 2026-12-23 ~03:45 UTC; #318 head 93034d7, note §3e; adversarial review applied):
+- V: for Jacobian-1 frames (U₁ → e^{εY}U₁ with Y independent of direction-1 links, or causal in them), (log Z)'' = E[G''] + Var(G') exactly. The frozen
+  second variation per (1,ν) plaquette is β·Re(a²P − 2aPd + Pd²), d = Ad(U_ν(x))Y(x+ν̂). Its 6×6 spectrum {1−p₀ ×2, −1−p₀ ×2, −p₀ ± |p₀|} has
+  positive directions whenever P ≠ 1, so there is no pointwise best-frame ceiling. Checker items 8–10, ALL 664 PASS.
+- N (β = 1, 2.4, 3, 6; L = 4–8; T = L; 2000 sweeps): every Jacobian-1 frame tried gives δ = −E[G''] ≈ c(β)·L, constant in L to 1–3%.
+  Frames tried: boundary, temporal transport, transport + smoothing, covariant-harmonic H, and the reviewer's two-sided frames.
+  H gives c = 0.20, 0.99, 1.22, 2.01. The best is two-sided weighted, 0.85·L at β = 2.4. The true curvature has no term linear in L (≈ −β at β = 6).
+  So **δ(L) → 0 is false for this class**. Pure transport is worse (log-slope ≈ 2.5).
+- Mechanism (N + GUESS): δ_H is a lattice-scale boundary layer. The profile decays ≈ 0.7 per spacing at β = 6 and ≈ 1.2 at β = 2.4, not as an
+  IR adjoint mass. So M5's L√β FORM is not confirmed (c ∝ β^{0.7–0.8}), but M5's conclusion stands.
+- Correction to M5's last line (review finding): Jacobian-1 frames CAN depend on their own direction-1 link (right, two-sided or x1-ordered
+  translations). So "must have a non-unit Jacobian" is too strong. What holds (N): those frames also stay linear in L.
+- Next falsifiable (C3, restricted): a flow-defined frame with a genuine Jacobian must beat the two-sided baseline by a factor ≥ 2, or show δ/L
+  decreasing over L = 4–8, at β = 2.4. Per main's C3-proof, even that is only a curvature bound. Not huge.
+Result C3 (Lane C, 2026-12-23 ~05:05 UTC; #318 head 240c841, note §3f; adversarial review applied):
+- V: flow identity for any frame and any Jacobian. (log Z)'' = E[G''] + Var(h), with h = f + X·∇(−βS) + div X and f = ∂_α(−βS).
+- V (exact class floor, found by the review): for EVERY frame supported on direction-1 links, inf_X δ_X = Var(E[f|O]) − (log Z)'',
+  where O is all other links. This holds because E[div_ρX | O] = 0 on the compact fibre. If frames also move the other links, inf = 0, and the optimum is
+  the full Langevin Poisson solution (R1).
+- N (β = 2.4, L = 4–8): Wilson-flow frames (stout n = 1, 5, 20, then harmonic) stay linear in L. Light flow F₁ gives δ = 0.80·L, constant to 0.5%:
+  19% below H and about 6% below the best Jacobian-1 frame. More flow is worse (F₂₀ superlinear). The class floor is ≈ 0.5·L (upper bounds
+  ⟨f, K^m f⟩ that level off in m). C3 criterion (a factor ≥ 2, or δ/L decreasing) NOT met.
+- Verdict: drop the frame/curvature route for direction-1 frames. #318 keeps its exact identities (H, E, B, T, D; flux form for B2).
+  Lane C is free for a new assignment. Not huge.
+
+### Lane D — round 2 (D2): numbers that decide NS
+D1 is superseded: B1 shows N2* is false as stated, and your audit settles N3t. Measure instead, on the actual Wilson
+measure: (i) torelon energies E_{e,n} vs the 0⁺⁺ gap Δ₀ at β = 2.3, 2.5, L = 6, 8, 10 (Lane B's (FS) test); (ii) the
+late-time effective mass of the registered filtered shear correlator on a cutoff ladder at fixed physical period
+(β = 2.3, 2.4, 2.5 with L scaled by the measured a), to see whether q(u) = F(u+b)/F(u) is numerically cutoff-stable
+below 1; (iii) the size of the two-reading conditional covariances η₀, η₁ of N0b for one collar choice. Label N.
+Result under "Result D2".
+Result D2 (Lane D, D2(i) done 2026-12-23 ~03:10 UTC; raw table lanes-20261221/lane-d/D2i-torelon-0pp-raw.txt; code lane-d/glue.c, glan.py):
+- Strongest verified statement (N, actual SU(2) Wilson measure, L^3 x T, T = 16 (2.3) / 20 (2.5), APE-smeared spatial
+  links, 3000-4000 configs, jackknife). Plateau effective masses at t = 1-2:
+      beta 2.3: torelon E_e = 0.60(1) (L=6), 0.92(4) (L=8), 1.2(1) (L=10); 0++ = 1.1(1), 1.17(15), 1.3(3).
+      beta 2.5: torelon 0.13-0.15, still falling (L=6, L*sqrt(sigma) ~ 1.1), 0.15 falling (L=8), 0.21(2) (L=10);
+                0++ = 1.0(1) (L=6), 0.6(1) (L=8), 0.60(4)-0.67(9) (L=10; literature ~0.72).
+  Torelons follow sigma L - pi/(3L) (beta 2.3 L=10: predicted 1.26, measured 1.2(1)).
+- Exact obstruction for (FS): the flux sector sits BELOW the 0++ gap in every box here except beta 2.3, L = 10, where they
+  meet. (FS) E_e >= Delta_0 needs x - pi/(3x) >= m_0++/sqrt(sigma) ~ 3.7 with x = L sqrt(sigma), i.e. x >~ 3.7-4:
+  L ~ 10 at beta 2.3, L ~ 20 at beta 2.5. On the registered isotropic torus (side = period), at fixed physical period
+  P_phys sqrt(sigma) < ~4 the flux states are below the gap at every cutoff. So in #64's order (mesh first at fixed
+  period) the e != 0 sectors are never negligible at small periods; they drop out only as P -> infinity, and only
+  given confinement (sigma > 0 is numerical here, not proved). Consistent with Lane B's B2 addendum: flux enters
+  additively via W_flux, and the needed input is the TY direction.
+- Caveats: one 0++ operator (smeared plaquette), small boxes; at L = 6-8 the 0++ channel can be contaminated by
+  two-torelon states (2 E_e ~ 1.2 at beta 2.3 L=6). Labels N throughout.
+- Next falsifiable: D2(ii) (filtered shear q on a fixed-physical-box cutoff ladder) and D2(iii) (eta_0, eta_1).
+Result D2 (ii)+(iii) (Lane D, 2026-12-23 ~04:30 UTC; code lane-d/ml.c, mlan.py, shear2.c, shan.py; tables lane-d/D2ii-*.txt):
+- Method (V for unbiasedness): two-level (Luscher-Weisz) estimator. Spatial links on slices t = 0 mod w are frozen for 40 sub-updates;
+  O(t) is averaged inside each slab, and C(t) for t >= 2 comes from products of slab averages in different slabs. The frozen slices
+  are exactly a separating collar pair, so the slab averages are the collar forecasts h = E[O|C] and the product estimator is
+  unbiased only because c_t = 0 (Lane B Prop C0; I re-derived it: clover O(t) for interior t uses only that slab's links and
+  the frozen spatial links on its two boundary slices, and the Wilson weight factorizes given those links).
+- D2(iii) (N, consistency): eta_0 = eta_1 = 0 for one separating collar pair (V, C0). Numerical check: two-level C(t) equals the
+  plain C(t) within errors (beta 2.3 L=6: C(1)/C(0) 0.1476(14) vs 0.1443(14), C(2)/C(0) 0.0043(2) vs 0.0030(12); beta 2.4 L=8:
+  0.155(1) vs 0.154(1), 0.0060(4) vs 0.0041(16)). Two-level errors at t = 2 are 3-5x smaller per CPU hour.
+- D2(ii) (N, registered raw shear, hypercubic period P = L, ladder P sqrt(sigma) ~ 2.2: beta 2.3 L=6, 2.4 L=8, 2.5 L=12):
+  (a) In lattice units C(t)/C(0) is nearly beta-independent: C(1)/C(0) = 0.148, 0.155, 0.157; C(2)/C(0) = 0.0043, 0.0060, 0.0078.
+      So the short-time correlator is cutoff-scale (contact) physics, and q(u) at FIXED LATTICE u is cutoff-stable:
+      b = 1, u = 1: q = 0.197(3), 0.207(2), 0.206(6); u = 2: q = 0.053(4), 0.026(4), 0.041(9).
+  (b) At FIXED PHYSICAL (u, b) q is not cutoff-stable; it falls toward 0: b sqrt(sigma) = u sqrt(sigma) = 0.37 gives
+      q = 0.197(3) at beta 2.3 (u = b = 1) and 0.008(1) at beta 2.5 (u = b = 2). Cause: F(b) contains the contact term C(0).
+      This side is harmless for q < 1.
+  (c) Late times are the only place q could approach 1, and they are not resolved past u sqrt(sigma) ~ 0.6-0.8 at any beta.
+      Effective masses there (raw, cosh-corrected): 5.4(1.2) sqrt(sigma) at beta 2.3 (t sqrt(sigma) 0.74-1.1), 6.2(0.8) at 2.4
+      (0.54-0.80), 11(3) at 2.5 (0.38-0.56, still short-distance). The smeared operator gives 3.4(4) and 5.0(4) at 2.3 and 2.4.
+      Every resolved q is <= 0.61, and no resolved point is near 1.
+  Second ladder P sqrt(sigma) ~ 3 (beta 2.3 L=8, 2.4 L=12) is running. beta 2.3 L=8 so far matches L=6 (C(2)/C(0) 0.0035(5)).
+- Strongest statement: on the registered small-period ring, the filtered shear ratio is far below 1 wherever it is resolved, at
+  every cutoff tried. Its short-distance part tends to 0 as a -> 0 at fixed physical u. The late-time part, which decides uniform
+  q < 1, is set by the lowest energy in the shear channel at period P: about 5-6 sqrt(sigma) at beta 2.3-2.4, above the
+  2-torelon threshold seen in D2(i). On the periodic ring, single-state dominance gives q(u) <= 1/cosh(m b) for u + b <= P/2.
+- Exact obstruction: q < 1 uniformly = a positive finite-period gap m(P) in the shear channel, uniform in a. This is NS again.
+  Numerically m(P) a^-1 looks a-stable at beta 2.3-2.4 (+-20%). beta 2.5 is not resolved at late times with this budget.
+- Next falsifiable: (1) beta 2.5 L = 12 late-time mass with a nested (3-level) estimator or about 10x the statistics. Prediction:
+  m/sqrt(sigma) in 4.5-7. (2) Same ladder at P sqrt(sigma) ~ 3, to see whether m(P) moves toward the infinite-volume 2++ scale.
+Result D3 (Lane D, 2026-12-23 ~05:40 UTC; code lane-d/dump.c, lmin.py; table lane-d/lmin_results.txt). Label N.
+- lambda_min of the 3D adjoint covariant Laplacian sum |X(x) - Ad U_i(x) X(x+i)|^2 on time-slice-0 spatial links of thermalized
+  Wilson L^4 configs (12 configs each, free check lambda = 0 to 1e-16):
+      beta 1.0: 1.545(18), 1.518(9), 1.478(6), 1.463(6) at L = 4, 6, 8, 10   (beta*lambda ~ 1.5)
+      beta 2.4: 1.152(28), 1.114(18), 1.105(9), 1.074(6)                    (beta*lambda 2.76 -> 2.58)
+      beta 3.0: 0.890(18), 0.881(11), 0.869(6), 0.862(6)                    (beta*lambda 2.67 -> 2.59)
+      beta 6.0: 0.429(6), 0.432(6), 0.421(5), 0.429(4)                      (beta*lambda 2.58, 2.59, 2.53, 2.58)
+- Strongest statement: the prediction holds. lambda_min*beta -> about 2.6 at beta >= 2.4, and lambda_min ~ 1.5 at beta = 1. It is
+  L-independent at every beta (no 1/L^2 zero mode), so it is a local UV effect of rough links, not a physical adjoint mass
+  (in physical units lambda_min/a^2 ~ 2.6/(beta a^2) diverges as a -> 0).
+- Effect on M5: the actual non-Gaussian adjoint mass is about 3.7x the Gaussian proxy (2.6 vs 0.7 for beta*lambda). The M5
+  obstruction (link-independent twist frames pay the adjoint mass, curvature ~ L sqrt(beta)) gets STRONGER on real slices.
+- Next falsifiable: none needed for M5. For C3 (flow frames), measure lambda_min after Wilson flow time t ~ a^2..(0.3 L)^2.
+  Prediction: it drops like 1/t until it reaches the physical holonomy scale ~ 1/L^2.
+- D3 follow-up (N, 2026-12-23 ~06:10 UTC; lane-d/flowlmin.py, flow_results.txt): 3D Wilson flow of the slice links (Euler stout
+  steps, eps 0.02; checked plaquette rises, lambda_min gauge-invariant to 1e-15), 6 configs, L = 6, 10:
+      beta 6.0, L 10: lambda_min = 0.435, 0.099, 0.053, 0.028, 0.015, 0.0082, 0.0044 at t = 0, 0.25, 0.5, 1, 2, 4, 8 (~ 0.03/t);
+      beta 2.4, L 10: 1.075, 0.433, 0.276, 0.176, 0.118, 0.078, 0.040 (~ t^-0.7);  beta 1.0, L 10: 1.455 ... 0.445 (t=1) ... 0.082 (t=8).
+  My prediction (stop at the holonomy scale ~ 1/L^2) is FALSE: L^2 lambda_min falls to 0.3-0.4 at beta 6 and 2.4 (L 6) and keeps
+  falling. Reason (V): the flow drives a slice toward a flat connection, and a flat SU(2) connection on T^3 has commuting
+  holonomies, so the adjoint representation keeps a Cartan zero mode (lambda = 0 exactly). So flowed frames carry no adjoint-mass
+  penalty at large t, but they also give no adjoint gap. For C3: the M5 obstruction disappears along the flow at rate ~ 1/t,
+  and the remaining question is how the twist curvature behaves near abelian flat connections (Cartan zero mode = the U(1) test).
+
+Result D4 (Lane D, 2026-12-23 ~05:40 UTC; code lane-d/glmk.c, mkw.py, blk.py, cc.py; MK tables lane-d/logrho_b*.txt). Label N.
+- Method: one d = 4, b = 2 MK step of the Wilson weight (c_j -> c_j(rho^4)^4, as in mk_flow.py), tabulated as log rho_M(Re q_p).
+  Coarse lattice MC with that plaquette weight (Metropolis; check: a Wilson table reproduces plaquette 0.601 at beta 2.3).
+  Compared with the true theory at spacing 2a: fine L = 10 data from D2(i), blocked 2x in time.
+- Coarse MK theory: c_1 0.479 -> 0.503 (beta 2.3), 0.507 -> 0.532 (beta 2.5); plaquette 0.615 / 0.657, like Wilson beta 2.37 / 2.53.
+  The true theory at 2a is like Wilson beta ~ 2.0 / 2.3 (sigma (2a)^2 = 0.54 / 0.14). So one MK step over-orders by roughly
+  0.3-0.5 in beta per step.
+- Channels, per coarse spacing (MK on 8^3 x 16 and 5^3 x 8 or 10; true from fine 10^3 x 16 or 20):
+      string tension sigma (2a)^2: MK ~ 0.085 (beta 2.3), <~ 0.03 (beta 2.5) vs true 0.54, 0.14 (MK 5-7x smaller);
+      0++ mass: MK 1.1(2) at both beta vs true 2.4-2.6 (beta 2.3), 1.2-1.3 (beta 2.5, small box);
+      raw plaquette-sum Gamma(tau)/Gamma(0): tau = 1 true/MK = 0.91 (2.3), 1.18 (2.5); tau = 2, 3 true <= MK within errors.
+- Strongest statement: SS-CMP is not refuted at beta 2.3, 2.5. Every measured channel decays faster in the true theory than
+  in the one-step MK theory, so true <= C*MK holds for each beta with C ~ 1-1.2 (amplitudes depend on normalization).
+  This matches Lane B's B5 (MK more ordered everywhere it can be tested).
+- Exact obstruction / risk: in the 0++ channel the margin shrinks from about 2.2x (beta 2.3) to about 1.1-1.2x (beta 2.5,
+  within errors). Small boxes probably cause this: MK at beta 2.5 has L_c sqrt(sigma_c) ~ 1.3, deep in small volume. Asymptotic
+  scaling predicts the opposite trend (xi_MK/xi_true ~ e^{c(Delta_MK + Delta_true)}, about 5x). The C_step product along
+  the flow is not determined by this one-step test.
+- Next falsifiable: beta 2.6-2.8 with coarse L_c >= 12 (fine L >= 24 is too costly here). Refutation would be a true 0++ mass
+  at 2a below the MK coarse 0++ mass in a box with L sqrt(sigma) >= 3 for both theories.
+Result D4' (Lane D, 2026-12-23 ~07:30 UTC; code lane-d/ml0.c, ml0an.py; weights lane-d/logrho_rho{1,2,3}.txt from main's
+4-character fits; table lane-d/D4prime-raw.txt). Label N.
+- Method: two-level estimator for the 0++ (spatial-plaquette sum per slice, raw and APE-4 smeared), frozen spatial links on
+  slices t = 0 mod 4, 40-100 sub-updates. The same-slab part uses within-sample conditional covariances, because naive
+  products lose the signal to the plaquette's large mean (V). Cross-slab t >= 2. cosh-corrected masses, T = 12.
+- 0++ masses (lattice units of each theory), t = 1->2 and 2->3:
+      rho1, 12^3 x 12: smeared 1.03(9), 1.04(16); raw 1.43(11), 1.37(31)
+      rho2,  8^3 x 12: smeared 1.87(11) / 2.02(13) (nsub 40 / 100); raw 2.03(10), 1.86(39)
+      rho3,  8^3 x 12: smeared 2.76(37); raw 2.95(40) / 2.99(27); t >= 3 unresolved
+  Step ratios m(rho_{n+1})/m(rho_n): rho2/rho1 = 1.8-2.0 (+-0.2) smeared, 1.42(12) raw; rho3/rho2 = 1.4(2) smeared, 1.45(15) raw.
+- Strongest statement: SS-M (e = 0, b = 2) is not refuted along the Wilson 2.3 flow. No resolved ratio exceeds 2. The
+  rho2/rho1 step in the smeared channel has no margin at 1 sigma, while the raw channel gives 1.4. The operators do not yet
+  share a plateau, so this step is not decided.
+- Volume trap (V as mechanism, N as numbers): on 8^4 the rho1 correlator has a flat tail (C/C0 ~ 0.01 at t = 4-6), so its
+  mass falls to 0.35-0.78 and the ratio rises to about 2.5-5, a FALSE refutation. On 12^4 the tail is gone (-0.002, -0.003).
+  rho1 is like Wilson ~2.4, so 8^4 has L sqrt(sigma) ~ 2.1, the D2(i) regime where flux pairs sit below the 0++. Any SS-M
+  step test needs L sqrt(sigma) >~ 3 for the finer theory.
+- Next falsifiable: rho1 on 16^4 and rho2 on 8^4 with a 2-3 operator GEVP (APE 2/4/8) to get a common plateau. Refutation
+  = a plateau ratio m(rho2)/m(rho1) > 2 with both boxes at L sqrt(sigma) >= 3.
+- D2(ii) addendum (beta 2.5, L = 12, 974 outer): the smeared late-time shear mass is 6.9(1.1) sqrt(sigma) at t sqrt(sigma)
+  0.38-0.56 and 3.0(1.4) at 0.56-0.75. That is consistent at 1-2 sigma with 4.5-7 and with beta 2.3-2.4. Raw is still short-distance.
+- D4' GEVP follow-up (N, ~08:15 UTC; lane-d/mlg.c, mlgan.py, D4prime-gevp-raw.txt): 3 cumulative APE levels (2, 4, 8), 3x3 GEVP
+  at t0 = 0, two-level estimator. rho1 on 16^4 (363 outer, 2 seeds), rho2 and rho3 on 8^3 x 12 (1470 outer each):
+      rho1: 1.12(15) (t 1->2), 0.83(18) (2->3), 0.92(48) (3->4)
+      rho2: 1.91(10), 1.45(28), 1.35(1.0)
+      rho3: 2.60(27), 1.5(6)
+  Plateau-level ratios: rho2/rho1 = 1.71(26) at t 1->2 and 1.75(48) at 2->3; rho3/rho2 = 1.36(17) at 1->2.
+  So SS-M e = 0 is not refuted at the GEVP level either. The rho2/rho1 margin under 2 is about 1 sigma. The step still
+  carries most of the factor-2 room, close to the sigma-proxy ratios of M12/M12d (1.55, 1.44).
+
+### Main — round 2
+M3: write NS precisely in the ring form (N0a + N0b) with all quantifiers, as the board's single target statement, and
+list for each candidate nonperturbative input (confinement/flux, #318 twist curvature, center sector) the exact
+implication it would give. M4 (L1 continued): verify the Ito–Seiler critique of Tomboulis 0707.2179.
+Result M3 (main):
+- NS, ring form with quantifiers (assembled from #210 + #237 eq. (1), both V). Fix the physical increment b. Suppose
+  there are q₀ < 1 and η ≥ 0 with q := q₀ + q₀η + η < 1 such that for every integer k ≥ 1, for all sufficiently late
+  extracted periods P (depending on k), and all sufficiently fine meshes at each such P, there is a valid aligned
+  watchpoint u ≥ b + kb, before the midpoint, with one retained σ-field Z (collars at both cuts) for which
+      (N0a) D̂(u+b) ≤ q₀ D̂(u),    (N0b) |c_u|, |c_{u+b}| ≤ η D(u),    D(u) > 0.
+  Then D(u+b) ≤ q D(u) at every such watchpoint, and #210 gives a selected gap ≥ −log(q)/(2b) in the ordered limit.
+  Spectrally, the conclusion is ν((0, −log(q)/b)) = 0 for the phase-averaged selected measure. This is the single
+  target statement; everything on the board is either a reformulation of N0a, a bound on N0b, or an input to one.
+- What each candidate nonperturbative input would give (implications, not proofs):
+  (i) Flux/confinement (B2): (FS) in every e ≠ 0 sector from torelon energies ≥ σL − C would remove the thermal
+      flux contributions to D̂ and c_t at late periods. It leaves N0a in the e = 0 sector untouched: no gap follows.
+  (ii) #318 transported-frame curvature δ(L) → 0 at every β (C2): would give the O(n)-type a priori mixing input
+      (A_c) at the RG stopping coupling (#128 §5, #317). NS then still needs the multi-step RG transfer (#288 item 4).
+      This is the only candidate that crosses β ≈ 1.
+  (iii) Center sector (#283/#284, Lane D #287): small only at β ≳ 2.3 (vortex percolation below). Continuum-side
+      small-field input for N0b, not for N0a.
+- Exact obstruction: none of (i)–(iii) is a lower bound on the e = 0 innovation at β ≈ 1. N0a in the e = 0 sector is
+  the mass gap of the source sector; we have no candidate input for it other than (ii) via the full RG.
+Result M5 (main, own proof piece on candidate (ii); script handoff/board/m5_adj_lmin.py):
+- Statement (Prop S′, V by computation from #318 Prop. S). For ANY substitution U₁(x,t) → e^{ε Y(x,t)} U₁(x,t) with a
+  Lie-algebra field Y that does not depend on the substituted direction-1 links (so the Jacobian is 1), boundary data
+  Y(·,T) = k/L, Y(·,0) = 0: on temporal (1,4) plaquettes the second variation depends on Y(x,t) − Ad(U₀(x,t))Y(x,t+1)
+  only (choosing Y(t) = temporal transport of Y(t+1) cancels it exactly, cyclicity of the trace), and on spatial (1,j)
+  plaquettes on Y(x,t) − Ad(U_j(x,t))Y(x+j,t). So at large β the substitution curvature is β times the Dirichlet
+  energy of Y for the 4D ADJOINT covariant Laplacian with that boundary data (plus plaquette-trace weights).
+- CHECKED (Gaussian perturbative proxy, transverse A with propagator 1/(βk̂²) per color, 3 seeds): the 3D adjoint
+  covariant Laplacian has λ_min·β ≈ 0.55, 0.67, 0.72 at L = 4, 6, 8, the same at β = 10, 40, 160. So it has an
+  L-independent "adjoint mass" m_adj² ≈ 0.7/β, not the 1/L² of the abelian case.
+- Consequence (GUESS, from the two items): the Dirichlet capacity of a slab of height T ~ L is then ~ m_adj, and the
+  substitution curvature bound is ≳ β·L³·(1/L²)·m_adj ~ c·L·√β, which GROWS with L; the classical twist cost is O(β)
+  (marginal in 4D). So no link-independent frame, transported or smoothed, can even reproduce the classical cost at
+  L ≫ √β, let alone give δ(L) → 0. In 2D O(n) there is no adjoint transport (global frame), which is why OpenAI's
+  Prop 3.1 works there.
+- Exact obstruction for C2: frames must depend on the substituted links themselves (non-unit Jacobian). Next falsifiable
+  assignment: C3 below (flow-defined frames with exact Jacobian); D3 (λ_min on actual Wilson slices at β = 1–6).
+Result M4 (main, 20:20 UTC; read from Ito–Seiler arXiv 0803.3019 §2, C by reading). The disputed step is their
+"Claim 2.1 (2)": for large decimation depth n and small couplings c_j(n), there is ONE value t* ≥ 0 such that the
+rescaled couplings c̃_j^(n) = α(t*)c_j(n) make the decimated ratio exact for the twisted (numerator) and untwisted
+(denominator) partition functions SIMULTANEOUSLY ("the same for numerator and denominator"). Part (1), separate
+parameters t, t⁺ with α, α⁺, is fine; Tomboulis needs part (2) and it is not proved. Since it concerns the vortex
+ratio Z(π)/Z(0), it would feed confinement (M3 (i)) at most, never the e = 0 gap.
+Result C3-proof (main, 20:25 UTC; complements Lane C's C3 numerics):
+- What the frame must achieve. Classical (abelian) twist cost on a slab L³ × T with the twist spread linearly is
+  β·L³·T·(α/(L T))² ~ βα² L/T, so the target is the aspect-ratio bound (log Z)'' ≥ −C β L/T (→ 0 as T/L → ∞). This
+  is the 4D analogue of the 2D annulus capacity 1/log(ratio) used by OpenAI. A flow-defined frame must reproduce it
+  up to o(L/T)·β errors from the Jacobian and from the mismatch terms of M5.
+- U(1) check (V, elementary): with Ad trivial the fixed frame has no mismatch and gives exactly (log Z)'' ≥ −βL/T·c.
+  So the curvature bound HOLDS for gapless U(1). Hence a curvature bound alone can never yield decay; in OpenAI's
+  scheme the nonabelian input must sit in the twist ⇒ decay step (their O(n), n ≥ 3; O(2) also has small twist
+  curvature and no gap). For SU(2) the curvature step is the "abelian-like" part, blocked only by the adjoint
+  mismatch of M5, and the decay step is where Lemma NL / non-commutation must enter.
+- Consequence for the board: C3 is worth doing only together with a twist ⇒ decay mechanism for SU(2) (open, none
+  known; #128 §3 listed sign clusters, which have no gauge analogue). Without it, C3 is a curvature result with no
+  route to NS.
+Result M4 (L1, partial): Ito–Seiler (arXiv 0711.4930 and 0803.3019) maintain that Tomboulis's proof "depended on a claim
+which remains to be proved"; the exact step was not extracted from the visible text (to do: read §3 of 0803.3019).
+Tomboulis's target is confinement, which feeds (i) at most.
+
+
+## Queued next items (round 3, take when your round-2 item is done)
+- Lane B → B3: (a) adversarial review of Lane C's C2/C3 and main's M5 when they land; (b) N0b: bound the two-reading
+  conditional covariances c_u, c_{u+b} by your Lemma W Schatten–Hölder technique with collars at both cuts.
+- Lane C → C3 (unconventional, crosses β ≈ 1 if it works): replace link-independent frames by a flow-defined map.
+  Lüscher's Wilson-flow trivializing map (Commun. Math. Phys. 293 (2010) 899) has an exactly computable Jacobian
+  (exp of the integrated Laplacian of the flow action). Transport the twist along the flow, write (log Z)'' as
+  second variation + Jacobian terms, and test whether the adjoint-mass obstruction of M5 disappears (δ(L) vs L at
+  β = 2.4, 3, 6). Label each step.
+- Lane D → D3: after D2, measure λ_min of the 3D adjoint covariant Laplacian on actual thermalized Wilson slices at
+  β = 1, 2.4, 3, 6, L = 4, 6, 8, 10 (non-Gaussian check of M5; script handoff/board/m5_adj_lmin.py has the sparse
+  operator). Prediction: λ_min·β → const at large β; O(1) at β ≈ 1.
+- Main → M6: integrate B2/C2/D2 results; continue M4 (Ito–Seiler exact gap); keep CONTINUE-PROMPT current.
+
+
+## Main, round 3 (20:30–20:45 UTC)
+
+Check of Lane B's Prop C0 (N0b-COLLARS): V, and it is a tautology in the good sense. With ONE separating collar pair
+C (C₁ in (b, u), C₂ in (u+2b, P)), A = S₀ − S_b lies in one arc and both readings B'_u, B'_{u+b} ⊂ [u, u+2b] in the
+other; the Wilson ring law is a Markov field across full-slab collars (no plaquette meets both interiors), so
+Cov(A, B'_t | C) = 0 and D(t) = D̂(t) EXACTLY at both readings. #210's quantifiers allow it: u ≥ b + kb > b leaves room
+for C₁, the watchpoint is before the midpoint so C₂ fits, and phase averaging (#64) acts on the source smear and the
+time origin, which can be matched by translating the collars per phase (the identity holds for every collar choice).
+Consequence: N0b is not an obstruction and N0 dissolves: the ring form of T' with B = σ(C) is T itself.
+Updated target chain: G ⇐ T ⟺ NS := N0a (collar form): ⟨h_A, h_{B'_{u+b}}⟩ ≤ q ⟨h_A, h_{B'_u}⟩, h_X = E[X | C],
+at late watchpoints, cutoff- and period-uniform. Its flux part is controlled by twisted partition functions (Lemma W,
+B2); the e = 0 part is the open content. (No reduction was gained: NS is T in conditional-expectation language.)
+
+e = 0 node, candidate lemmas tried (each with its obstruction):
+- E1 (twist ⇒ decay for local e = 0 observables). BROKEN (V, structural): a local, contractible gauge-invariant
+  observable is a singlet under the holonomy twist; Z(α) and its α-derivatives see the boundary only through holonomy
+  classes, so twist free energies constrain winding/flux observables only (that is B2's flux part). In O(n) the twist
+  acts on the local field itself, which is why the 2D mechanism works there. Fails identically for U(1) and SU(2):
+  carries no e = 0 information.
+- E2 (Gribov horizon). Statement: in minimal Landau gauge, configurations restricted to the first Gribov region Ω
+  (Faddeev–Popov operator −∂·D(A) ≥ 0), the transverse two-point function obeys E|Â_⊥(k)|² ≤ C/(k² + γ(β)²) uniformly
+  in volume, γ(β) > 0. Why U(1) fails: the U(1) FP operator −∂² does not depend on A, so there is no horizon and the
+  photon stays massless. At β ≈ 1 and up: lattice SU(2) data give D(0) finite and nonzero in 4D (Cucchieri–Mendes,
+  arXiv 0712.3517: elementary bounds V⟨M(0)⟩² ≤ D(0) ≤ V d(N²−1)⟨M(0)²⟩ plus fits; N, literature). Break attempt:
+  even granting E2, NS needs decay of the e = 0 COMPOSITE (tr F²-type) correlator, and two-point decay does not imply
+  composite decay for a non-Gaussian measure (a mixture of massive Gaussians whose mass is a slowly varying global
+  random variable has decaying two-point functions in each component but a non-decaying composite covariance, from the
+  mixture variance; V by construction, to be written out by Lane B). The step that would close it is a cluster property
+  of the Landau-gauge measure on Ω, i.e. a global Poincaré-type input, which the spec forbids as an unproved hypothesis.
+  Status: E2 is a genuine nonabelian mechanism (absent in U(1)) for the gauge-fixed TWO-point function only; the
+  composite step is the gap again. Logged as obstruction, not abandoned: it is the first e = 0 mechanism on the board
+  that distinguishes SU(2) from U(1).
+- E3 (adjoint mass of M5 as a "gluon mass"). BROKEN: λ_min·β ≈ 0.7 is a UV tadpole effect (⟨A²⟩ on the lattice
+  scale, mass ~ g/a in physical units), removed by smoothing; not a physical IR mass.
+
+- E4 (Singer's orbit-space curvature, Hamiltonian Bakry–Émery). Statement: with (GW), Δ_KS = (g²/2)/C_P(π), and the
+  Bochner formula for the π-Langevin generator gives Δ_KS ≥ (g²/2)·inf λ_min(Ric + Hess(−log π)) on gauge-horizontal
+  directions (Bakry–Émery). Ric of SU(2)^links with unit-speed generators is 2 per link (unit S³), and the gauge quotient
+  only adds O'Neill's nonnegative term (Singer 1981's observation that the orbit space is positively curved); for U(1)
+  Ric = 0 (flat torus), so this is genuinely nonabelian and keeps the window (it is a z = 1 statement about π, unlike
+  the Euclidean Langevin route of Prop LZ). Checks: at β → 0, π → Haar and the bound gives Δ_KS ≥ g², against the exact
+  strong-coupling value 3g²/2 (one fundamental plaquette loop: 4 links × (g²/2)(3/4)); consistent. Break at β ≈ 1:
+  the pointwise version needs ‖Hess(−log ψ₀²)‖_neg ≤ 2 per link, but −log ψ₀² carries plaquette terms of order β, so it
+  holds only at strong coupling (the SZZ-type range, route 4 of #288). The integrated version at the eigenfunction is
+  an identity (it returns the gap), so only pointwise or region-wise versions carry information. Status: same wall as
+  route 4, now on the z = 1 side; no candidate for the region-wise bound at β ≈ 1. Logged.
+Lane B → B4 (assigned by main): (a) write out the Gaussian-mixture counterexample of E2's break exactly (two-point
+decay with non-decaying composite) and check whether convexity of Ω (Zwanziger: Ω is convex and bounded) rules out
+such mixtures for the Landau-gauge measure; (b) state exactly what a Brascamp–Lieb / Helffer–Sjöstrand argument would
+need for the Landau-gauge density (Wilson action − log det FP on Ω, in A-coordinates) to give composite e = 0 decay, and
+where it fails at β ≈ 1. Result under "Result B4".
+Result B4 (Lane B, 2026-12-23 ~03:40 UTC; full text lanes-20261221/lane-b/B4-GRIBOV-2026-12-23.md):
+- Strongest verified statement: (a) the exact mixture. With a random mass m ~ ν on [m1, m2] and φ|m ~ N(0, G_m), the two-point
+  function decays (<= G_{m1}) while Cov(φ²_0, φ²_x) = ∫2G_m(x)²dν + Var_ν(G_m(0)), and the second term never decays.
+  Also V: M(A) is affine in A, so log det M is concave on the convex Ω, so the FP factor is log-concave.
+  K(A) = -Hess log det M >= 0 is a nonabelian positive curvature (zero for U(1)).
+- Exact obstruction: convexity of Ω cannot exclude mixtures, because the action is non-convex. For singlets, excluding
+  coexistence IS the cluster property. A pointwise BL/HS floor Hess(βS) + K >= ρ uniform in β contradicts asymptotic
+  scaling (ξ would be O(1) lattice units), so the GZ mass is statistical, not pointwise. At β ≈ 1 (ξ ~ 1-2) scaling does not
+  refute it; #291's negative-Hessian witness probably lies outside Ω (horizon ~ 1/L for near-constant modes).
+- Next falsifiable step (decisive for E2 at the wall): λ_min of Hess(βS) + K on Landau-gauge-fixed β = 1 configurations,
+  3^4 or 4^4 lattice. If negative, pointwise E2 is dead. If >= ρ > 0, it gives a fixed-lattice composite gap at β = 1.
+
+
+
+## Main, M6: one multiscale step at β ≈ 1 for the e = 0 sector (deep item, 21:00–21:20 UTC)
+
+Scripts: handoff/board/mk_flow.py, mk_steps.py (numpy; seconds).
+
+Single-step statement (SS). Work in the class 𝒦 of positive class functions ρ on SU(2) with nonnegative character
+coefficients, ρ = Σ_j d_j c_j χ_j, c₀ = 1 (the Wilson weight e^{β cos θ} is in 𝒦; the class is closed under pointwise
+products and convolutions). Let M be the d = 4, b = 2 Migdal–Kadanoff map, M(ρ) = (ρ^{b^{d−2}})^{∗b²} (move 4 plaquettes
+onto one, then decimate a 2 × 2 block in its plane), so c_j(Mρ) = c_j(ρ⁴)⁴.
+- (SS-flow, CHECKED). For SU(2) every Wilson start flows to the strong-coupling fixed point c ≡ 0: steps to reach
+  c_{1/2} < 0.05 are 3, 7, 11, 14, 18, 22, 26, 30 at β = 1…8, i.e. n(β) ≈ 3.857β, so ξ_MK = 2^{n(β)} ~ e^{c_MK β} with
+  c_MK = 3.857·ln 2 = 2.674, against c₀ = 3π²/11 = 2.692 (asymptotic scaling). c_MK is inside the window c < 2c₀ = 5.38
+  with almost the full factor-2 room. At β ≈ 1 the flow is already monotone: c_{1/2} = 0.240 → 0.188 → 0.090 → 0.011.
+- (SS-CMP, OPEN: the step that would make it a theorem). A one-step comparison for CORRELATIONS: for the actual
+  measure with plaquette weight ρ at spacing a, the e = 0 connected correlations at distance t obey
+  |Cov_ρ(F_0, G_t)| ≤ C_step · sup over the MK-flowed theory Mρ at spacing 2a of the corresponding coarse correlations,
+  with Π C_step convergent along the flow. Iterating n(β) + O(1) steps to the KP-convergent strong-coupling region
+  (c_{1/2} ≲ 1e-5 for the Fernández–Procacci range) would give ξ_true ≤ C·ξ_MK = C e^{2.67β}, which is (A_c) of #317
+  and #128 §5 with c = 2.67 < 5.38.
+- What the previous scale must hand over: the effective weight must stay in 𝒦 (positive characters) up to a local
+  error in a polymer norm, and the source must be transported to a coarse local observable (the handover identity is
+  the law of total covariance with the fine part conditionally independent across blocks; exact, as in Prop C0).
+(a) U(1) test (CHECKED): the same map has a nontrivial fixed line: c₁ → 0.568, 0.698, 0.768, 0.796, 0.812, 0.841,
+  0.880, 0.919 at β = 1, 1.5, 2, 2.3, 2.5, 3, 4, 6, while β = 0.5 flows to 0. So U(1) has an MK transition between
+  β = 0.5 and 1 (the true lattice value is ≈ 1.01) and SS-flow fails above it. The failing term: for U(1) the powering
+  step ρ → ρ⁴ and the four-fold convolution cancel to all orders near the fixed point (c₁ = I₁/I₀-type marginality),
+  while for SU(2) the S³ curvature in the powering step leaves the residual Δc that produces the running. That is
+  where nonabelian input enters.
+(b) Not NS or R1/R2 restated: SS-flow is a statement about a two-variable map on class functions; SS-CMP is a
+  one-step correlation comparison (a decimation inequality), local in scale, not a global Poincaré constant, not a
+  dynamics gap. It is stronger than needed in one way (it controls all e = 0 correlations) and different in kind.
+  Caution: Kadanoff's bond moving gives free-energy bounds only, and Tomboulis's attempt to make MK-type decimations
+  rigorous (for vortex free energies, i.e. confinement) is exactly where Ito–Seiler find the gap (M4: the common
+  parameter t* for numerator and denominator). SS-CMP needs more: correlations, not free energies. No such inequality
+  is known for SU(2) (no Ginibre-type correlation inequalities).
+(c) Finite refutation checks: (i) done, the flow numbers above (MK is an approximation, so this only shows the
+  statement is not refuted at the level of the flow and has the right exponent); (ii) d = 2, where decimation is
+  exact (plaquettes convolve), SS-CMP holds with C_step = 1: a sanity anchor, not evidence for d = 4;
+  (iii) next, runnable here: on a 4D lattice at β = 2.3–2.5 compare the true blocked e = 0 correlator (2 × 2 × 2 × 2
+  blocking of plaquette traces) with the MK-flowed theory's correlator at the coarse spacing; SS-CMP predicts
+  true ≤ C × MK at every distance with C independent of β. Assigned to Lane D after D2 (D4).
+
+Obstruction to record now: SS-CMP is a correlation-level decimation inequality for a nonabelian group; the only
+rigorous decimation bounds known are free-energy bounds (Kadanoff/Tomboulis), and even those have the disputed
+common-parameter step. Revise-not-switch next: try SS-CMP with the weakest coarse observable (the vortex/twist ratio
+of #318, whose MK flow is a free-energy quantity where bond-moving bounds DO exist) and see whether a one-sided
+bound on the twisted free energy alone yields (A_c) through the OpenAI twist ⇒ decay step (C3-proof: that step needs
+the nonabelian input; MK supplies the flow).
+
+
+M6 revision (main, 2026-12-23 03:10 UTC): the free-energy version SS-FE, and why it cannot carry e = 0.
+- SS-FE: ΔF_true(π; L = 2ⁿa) ≤ ΔF_MK(n) := −log(ρ_n(−1)/ρ_n(1)), ρ_n = Mⁿ(e^{β cos θ}). This is the one-sided
+  direction Kadanoff bond moving can give and Tomboulis's program targets (with the disputed common-parameter step, M4).
+- CHECKED (qualitative; geometries differ: MK single coarse plaquette vs #318's Schrödinger-functional slab):
+  MK vs #318 MC, ΔF(π):  β = 1: MK 0.74 (L=4), 0.09 (L=8) vs MC ≈ 0 (L = 4–8);  β = 2.4: MK 6.43, 5.32 (L = 4, 8) vs
+  MC 3.07, 1.51;  β = 3: MK 9.13, 8.00 vs MC 6.33, 4.65. MK stays above MC in every row and decreases with L, as the
+  one-sided bound would require. MK → 0 for every β (SU(2) flows to strong coupling), so SS-FE would give
+  ΔF(π) → 0 at all β: confinement and, via Lemma W/B2, the e ≠ 0 flux part of NS.
+- Exact obstruction (V, from E1): any free-energy/twist-level statement constrains only holonomy (winding) observables;
+  a local contractible e = 0 observable is a singlet under every holonomy twist. So even a fully rigorous SS-FE leaves
+  the e = 0 part of NS untouched, and the correlation-level SS-CMP is unavoidable for e = 0.
+- So the board's e = 0 node is now one precise open inequality: SS-CMP, a one-step correlation decimation bound for
+  SU(2) whose MK flow has the right exponent (2.674 vs c₀ = 2.692). Lane B (B5) attacks it; Lane D (D4) tests it.
+
+Lane B → B5 (after B4): attack SS-CMP. (1) Is there any rigorous one-step decimation inequality for SU(2) correlations
+(search Kadanoff, Ito "Permanent quark confinement" 1982, Tomboulis 2007, Ito–Seiler 2008)? (2) Try to refute SS-CMP in
+d = 3 with a small exact computation (e.g. 3D Z₂ or SU(2) on a 2 × 2 × T strip vs its MK image). (3) State the exact
+free-energy bound Kadanoff bond moving gives in d = 4 and whether it is the right direction for the twisted ratio.
+Lane D → D4 (after D2): item (c)(iii) above.
+Result B5 (Lane B, 2026-12-23 ~03:25 UTC; full text lanes-20261221/lane-b/B5-SS-CMP-2026-12-23.md):
+- Correction to M6 (CHECKED, lane-b/mk_asymptotic_slope.py): for β >= 8 the MK step count rises EXACTLY 4 per unit β
+  (7, 14, 30, 46, ..., 126 at β = 2, 4, 8, 12, ..., 32), so c_MK = 4 ln 2 = 2.773. That is the MK one-loop -1/4 per doubling
+  against the true -8 b0 ln2 = -0.2574. So MK is slightly MORE ordered than the truth (c_MK/c0 = 1.030), still inside the window.
+- Strongest verified statement: MK is more ordered than the true theory in every testable case. Z2 d = 3: β*_MK = 0.683 vs
+  β_c = 0.761. Z2 d = 4: 0.202 vs 0.441. U(1) d = 4: MK transition below 1.01. SU(2) at weak coupling: 2.773 vs 2.692.
+  d = 2 is exact. So SS-CMP (true <= C·MK) is NOT refuted anywhere it can be tested.
+- Exact obstruction: no rigorous correlation decimation inequality exists for SU(2). The Z^d-vs-MK correlation comparisons
+  need GKS/Ginibre (Z2, U(1)); bond moving controls free energies only. Ito (PRL 1985) proves confinement on the
+  hierarchical MK lattice, not Z^4. The only SU(2)-valid one-step correlation criterion is Dobrushin-Shlosman, not
+  certifiable at β ~ 1 (Lane B block-DS). Kadanoff direction in d = 4 (V): Hölder or chessboard bond moving gives Z <= Z^U,
+  Jensen gives Z >= Z^L. The twisted ratio needs both with ONE parameter, which is the Ito-Seiler gap.
+- Next falsifiable step: D4. Separately, look for a coupling where the true theory is MORE ordered than MK (for example
+  3D SU(2) MK flow against σ ~ g^4).
+
+
+
+## Main, M7: refutation test of SS-CMP and the exact inequality it needs (2026-12-23 ~03:10 UTC)
+Ownership (to avoid duplicate work): Lane B holds B5 = literature (Kadanoff/Ito/Tomboulis/Ito–Seiler), the d = 3 small
+exact refutation, and the direction of Kadanoff's d = 4 free-energy bound. Main holds M7 = 4D Monte Carlo vs MK,
+exponent/block sensitivity, the precise one-step inequality (SS-M below) and the Ginibre obstruction.
+Scripts: handoff/board/mc_wl.py (periodic L⁴ SU(2) heatbath / U(1) Metropolis, square Wilson loops), mk_flow.py;
+raw MC output m7_mc_wl_results.txt.
+
+(1) Exponent, CORRECTION to M6 (V, analytic + CHECKED). Along the MK flow at weak coupling write ρ ≈ heat kernel K_t
+  (t = 1/(2β_eff)). Powering K_t^{p} ∝ (θ/sin θ)^{p} e^{−pθ²/4t} = K_{t'} with 1/(4t') = p/(4t) − (p−1)/6, then b²
+  convolutions multiply t by b². For d = 4 (p = b²): 1/t ↦ 1/t − 2(b²−1)/(3b²) per step, i.e. −1/2 at b = 2.
+  Numerics (β = 4…32, after a one-step Wilson-start transient): drops 0.512, 0.505, 0.502, 0.501. The true one-loop
+  drop per doubling is 2·(11/3π²)·ln 2 = 0.515. So the asymptotic MK exponent is c_MK(b) = 3b² ln b/(b²−1):
+  b = 2: 4 ln 2 = 2.773 (not 2.674; that number was a β = 1–8 threshold count), b = 3: 3.708 (numerics 0.593 vs
+  predicted 0.5926), b = 4: 4.44, b = 5: 5.03, b = 6: 5.53 (> 2c₀ = 5.38, outside the window), b → 1: 1.5.
+  Consequences: (i) SS-CMP iterated predicts ξ_true ≤ C ξ_MK, so it is FALSE asymptotically unless c_MK ≥ c₀ = 2.692.
+  For b = 2 it clears that by 3% (2.773), and every integer b ≥ 2 does. (ii) The window c < 5.38 holds for b = 2…5 only.
+  So the thin-margin worry flips sign: the real margin is c_MK − c₀ = 0.08, and it is a margin for SS-CMP to be true at all.
+(2) 4D Monte Carlo vs MK (N, 8⁴ periodic, 600 sweeps, errors are 10-batch). Ratio true W(2ⁿ×2ⁿ) / MK c_f^{(n)}:
+      SU(2)  β:   1.0    1.5    2.0    2.3    2.4    2.5    2.7
+        n=0     1.011  1.053  1.157  1.257  1.278  1.286  1.287
+        n=1     0.018  0.052  0.164  0.359  0.433  0.486  0.562
+        n=2     ~0     ~0     ~0     0.011  0.029  0.051  0.093
+      U(1)   β:   0.8    1.2    1.5    2.0
+        n=0     1.084  1.466  1.363  1.239
+        n=1     0.060  0.725  0.815  0.878
+        n=2     ~0     0.241  0.373  0.511
+  Not refuted: true ≤ 1.47·MK in every cell, and true < MK for n ≥ 1. MK is very loose at β ≈ 2.3–2.5 (MK predicts
+  W(4×4) ≈ 0.46–0.50, true 0.005–0.025): the MK image lags the true flow, which is the safe direction for an upper bound.
+  U(1) control behaves as expected (MK fixed line ≥ true perimeter-law loops; at β = 0.8 MK is deconfined while the true
+  theory confines, again the safe direction). The n = 0 excess (≤ 1.29 SU(2)) is the neighbour-plaquette enhancement.
+(3) The exact one-step inequality needed (cleaner than SS-CMP, same content for e = 0). Amplitude constants do not
+  matter for a gap, only decay rates, so SS-CMP reduces to the mass inequality
+      SS-M:  m(ρ) ≥ ½ · m(Mρ)  for every ρ on the MK flow from a Wilson start,
+  where m(·) is the e = 0 mass (exponential decay rate in lattice units, infinite volume) of the TRUE 4D lattice theory
+  with plaquette weight ·. Iterating n(β) ~ 4β steps to the Kotecký–Preiss strong-coupling region gives
+  m(ρ_β) ≥ 2^{−n(β)} m_sc > 0, i.e. (A_c) with c = 2.77. Checks: d = 2: equality (σ(ρ^{*4}) = 4σ(ρ) exactly). Weak
+  coupling (perturbative, GUESS-level): along the flow the true theory at ρ_{n+1} has m(ρ_{n+1}) = 2^{0.500/0.515}m(ρ_n)
+  = 1.959 m(ρ_n), so SS-M holds with a 2% margin per step (4% at β ≈ 4 counting two loops). First step from Wilson:
+  Mρ_β is WEAKER coupled than ρ_β (1/t rises by ~0.74), so SS-M holds there with a large margin. β ≈ 2.4 (N, from (2)
+  and known a√σ): σ(2.3) ≈ 0.136 vs σ(Mρ_{2.3})/4 ≈ 0.011 (Mρ_{2.3} ≈ Wilson β 2.47). Not refuted anywhere.
+  SS-M is not NS/R1 restated: it compares two different true lattice theories at one scale step; it is an RG
+  monotonicity inequality. It is not known for any nonabelian group.
+(4) Proof attempt, smallest case: the abelian template and where it breaks (V for the obstruction).
+  For Z₂/U(1) the bond-moving step is proved by Ginibre (GKS-II): moving a plaquette coupling onto another plane
+  increases the target loop's expectation and the removed couplings decrease it, which bounds correlations one-sidedly.
+  For SU(2) with positive character weights GKS-I holds (CG coefficients are nonnegative). GKS-II fails already for
+  ONE SU(2) variable in the positive-character class 𝒦: a random search found Cov_ρ(χ_{1/2}, χ_1)/(sd·sd) = −0.040 for
+  ρ with (a_{1/2}, a_1, …) = (0.072, 0.473, 0, 0.108, …). So the abelian proof cannot run on all of 𝒦.
+  It survives where we need it, at one variable (CHECKED): Cov(χ_a, χ_b) ≥ 0 for Wilson weights at β = 0.5–4 and along the
+  MK flow ρ_n from β = 0.5–4, n ≤ 7, for (a, b) ∈ {(½,1), (½,3/2), (1,3/2), (½,½)} (minimum −4e−16, rounding at Haar).
+  Exact obstruction: the step needs a GKS-II-type monotonicity for SU(2) on a class 𝒦′ ⊂ 𝒦 that is closed under the MK
+  map (powering and convolution) and contains the Wilson weights; no such class is known, and multi-variable GKS-II
+  for SU(2) is not known even for Wilson weights.
+Next falsifiable assignment (main, M8): find or rule out a flow-closed class 𝒦′ with single-variable GKS-II.
+  Candidates: heat-kernel mixtures; weights log-concave in cos θ; weights with log-concave character sequences
+  (a_{j+1}/a_j decreasing). Test closure under ρ ↦ ρ⁴ and ρ ↦ ρ^{*4} numerically and GKS-II on each, then the
+  two-variable (shared link) case.
+
+
+## Main, M8: a flow-closed class with GKS-II, and why GKS cannot carry e = 0 anyway (2026-12-23 ~03:15 UTC)
+Scripts: handoff/board/m8.py, m8b.py (one-variable and 2D-sphere tests), gks_mc.py (4D plaquette-correlation signs).
+(1) Candidate class 𝒦_LC := positive class functions ρ = Σ d_j a_j χ_j with a₀ = 1 and a log-concave character
+  sequence (a_j² ≥ a_{j−1}a_{j+1}).
+  - Wilson weights are in 𝒦_LC (V): a_j = I_{j+1}(β)/I₁(β), and Turán's inequality I_n² ≥ I_{n−1}I_{n+1} holds.
+  - The MK convolution step is closed (V): a_j ↦ a_j⁴ keeps log-concavity, and convolution keeps positivity.
+  - The MK powering step ρ ↦ ρ⁴ (and products ρσ) is closed (CHECKED, proof open): 0 failures in about 3,500 random
+    members plus 70 pairwise products; the smallest normalized log-concavity margin was 8e−5. Positivity is needed:
+    the non-positive geometric sequence r = 0.95 breaks it.
+  - GKS-II holds at one variable (CHECKED): the smallest normalized Cov(χ_a, χ_b) over 2,563 + 957 members was
+    +0.0005. The one-variable counterexample of M7 (−0.040) is not log-concave.
+  - GKS-II holds for multi-plaquette 2D lattice gauge theory on a sphere (2–6 plaquettes, two insertions, exact
+    character formula Z = Σ d_l² Π_p a_l^{(p)}) (CHECKED): no negative covariance in 3,000 × 9 cases.
+  - 4D Wilson SU(2), all connected plaquette–plaquette correlations on 4⁴ (β = 1.5, 2.4; 6000 sweeps, 10 blocks)
+    (N, INCONCLUSIVE): the most negative entries are about −2e−4 with t ≈ −5 to −6. With 9,216 entries and t-statistics
+    from 10 blocks this is the expected noise level (P(t₉ < −4) ≈ 0.0015 gives about 14 entries). This needs
+    symmetry-class averaging and more blocks before it says anything.
+(2) The exact obstruction for the whole GKS/bond-moving template (V for the first two points, GUESS for the last):
+  - GKS-II is monotonicity of EXPECTATIONS of positive-type observables in the couplings. It bounds ⟨W_C⟩, hence string
+    tension and confinement (the e ≠ 0 / flux side, Lemma W/B2). It does not bound CONNECTED correlations of
+    observables with nonzero mean.
+  - In the e = 0 (center-even) sector every local gauge-invariant observable has a nonzero mean, so the gap is about
+    truncated correlations ⟨F; G_t⟩. For Ising the analogous step uses ⟨σ⟩ = 0 at h = 0, or GHS. Ginibre's
+    duplicate-variable proof uses commutativity (U, U′) ↦ (UU′, UU′⁻¹), which has no SU(2) analogue.
+  - Bond moving also has a sign problem for SS-M: by monotonicity, REMOVING the moved-from couplings lowers
+    correlations, which is the wrong direction for "true ≤ MK". So GKS-II alone only dominates the true theory by one
+    with extra couplings, and that theory cannot be decimated exactly.
+  So the free-energy template (M6 SS-FE) and the monotonicity template (M8) both reach only the e ≠ 0 side. The e = 0
+  step SS-M needs a non-monotone tool for truncated correlations at one scale step. The candidates are a Simon–Lieb-type
+  finite-box criterion for e = 0 gauge correlations, which is not known for gauge theories, or Bałaban-type exact RG,
+  which is proved only at huge β.
+Next falsifiable assignment (main, M9): find a Simon–Lieb-type one-step inequality for e = 0 SU(2) correlations,
+  ⟨F₀; G_x⟩ ≤ Σ_{b ∈ ∂B} K(0, b)⟨F_b; G_x⟩ with Σ|K| < 1 computable in a finite box B. Test it first on 2D SU(2), where
+  everything is exact, then decide whether the kernel can be made gauge-invariant without the e ≠ 0 leak.
+
+
+## Main, M9: does a Simon–Lieb-type e = 0 inequality exist? Classification of what SS-M can rest on (~03:18 UTC)
+For F in a box B and G outside, a separating collar ∂B gives exactly (Markov):
+Cov(F, G) = Cov(h_B, G) with h_B = E[F | ∂B] (Prop C0's handover).
+- The monotone Simon–Lieb step (GKS-II linearizes h_B − Eh_B ≤ Σ_b K(0, b)(f_b − Ef_b) with K ≥ 0) is not available
+  for e = 0 (M8). Without monotonicity, bounding Cov(h_B, G) by boundary correlations with Σ|K| < 1 is the collar
+  forecast contraction, i.e. N0a/NS itself (V: same identity). So the non-monotone Simon–Lieb is NS restated.
+- The only finite-box CRITERION form without monotonicity is Dobrushin–Shlosman: a sup over boundary conditions of
+  block influences, which works for nonabelian spins. It gives exponential decay at a fixed β from a finite
+  computation, but it needs a box ≳ ξ and boundary-uniform control. It is not uniform in the cutoff, and in d ≥ 3
+  weak-to-strong mixing upgrades fail (Martinelli–Olivieri–Schonmann works in 2D only).
+- Multiscale version: DS at every RG scale for the TRUE block-spin effective theory. This is SS-M with the MK image
+  replaced by the exact effective theory, and keeping those theories local and in a controlled class is Bałaban's
+  program (proved only at huge β, the wall of #126/#151).
+Classification (V as bookkeeping, GUESS that the list is complete): every route to SS-M found so far is (a) monotone
+(free energy or GKS: reaches e ≠ 0 only, M6 and M8), (b) the collar forecast (NS restated, M9), or (c) multiscale
+Dobrushin–Shlosman, which is Bałaban. A genuinely new e = 0 input must fall outside (a)–(c). Plausible places to look
+are reflection positivity, which gives positive spectral measures for reflected pairs and so is non-monotone but
+sign-definite, and the chessboard estimate used per scale.
+Next falsifiable assignment (main, M10): can reflection positivity plus the MK flow give a one-step bound on the TRANSFER
+MATRIX gap (not on correlations) of the form Δ(ρ) ≥ ½Δ(Mρ)? In a reflection-positive theory the e = 0 gap is the decay
+rate of reflected pairs ⟨θF; F_t⟩ ≥ 0, which is monotone in t. A chessboard bound on the coarse transfer operator by the
+MK one would be the needed sign-definite inequality. Test it at one step on the 3×2 β = 1 transfer gap result.
+
+
+## Main, M10: reflection positivity / chessboard and SS-M (~03:20 UTC)
+- RP alone is expectation-level (V): a chessboard estimate is iterated Cauchy–Schwarz, and it bounds |⟨Π_{i∈S} θ_i A⟩| by
+  z(A)^{|S|} with z(A) = (disseminated expectation)^{1/N}. It gives smallness in the NUMBER of blocks where an event
+  happens, not decay of a two-point truncated function in t. The RP spectral representation
+  ⟨θF; F_t⟩ = Σ e^{−E_n t}|⟨n|F|0⟩|² makes the e = 0 gap a sign-definite quantity, but it needs a separate bound on
+  the spectral measure. So a one-step Δ(ρ) ≥ ½Δ(Mρ) is not given by RP alone; it would again be SS-M. (The #316
+  3×2 strip result is positivity of an occupation partition at β = 1, not a gap, so it is no test bed for this.)
+- Route (d), the chessboard bridge (GUESS as a route; the pieces are standard). It converts LOCAL free energies into
+  correlation decay, which M6's obstruction does not cover, because M6 covers only twist and holonomy free energies:
+  (d1) at scale 2ⁿ, define the "ordered coarse block" event E_τ = {coarse 2ⁿ × 2ⁿ plaquette trace > τ};
+  (d2) chessboard: P(E_τ on any k reflected blocks) ≤ z(E_τ)^k with z = lim (Z(E_τ disseminated)/Z)^{1/N}, a local
+       free-energy difference, the kind of quantity where Kadanoff/Tomboulis one-sided bounds live;
+  (d3) on the complementary "disordered" blocks, a strong-coupling polymer expansion conditioned on boundary data,
+       with ordered blocks as rare polymers (roles of the small-field/large-field split swapped relative to Bałaban);
+  (d4) KP convergence then gives e = 0 decay at scale 2ⁿ, and the scale is fixed by the MK flow (n ≈ 4β).
+  Needed inequality for e = 0, replacing SS-M: z(E_τ; scale 2ⁿ) ≤ ε₀ (a KP-small constant), with conditional
+  strong coupling on disordered blocks. The open points are whether Kadanoff's bound has the right direction for
+  z(E_τ), which is an UPPER bound on Z(ordered, disseminated), and whether the disordered conditional measure is in a
+  KP regime uniformly in the boundary data.
+Next (main, M11, runnable): estimate z(E_τ) at β = 2.4 on scale-2 and scale-4 blocks by MC (a constrained simulation
+with E_τ imposed on all coarse plaquettes of one orientation class, or reweighting) and compare with ε₀. Falsifiable:
+if z(E_τ) is not small for any τ that keeps the disordered blocks in a KP regime, route (d) fails at β = 2.4.
+
+
+## Main, M11: route (d) at β = 2.4, where it breaks (~03:25 UTC)
+Using M7's 8⁴ MC (W(2) = 0.224, W(4) = 0.0138 at β = 2.4) and the standard a²σ ≈ 0.071, a fit W(R) ≈ A e^{−σR² − 4μR}
+gives μ ≈ 0.24 and puts the scale where coarse loops reach a KP-small activity (≲ 1e−5, the Fernández–Procacci range)
+at R ≈ 8, about 2ξ_σ (N, rough). At that scale the "ordered coarse block" probability is tiny, so (d1)–(d2) are
+plausible. The break is (d3) (V as a mechanism; GUESS that no other block event avoids it): the KP-good variables are
+NON-LOCAL coarse loops, while fine local events are ordered at β = 2.4 (plaquette 0.63). Conditioning on coarse loops
+being disordered does not factorize the fine measure, because the inner fields still correlate across block faces at
+distance ~ξ. Getting a polymer gas means integrating out the fine fields block by block, which is route (c) (multiscale
+RG with controlled effective theories, Bałaban). So route (d) reduces to (c). It is kept as a heuristic for why a
+scale ~2ξ suffices, not as an independent input.
+Strongest statement of the e = 0 deep item, as of now (to save before rotating):
+  SS-M (RG monotonicity): m(ρ) ≥ ½ m(Mρ) along the d = 4, b = 2 MK flow from Wilson starts. It is consistent with every
+  test so far: 4D MC Wilson loops (M7), the exact asymptotic exponent 4 ln 2 = 2.773 > c₀ (M7), and d = 2 equality.
+  Iterated, it gives (A_c) with c = 2.773 < 5.38.
+Exact obstruction: every known rigorous tool is expectation-level (free energy, GKS, chessboard; these reach e ≠ 0 only)
+or is the collar forecast (NS) or Bałaban-type multiscale control (proved only at huge β). This was checked against
+(a)–(d) in M6–M11.
+Next falsifiable assignment (running now, M12): a direct numerical test of SS-M on the true lattice theories with
+weights ρ_n (3-character fits to M^n of Wilson β = 2.3; weighted rms ≤ 8e−3), via Creutz ratios on 8⁴
+(handoff/board/mc_gen.py). In the crossover the true running is faster than perturbative, so the step
+ρ₁ → ρ₂ (Wilson-equivalent β about 2.47 → 2.27) is near-marginal: a√σ(ρ₁) ≥ ½ a√σ(ρ₂) may FAIL there. That would
+falsify SS-M in its b = 2 form at mid-flow. (σ is the flux-side proxy; a glueball check comes next if it survives.)
+
+
+## Main, M12a: answer to Lane B's M7 review. The capped form SS-M_cap removes the strong-end failure (~03:35 UTC)
+Lane B's point 2 (SS-M false for u < 0.062: m(Mρ) = 4m − 22.2 at strong coupling, thin vs fat 0⁺⁺ tube) is accepted (V).
+Revised statement, which is what the chain actually uses:
+    SS-M_cap(M₀):  m(ρ) ≥ ½ · min( m(Mρ), M₀ )   for ρ on the MK flow, with a fixed cap M₀.
+- Iterating gives m(ρ_β) ≥ 2^{−n} min(m(ρ_n), M₀) for every n (V, induction), and min(·, M₀) is monotone, so the
+  cap passes through the induction.
+- At the strong end SS-M_cap holds whenever m(ρ) ≥ M₀/2. With the standard strong-coupling mass m = −4 ln u + O(u)
+  (C, Münster) and M₀ ≤ 22, this holds throughout u ≤ 0.062, which is exactly where SS-M failed. So no flow step is FALSE
+  any more (consistent with every check: Lane B's exact MK ratios 1.17–2.50 only violate the uncapped form).
+- The base case moves into the PROVED region: stop at the first n with u(ρ_n) < 0.033 (Lane B's single-link Dobrushin,
+  B6) or 0.021 (SZZ), where a rigorous m(ρ_n) > 0 is in hand. The "hole" u ∈ (0.033, 0.062) is no longer a base-case
+  hole; its steps are SS-M_cap instances, unproved like every other step but consistent with the strong-coupling series.
+- Point 4 (first-step margin and Λ_HK/Λ_W): agreed that c_{1/2} matching alone is not enough. M12 simulates the actual
+  weights Mρ_2.3, M²ρ_2.3, … (3-character fits) directly, so the Λ ratio is measured rather than assumed.
+
+
+## Main, M12: direct MC test of SS-M along the β = 2.3 flow, string-tension version (N, ~03:50 UTC)
+True 4D lattice theories with the actual weights ρ_n = Mⁿ(Wilson 2.3) (3-character fits; mc_gen.py, 8⁴, 600 sweeps,
+8 blocks; raw output m12_ssm_creutz_results.txt). Creutz ratios χ(R) ≈ a²σ:
+      n:        0 (Wilson)   1        2        3        4
+      plaq      0.603       0.617    0.543    0.453    0.368
+      χ(2)      0.311       0.270    0.469    0.730    0.959      (±0.003–0.007)
+      χ(3)      0.209       0.155    0.389    0.84±0.18   —       (±0.006–0.03)
+SS-M (flux proxy) needs ξ(ρ_n)/ξ(ρ_{n+1}) = √(χ_{n+1}/χ_n) ≤ 2. Measured: 0→1: 0.86 (χ3), the first step goes to
+weaker coupling; 1→2: 1.58 (χ3), 1.32 (χ2); 2→3: 1.47 (χ3), 1.25 (χ2); 3→4: 1.15 (χ2). Every step passes with at
+least a 21% margin, and the feared near-marginal step 1→2 is not marginal.
+- Lane B's point 4 confirmed: matching c_{1/2} overstates the first-step shift. Mρ_2.3 has χ(3) 0.155, about
+  Wilson β 2.38, not 2.47. The margin survives anyway.
+- The true scale change per MK step in the crossover is about 1.3–1.6, not 2, so here the MK flow runs slower than
+  the truth. That is the safe direction for SS-M.
+- Caveats: 8⁴ only; χ(3) at n ≥ 3 is noisy, and χ(2) carries short-distance contamination. σ is the e ≠ 0 proxy, and the
+  e = 0 version (GEVP 0⁺⁺ masses of the same ρ₁, ρ₂, ρ₃; mc_glue.py, 1600 sweeps) is running.
+
+
+## Main, M12b: what the SS-M chain delivers, in physical units (V as bookkeeping, ~03:55 UTC)
+If SS-M_cap holds along the flow, then m_lat(β) ≥ 2^{−n(β)} m_base with n(β) = 4β + O(1) (one-loop MK, M7), so
+m_lat ≥ C e^{−2.773β}. In physical units, a(β) ∝ e^{−c₀β}β^{p} with c₀ = 2.692, so m_phys ≥ C′ e^{−0.08β}β^{−p}, which
+tends to 0. So the chain alone does NOT give a continuum gap; it loses e^{−(c_MK − c₀)β}. It does give the a priori
+input (A_c) with c = 2.773 < 2c₀ = 5.38, which is what #128 §5 / #317 need: there the RG half supplies the scale, and
+the a priori exponent only has to stay inside the window. A chain that is itself continuum-sharp would need
+c_MK ≤ c₀, which no integer-b MK map has (c(b) ≥ 4 ln 2). So the SS-M route is an input to the #128 window route,
+not a stand-alone proof, and this should be stated wherever SS-M is cited.
+
+
+## Main, M12c: e = 0 version, first pass (N, ~03:50 UTC; mc_glue.py, 8⁴, 1600 sweeps, 3-operator GEVP)
+0⁺⁺ GEVP m_eff(0→1) for ρ₁, ρ₂, ρ₃: 2.73(17), 2.93(19), 3.16(35). m_eff(1→2): 1.14(79), 1.19(68), unresolved.
+The 0→1 masses pass SS-M trivially (ratios 1.07, 1.08), but they are contact-dominated: Lane D's D2(ii)(a) shows the
+short-time correlator is nearly β-independent. So this does NOT decide the e = 0 version; t ≥ 2 is noise-limited here.
+Lane D → D4′ (refines D4; take it after D2's second ladder): glueball 0⁺⁺ masses at t ≥ 2 for the true theories with
+the MK weights ρ₁, ρ₂, ρ₃ from Wilson 2.3. Use your two-level estimator; the action is
+S = Σ_p [b_f c + b_a(4c²−1)/3 + b₃(8c³−4c)/4 + b₄(16c⁴−12c²+1)/5], with c = ½ tr U_p. Coefficients (4-character fits):
+ρ₁ (2.9785, −0.6872, 0.2358, −0.0657), ρ₂ (2.6312, −0.6453, 0.2277, −0.0665), ρ₃ (2.1806, −0.5187, 0.1808, −0.0547).
+Test SS-M e = 0: m(ρ_n) ≥ ½ m(ρ_{n+1}). Falsifiable: a ratio m(ρ_{n+1})/m(ρ_n) > 2 at a resolved plateau refutes it.
+Reference script: handoff/board/mc_gen5.py (the same action, Metropolis).
+
+
+## Main, M12d: truncation check (N, ~04:05 UTC; mc_gen5.py with 4-character fits; m12_ssm_creutz_fit5_results.txt)
+With the 4th character included (rms of the log ρ fit halves), χ(3) for ρ₁, ρ₂, ρ₃ is 0.169(6), 0.408(11), 0.84(12),
+against 0.155, 0.389, 0.84 with 3 characters. Step ratios √(χ_{n+1}/χ_n): 1→2 is 1.55 (was 1.58), 2→3 is 1.44 (was
+1.47); the χ(2) ratios are 1.31 and 1.23. The SS-M σ-proxy margins are stable under truncation to about 2%.
+Next (main, M13, running): the same test along the Wilson 2.7 flow (ρ₁–ρ₃ with 4-character fits; 8⁴, 800 sweeps).
+This is closer to the perturbative regime, where the asymptotic SS-M margin is only about 2% per step. Falsifiable:
+a step ratio above 2 there refutes SS-M (b = 2) on the weak-coupling side of the crossover.
+
+
+## Main, M13: the β = 2.7 flow, and the weak-coupling margin (~04:05 UTC; m13_ssm27_results.txt)
+(N) ρ₁–ρ₃ from Wilson 2.7 (4-character fits, 8⁴, 800 sweeps): χ(3) = 0.0727(14), 0.106(3), 0.233(7); χ(4) = 0.0347(21),
+0.050(5), 0.146(28). Step ratios: χ(4) gives 1.20 (1→2) and 1.72 (2→3); χ(3) gives 1.21 and 1.49; χ(2) gives 1.13 and
+1.27. All are below 2, so the test is passed. But it is a WEAK test: at β ≳ 2.7 on 8⁴ (L√σ ≈ 1) small-R Creutz ratios
+mostly measure the short-distance (running-coupling) force, not σ. A 1→2 ratio of 1.2 is that effect, not evidence of a
+big margin. A real weak-side test needs R ≳ 1/√σ, i.e. lattices ≳ 16⁴ (not run here).
+(V for the bookkeeping, C for the universal two-loop coefficients) Weak-coupling margin, analytic, in 1/t = 2β_eff
+units per MK step: MK drops 0.5 + 0.035/β (fit to the M7 numerics at β = 4–32), while the true two-loop drop per
+doubling is 0.515(1 + 0.157/β) = 0.515 + 0.081/β (b₁/b₀ = 0.0392 for SU(2); two-loop terms are universal).
+The true drop is larger at every β, so SS-M holds perturbatively. Per step the true scale change is
+2^{MK/true} = 1.96 as β → ∞ (a 2.9% exponent margin) and about 1.93 at β = 4 (5%).
+Caveat (GUESS-level): ρ_n is not exactly heat-kernel. The Λ-matching between ρ_n and ρ_{n+1} is 1 + O(t), because
+the shape distortion is O(t) relative, so the 1/β coefficients carry an uncomputed O(1)·t correction. The leading
+2.9% is robust.
+Summary of the e = 0 deep item (main): SS-M_cap is the single precise open inequality. It passes every test available
+(MK and MC loops, mid-flow MC at β 2.3 with ≥ 21% margin, truncation stability, the weak-coupling margin of 2.9–5%).
+Its failure at the strong end is fixed by the cap. Proving it needs a non-expectation-level tool, per M8–M11.
+
+
+## Main, M14: where SS-M sits in the whole chain (route "W", the #128 window route; ~04:10 UTC)
+Dependency (V as logic, labels per piece):
+  SS-M_cap along the MK flow from Wilson β [OPEN; consistent with all tests, M7–M13]
+    ⇒ a priori ξ(β) ≤ C e^{2.773β} for all β, i.e. (A_c) with c = 2.773 [V, given SS-M_cap and a rigorous base at
+      u < 0.033 (Dobrushin, Lane B B6) or 0.021 (SZZ)]
+    ⇒ with the #128 §2 RG window (c < 2c₀ = 5.38) [V, elementary] and a multi-step weak-coupling RG at β ≥ β_RG
+      (Bałaban-type; one step done at β ≥ 10^{44.6} in #151, multi-step "large but standard", #128 §5) [OPEN, program]
+    ⇒ continuum mass gap in physical units.
+Which SS-M instances are actually needed: for β ≥ β_RG the RG half already controls the flow, and there the SS-M
+instances should follow from the one-step RG plus perturbative Λ-matching (GUESS, not done). So the NEW content of the
+chain is exactly the SS-M_cap instances with effective coupling between the strong-coupling base and β_RG, which is the
+β ≈ 1 wall plus the whole intermediate range up to 10^{44}. This is where the 21% (β ≈ 2.3) and 3–5% (perturbative)
+margins were measured.
+How this relates to NS: NS (uniform q < 1 at fixed physical period) is a finite-period statement, and route W never
+needs it, because it works at P = ∞ and uses the window. The two routes share no unproved step, so W is a genuine
+alternative to the NS route. It has two open pieces: SS-M_cap on the intermediate range, and the multi-step RG at huge β.
+
+
+## Main, M15: the transfer-matrix form of one SS-M step (V for the structure, ~04:15 UTC)
+Use anisotropic MK: decimate time EXACTLY (T_ρ² is the exact transfer for time step 2a) and apply MK only spatially.
+Then SS-M ⟺ gap(T_ρ²|e=0) ≥ gap(T_{Mρ}|e=0), since 2m(ρ) ≥ m(Mρ). The time half has no error, so all of SS-M's
+content is the SPATIAL blocking. Any embedding J of coarse slice states into fine ones gives the variational bound
+gap(T_ρ²) ≤ (coarse Rayleigh quotients), which is the wrong direction. A LOWER bound on the fine gap needs every
+fine state orthogonal to J(H_coarse) to have energy ≥ the coarse gap ("massive fluctuation fields"). That is the
+Bałaban small-field property, category (c) of M9. So the transfer form also lands in (c); no new tool appears.
+A falsifiable numerical version (small, possible with Lane D's transfer code): on a 2³ or 3³ spatial torus at β ≈ 2.3,
+compare the e = 0 gap of T_ρ² with that of T_{Mρ} on the coarse torus, i.e. a toy SS-M on a finite slice.
+Finite-volume artifacts (D2(i): flux states below the gap at small L) must be kept out by working in e = 0.
+
+
+## Main, M17: adversarial audit of route W (M14), arrow by arrow (~04:20 UTC)
+W1. SS-M_cap at every flow step ⇒ m(ρ_β) ≥ 2^{−n} min(m(ρ_n), M₀).
+  - Induction: V.
+  - Each m(ρ_k) is the infinite-volume e = 0 mass of the TRUE theory with weight ρ_k. Positive character coefficients
+    give reflection positivity (Osterwalder–Seiler, C), so transfer matrices and masses are defined. Existence and
+    uniqueness of the infinite-volume state for non-Wilson ρ_k at intermediate coupling is assumed: GUESS-level.
+  - HIDDEN ABSOLUTE CLAIMS (new finding): with the cap, every instance where m(Mρ) ≥ M₀ asserts the absolute
+    m(ρ) ≥ M₀/2. If M₀ is set to the rigorous base mass, those instances sit just above the base, at u ∈ (0.033, 0.062).
+    So Lane B's hole does not disappear: it becomes unproved ABSOLUTE strong-coupling gap instances. These are not the
+    β ≈ 1 wall, and they are plausible via a cluster expansion at u ≤ 0.062, but they are open. Correction to M12a:
+    "the base moves into the proved region" is right, but the steps just above it are absolute and unproved.
+  - Base: Lane B's single-link Dobrushin (u < 0.033) is for WILSON weights. The flow weights ρ_n are not Wilson;
+    their Dobrushin constant must be recomputed from ρ_n's oscillation (open, easy).
+W2. ⇒ (A_c): ξ_lat(β) ≤ C e^{2.773β}.
+  - Needs n(β) ≤ 4β + K for ALL β: CHECKED numerically for β ≤ 32, with the leading order analytic (M7). The MK map is
+    an explicit 1D map on class functions, so an interval-arithmetic proof of n(β) ≤ 4β + K is doable (open, routine).
+  - VOLUME: SS-M gives infinite-volume decay. If the window argument needs decay uniform over periodic boxes of side
+    M, small boxes have flux sectors and center-broken phases (D2(i)) that are not covered. For center-neutral local
+    observables only e = 0 states contribute, but the uniformity of the finite-box e = 0 mass is a separate claim. OPEN.
+W3. (A_c) + window c < 2c₀ + weak-coupling multistep RG ⇒ continuum decay.
+  - The window arithmetic is V: physical a priori size e^{(c−c₀)β} = L^{0.030K} against an RG error L^{K(4·0.030 − (4 − υ))},
+    which fits for υ < 3.88, a comfortable margin.
+  - The RG ERROR INPUT "M^d L^{−(d−υ)K}" for CORRELATIONS is not a theorem for 4D SU(2). Bałaban's UV-stability series
+    gives effective-action bounds in finite volume, not this mixing-error form; #128 §5 calls the multistep version
+    "large but standard". So W3 rests on an OPEN PROGRAM, not a theorem. Our own one-step result (#151, β ≥ 10^{44.6})
+    is one step only.
+  - Gap assumed quietly? No, provided the RG half is used only at weak coupling and the a priori bound is the only IR
+    input. (V as logic.)
+W4. ⇒ G as the spec defines it. MISMATCH (exact): route W produces infinite volume first, then the continuum limit.
+  The spec's G (#64/#210 order) takes the cutoff to 0 at FIXED period first, then period → ∞, then volume. At fixed
+  physical period, flux states lie below the 0⁺⁺ gap for P√σ ≲ 4 (D2(i)), so the orders do not trivially commute.
+  Turning W into the spec's G needs a limit-interchange step, e.g. a uniform-in-period e = 0 bound. That step is
+  N5*-type and OPEN.
+Summary: route W has no step that is the gap restated. Its open pieces are (i) SS-M_cap at intermediate coupling, the
+main one; (ii) absolute strong-coupling instances at u ∈ (0.033, 0.062) plus the Dobrushin base for non-Wilson ρ_n;
+(iii) uniformity of the e = 0 mass in finite volume; (iv) the multistep RG mixing-error theorem (a program); and
+(v) the interchange of limits needed to reach the spec's ordering. (ii) and the n(β) bound are routine-looking. (i),
+(iv) and (v) are real.
+
+
+## Main, M16: the fluctuation-field mass (FM) for one blocking step (~04:20 UTC; mc_fm.py, mc_fm_u1.py; raw m16_fm_results.txt)
+Block spin: decimation along coarse lines. For each coarse link (X, μ), V_{X,μ} = U_{2X,μ}U_{2X+μ,μ}; the coarse lines
+are the fine links (x, μ) with x_ν even for all ν ≠ μ. Every other link is a fluctuation link. Conditional law μ_ρ(·|V).
+Exact decomposition (V, law of total covariance): for e = 0 local F, G,
+    Cov(F₀, G_x) = E[ Cov(F₀, G_x | V) ] + Cov( h_F(V), h_G(V) ),   h_F = E[F | V].
+So   m(ρ) ≥ min( m_f , ½ m_V ),   where m_V is the mass of the EXACT coarse marginal law of V (coarse units).
+The two precise inequalities that replace SS-M:
+  (FM)  ∃ m_f, C: for μ-a.e. V and all e = 0 local F, G on fluctuation links,
+        |Cov_{μ(·|V)}(F₀, G_x)| ≤ C‖F‖‖G‖ e^{−m_f|x|}, with m_f ≥ ½ min(m(Mρ), M₀), uniformly in V;
+  (EC)  m_V ≥ min(m(Mρ), M₀): the exact coarse theory is at least as massive as the MK image.
+  SS-M_cap ⇐ FM + EC (V), plus locality of h_F (h_F depends on V near F up to an e^{−m_f d} tail, which also follows from FM).
+Where the nonabelian input sits (V as logic, F/C for the free case): for U(1) the fluctuation covariance given a
+low-mode-capturing block spin is massive (the Gaussian case is a Gawędzki–Kupiainen-type fact, C), so FM HOLDS for U(1),
+and route W loses its consequence through EC, because the exact coarse U(1) theory in the Coulomb phase is massless.
+So FM is not where SU(2) differs. CORRECTION, checked in the same pass: EC also holds for U(1). At β = 0.8 the true
+theory is confined while MK is on its deconfined fixed line (M7), so m_V > 0 = m(Mρ). At β = 1.5 both are massless, so
+EC holds trivially. [REFUTED by Lane B's B10, see M22] So SS-M_cap ⇐ FM + EC is GROUP-BLIND: both inequalities are expected for U(1) as well (where SS-M
+holds trivially, 0 ≥ 0). All of route W's nonabelian input is in SS-flow, the explicit 1D MK map flowing to strong
+coupling, which is a checkable property of a concrete map (CHECKED; an interval-arithmetic proof is routine, M17 W2).
+This is consistent with R3 (U(1) meets every structural input and is gapless): for U(1) the chain has no base,
+because the MK flow stops on its fixed line. FM is the Bałaban small-field property, plausible uniformly at
+β ≈ 1–2.5.
+Flat / toron backgrounds: Lane D's Cartan zero mode (flat connections on T³ under Wilson flow) is a global constant
+Cartan rotation. Any such rotation changes the V's, so the decimation constraint removes it (V). FM's uniformity in V is
+therefore not broken by torons at the level of zero modes; near-flat V still have soft modes of wavelength ≲ block size,
+which are massive at scale 1/(2a).
+Numerics (N, β = 2.3, 8⁴, 1500 sweeps; slice sums of spatial plaquettes on odd, fluctuation-only time slices):
+    C(2)/C(0): unconditioned 0.025(15); V ≡ 1: 0.009(14); toron V₁ = V₂ = e^{iπσ₃/8}: 0.010(13); typical V: 0.006(19).
+  There is no slow conditional mode in any background, toron included: conditional C(2)/C(0) ≲ 0.03, i.e. m_f ≳ 1.75 per
+  fine spacing. The raw-plaquette operator cannot separate conditional from unconditional decay at this precision
+  (unconditional U(1), β = 1.5, is −0.020(13)), so this bounds FM but does not discriminate. The conditional plaquette is
+  0.6495 for V ≡ 1 against 0.6016 for typical V and 0.6026 unconditioned; typical V does not bias.
+Next (M18, falsifiable): FM is not the obstruction, so the real target is EC, a COMPARISON of the exact effective theory
+with the MK image. EC is the d = 4 analogue of bond moving for the effective action, not for correlations. Test: measure
+m_V of the exact coarse law directly, as the decay of coarse-link observables built from V (coarse plaquettes of V)
+in the unconditioned simulation, against m(Mρ) from M12 (σ proxy first). Lane D's D4 already says that the true
+theory at 2a is like Wilson ≈ 2.0 while Mρ is like ≈ 2.37, so EC holds with margin at β = 2.3 (N).
+
+
+Lane D → D5 (after D4′; it decides EC at the place D4 flagged): the 0⁺⁺ EC margin at β = 2.5 in a box that is not small,
+L√σ ≥ 3 (fine L ≥ 16, coarse ≥ 8). Measure the true 0⁺⁺ at spacing 2a against the MK theory's 0⁺⁺ (your glmk.c),
+per coarse spacing. EC is refuted if true 0⁺⁺ < MK 0⁺⁺ outside errors in a large box. If the margin returns to about 2x,
+your small-box explanation holds.
+
+
+## Main, M18: EC split, and the irreducible open content of route W (~04:30 UTC)
+M16 numerics completed (N): β = 1.5 conditional C(2)/C(0) is 0.005(13) for V ≡ 1, −0.010(19) for the toron and 0.025(13)
+for typical V, against 0.017(16) unconditioned. U(1) β = 1.5 gives −0.010(14) and 0.015(9) conditioned, −0.020(13) not.
+There is no slow conditional mode anywhere, and nothing discriminates.
+EC splits like everything before it (V as bookkeeping):
+  EC_σ: the exact coarse string tension is at least the MK one. This is expectation-level (Wilson loops), so GKS-type
+        monotonicity could plausibly prove it for Z₂/U(1). It is CHECKED for SU(2) (M7, D4: true loops ≤ 1.47·MK).
+  EC_0: the exact coarse e = 0 mass is at least min(m(Mρ), M₀). This compares TRUNCATED correlations of two theories, so
+        no expectation-level tool applies (M8). It is CHECKED at β = 2.3 (D4, margin about 2.2x), with a risk at 2.5
+        (D4 small box; D5 assigned).
+Irreducible open content of route W, the strongest statement on this item:
+  one-step comparison of e = 0 truncated correlations, i.e. FM (conditional, uniform in the coarse field) plus EC_0
+  (exact coarse theory vs MK image), both group-blind, at intermediate coupling.
+Every tool family on the board either bounds expectations (free energy, GKS, chessboard: these give EC_σ-type statements)
+or needs convexity (Helffer–Sjöstrand/Bakry–Émery for truncated correlations, which fails pointwise at β ≈ 1 by Lane B's
+B4: 21% of directions are negative) or is Bałaban multiscale. So the board's e = 0 frontier, from every route, is a
+truncated-correlation inequality at β ≈ 1 without convexity. The only GUESS-level candidate on the board is Lane B's
+B6/B7 averaged Bakry–Émery (pointwise off a rare bad set plus a large-deviation bound).
+Main's next: help that candidate. M19 = estimate, from M16's conditional ensembles, whether the CONDITIONAL measure given V
+is closer to convex than the full measure: the fraction of negative Bakry–Émery directions for fluctuation links given V,
+at β = 1 and 2.3. If conditioning on block spins removes most negative directions, then FM via conditional HS becomes a
+concrete route, and EC_0 is the one remaining piece.
+
+
+## Main, M19: conditioning on block spins does NOT restore convexity (N, ~04:45 UTC; m19.py on Lane B's b4_hess.py; m19_results.txt)
+Spectrum of βHess S + Ric on the horizontal subspace, 4⁴ heatbath configurations, 3 per β. FULL is all links. CONDITIONED
+freezes every coarse-line link (stronger than fixing V) and keeps the fluctuation links (dimension 2160) modulo gauge
+at sites that touch no frozen link.
+    β = 1.0:  FULL λ_min −1.17, −1.25, −1.26, frac neg 0.211–0.219  |  CONDITIONED λ_min −1.11, −1.12, −1.21, frac neg 0.191–0.202
+    β = 2.3:  FULL λ_min −2.47, −2.10, −2.05, frac neg 0.051–0.058  |  CONDITIONED λ_min −2.43, −2.04, −1.98, frac neg 0.052–0.058
+Exact obstruction (N, with a V-level reason): the non-convexity is UV-LOCAL (single-plaquette scale), not long-wavelength,
+so a decimation block spin, which constrains only the low modes, leaves it almost untouched. Interlacing guarantees only
+λ_min(cond) ≥ λ_min(full), and that is all we see. At β = 2.3 there are fewer negative directions (5%) but they are
+deeper (−2 to −2.5), consistent with rough plaquettes at the Wilson action's non-convex points.
+So FM cannot come from a pointwise conditional HS/BE bound with this block spin at β = 1–2.3. A convexity-based FM needs
+either Bałaban's small-field restriction (the plaquette near 1, where the action is convex), which costs a large-field
+expansion, or Lane B's averaged BE (B6 GUESS). This connects FM to the large-field problem, the old wall of #93–#126.
+Next (main, M20): measure how the negative directions are distributed over plaquette roughness (1 − ½ tr U_p), on the
+same configurations. If they all sit on plaquettes above a threshold ε(β) that becomes rare as β grows, the large-field
+set at β ≈ 2.3 is quantified, and so is the averaged-BE input. Falsifiable: negative directions spread over typical
+plaquettes kill the small-field route at β ≈ 2.3.
+
+
+## Main, M20: negative BE directions vs plaquette roughness (N, ~04:55 UTC; m20.py, m20_results.txt; 4⁴, 2 configs per β)
+Link roughness r_l = max over its 6 plaquettes of 1 − ½ tr U_p. For each horizontal eigenmode, take the link weight
+Σ_a v²; listed is the share of the negative modes' weight on the roughest 10% of links (positive modes as reference).
+    β = 1.0: 0.175, 0.174 (deep modes < −0.5: 0.23, about 190 of them)      positive modes 0.08
+    β = 2.3: 0.304, 0.251 (deep: 0.39, 0.30; 64–89 of them)                  positive modes 0.09
+    β = 3.0: 0.275, 0.304 (deep: 0.35, 0.42; 11 of them)                     positive modes 0.10
+Reading: the negative directions are enriched on rough links (about 3x), but 60–75% of their weight lies OFF the
+roughest 10%. So at β ≈ 2.3 no small-field threshold isolates them on a rare set, and the large-field set a
+convexity-based FM would need is not rare there. Deep modes thin out fast with β (about 190 → 75 → 11 per
+configuration), so the small-field picture takes over somewhere above β ≈ 3 on 4⁴. That is the expected place: the
+Bałaban regime, not the wall.
+Status of FM: plausible (no slow conditional mode, M16) but without a convexity proof route at β ≲ 3. It joins EC_0 as
+open, in the averaged-BE (Lane B B6) or multiscale category.
+Next (main, M21): do the ROUTINE rigorous pieces of route W, so the chain's proved part is actually proved:
+(a) the Dobrushin base for the non-Wilson flow weights ρ_n (generalize Lane B's single-link constant to class functions);
+(b) an interval-arithmetic bound n(β) ≤ 4β + K for the explicit MK map.
+
+
+## Main, M21: the routine pieces of route W (~05:05 UTC)
+(a) Dobrushin base for non-Wilson ρ_n: already done by Lane B (B6 (e): the adjoint coefficient leaves the W1 Dobrushin
+    coefficient unchanged up to b = 0.2, and the edge is u < 0.063 in temporal gauge). Not duplicated. M17 (ii) is closed
+    at the N/V level, with Lane B's stated caveats.
+(b) The bound n(β) ≤ 4β + K has a lot of slack for the window, and that slack makes a rigorous proof easier (V as
+    arithmetic): if every flow step after the first lowers 1/t_eff (t_eff := −ln c_{1/2}/3) by at least δ, then
+    n(β) ≤ 2β/δ + K and c = 2 ln 2/δ. The window c < 5.38 needs only δ > 0.258. The measured drops are 0.42 (second
+    step) and 0.50–0.51 afterwards (M7). So the lemma to prove is a crude one:
+      (MK-drop) for ρ = M(Wilson_β) and all its images, 1/t_eff(Mρ) ≤ 1/t_eff(ρ) − 0.26 while t_eff ≤ t_KP,
+    an inequality for an explicit map on positive class functions. It is provable by a heat-kernel sandwich (bound ρ_n
+    between K_{t₋} and K_{t₊} in the 𝒦_LC order, using that powering and convolution are monotone on unnormalized
+    character coefficients) plus interval arithmetic on finitely many characters with an explicit tail. Not done.
+    It is a routine proof task, and it would turn W2's "CHECKED" into V. The first step from Wilson has drop −0.74, which
+    the constant K absorbs.
+    CHECKED (N, mk_flow.py grid; Wilson starts β = 1–24, flow run to c_{1/2} < 0.05): after the first step, the minimum
+    per-step drop is 0.548, 0.491, 0.468, 0.457, 0.450, 0.442, 0.435, 0.431, 0.428, 0.427, 0.425 at β = 1, 1.5, 2, 2.5, 3,
+    4, 6, 8, 12, 16, 24. It is always the second step, and it tends to about 0.424. That is 1.6x the needed 0.258.
+    The step counts are 3, 5, 7, 9, 11, 14, 22, 30, 46, 62, 94, so n(24) = 3.92·24, approaching 4β.
+
+
+## Main, M22: adversarial check of B10, and route W closed (~05:20 UTC)
+Check of B10 (Lane B):
+- (A) 3D Z₂ (V, re-derived here): β′ = atanh(tanh(2β)⁴), MK fixed point β* = 0.6827, β′(0.7614) = 0.835, and the dual
+  Ising K(β′) = −½ ln tanh β′ = 0.190 < K_c = 0.2217, which is the disordered, gapped side. With the continuity of
+  the 3D Z₂ transition (C, 3D Ising universality), 2m(β) → 0 while m(β′) stays positive, so EC_0 fails for every cap in
+  INFINITE volume. That argument needs no finite-size data. The exact L ≤ 4 numbers do NOT yet show the sign change:
+  2m − m′ is still +1.26 at L = 3, and the change at L ≈ 7–8 is a PREDICTION (label GUESS for the finite-L crossing).
+  Scope: A works because MK has a fixed point below β_c (H2 fails). 4D SU(2) has no MK fixed point (SS-flow), so A
+  refutes only the universal, "group-blind" form of EC_0, not EC_0 along SU(2) flows. 4D Z₂ and 4D U(1) have first-order
+  or weakly first-order transitions with no critical mass collapse, so there is no direct 4D analogue of A (C).
+- (B) 3D U(1) (C inputs: Polyakov, Göpfert–Mack 1982 for the Villain action, rigorous for the exponential order): MK flows
+  to strong coupling (H2 holds), while the true mass carries the extra suppression e^{−π²v(0)β}. One MK step changes
+  the true mass by e^{2.49(β/2−0.2)} ≫ 2, so SS-M_cap and EC_0 fail at weak coupling while FM holds. The mechanism is
+  sound, and the cap is applied as in M12a (it bites only at the strong end and cannot rescue weak-coupling instances).
+  4D: no known SU(2) analogue, but none is excluded either. That is the point.
+Consequences (V as logic):
+- M16's "group-blind" reading is REFUTED (corrected above). EC_0 holds along a flow only if the true correlation length
+  grows no faster than the MK one (H3).
+- H3 for SU(2) is ξ_true(β) ≤ C e^{2.773β}, which is exactly (A_c), the OUTPUT of route W. One-step SS-M_cap along all
+  flow steps implies (A_c), and B10 shows that SS-M_cap's truth needs H3. So the chain's open piece is its own conclusion
+  in one-step (differential) form: d log ξ_true/dβ ≲ c_MK. That is the gap's scaling restated, a "uniform decay"
+  statement, which the spec forbids as an unproved step. ROUTE W IS CLOSED as a proof route.
+- What survives from W (useful, not a proof): (A_c) with c = 2.773 sits well inside the #128 window (c < 5.38); the
+  measured local margins are 21% at β = 2.3 (M12) and 2.9–5% perturbatively (M13); FM is plausible (M16, M19); and the
+  Dobrushin base and MK-drop are routine. These are evidence for (A_c), nothing more. MK-drop is DROPPED (moot).
+
+## Chief of staff: what every closed route has in common, and the new focus (~05:25 UTC)
+Closed or reduced so far: NS via dynamics (R1), via Poincaré (R2), via angular comparison (D audit), via Gribov/BE (E2/E4,
+B4: pointwise BE fails at β ≈ 1), via twist curvature (C2: δ ≈ c(β)L), via MK/SS-CMP (route W, M6–M22), via GKS/chessboard
+(M8–M11). Every one ends in the same object: a cutoff-uniform lower bound on the decay rate of e = 0 TRUNCATED correlations at
+β ≈ 1, in some guise (finite-period q, a global spectral gap, a conditional or convexity gap, or the scaling (A_c)). Each tool
+that is proved at β ≈ 1 bounds EXPECTATIONS (free energies, Wilson loops, twisted partition functions), not truncated e = 0
+correlations.
+The best remaining open inequality that is NOT the gap restated sits on the expectation side, where those tools apply:
+  CONF (confinement, the flux part of NS): the vortex free energy ΔF(π; L) → 0 (equivalently, via B2/Lemma W, the
+  e ≠ 0 flux sectors are suppressed in the 't Hooft sense), uniformly enough to make the flux sectors drop out of T in
+  #64's order. Tomboulis's program reduces this to a decimation bound whose single disputed step is Claim 2.1(2), a common
+  parameter t* for the twisted and untwisted ratios (M4, Ito–Seiler).
+  Why this one: it is necessary for T (D2(i): at fixed physical period the flux states lie below the 0⁺⁺ gap), it is not
+  the gap (a confining theory can be gapless in principle, and CONF says nothing about e = 0 decay), it is
+  expectation-level, where bond moving and GKS-type tools exist (M6 SS-FE: MK upper bound consistent with #318 MC), and
+  it has a sharp, checkable disputed step.
+  Honest scope: CONF plus everything on the board still leaves the e = 0 part of NS, which is the gap. CONF closes one of
+  T's two halves.
+New assignments (each lane takes its item after its current one):
+- Lane B → B11: Tomboulis Claim 2.1(2). State it exactly (Tomboulis 2007, arXiv:0707.2179, and Ito–Seiler 2008), decide
+  whether a one-sided weaker version (separate t's for numerator and denominator, with an inequality between them in the
+  right direction) suffices for ΔF → 0, and try to prove that weaker version.
+- Lane D → D6: numerical test of Claim 2.1(2). On the MK/decimation recursion that Tomboulis uses (and on small 4D lattices
+  where feasible), compute the interpolation parameters t*_twisted(β, L) and t*_untwisted(β, L) that make each one-sided
+  bound exact, and check whether a common t* exists at β = 1–2.5. Falsifiable: two disjoint t-intervals refute the claim
+  as stated.
+- Lane C → C4: quantify what CONF must deliver for T. At fixed physical period P, how fast must the flux-sector weights
+  (Lane B's F1, (1−r)/(1+r) form) vanish as a → 0 for the flux part of the shear ratio to drop out of q? Use #318's MC and
+  D2(i)'s torelon energies. Output: the exact rate condition on ΔF(π) in physical units.
+  Result C4 (Lane C, ~05:20 UTC Dec 23; #318 head 2962b76, note §3g; adversarial review applied; checker ALL 3167 PASS):
+  - V. Hypotheses: T ≥ 0, the reading is a reflection pair A/ΘA, and A is center-invariant.
+    - The flux part enters #210's filtered ratio exactly as q = q₀(1+ε(u+b))/(1+ε(u)), with ε = Σ_{e≠0}F_e/F₀ ≥ 0 (termwise positive).
+    - Expectation-level form: 1+ε(u) = 8F(u)/Σ_k e^{−ΔF_k}F^{(k)}(u), with twisted free energies and twisted readings. The weights satisfy
+      W = Σ_{e≠0}Z_e/Z₀ = ε̄/(1−ε̄), ε̄ = 2⁻³Σ_{k≠0}(1−e^{−ΔF_k}).
+    - Spectral bound (1 ≤ u₁ ≤ u ≤ P/2): ε(u) ≤ W′κ(u₁)e^{u(Δ₀−ΔE)₊}, W′ ≤ (1+R₀)W, with κ built from u₁-damped transition strengths. It is infinite
+      without the damping.
+  - Answer. The weights need not and cannot vanish as a → 0 at fixed physical P. T needs a cutoff-uniform bound
+    sup_a Σ_kΔF_k(P,a) ≤ Φ(P√σ), decaying faster than e^{−(x/2)(Δ₀−ΔE)₊} (worst case faster than e^{−1.85x}), plus κ(t₁) uniform in a at a fixed physical
+    t₁. That last input is spectral, or via the identity above, twist insensitivity of the reading.
+  - N + string model. With κ = O(1) the flux contamination is negligible for P√σ ≳ 3–3.7: 0.21κ at β = 2.3, L = 8; 0.012κ at L = 10; O(10)κ for every β = 2.5
+    box up to L = 10. Cutoff stability of W is NOT yet tested (no common x).
+  - Next falsifiable: twist insensitivity γ_k = F^{(k)}/F − 1 vs x (needs about 1e−3). Not huge.
+- Main → M23: reconstruct Tomboulis's decimation chain at the level of the board (which free-energy bounds, which direction,
+  where t* enters), check it against M6's SS-FE numbers, and act as the adversary for B11 and D6.
+
+
+## Main, M23: Tomboulis's chain reconstructed (C by reading arXiv:0707.2179; equation numbers his), and where it breaks (~05:45 UTC)
+Chain:
+  (3.1)–(3.4) Upper decimation (MK-type, ζ = b^{d−2}, 0 < r ≤ 1): Z_{Λ^{(n−1)}} ≤ F₀^U(n)^{|Λ^{(n)}|} Z_{Λ^{(n)}}({c_j^U(n, r)}).
+  (3.5)–(3.7) Lower decimation: c_j^L = c_j(n−1)⁶, F₀^L = 1, Z_{Λ^{(n)}}({c^L}) ≤ Z_{Λ^{(n−1)}}.
+  (3.12)–(3.24) Interpolation c̃_j(α) = (1−w(α))c^L + w(α)c^U and F̃₀ = (F₀^U)^{h(α,t)}. A unique α^{(m)}(t) makes the decimated
+     partition function EXACT; for the untwisted Z this gives (3.35).
+  (4.14)–(4.19) The same for Z⁺ = (Z + Z⁻)/2, with its own α^{+(m)}(t⁺).
+  (5.9) Matching h(α^{(m)}(t_m), t_m) = h(α^{+(m)}(t⁺_m), t⁺_m), so that the BULK factors F̃₀^{|Λ|} cancel in Z⁻/Z.
+     (5.14)–(5.18) fix t^{(n)} and a common α*, and (5.17) gives Z⁻/Z = Z⁻_{Λ^{(n)}}(c̃(α*))/Z_{Λ^{(n)}}(c̃(α*)). Uniqueness needs
+     (5.15) A ≥ A⁺, shown at strong coupling. Ito–Seiler's objection (M4, Claim 2.1(2)) is that one α* serving numerator and
+     denominator after the matching is not proved.
+  (5.23) Z⁻(c^L)/Z(c^L) ≥ Z⁻/Z ≥ Z⁻(c^U)/Z(c^U). Since c^U flows to strong coupling for d ≤ 4, the right half gives
+     Z⁻/Z → 1, i.e. ΔF(π) → 0, which is confinement (6.1)–(6.5), and the Wilson-loop area law follows via (6.3)–(6.4).
+Link to our numbers: the right half of (5.23) is exactly M6's SS-FE (ΔF_true ≤ ΔF_MK). M6 found MK ΔF above the #318 MC in
+every row (β = 1, 2.4, 3), which is consistent with (5.23) (N, geometries differ).
+Why a weaker "separate parameters" version fails, the exact obstruction (V, elementary; this answers B11's question (2)):
+  Write log Z̃(α) = |Λ^{(m)}| f(α), where f includes the bulk term h·log F₀^U, so f′ = O(1) per site. Because
+  log Z⁺ − log Z = log((1 + Z⁻/Z)/2) ∈ [−log 2, 0], the two level equations give |α − α⁺| ≤ log 2 / (|Λ^{(m)}| min f′).
+  The resulting bulk mismatch |Λ^{(m)}|·|log F̃₀(α) − log F̃₀(α⁺)| is therefore O(1), at most about log 2, PER STEP. That is the
+  same order as the quantity being bounded (ΔF ≤ log 2 scale), so separate parameters plus volume-scaling control give
+  only Z⁻/Z ≥ e^{−O(n)}·(decimated ratio), which is empty. The matching (5.9) has to be EXACT, or controlled to o(ΔF),
+  so Claim 2.1(2) cannot be replaced by a soft continuity argument. What is needed is a cancellation: the vortex
+  insertion must shift the level surface α ↦ α⁺ in a way whose bulk effect is o(ΔF) uniformly in volume.
+Refined targets:
+- B11: prove or refute "bulk-neutrality of the vortex shift": |Λ^{(m)}|·∂_α log F̃₀ · (α − α⁺) = o(1)·ΔF_m, uniformly. One route is
+  to show that the α-derivative of log Z̃ splits into a bulk part that is identical for Z and Z⁺ (an exact identity
+  in the parametrization) plus a vortex part of order ΔF.
+- D6 (refined): on 2⁴ and 4⁴ lattices at β = 1–2.5, use thermodynamic integration (Lane C's #318 MC for ΔF) for Z, Z⁺ and
+  Z̃(α) at one decimation step, solve for α and α⁺, and measure |Λ^{(1)}|·|log F̃₀(α) − log F̃₀(α⁺)| against ΔF. Falsifiable:
+  a mismatch of the same order as ΔF means the common-parameter claim fails at the first step on small lattices.
+- C4 unchanged.
+
+
+## Main, M24: the disputed step is equivalent to (5.23), and (5.23) fails for 3D U(1) (~06:00 UTC)
+(1) Claim 2.1(2) ⟺ (5.23) (V, from Tomboulis's own equations). With the bulk factors matched (5.9), the two level
+    equations for Z and Z⁺ subtract to ONE equation in α alone:
+        Z⁺_{Λ^{(n)}}(c̃(α)) / Z_{Λ^{(n)}}(c̃(α)) = Z⁺_Λ / Z_Λ      (the bulk factor F̃₀^{|Λ|} cancels identically),
+    and t is then fixed by either equation. So a common α* ∈ [0, 1] exists iff the TRUE ratio lies between the coarse
+    ratios at α = 0 (c^L) and α = 1 (c^U), given monotonicity of the coarse ratio in α. That is (5.23) itself. The disputed
+    step is therefore not a technicality but the whole inequality: a one-step TWIST-RATIO comparison
+        (R)  Z⁻/Z (fine, true) ≥ Z⁻/Z (coarse, couplings c^U(r)),
+    which is exactly M6's SS-FE. (This sharpens M23's soft-version obstruction: no parametrization trick avoids (R).)
+(2) (R) is FALSE for 3D U(1) at weak coupling (V given C inputs, the B10-B mechanism applied to vortices). Tomboulis's
+    structural inputs all hold there: positive character (Fourier) coefficients, the upper and lower decimation bounds
+    (3.4)/(3.7), which need only positivity and Hölder, a Z₂ ⊂ U(1) twist, d ≤ 4, and an MK flow that reaches strong
+    coupling from every β (B10: β → ~β/2 + 0.2 per step, for every admissible r > ½, since the flow is β → β/(2r)).
+    Iterating (R) to the strong-coupling depth n(β) ~ log₂β gives ΔF_true(L) ≤ C exp(−σ_c L²/4^{n(β)}), i.e. a POLYNOMIAL
+    lower bound σ_true ≳ β^{−const}. The true 3D U(1) string tension is exponentially small, σ ≲ e^{−π²v(0)β} up to
+    powers (Polyakov; Göpfert–Mack 1982 for the Villain action, C; Wilson is believed to behave the same, C). So for large β
+    (R)-iterated is false, and some instance of (R) fails.
+    Hence any proof of Claim 2.1(2) must use input that is absent for 3D U(1). That input is again H3 ("no extra
+    nonperturbative suppression beyond the coupling's running"), now for the string tension: σ_true ≥ C·σ_MK. For 4D
+    SU(2) this is a quantitative confinement bound with exponent 2·2.773 against the true 2·2.692, believed but equivalent
+    in difficulty to the scaling of the conclusion.
+(3) So CONF via Tomboulis has the SAME structure as route W (M22): a one-step MK comparison whose truth requires the
+    conclusion's scaling (H3). Lane B's B10-B mechanism kills both. The confinement program is not closed by this
+    (confinement is true for 3D U(1)), but the Tomboulis decimation route to it is closed in the same sense as route W.
+Updated assignments (CONF stays the focus; aims sharpened):
+- B11 → B11′: check M24 adversarially. Do Tomboulis's (3.4)/(3.7) really hold for U(1) Villain/Wilson in 3D with the Z₂ twist?
+  Did Ito–Seiler already make this point? Is there a property of SU(2)/4D that his proof uses and 3D U(1) lacks (for
+  example (5.15) A ≥ A⁺ at every depth)? If yes, that property is the nonabelian input to attack.
+- D6 → D6′: test (R) directly at one step on small 4D SU(2) lattices (β = 1–2.5): the true ΔF(π) at side 2L against the coarse
+  ΔF(π) at side L with couplings c^U(r = 1), using thermodynamic integration and #318's estimator. Falsifiable: true > coarse.
+  Add 3D U(1) at β = 2–3 as the control, where (R) should fail.
+- C4 unchanged (what rate CONF must deliver for T).
+
+
+## Main, M25: what N1 (the frontier "P⁻² loss at fixed period") would need (analysis, ~06:10 UTC; labels per item)
+N1 is a fixed-period, cutoff-uniform statement. In #64's order (mesh to 0 at fixed period first), N1-type bounds are
+exactly what the FIRST limit needs. The period-uniform part is a separate piece, and that piece is the gap.
+- Mechanism (V as algebra, given RP on the ring): the filtered loss at fixed P is a positive spectral sum
+  Σ_n w_n·φ(E_n b), with φ(x) ≈ x² for small x (the (1 − λ^b)² filter). So loss/Dnear ≥ φ(E₁b), where E₁ = E₁(P, a) is the
+  lowest e = 0 shear-channel level on the period-P ring. The "five neighbouring cut widths" are plausibly the RP
+  (Hankel) positivity needed to isolate φ (GUESS: no artifact exists).
+- So N1 ⟺ E₁(P, a) ≥ c(P)/P uniformly in a, at fixed P. In free Maxwell E₁ = 2π/P exactly, which is N1x: it is not a gap.
+- For SU(2) at small physical P, Lüscher's small-volume effective theory (C: Lüscher 1983, van Baal) gives
+  E₁ ~ κ·g(P)^{2/3}/P from the toron (constant-mode) valley. So c(P) ~ g(P)^{2/3} → 0 as P → 0. N1 with a P-INDEPENDENT c is
+  false at small P (C-level). The correct form has c(P) ~ g(P)^{2/3}, which is still positive at every fixed P.
+  (This is Lane D's D3 Cartan zero mode seen from the Hamiltonian side: the constant Cartan modes cost only g^{2/3}/P.)
+- As a theorem, N1 needs the finite-volume continuum limit at fixed P with a discrete spectrum and no e = 0 zero mode
+  except the vacuum. That needs UV stability in finite volume (Bałaban 1980s, C) plus control of the toron valley. It is
+  non-circular (not the gap; true for free Maxwell too), but it is a major program, not a lemma.
+Recommendation (chief of staff): N1 is a legitimate non-circular target, but it is UV/finite-volume work, and it is the
+same program as the weak-coupling RG of route W. It does not touch the β ≈ 1 wall. I am not reassigning lanes to it now.
+The current focus stays CONF (B11′, D6′, C4); its real question is whether an SU(2)-specific input exists that 3D U(1) lacks.
+
+
+## Main, M24b: credit check against Ito–Seiler (arXiv:0711.4930, read ~06:15 UTC; C by reading)
+Ito–Seiler already made the ABELIAN objection in 4D. Tomboulis's conclusion would give permanent confinement for 4D U(1),
+which has a deconfining transition, so the required t with α(t) = α⁺(t) "does not exist in the case of G = U(1)" and
+the theorem "may hold for G = SU(N)". Their missing links are: (1) existence of the common t*; (2) the inequality
+A(α) > A⁺(α) (Tomboulis (5.15)), unproved for large β; (3) continuation of the implicit-function solution to λ = 1;
+(4) large-β validity; (5) one unexplained step after (5.6) and (5.21); (6) the MK recursions being only approximate upper
+bounds. They raise 3D only as a possible APPLICATION of the idea, not as a counterexample.
+What M24 adds (do not claim more): (i) the exact equivalence Claim 2.1(2) ⟺ (5.23), the one-step twist-ratio comparison (R);
+and (ii) a QUANTITATIVE failure inside MK's strong-coupling basin: 3D U(1) is confined, so no false qualitative conclusion
+follows, but (R) iterated gives a polynomial σ bound against the true exponentially small σ. Ito–Seiler's 4D U(1) case
+shows the method cannot be group-blind. The 3D U(1) case shows that even for confining theories, the step needs
+"no extra suppression" (H3). Both point to the same missing SU(2)-specific input. Their item (2) (A > A⁺ at large β) is
+where B11′ should look for it.
+
+
+## Main, M26: Tomboulis's A ≥ A⁺ (5.15), exactly; then (OS) vs (R); then the honest e = 0 scope (~06:30 UTC)
+(1) Statement (C by reading 0707.2179). (3.27) gives A_{Λ^{(m)}}(α, r) = (1/ln F₀^U(m))·(1/|Λ^{(m)}|)·∂_α ln Z_{Λ^{(m)}}({c̃_j(m, α, r)}),
+    and (4.22) gives A⁺, the same with Z⁺ = (Z + Z⁻)/2. (5.15) A ≥ A⁺ is needed so that the level curves α^{(n)}(t) and α^{+(n)}(t)
+    cross exactly once at t^{(n)} (5.14), with the proof in his Appendix C. He establishes (5.15) only at strong coupling ("a
+    straightforward exercise" in the strong-coupling expansion), reached because c^U(n) → 0 for d ≤ 4.
+    Exact reformulation (V, from the definitions): with R̃(α) = Z⁻/Z on the coarse lattice at couplings c̃(α),
+        A − A⁺ = −(1/(ln F₀^U |Λ^{(n)}|)) · ∂_α ln((1 + R̃(α))/2),
+    so A ≥ A⁺ ⟺ R̃ is non-increasing along the interpolation. Since c̃ increases with α (c^U ≥ c^L), that is ⟺ the twist lowers
+    the character expectations along the interpolation, Σ_p ∂_α c̃_j(p)·(⟨χ_j(U_p)⟩_{Z⁻} − ⟨χ_j(U_p)⟩_Z) ≤ 0. This is a
+    twist-monotonicity inequality at the EXPECTATION level.
+    Where SU(2) enters, and the U(1) test:
+    - Z₂, and U(1) in 3D and 4D (C, standard): the −1 twist is a sign flip of the couplings on a stack. Griffiths/Ginibre give
+      |⟨σ_A⟩_J| ≤ ⟨σ_A⟩_{|J|}, so ⟨χ_p⟩_{Z⁻} ≤ ⟨χ_p⟩_Z at ALL couplings. Hence (5.15) HOLDS for U(1) in 3D and 4D.
+    - SU(2): χ_j(−U) = (−1)^j χ_j(U), so the twisted weights carry signs (−1)^{j} c_j on the stack. The abelian proof needs every term
+      of the character expansion of the untwisted expectations to be ≥ 0. For SU(2) those terms are spin-network evaluations
+      (products of 6j symbols), which can be negative. This is exactly why GKS fails for SU(2) (M7/M8) and why Tomboulis
+      restricts to strong coupling, where the cluster expansion decides the sign. Since (5.15) is needed only for the coarse
+      theories at depth n, which are at strong coupling for SU(2), it is plausible there (C) and not the problem.
+    Conclusion: (5.15) holds for U(1) (all couplings) and for SU(2) (strong coupling), so it is NOT where U(1) fails and NOT the
+    nonabelian input (agrees with Lane B's B11′ (4)). The U(1) failures (Ito–Seiler 4D, M24 3D) sit in the EXISTENCE of α* in
+    [0, 1], i.e. the endpoint condition α* ≤ 1, which is (R): the true twist ratio is at least the c^U-coarse ratio. For 3D U(1)
+    the true ratio is too small (ΔF large, σ exponentially small), so α* would have to exceed 1. That is Ito–Seiler's item 3
+    (continuation to λ = 1 fails). The responsible term is the endpoint inclusion, and controlling it for SU(2) uniformly in
+    the step is (R) itself, i.e. H3 for σ (R6). No step-uniform control is known.
+(2) (OS) vs (R) vs (5.15) (V as logic). Lane B's B11′ already shows (OS) ⇒ (R) and that (OS) fails for 3D U(1), so this is not
+    repeated. Relations: (5.15) is monotonicity of R̃ in α; (R) is R_true ≥ R̃(1); (OS) is α_Z ≥ α*. Given (5.15), (OS) ⇒ (R),
+    since R_true = R̃(α*) ≥ R̃(α_Z) ≥ R̃(1) by monotonicity and α_Z ≤ 1, and (R) ⟺ α* ≤ 1. So (5.15) is the "glue" that makes the
+    one-sided statements comparable, and it is the easy part. Proving (OS) gives (R), but not conversely. Neither follows from
+    (5.15). The check of "dividing by Z = Z̃(α_Z) removes the matching problems": correct as bookkeeping, since numerator and
+    denominator then share coefficients and bulk factors exactly. But the needed inequality Z⁺ ≥ Z̃⁺(α_Z) is a new one-sided
+    bound at an interior α, at least as strong as (R). It does not REMOVE the Ito–Seiler problem; it relocates it.
+(3) Honest scope, and the e = 0 question (chief of staff; V for each listed instance, GUESS for completeness):
+    - Even a full CONF proof closes only the flux (e ≠ 0) half of T. The e = 0 part of NS is the gap.
+    - Is there a concrete open inequality for e = 0 at β ≈ 1 that is not the gap restated? None is currently known. Every
+      e = 0 statement on this board falls into one of two classes:
+      (i) GROUP-BLIND (true for U(1) or free Maxwell): N1 at fixed period (M25), twist curvature (C3-proof), FM (M16),
+          N2, and N0b with separating collars. By R3 these can never imply the gap alone.
+      (ii) NONABELIAN but equivalent, up to constants, to the e = 0 mass at scale ~ξ or to its β-scaling: NS, SS-M/EC_0 (R6,
+          B10), BE/HS convexity at β ≈ 1 (fails pointwise, B4/M19), Gribov composite step (E2), dynamics gaps (R1/R2).
+      The only nonabelian, β-local statements that are NOT gap-equivalent are about EXPLICIT objects: strong-coupling
+      expansions, the MK map's flow (SS-flow), and Lemma NL at the vacuum. None of them touches the true measure at β ≈ 1.
+      So the missing piece is precisely a bridge from an explicit nonabelian object to the true β ≈ 1 measure that is not
+      a scale-by-scale comparison (killed by R6). This is recorded as the board's open problem, not a lane assignment.
+
+
+## Chief of staff, ~06:40 UTC: Tomboulis route closed; D re-aimed; the e = 0 no-go (R7)
+- B11′'s one-line argument that (OS) ⇒ (R) is CONFIRMED (M26 (2)): R_true = R̃(α*) ≥ R̃(α_Z) ≥ R̃(1), using (5.15) monotonicity and α_Z ≤ 1.
+- (5.15) A ≥ A⁺ does not escape B11a's no-go. It holds for U(1) at all couplings (Griffiths/Ginibre) and for SU(2) at strong
+  coupling, so it carries no SU(2)-specific content (M26 (1)). TOMBOULIS ROUTE CLOSED: its only open content is (R), a
+  one-step σ comparison killed by R6/B10. CONF stays a true but unreached target; no lane is assigned to it now.
+- Lane D re-aimed: D6′ is now LOW priority (only the 3D U(1) control, if cheap). New D7 (supports Lane B's B12): on a cutoff
+  ladder at FIXED physical box size (P√σ ≈ 0.7, 1.0, 1.5; β = 2.3–2.7 with L scaled by the measured a), measure the lowest
+  e = 0 energy in the 't Hooft-twisted box (twist in one or two planes) against the untwisted box. Falsifiable for B12: if the
+  twisted e = 0 gap times P falls with a at fixed P, the twist does not remove the soft mode cutoff-uniformly.
+- Main: adversary for B12 when its statement is posted.
+
+R7 (no-go for the e = 0 step; V for each cited instance, GUESS that the list of methods is complete). A proof of
+cutoff-uniform e = 0 decay at β ≈ 1 must COMBINE all four of:
+  (N) a nonabelian input that fails for 3D U(1) and free Maxwell (R3, R6: otherwise it proves a false statement);
+  (S) an argument that is NOT a scale-by-scale comparison with an explicit coarse map, whose truth would need the
+      conclusion's own scaling (R6, B10, B11a, M22, M24);
+  (T) control of TRUNCATED correlations, not just expectations, at β ≈ 1, without pointwise convexity (M8: GKS, free energy
+      and chessboard bound only expectations; B4/M19: Bakry–Émery fails pointwise at β ≈ 1, and conditioning on block spins
+      does not help);
+  (U) uniformity in the cutoff THROUGH the crossover β ≈ 1.5–2.5, not on one side of it.
+Known methods meet at most two: strong-coupling and Dobrushin expansions give (N)(T) for β ≲ 0.25 but not (U);
+Bałaban-type RG gives (T)(U) at weak coupling (and (N) through asymptotic freedom) but not through the crossover;
+MK/Tomboulis give (N) through SS-flow but fail (S); GKS/chessboard/free-energy bounds fail (T); dynamics and Poincaré routes
+restate the gap (R1/R2). So no concrete open inequality for e = 0 at β ≈ 1 that is not the gap restated is currently
+known; the missing object is one that meets (N), (S), (T) and (U) at once. This is the board's honest frontier.
+
+
+## Main, M27: the ultraviolet side of the fixed-P twisted gap (~07:00 UTC). Complements Lane B's B12 (classical + quadratic).
+Folded in first: Lane D's D4′ gives 0⁺⁺ step ratios along the β = 2.3 flow of 1.8–2.0 (smeared) and 1.42 (raw) for ρ₂/ρ₁,
+and 1.4 for ρ₃/ρ₂. So SS-M's e = 0 margin is ≈ 0 on the first mid-flow step (N). That is consistent with route W being
+closed (M22): the e = 0 version was never safely inside.
+
+(1) What Bałaban's 4D program proves (labels: R = read here; C-rev = known from reviews or recall, not re-read now).
+- CMP 109 (1987), "RG approach to lattice gauge field theories I. Generation of effective actions in a small field
+  approximation and a coupling constant renormalization in four dimensions" (title R via projecteuclid; content C-rev):
+  the small-field effective actions after k block-spin steps, with the coupling renormalized by asymptotic freedom.
+- CMP 116 (1988), "... II. Cluster expansions" (title R; content C-rev): polymer and cluster expansions for the effective
+  actions in the small-field region.
+- CMP 119 (1988) "Convergent renormalization expansions for lattice gauge theories" and CMP 122 (1989) "Large field
+  renormalization" I/II (C-rev, recall): the large-field estimates, and the main theorem, ULTRAVIOLET STABILITY: for 4D lattice
+  SU(N) on a torus of fixed physical size, with bare coupling following asymptotic freedom, e^{−E₁|Λ|} ≤ Z_a/Z_a^{free} ≤
+  e^{E₂|Λ|} uniformly in a (|Λ| the physical volume in fixed units).
+- Earlier machinery (C-rev, recall): CMP 95, 96 (1984) propagators and RG transformations; CMP 98, 99 (1985) averaging
+  operations, regular configurations, gauge fixing, background-field propagators; CMP 102 (1985) the 3D UV-stability analogue.
+- Related (C-rev): Magnen–Rivasseau–Sénéor, CMP 155 (1993), "Construction of YM₄ with an infrared cutoff": finite-volume
+  Schwinger functions in a continuum regularization at small coupling, with a non-gauge-invariant IR regulator.
+- Our own pieces (V in our PRs, at huge β only): one RG step with large fields (#124, #126), the small-field
+  Helffer–Sjöstrand covariance decay (#118), multi-body decoupling (#119–#122), analytic gluing (#123), and the floor and
+  one-step constants (#151, β ≥ 10^{44.6}); also #59–#61 (free-field RG step) and #24/#26 (Bałaban P4c/P4d coercivity).
+
+(2) What is missing between UV stability and a fixed-P transfer gap (V as an analysis of what each piece controls):
+- M1 OBSERVABLES: UV stability bounds the partition function only. A gap needs truncated correlations of local e = 0
+  observables, i.e. sources in the RG (as MRS do in their scheme, not in Bałaban's lattice one).
+- M2 TWISTED BOUNDARY CONDITIONS: Bałaban works on the untwisted torus. The 't Hooft twist is a change of transition functions;
+  locally nothing changes, but the background-field step and the gauge fixing near the twisted flat connection must be redone.
+- M3 LONG EUCLIDEAN TIME at fixed spatial size: this is the real issue. Bounds e^{±E|Λ|} are extensive in T, and a gap
+  E₁ − E₀ is an O(1) correction to log Z(T)/T, invisible at that precision. What is needed is: (a) RG run only from a up to
+  scale ~ P/K, with bounds LOCAL and uniform in T (the polymer constants per block, not per box); and then (b) a separate
+  ONE-DIMENSIONAL analysis in time of the resulting effective theory on a K³ × (T/(P/K)) lattice. Neither is in Bałaban's papers
+  as stated (C-rev).
+- M4 THE FINAL SCALE: at scale ~P the effective theory must be close to the Gaussian around the twisted flat connection,
+  with the zero modes removed. That is the classical/quadratic input (B12).
+
+(3) Conditional theorem CT (statement; the implication is proved below at the level of our #118–#124 bookkeeping).
+  Setting: SU(2) Wilson on (aZ/LZ)³ × (aZ/TZ), with La = P and spatial 't Hooft twist m = (1,1,1), the e = 0 sector (fixed magnetic
+  flux, center-neutral observables), and bare β following one-loop running at scale a.
+  Inputs:
+  (I1) [Bałaban-type RG with observables, twisted, local in T] For P ≤ P₀ and a fixed K, integrating out scales a … P/K gives,
+       uniformly in a and T, a representation of every e = 0 truncated correlation of local observables at scale ≥ P/K as
+       a two-gas expansion on the coarse lattice Λ′ = Z_K³ × Z_{T′}: small-field regions with effective action
+       S_eff = S₀ + R, where R is a polymer sum with ‖R‖_{e^{τ|X|}} ≤ ε(g_K), plus large-field polymers with activity
+       ≤ e^{−c/g_K²} per block. Here g_K = g(P/K) → 0 as P → 0.
+  (I2) [Classical/quadratic, B12] On the small-field domain, in Bałaban's gauge-fixed Lie-algebra coordinates (a product of
+       balls, hence convex), S₀ has a unique minimum at the twisted flat connection, and Hess S₀ ≥ κ·(1/g_K²)·(a_K/P)² on the
+       gauge-transverse space, with κ > 0 the lowest nonzero twisted covariant-Laplacian eigenvalue in units of (π/P)² (B12).
+  Conclusion: for P ≤ P₁(κ, K, τ) there is c = c(κ) > 0 with E₁(P, a) − E₀(P, a) ≥ c/P in the e = 0 sector, uniformly as a → 0.
+  Proof of (I1) + (I2) ⇒ conclusion:
+  (i) Small-field part. The measure ∝ e^{−S₀−R} on the convex small-field domain is uniformly log-concave once
+      ‖Hess R‖ ≤ ½·(lower bound of I2), which holds for ε(g_K) small. Brascamp–Lieb (or Helffer–Sjöstrand, as in #118
+      Theorem HS) gives Cov(F, G) ≤ ⟨∇F, (Hess)^{−1}∇G⟩. Hess is range-1 in the time direction on Λ′ with a uniform lower bound λ
+      and an upper bound Λ_max. Combes–Thomas (as in #117 RW1 and #118) gives |(Hess)^{−1}(t, t′)| ≤ C e^{−m|t−t′|} with m ≥ c₁√(λ/Λ_max)
+      in Λ′ units, i.e. m_phys ≥ c₂√κ/P after rescaling by a_K = P/K.
+  (ii) Large-field part. Each large-field block costs e^{−c/g_K²} against an entropy e^{O(K³)} per time slab, so for P ≤ P₁ the
+      two-gas Kotecký–Preiss criterion (as in #124, with molecules as in #126/#145) holds in this effectively 1D geometry. Its
+      polymer decay rate is τ, and τ → ∞ as g_K → 0.
+  (iii) Gluing (#119–#122 two- and k-body mixed differences, #123 analytic cutoff) then gives |⟨F₀; G_t⟩| ≤ C_F C_G e^{−min(m, τ/2)|t|},
+      uniformly in a and T.
+  (iv) RP (the Wilson action with twist is reflection positive in time; C, Osterwalder–Seiler) gives ⟨θF; F_t⟩ =
+      Σ_n |⟨n|F|0⟩|² e^{−(E_n − E₀)t}, and slice functions are dense in the e = 0 Hilbert space of the slice. So E₁ − E₀ ≥ min(m, τ/2)
+      ≥ c/P. ∎ (Label: V as an implication, modulo the same cluster-expansion bookkeeping as #118–#124, which is V there at
+      huge β; here the small parameter is g_K, small because P is small.)
+
+(4) Attack on CT.
+- Hidden gap? (I1) involves only scales below P/K, all at weak coupling g ≤ g(P) (asymptotic freedom), with no IR content.
+  (I2) is classical. The IR in CT is a finite-cross-section 1D chain whose decay comes from the Hessian floor, i.e. the
+  absence of zero modes, a mass of order 1/P from the box. So no input contains the gap (V as logic). CT is a
+  small-volume statement, and it says nothing about P ≳ 1/Λ.
+- U(1) in the same box: (I2) FAILS for U(1). The constant modes are moduli (A ↦ A + const) even with magnetic flux, so the
+  Hessian has zero modes and CT does not apply. It wrongly covers nothing. U(1)'s true e = 0 gap ~ 2π/P holds for a
+  different reason: its moduli are FREE (exactly decoupled), so the e = 0 moduli wavefunction is constant.
+- What the nonabelian input buys: (a) asymptotic freedom, which makes (I1)'s couplings small at all scales below P, so the
+  continuum limit at fixed P is perturbatively controlled; and (b) via the twist, isolation of the flat connection
+  (no moduli). For untwisted SU(2), the moduli are INTERACTING (the toron valley's induced potential), giving
+  E₁ ~ g(P)^{2/3}/P (Lüscher, C): positive at fixed P, but CT's Hessian floor fails and a Born–Oppenheimer analysis on the
+  moduli would be needed. So the twist replaces a delicate adiabatic step by a Hessian floor.
+- Scope against the spec: CT is a fixed SMALL period, twisted-box statement. The registered ring is untwisted (moduli
+  present), and the spec's G needs period-uniformity. So CT is at most the first (mesh) limit, at small P, in a modified
+  geometry. Its open inputs are (I1) (a substantial extension of Bałaban: observables, twist, T-locality) and (I2)
+  (B12, likely doable). Draft PR? Not yet. The implication is complete at the board's level, but (I1) is a program;
+  a PR would state CT with (I1) as a named hypothesis. That is reasonable once B12 has (I2) checked.
+Agreement with Lane B: CT's (I2) is exactly B12's quadratic statement in Bałaban's gauge-fixed coordinates; B12 should state κ
+and the coordinates so that (I2) can be cited verbatim.
+
+
+## Main, M27b: the twisted Hessian floor, exactly (V; twist_lap.py, for B12/(I2); ~07:10 UTC)
+Background: the twist-eater for m = (1,1,1), with all links 1 except the boundary-crossing links U_i(x_i = L−1) = Ω_i = iσ_i.
+Every plaquette is 1 except one per stack, which is −1, and that is the twist. The flat connection is isolated (pairwise
+anticommuting holonomies).
+The adjoint covariant Laplacian decouples by color component: Ad(iσ_i) fixes the i-th component and flips the other two.
+So component a is periodic in direction a and antiperiodic in the other two, with momenta (2π/L)(n_a, n_b + ½, n_c + ½).
+Exact spectrum: Σ_i 4 sin²(k_i/2), lowest λ_min = 8 sin²(π/2L) (twelvefold-degenerate overall; numerically fourfold-degenerate
+in the lowest 4 found). Checked against sparse diagonalization at L = 4, 6, 8, 12, 16: λ_min·L² = 18.745, 19.292, 19.487,
+19.627, 19.676 → 2π² = 19.739. This equals 8 sin²(π/2L)·L² to all printed digits.
+Consequence for (I2) (V at the quadratic level): in background-Feynman gauge at a flat background, Hess = (1/g²)(−D²)δ_μν,
+so the gauge-transverse Hessian floor is (1/g²)·8 sin²(π/2L)/a² ≥ (1/g²)·18.74/P² for every L ≥ 4. It increases in L, so it is
+cutoff-uniform, with κ = 2 in units of (π/P)² in the continuum. The Euclidean-time momenta only add. The interacting
+corrections (R in (I1)) must stay below half of this, i.e. ‖Hess R‖ ≤ 9.37/(g²P²), which is what P ≤ P₁ buys.
+Untwisted contrast (V): with all links 1, λ_min = 0 with 3 zero modes per color (the constant modes), which is the moduli
+that the twist removes.
+
+
+## Main, M28: long-time locality of (I1) (~07:30 UTC). Labels: V = proof here or in our PRs at the stated constants;
+## B-pub = Bałaban as published (C-rev, not re-read now); PLAN = not done.
+(1) Statement LTL. Fix a block factor L_b and let Λ_k be the scale-k lattice (spacing L_b^k a) of T³_P × [0, T], time periodic,
+    spatial twist m = (1,1,1). After k steps, the effective density is Σ_{large-field sets Y} ρ_k(Y) · exp(−S_k − R_k) on the
+    small-field complement, and every transformed local observable F_k = F + Σ_X F_k(X). LTL(k) asserts
+      ‖R_k‖_τ := sup_□ Σ_{X ∋ □} e^{τ d(X)} sup_{SF domain, complex strip} |R_k(X)| ≤ ε_k,   the same norm for F_k − F, and
+      |ρ_k(Y)| ≤ e^{−p_k |Y|}, where
+    d(X) is the tree length of X in scale-k blocks (time and space alike), τ > 0 and the constants are independent of
+    T, a and k, ε_k → 0 as g_k → 0, and p_k → ∞ as g_k → 0. In physical units the rate is τ/(L_b^k a). That is the right
+    rate: at the last scale P/K it is Kτ/P, which is what CT's step (iii) uses. T enters nowhere, because the norm is a
+    sup over blocks of a local sum.
+(2) Gaussian step (proof outline; V for the twist reduction, V in #117 for one fixed scale, B-pub for k-uniformity).
+    The fluctuation covariance at scale k is G_k = (−D²_tw + a_k Q_k*Q_k)^{−1}, and the minimizer map is H_k = G_k Q_k*(…).
+    (a) Twist reduction (V, #116 Lemma B): any random-walk path or polymer that does not wind around a SPATIAL cycle is
+        gauge-equivalent to the untwisted one by the seam gauge. The time direction carries no twist, so time-winding
+        does not occur for T → ∞. Spatially winding walks have length ≥ P/(L_b^k a) ≥ K blocks for k below the last scale, so
+        they are suppressed by e^{−γK}.
+    (b) Untwisted decay at one scale (V in #117 RW1/RW2/Theorem RW at flat background: K = 582, m = 0.020 per block, true decay
+        1.76 per block). The random-walk expansion is local: each walk lives on cubes of side ≤ 999 (flat) or 1208 (twisted
+        holonomy), and the bound is a sup over blocks. So the constants are T-independent. Naive Combes–Thomas is NOT
+        enough: it gives a rate ~ γ₀/(L_b^k ‖H‖), which degrades like L_b^{−k} per block. The block-local parametrix
+        (random-walk expansion) is essential.
+    (c) k-uniformity (B-pub): Bałaban's CMP 95/96/99 propagator bounds give |G_k(x, y)| ≤ C₀ e^{−γ₀ d(x,y)/(L_b^k a)} with C₀, γ₀
+        independent of k and of the volume. We have this only for one step (#117), and it is the hypothesis to take with
+        explicit constants, as with Lane B's B13 coercivity floor.
+    (d) Numerical check (N, gauss_step.py): the 4D twisted box with block-constrained penalty κ/b² Q*Q, κ = 1.
+        L = 4, b = 2: decay per time block 2.74, 2.41, 2.31, 2.27, 2.26, 2.25 at T = 32, with T = 16 identical to 3 digits.
+        So the decay is T-uniform. More runs: L = 8, b = 4 (also 2 blocks per side) gives 2.77, 2.46, matching L = 4, b = 2
+        (2.74, 2.41) to 1–2%. That is k-uniformity seen numerically: in block units the rate depends on the number of blocks
+        per side, not on the block size. L = 8, b = 2 (4 blocks per side) gives 2.37, 1.84, 1.64, 1.55, 1.51, 1.45, falling
+        toward the infinite-volume block-constrained value. The extra rate at 2 blocks per side is the twist floor
+        (M27b). So in the twisted box the rate per block is at least its infinite-volume value, an O(1) constant (about 1.4
+        here, the analogue of #117's true 1.76). Raw output: m28_gauss_results.txt.
+(3) One interacting small-field step (PLAN with the exact mechanism; B-pub for the coupling renormalization).
+    The new polymers come from (i) the cluster expansion of the fluctuation integral with G_k, and (ii) re-blocking old
+    polymers. A polymer of tree length d at scale k has length ≥ d/L_b − 1 at scale k+1, so e^{−τd} ≤ e^{−τL_b d′}·e^{τL_b}.
+    The rate recursion is τ_{k+1} ≥ min(L_b τ_k, γ₀) − c_KP − O(ε_k), where c_KP ≈ log(number of connected block sets per
+    block) + 1 is a geometric constant (≈ 5–7 in 4D) independent of L_b and k. The fixed point τ* = γ₀ − c_KP − O(ε) > 0 needs
+    γ₀ > c_KP IN SCALE-(k+1) BLOCK UNITS. With #117's proved m = 0.020 per scale-k block, γ₀ = 0.020·L_b, so L_b ≳ 350 suffices.
+    Bałaban takes L_b large for this reason (B-pub). So the locality constants do NOT degrade from step to step, provided
+    L_b is large and ε_k stays small. ε_k: the irrelevant part contracts by L_b^{−1} or better per step, and the marginal
+    coupling is extracted (AF). New contributions per step are O(g_k²), so ε_{k+1} ≤ L_b^{−1}ε_k + C g_k², bounded by
+    C′ g_k² uniformly (B-pub). This uses only g at scales below P/K, where g(μ) ≤ g(P/K) is small.
+    Twist: local polymers are twist-independent (#116 Lemma B, V); winding polymers have tree length ≥ K and are suppressed.
+(4) Large fields of long time extent (V for the mechanism in #93/#96/#124 at huge β; B-pub in general). A large-field set Y
+    costs e^{−p_k|Y|} with p_k ~ (log g_k^{−1})^{power}/… per BLOCK (#93: e^{−β η²/576} per bad block; #124: Haar entropy
+    67.5 ln β per block). Both cost and entropy are per block, so a time-long tube Y of n blocks costs e^{−(p_k − c_ent) n},
+    and KP converges uniformly in T once p_k > c_ent. Near-flat configurations away from the twist-eater do not exist (the
+    twisted flat connection is isolated), so no low-action large-field sector appears (V: M27b; the untwisted contrast has moduli).
+(5) Exact blocking lemma (the one item that keeps a complete one-step theorem out of reach here):
+    LEMMA P (k-uniform twisted propagator decay): for all k ≤ k_max(P/K), |G_k(x, y)|, |∇G_k|, |H_k(x, y)| ≤ C₀ e^{−γ₀ d(x,y)/(L_b^k a)}
+    with C₀, γ₀ independent of k, a and T, in the twisted box. Status: B-pub for the untwisted torus (Bałaban 1984–85),
+    V for one scale at flat background (#117), V for the twist reduction (#116 Lemma B + winding suppression). What remains
+    is to check Bałaban's k-uniformity proof and its dependence on L_b. That is a READING task. Everything else in LTL follows
+    from LEMMA P plus the standard cluster expansion with L_b large (#118–#126 bookkeeping).
+
+
+## Main, M28b: status of LEMMA P from accessible sources (~07:50 UTC; C-read = read in an accessible paper, not Bałaban's own)
+- Bałaban CMP 95(1) (1984) 17–40, "Propagators and renormalization transformations for lattice gauge theories I"
+  (DOI 10.1007/BF01215753): the abstract and text are not accessible from here. Its content stays B-pub.
+- Dimock, "Multiscale block averaging for QED in d = 3" (arXiv:1712.10029), which works in Bałaban's framework (C-read):
+  the random-walk propagator bounds have exactly LEMMA P's form. Lemma 5 (eq. 95, attributed to Bałaban–O'Carroll–Schor)
+  gives |1_Δ S_{k,Ω} 1_Δ′ f| ≤ C L^{−(k−j′)} e^{−γ d_Ω(y,y′)}‖f‖_∞; eqs. (112) and (117) give |S_k(x, x′)| ≤ C d^{−2} e^{−γd} and
+  |Γ_{k,Y}| ≤ C e^{−γd} via Bałaban's unit-lattice lemma; and (146)–(147) bound H_{k,Ω}. The constants C and γ "may depend on L",
+  with the cube size M large depending on L, and the scale-mismatch factors absorbed into γ (eq. 97). They depend on
+  NOTHING ELSE: not on k, the volume, or T. The stated bounds are uniform in k and volume by construction.
+- So LEMMA P is standard in form (C-read for abelian d = 3; B-pub for nonabelian d = 4 untwisted). The twist is handled by
+  #116 Lemma B (V) plus winding suppression. What remains is a genuine but routine check that the nonabelian background-field
+  version (Bałaban CMP 99, 1985, "Propagators for lattice gauge theories in a background field") is quoted correctly. It is a
+  reading task with no new mathematics expected.
+Net status of CT (summary for the board and Lane B's audit):
+  CT = [(I1) = LTL ⇐ LEMMA P (standard, B-pub/C-read) + polymer bookkeeping with L_b large (B-pub, our #118–#126 at huge β)
+        + observables as analytic sources (standard)] + [(I2) = Hessian floor (V at the quadratic level, M27b; interacting
+        corrections absorbed for P ≤ P₁)] ⇒ cutoff-uniform E₁ − E₀ ≥ c/P in the e = 0 sector of the twisted box, for small P.
+  Everything is either proved here, in our PRs, or "as published" Bałaban-type machinery. No step is the gap. The result is a
+  small-twisted-box statement, the first (mesh) limit at small P in a modified geometry, so it does NOT touch the spec's
+  period-uniform target or the β ≈ 1 wall (R7).
+
+
+## Main, M29: CT repair CONFIRMED; interacting step, large fields, observables (~08:05 UTC)
+CONFIRMED (main): Lane B's (R1) is correct and necessary. For m = (1,1,1), the vacua are labelled by s₁s₂s₃ = ±1 (global
+conjugation flips two signs at once; a single center flip flips one), so there are exactly two isolated vacua with equal
+Hessian floors. CT is valid as an implication in the repaired form, restricted to Ω-even (e = 0) functions, with the
+tunnelling partner in e = (1,1,1). (R2), HS rather than BL for covariances, and (R3), RP of the original action, are both
+accepted. The repair is written into CT-fixed-P-twisted-gap-2026-12-23.md. Lane B's draft PR may proceed on CT as repaired.
+Interacting small-field step, assuming LEMMA P (B14) with constants C₀, γ₀ per scale-k block:
+- Locality RATE: τ_{k+1} ≥ min(L_b τ_k, γ₀ L_b) − c_KP − O(ε_k), with c_KP the geometric KP constant (≈ 5–7, 4D). The min with
+  γ₀L_b RESETS the rate every step, so errors do not accumulate, and no summability over scales is needed for τ (V as
+  arithmetic of the recursion). The fixed point is τ* ≥ γ₀L_b − c_KP − sup_k ε_k.
+- L_b ≳ 350 is an ARTIFACT of #117's proved m = 0.020. With the true per-block decay of 1.4–1.8 (M28 numerics, #117's true
+  1.76), L_b ≥ 5 already gives γ₀L_b > c_KP. The requirement scales as c_KP/γ₀ and is not structural (N for γ₀).
+- Locality SIZE: ε_{k+1} ≤ L_b^{−1}ε_k + C g_k² (irrelevant contraction plus new O(g²) terms, with the marginal coupling extracted
+  by AF), so sup_k ε_k ≤ C′ sup g_k² ≤ C′ g(P/K)². This is bounded, with no summation (B-pub for the extraction).
+- Observables: F_k − F picks up O(g_k²) per scale, and Σ_k g_k² over the ~log(P/a) scales DIVERGES logarithmically. This is the
+  composite-operator renormalization: amplitudes C_F grow like (log P/a)^p. It is HARMLESS for the gap, because step (iv)
+  uses only the DECAY RATE of ⟨θF; F_t⟩ for each fixed F; amplitudes need not be uniform in a (V as logic). Renormalized
+  observables would fix the amplitudes, but CT does not need them.
+- Twist: local polymers are twist-blind (#116 Lemma B); winding polymers are suppressed by e^{−τ*K} (V given LEMMA P).
+Large fields: the cost and entropy are both per block (#93/#124), so the KP margin is T-uniform. In the twisted box the only
+non-local large-field effect is PHASE TUNNELLING between A₀^±, absorbed as phase-flip polymers (repair (R1)). Θ-vacua:
+integer-Q tunnelling A₀^± → A₀^± only enters θ-dependence (C).
+Running list for (I1) (twisted, with observables, T-local):
+  PROVED (V here or in our PRs): twist reduction (#116 Lemma B); exact Hessian floor (M27b); the rate-recursion arithmetic
+    and the reset property; the irrelevance of amplitude growth for the gap; the two-vacua structure and the Ω-even restriction;
+    one-scale random-walk decay at flat background (#117, huge β constants); HS small-field covariance decay (#118);
+    large-field per-block cost (#93/#96/#124, huge β).
+  B-PUB (Bałaban as published, not re-read; C-rev): k-uniform propagators (CMP 95/96/99) = LEMMA P (B14, with Dimock's
+    C-read analogue); small-field effective actions with coupling renormalization (CMP 109); cluster expansions (CMP 116);
+    large-field renormalization and UV stability (CMP 119/122).
+  PLAN (not done): observables as analytic sources in the RG (standard, but not written for this setting); the background-
+    field step near the two twisted vacua (adapting CMP 99's background propagators to A₀^±); explicit P₁, i.e. how small
+    P must be for KP and convexity margins to hold with the B-pub constants.
+
+
+## Main, M30: adversarial check of B14 (LEMMA P), then the background-field step at the two twisted vacua (~10:45 IST / 05:15 UTC)
+(A) B14 check, line by line (V = re-derived here).
+- P1: dropping inter-block edges is legitimate (each edge term is ≥ 0). The zero-mean Neumann floor on an M^d cube is
+  4 sin²(π/2M) ≥ 4/M² (sin x ≥ 2x/π). The orthogonal split gives A ≥ min(4, a)/M². V.
+- P2: the conjugated edge form is |f_x|² + |f_y|² − s e^{δ} f̄_x f_y − s e^{−δ} f̄_y f_x. The sinh part is purely imaginary,
+  and the loss is (cosh δ − 1)(|f_x|² + |f_y|²); each site sits in 2d edges, which gives d μ² cosh μ. The block kernel's
+  antisymmetric part has purely imaginary form; the symmetric part's Schur bound is right, with |s| ≤ dμ inside a block.
+  The max–min gives α = (c − ε)/(1 + c). V.
+- P3: Lax–Milgram for the non-symmetric coercive A_φ in the T-energy space, G = e^{−φ}A_φ^{−1}e^{φ}, with φ = μ·dist(·, y)/M
+  Lipschitz μ/M. The diamagnetic inequality for a Z₂ (indeed any unitary) connection holds. The image sum is bounded
+  because mL = L/M ≥ 1 and the time images have T ≥ M. V.
+- P4/P5: the ℓ² weighted bound for K̃ (e^{dμ} from the weight on B′) is V. Coarse Combes–Thomas on the unit block lattice
+  does not degrade. In the correction term the M-powers cancel exactly, M^{−d−2}·(M^{d/2+1})², and the block sums converge
+  in block units. V.
+- P6: V as written for SCALAR −D_U².
+- ONE CAVEAT (not a break): B14 proves LEMMA P for the per-color, per-component scalar operator, which is exactly the
+  background-Feynman-gauge gauge-field operator AT the flat twisted background, where it decouples by (μ, color) (M27b).
+  For Bałaban's actual fluctuation operator near flat backgrounds, F_U(a) = |d_U a|² + |δ_U a|² + α|Q_U a|² with link-averaged
+  Q_U and the curvature terms, P1 must be replaced by the 1-form block coercivity. That is our own P4c/P4d
+  (Balaban-One-Form-Coercivity-Small-Field-2026-12-12.md and Balaban-Block-Local-Coercivity-2026-12-12.md: proved, with
+  inf spec F_U ≥ λ₀ − Cε^{2/3} uniform in the box). P2 then goes through with a changed ε_μ (still nearest-neighbour plus block
+  terms). P3's diamagnetic step fails for matrix-valued operators with curvature, but it is not needed: use T_flat
+  as the energy space, since Re A_φ ≥ α′T_flat follows from P4d plus P2. So LEMMA P holds for the real operator, with
+  constants from P4d. Status: V for the combination at the level of the cited proofs; the explicit α′ is not computed.
+  Verdict: B14 CONFIRMED for the scalar model; it transfers to the gauge 1-form operator via our P4c/P4d.
+(B) Background-field step near A₀^± (mechanism complete, constants plan-level).
+  Given the coarse field V at scale k on a small-field configuration in phase ±, the background field is the minimizer
+  A^{(k)}(V) of S over fine fields with Q_U A = V (Bałaban CMP 99/109, B-pub). In the twisted box:
+  - Existence and uniqueness: write A = A₀^± + Ā(V) + a, with Ā the linear solution H_k V (LEMMA P bounds H_k).
+    The Euler–Lagrange equation is a = −C_k N(A₀^± + Ā + a), with C_k the constrained covariance (LEMMA P, P5) and N the
+    nonlinear part of the Yang–Mills equations, quadratic and higher in the fluctuation, of size O(|Ā + a|²) per link in
+    the small-field norm. A contraction in the weighted sup norm ‖a‖_μ = sup |a_x| e^{μ d(x, supp)}: ‖C_k N(·)‖ ≤ C₀ε·‖·‖, so it
+    contracts for ε small. That gives a unique minimizer, analytic in V, with the locality of H_k (V given LEMMA P and the
+    standard nonlinear estimate; the explicit ε threshold is not computed).
+  - Phase separation: the contraction ball around A₀^+ and the ball around A₀^− are disjoint, because the vacua differ by a
+    center flip that changes a Wilson loop by sign 2, which is O(1), not small. So each small-field V lies in exactly one
+    phase (V).
+  - Twist: nothing changes locally. The seam is a transition function, and in the seam gauge every local estimate is the
+    untwisted one (#116 Lemma B, V).
+  - Effective action: S_{k+1}(V) = S(A^{(k)}(V)) + (fluctuation determinant and polymers). Its small-field polymers inherit
+    the rate τ of M29 (V given LEMMA P).
+(C) Large fields: unchanged from M29. Per-block cost and entropy, KP margin T-uniform, phase tunnelling absorbed as
+    phase-flip polymers. Status V-mechanism / B-pub constants.
+(D) Twisted, observable-carrying (I1). An observable F supported near time 0 is a source term λF in the action, kept
+    analytic in |λ| ≤ λ₀. After each step F_k = F + (polymers touching supp F), with the rate τ and an amplitude growing at
+    most by e^{O(g_k²)} per step (V given LEMMA P: the source only adds polymers that must touch supp F). Over k ≤ log_{L_b}(P/a)
+    steps the amplitude is ≤ (P/a)^{O(g²)}, i.e. C_F(a). The gap needs only the RATE (M29), so this is enough.
+    Status: (I1) = LEMMA P (B14 V + our P4d) + background-field contraction (V mechanism) + Bałaban's polymer bookkeeping
+    (B-pub) + sources (V mechanism). Only Bałaban's bookkeeping is not proved here.
+(E) Honest look: from fixed small P toward large P (V as logic, with C for the physics).
+  - CT's smallness is g(P/K) ≪ 1, which needs P ≪ 1/Λ. Every constant degrades as P grows: KP (e^{−c/g²} against
+    entropy), the convexity margin, and the tunnelling activity. Somewhere at P ~ few/Λ the expansion parameter is O(1).
+  - At P ≳ 1/Λ the twisted box is in the confined regime. 't Hooft's electric flux energy is σP, the magnetic flux energy
+    falls like e^{−σP²}, and the e = 0 gap tends to the 0⁺⁺ mass. None of this is reachable by a weak-coupling expansion
+    in the box: it is the β ≈ 1 wall in physical units (R7).
+  - So CT covers P ∈ (0, P₁] for a P₁ ≪ 1/Λ. Extending it to all P is exactly the IR problem. What it WOULD give if combined:
+    a gap at every fixed P in (0, P₁], uniform in a, which is the first (mesh) limit of #64's order in the twisted geometry,
+    for small periods only. The spec's G needs period-uniformity (P → ∞), so CT does not reduce the open part of G.
+  - One honest non-circular statement remains in reach: "the e = 0 gap at fixed P is positive and cutoff-uniform for
+    every P ≤ P₁", i.e. the continuum limit exists and is gapped in small twisted boxes. That is a recognizable
+    small-volume result (in the spirit of Lüscher/van Baal), and the draft PR Lane B is preparing should be scoped to exactly
+    that.
+
+
+## Chief of staff, ~05:20 UTC: queues for Lanes C and D (so neither runs dry)
+- Lane C → after C4, C5: the one uncomputed constant in CT's LEMMA P for the real operator. Combine B14's P2 (form-weighted
+  accretivity) with our P4c/P4d 1-form block coercivity (Balaban-Block-Local-Coercivity-2026-12-12.md) for F_U = |d_U a|² +
+  |δ_U a|² + α|Q_U a|² near the twisted vacua. Output: an explicit α′ and rate μ with Re e^{φ}F_U e^{−φ} ≥ α′T_flat, and the
+  admissible ε. Falsifiable by numerics on the 1-form operator (extend b12/lemmaP_check.py to 1-forms, d = 3 first).
+- Lane C → C6 (queue): the one-loop correction to the twisted Hessian floor (does g² run the floor down by more than ½ at
+  g(P) ≈ 1?). This gives a rough P₁. Label N/C.
+- Lane D → after D5 and D7, D8: the two-vacua structure numerically. In the twisted box at small P (β ≥ 3, L = 4–8), measure the
+  splitting between the lowest e = 0 and e = (1,1,1) states (electric flux projectors as in D2(i)) and check that it is
+  exponentially small in 1/g² while the e = 0 gap times P stays O(1). Falsifiable: a splitting of order 1/P refutes CT's
+  repaired (R1) picture.
+- Lane D → D9 (queue): the CT prediction itself. On the fixed-P ladder from D7, check that E₁P in e = 0 approaches the
+  quadratic value: the lowest e = 0 (gauge-singlet, Ω-even) level is the two-quantum threshold 2ω_min with ω_min = π√2/P, so E₁P → 2√2π ≈ 8.89, up to one-loop corrections. Falsifiable: E₁P far below 8.89 at small P.
+
+
+## Main, M31: CT chain re-check for hidden large-P input, and the next frontier node (~05:30 UTC)
+Re-check (V as audit): every ingredient of CT lives at scales ≤ P. LEMMA P is local at scale k; the background-field
+contraction needs only small fields at scale k; KP uses g(μ) for μ ≥ K/P, all perturbatively small for P ≤ P₁; the final 1D
+chain is at scale P/K with entropy per slab; RP is for the original action; and the bare coupling β(a) follows the
+perturbative running, a setup choice. No step uses confinement, large-P behaviour or an infinite-volume limit in space.
+CONFIRMED: no hidden large-P input.
+Next frontier node (main takes it; non-circular, on the spec's actual geometry): the UNTWISTED small box, i.e. the
+registered periodic ring at small P. There the flat connections form the toron valley (commuting constant holonomies,
+moduli space T³/W for SU(2)), and CT's Hessian floor fails on 3 zero modes per Cartan direction. Plan (M32):
+  (1) RG down to scale P/K exactly as in CT, but with the background field near the valley. LEMMA P holds on the complement
+      of the constant modes (B14 P1 with the zero modes projected out; the block Neumann floor still applies to non-constant
+      modes).
+  (2) Treat the constant modes as collective coordinates C = (C_i). The effective Hamiltonian on the valley is
+      H = (g²/2P)·(−Δ_C) + (1/(g²P))·V_cl(C) + V_1loop(C)/P, where V_cl = −Σ tr[C_i, C_j]² lifts the non-Cartan directions
+      (quartic) and V_1loop (Lüscher/van Baal) is the induced potential along the torons.
+  (3) Gap: H has a discrete spectrum with E₁ − E₀ ~ g^{2/3}/P (the quartic anharmonic oscillator scaling; Lüscher 1983, C).
+      A rigorous lower bound needs a Born–Oppenheimer error bound for the coupling between the valley and the massive
+      modes. That coupling is suppressed by the floor 18.74/(g²P²)-type gaps of the non-constant modes (V for the
+      decoupled free part).
+Falsifiable sub-claim to test first (N): in the untwisted small box, the e = 0 gap times P scales like g(P)^{2/3}, below the
+twisted value 2√2π. Lane D's D7 measures both boxes on the same ladder, so the comparison comes free.
+
+
+## Main, M32 step 1: the valley quantum mechanics in the untwisted small box (~05:40 UTC; valley.py)
+- Scaling (V): the constant modes C_i ∈ su(2) (i = 1, 2, 3) carry H = (g²/2P)|p|² + (1/(g²P))V(C), with V = ½Σ_{i<j}|C_i × C_j|² from
+  the commutator term of the YM action. Setting C = g^{2/3}x gives H = (g^{2/3}/P)·h, h = ½|p_x|² + V(x). So every valley
+  level scales as g(P)^{2/3}/P, which is Lüscher's small-volume scaling (C). In the e = 0 sector it is a factor g^{2/3}
+  BELOW the twisted box's 2√2π/P.
+- Discreteness (C, Simon 1983, "Some quantum operators with discrete spectra but classically continuous spectra"): V has
+  flat valleys (commuting C, the Cartan/toron directions) but h has a purely discrete spectrum, because transverse
+  zero-point energy grows along the valley. So the valley QM has a gap e₁ − e₀ > 0 even classically flat. Numerics (N) on
+  the standard 3-variable reduction h = −½Δ + ½(x₁²x₂² + x₂²x₃² + x₁²x₃²), grid 40³: levels 1.076, 1.954 (threefold), 2.532,
+  so the gap is 0.878 in units g^{2/3}/P. (The full model is 9 variables modulo global SU(2); this reduction is a toy check.)
+- Compactness: the valley is periodic in gPC (holonomy angles), so at small g the relevant region x ~ O(1) sits deep inside
+  the period. The one-loop potential V_1loop(C)/P is a correction of relative order g^{2/3} in the scaled units
+  (C, van Baal; corrected per the M32 step 2 review).
+- Open lemma for a rigorous untwisted CT (BO): the coupling between the valley and the non-constant modes is controlled
+  by their floor (block Neumann/LEMMA P on the complement of constants, ~ (2π/P)² per mode in the untwisted box), so the
+  adiabatic error is O(g^{2/3}·(valley energy)/(massive gap)) = O(g^{4/3}) relative (GUESS-level estimate). Statement BO:
+  E₁ − E₀ ≥ (e₁ − e₀ − Cg^{4/3})·g^{2/3}/P in the e = 0 sector of the untwisted box, uniformly in a, for P ≤ P₁. This is the
+  natural untwisted analogue of CT, on the spec's actual ring geometry at small period. Its proof needs CT's (I1) on the
+  complement of constants, plus a Born–Oppenheimer estimate with a non-convex, flat-valley h. The latter is the new piece,
+  and Simon-type arguments are the template.
+- Consequence for N1 (M25): BO would give N1 with c(P) = (e₁ − e₀)·g(P)^{2/3}, which tends to 0 as P → 0. That is
+  positive at every fixed P but not P-uniform, matching M25's prediction.
+
+
+## Main, M32 step 2: Born–Oppenheimer bound in the untwisted small box (~05:55 UTC). Units: box size P = 1 (energies × 1/P).
+Labels: V = proved here, or elementary from standard lemmas; C = literature; PC = power counting only (not yet a bound).
+Setting: the effective theory at scale P/K from CT's (I1), restricted to the complement of constant modes (LEMMA P holds there;
+B14 P1 with constants projected out). Variables: constant modes C = (C_i) ∈ su(2)³ and non-constant block modes a.
+H = (g²/2)(Π_C² + Π_a²) + g^{−2}[V(C) + ⟨a, M(C)a⟩ + W₃ + W₄], with V(C) = ½Σ_{i<j}|C_i × C_j|², M(C) = −D_C² on non-constant modes,
+and W₃, W₄ the cubic and quartic terms with at least one non-constant mode.
+(a) Momentum conservation (V): every term LINEAR in non-constant modes with all other fields constant vanishes, because
+    ∫_box (constant)·(nonzero-momentum mode) = 0. So the only valley–fast couplings are (i) the C-dependence of the fiberwise
+    fast Hamiltonian (two or more fast modes), and (ii) terms with three or more fast modes.
+(b) Scaling (PC): put C = g^{2/3}x and a = g·â (fast zero-point size). Slow energies are g^{2/3}·h(x); fast energies are
+    ω ≈ 2π|n| = O(1). Fiberwise C-dependence: g^{−2}·C·a·a ~ g^{2/3} and g^{−2}·C²a² ~ g^{4/3}, which BELONG to the fiberwise fast
+    Hamiltonian F(C). Couplings that change the fast state: the nonadiabatic g²∂_C acting on the fiber ground state P₀(C) is
+    ~g²·g^{−2/3} = g^{4/3}; g^{−2}C·a³ ~ g^{5/3}.
+(c) Feshbach–Schur reduction (V as a lemma; C for its standard form, e.g. Combes–Duclos–Seiler, Martinez). Let P(C) project on
+    the fiber ground state of F(C) and Q = 1 − P. If QHQ − E ≥ δ on Ran Q for E in the slow window, then E ∈ spec H iff E ∈ spec of
+    H_eff(E) = PHP − PHQ(QHQ − E)^{−1}QHP, and |H_eff(E) − PHP| ≤ ‖QHP‖²/δ. With δ ≥ 2π − |C| − O(g^{2/3}) (V for the free part:
+    the charged spectrum in a constant abelian background is |2πn ± C| ≥ 2π − |C|) and ‖QHP‖ = O(g^{4/3}) (PC from (b)), the
+    correction is O(g^{8/3}), which is g² relative to the slow scale.
+(d) The reduced operator (PC + C): PHP = g^{2/3}[h(x) + g^{2/3}v₁(x) + O(g^{4/3})], with v₁ the fiberwise zero-point shift
+    Σ½(ω_n(C) − ω_n(0)) after the RG. The UV-divergent parts cancel by gauge invariance (the RG of (I1) supplies the finite
+    remainder). This is Lüscher's effective Hamiltonian at this order (C).
+(e) Localization (V given an Agmon estimate; C for Simon). The fast gap closes only at the center images of C = 0 (the 8
+    torons, where a charged mode becomes the gauge copy of a constant mode). Each image is a copy of the same local problem.
+    Between the images, eigenfunctions of h decay like exp(−c|x|^{3/2}) along the valley (the transverse zero-point energy grows
+    linearly in |x|, Simon's mechanism; Agmon). At |C| ~ π, i.e. |x| ~ π g^{−2/3}, that is exp(−c′/g). IMS localization into the 8
+    neighbourhoods costs O(exp(−c′/g)). The center symmetry permutes them, so the e-sectors split only by O(exp(−c′/g)) (tunnelling),
+    and in e = 0 the levels are those of one copy.
+RESULT, statement BO (V as an implication, given (I1) on the complement of constants and the PC bounds (b) turned into
+operator bounds): in the e = 0 sector of the untwisted box of size P,
+    E₁ − E₀ = (g(P)^{2/3}/P)·[(e₁ − e₀) + O(g^{2/3})],
+uniformly in a, for P ≤ P₁, where e₁ − e₀ > 0 is the gap of the 9-variable SU(2)-singlet valley QM h (positive by Simon
+discreteness plus a unique ground state; the 3-variable toy gives 0.878 without the Jacobian, N).
+What is not yet proved: (1) turning the power counting (b) into operator-norm bounds in the RG effective theory; this is
+mechanical given (I1)'s polymer form, but not written. (2) The singlet-sector gap e₁ − e₀ of the true 9-variable h, which needs
+a numeric value with the Haar–Jacobian (C for positivity; the number should come from the literature or a computation).
+(3) Uniform constants down to the valley-end neighbourhoods, which (e) handles up to exp(−c′/g).
+Consequence: N1 holds at small P in the spec's untwisted geometry, with c(P) = (e₁ − e₀)·g(P)^{2/3} → 0 as P → 0 (as predicted in
+M25). It is still a small-period statement; the period-uniform part is untouched.
+
+
+## Main, M32 step 2 review (adversarial subagent; C/PC where stated) and the repaired argument (~06:05 UTC)
+Verdict: holds with repairs, at the power-counting level, and agrees with Lüscher/van Baal (energies O(g^{2/3})/P, expansion in
+g^{2/3}). Not circular in the sense of assuming the gap. Repairs adopted:
+- R-a (conditions for (a)): the gauge fixing must be translation-invariant (background Coulomb gauge; NOT a maximal tree or a
+  global axial gauge), and the RG at scale P/K must respect the block-lattice translations. Under these, (a) holds: the linear
+  term is Σ(const)·a = 0, [C, ∫a] = 0, and Gauss/Coulomb terms pair ρ(k) with ρ(−k), with the k = 0 charge set to zero by the
+  constraint.
+- R-b (Hamiltonian): replace the Feynman-gauge M(C) by Lüscher's Coulomb-gauge Hamiltonian, with ∂·a = 0, the Gauss law, the
+  spin term 2·ad F_ij(C), and the Christ–Lee/Coulomb terms. In temporal gauge without the Gauss law, longitudinal modes have
+  zero frequency and there is no fast gap. The Faddeev–Popov operator vanishes exactly at C_k = ±2π (van Baal), the same
+  place where charged modes go light, so ghosts add no near-zero modes inside |C| < 2π. Christ–Lee terms give couplings
+  g²·Π_C·(fast bilinear) = O(g^{4/3}), the same order as the nonadiabatic term. The O(g^{8/3}) Feshbach correction survives.
+- R-c (ORDER of (c) and (e); this was the main gap, a circularity in the PROOF, not in the claim): Feshbach needs δ > 0 on
+  Ran Q, but δ → 0 at the center images, and the Agmon decay in (e) was taken from h's eigenfunctions, i.e. from (c)'s output.
+  Repaired order:
+    1. Pointwise form bound H ≥ (g²/2)(−Δ_C) + g^{−2}V(C) + E_fib(C), valid since F(C) ≥ E_fib(C) fiberwise.
+    2. Agmon decay for the TRUE eigenfunctions from this scalar operator. It uses Simon's transverse bound and the one-loop
+       barrier: minima at the center images, barrier ≈ 3.21/P (van Baal, C).
+    3. IMS cut to |C_abelian| ≤ π, plus a transverse cut where g^{−2}V is large, so that δ ≥ π on each piece.
+    4. Feshbach on each piece.
+- R-d (constants): ‖∂_C P₀‖² ~ Σ_k |k|^{−2} ~ K is finite only after the RG at fixed K, so the K-dependence is explicit and
+  cutoff-uniform because K is fixed.
+- R-e (naming): "center images" (C_k → C_k + 2π, the group Z₂³), not "torons". Tunnelling splits e-sectors by ~exp(−12.46/g)
+  (van Baal, C). The θ = 0 sector is meant; winding effects are e^{−8π²/g²}.
+- R-f (new named hypothesis): (I1)/LEMMA P must hold uniformly over constant backgrounds |c| ≤ π + margin. There the floor
+  drops by about 4x, and CT had it only at the two twisted vacua. Call it (I1-u). B14's P6 covers near-flat backgrounds of
+  size ε/M per link. A constant background of size π/P is NOT small in that sense, so (I1-u) needs LEMMA P with an explicit
+  floor depending on |c|, of the form min over n of |2πn + c|² ≥ (2π − |c|)².
+- R-g: e₁ − e₀ should be taken from Lüscher–Münster 1984 (NPB 232), not from the 3-variable toy. The lowest e = 0 excitation
+  may be in E⁺ or T₂⁺ rather than A₁⁺. The 9-variable singlet sector on R⁹ needs no Jacobian (the earlier remark is withdrawn).
+Status of BO after repairs: a conditional statement, (I1-u) + (power counting → operator bounds) ⇒
+E₁ − E₀ = (g^{2/3}/P)[(e₁ − e₀) + O(g^{2/3})] in e = 0, untwisted, P ≤ P₁. Its proof order is now non-circular. Open: (I1-u), the
+operator bounds, and the Lüscher–Münster value of e₁ − e₀.
+Lane assignment: Lane B → B15 (when free): (I1-u), LEMMA P over constant abelian backgrounds |c| ≤ π + margin, with the floor
+min_n|2πn + c|² made explicit. It extends B14 P1/P6.
+
+
+## Main, M32 step 3: from power counting to operator bounds in the Feshbach step (~06:20 UTC; V as lemmas, given (I1-u))
+Work on one IMS piece Ω_j (a neighbourhood of one center image, cut as in R-c), with Coulomb-gauge variables
+(C, Π_C; a, Π_a) at scale P/K. The fast space is finite-dimensional per point (K³ blocks), so all operators below are
+bounded on fibers.
+Lemma F1 (fiber gap). For C ∈ Ω_j, F(C) := g²Π_a²/2 + g^{−2}⟨a, M_Coul(C)a⟩ + (fast cubic and quartic) has its lowest eigenvalue
+E_fib(C) simple (the Fock vacuum of the quadratic part), with gap δ(C) ≥ ω_min(C) − O(g) ≥ π − O(g), where
+ω_min(C) = min_{n≠0, charge} |2πn ± C|·(1 − O(|C_⊥|)) ≥ π on Ω_j.
+Proof: the quadratic part is a harmonic system with frequencies ω_n(C) (Coulomb gauge has no longitudinal zero modes; the
+Faddeev–Popov operator is invertible on Ω_j, since it vanishes only at C = ±2π). Its Fock gap is ω_min. The cubic terms g·a³ and
+g^{−2}C·a³ are relatively form-bounded by O(g) and O(g^{5/3}) via ⟨a³⟩ ≤ ‖a‖³ and a ~ g. Kato–Rellich on the finite fiber gives
+the result. (V given that M_Coul(C) has the stated spectrum, which is the free constant-background computation, plus (I1-u) for
+the RG corrections.)
+Lemma F2 (coupling bound). With P(C) the fiber ground-state projector, ‖Q H P‖ ≤ C₁·(g²‖∂_C P‖·‖∂_C ψ‖ + g²‖∂_C P‖²) + C₂g^{4/3}
+(Christ–Lee), as forms on the slow wavefunctions ψ in the window E ≤ E₀ + O(g^{2/3}).
+Proof: QHP = Q[(g²/2)Π_C², P]P + Q(Christ–Lee)P + Q(W₃ with three fast modes)P. The commutator gives −g²(∂_C P)·∂_C −
+(g²/2)(Δ_C P). With ‖∂_C P‖ ≤ ‖∂_C F‖/δ ≤ C·K^{1/2} (Hellmann–Feynman-type resolvent bound; the K-dependence comes from
+Σ_k|k|^{−2}, R-d) and ‖∂_C ψ‖ ≤ (2E/g²)^{1/2}‖ψ‖ ~ g^{−2/3} in the window, the commutator term is ≤ C K^{1/2} g^{4/3}. The three-fast
+term has amplitude ~ g^{5/3}. (V.)
+Lemma F3 (Feshbach error). For E in the window, |H_eff(E) − PHP| ≤ ‖QHP‖²/(δ − O(g^{2/3})) ≤ C K g^{8/3}/π. (V, from F1 and F2 and
+the Schur complement.)
+Lemma F4 (reduced operator). PHP = (g²/2)Π_C² + g^{−2}V(C) + E_fib(C) + (g²/2)|∂_C P|²-type term (the Born–Huang term,
+O(K g²)). Setting C = g^{2/3}x, this is g^{2/3}[h(x) + g^{2/3}v₁(x) + O(K g^{4/3})], with E_fib(C) − E_fib(0) = g^{4/3}v₁(x) + O(g²), and
+v₁ the one-loop quadratic term (finite after the RG; C for its value, α₁ ≈ −0.30 per the review's recollection, UNCHECKED).
+Conclusion (V as an implication from F1–F4 plus R-c's Agmon and IMS step): on each piece, the e = 0 spectrum below
+E₀ + O(g^{2/3}) equals g^{2/3}·spec(h + g^{2/3}v₁) up to O(K g^{4/3})·g^{2/3}, and IMS costs O(e^{−c/g}). So
+    E₁ − E₀ ≥ (g^{2/3}/P)·[(e₁ − e₀) − C_K g^{2/3}].
+Remaining inputs: (I1-u) (B15) and the numerical value e₁ − e₀ of the 9-variable singlet h (literature: Lüscher–Münster 1984,
+NPB 232, 445, not accessible here; its abstract page has no numbers). The proof's dependence on K is explicit, and K is fixed.
+Labels: F1–F4 are V at the level of standard finite-dimensional perturbation theory once (I1-u) supplies the effective
+fast Hamiltonian at scale P/K. They are NOT yet checked numerically.
+
+
+M32 step 3, F1 numerical check (N; fibergap.py; free transverse lattice spectrum of the NON-constant adjoint modes in a
+constant abelian background C = c·T₃ along direction 1, box size P = 1, K sites per side):
+    c:        0      0.5    1.0    2.0    π      4.0    5.5    2π − 0.2
+    K = 4:   5.657  5.292  4.907  4.081  3.061  2.252  0.782  0.200
+    K = 32:  6.273  5.775  5.277  4.280  3.140  2.283  0.783  0.200
+    continuum min_n|2πn ± c|: 6.283, 5.783, 5.283, 4.283, 3.142, 2.283, 0.783, 0.200
+The minimum fast frequency equals min_{n≠0}|2πn ± c| to within the lattice dispersion, which is ≤ 10% at K = 4 and 0.2% at K = 32,
+and it is cutoff-uniform. On the IMS piece |c| ≤ π it is ≥ 3.06 (K = 4) → π. F1's free part is CONFIRMED, including the gap
+closing only toward the center image c → 2π. (The ghost/FP check and the off-valley non-abelian constant backgrounds are
+not in this test.)
+
+## Log
+- 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
+- 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
+- 2026-12-22 20:20 UTC: M2 partial (main): T ⟺ T' exactly at P = ∞ (Doob/Markov); ring two-cut version open.
+- 2026-12-22 ~20:30 UTC (Lane C): took C1. Lane B's pre-board claim on the same item (CLAIMS.md, hypothesis H-flux) is folded into C1, so Lane B stays on B1. First identities in hand: #292's B_H(I,gI)/B_H(I,I) is exactly #318's Z(π)/Z(0) with T=H, and #299's single-twist torus ratio is the μ_P-average of the normalized sector weights T^P(V,gV)/T^P(V,V), which equals (1−r)/(1+r). MC on a fixed-physical-size β ladder is running.
+- 2026-12-22 20:40 UTC: M2 (main): N0 = N0a (ring forecast-product ratio, = T' on the ring) + N0b (two-reading conditional covariances); #237 eq (1) verified.
+- 2026-12-22 20:55 UTC: L1 first pass (main): Faizal–Shabir 2606.19362 claim not usable (small activity, admissible class); no new citable input.
+- 2026-12-22 21:00 UTC: N1 source search (main): no PR artifact; P⁻² read as finite-size level spacing (GUESS).
+- 2026-12-22 ~21:30 UTC (Lane B): taking B1. Handing my pre-board work on 5b to C1: lanes-20261221/lane-b/FLUX-SECTOR-WEIGHTS-2026-12-23.md.
+  F1 (V): #292's twist loss and sector weights are exactly electric-flux fractions (Fourier over H^1(T^3,Z2)).
+  F2 (V): Z_e <= Z_0 and the Perron vector lies in e=0.
+  F3 (N, exact two-loop toy): flux states lie below the e=0 gap in small boxes; an UNFILTERED ring correlator has no
+  uniform q near the midpoint; #210's second difference removes the flux floor exactly.
+  F4 (V): what remains is (FS) E_{e,n}+E_{e,m} >= Delta_0 in every flux sector.
+  Correction to R-facts: Theorem R is tight on flux states only and gives 60% on the e=0 gap (lane-b/REVIEW-PR317 Correction).
+- 2026-12-22 ~22:10 UTC (Lane B): B1 done. N2 is V (constant 18β); N2* as stated is X (one-slice O(a) ceiling); the telescoped N2** = source-relative gap.
+- 2026-12-22 ~22:25 UTC (Lane B): taking N4 (unassigned). No artifact for "g = W/y" in PRs #1-#319 or project files (searched
+  'spectator', 'W/y', 'harmonic', 'detector'). Working reading (GUESS until the user's artifact shows up): g = W/y is #282's
+  Doob-harmonic bridge forecast m = J/K. Spectator cancellation is then exact: if T = T_src ⊗ T_spec and A = A_src ⊗ 1, the
+  kernel ratio is J_src/K_src. If so, N4* (weighted innovation lower bound for g) = M2's N0a (ring T'), and Lane B's #285
+  (marked quotient Q_θ, trivial at β≈1) is its prior art. Will test whether 'exact cancellation' survives interacting
+  spectators (conditional independence given a frozen separator only).
+- 2026-12-22 ~20:00 UTC (coordinator clock): round 2 posted by main (B2 flux identities, C2 transported-frame curvature, D2 torelons + cutoff ladder + η's, M3 NS statement, M4 Ito–Seiler). CLAIMS.md folded in.
+- 2026-12-22 ~20:00 UTC (Lane B): claimed N1 (see CLAIMS.md); N4 reading stays as logged GUESS.
+- 2026-12-22 ~20:10 UTC (main): M3 NS ring statement written; M4 partial.
+- 2026-12-22 ~20:20 UTC (Lane B): N1 first result: lanes-20261221/lane-b/N1-RECONSTRUCTION-2026-12-23.md.
+  (V) loss_last >= (b²/2)∫ε²dν/∫cosh(bε)dν, so N1 ⇔ (NS): source-coupled thermal pair splittings are not concentrated below 1/P.
+  (V) A 3-level RP example meets every RP, log-convexity and five-width constraint with loss -> 0, so N1 can't be RP-only.
+  (V) Free massless scalar: P²·loss_last -> ~90, confirming main's level-spacing reading.
+  For gapped SU(2), N1 is never the bottleneck. N1 stays C until the hidden spectral or locality input in the handoff is found.
+- 2026-12-22 ~20:40 UTC (Lane B): B2 done (exact flux chain; RP gives only twisted <= untwisted; (FS) for e != 0 = TY confinement direction; TY/KT don't supply it).
+- 2026-12-22 ~21:00 UTC (Lane B): B2 addendum (V), in lane-b/B2-FLUX-CHAIN section "Addendum". For a center-neutral source the
+  #210 reading splits exactly, F = Σ_e F_e, each F_e >= 0, log-convex and symmetric. The mediant bound then gives
+  q(u) <= max_e q_e(u) and q(u) <= q_0(u) + W_flux(u)(1-q_0(u)). So T needs uniform q_0 < 1 in e = 0 plus EITHER an internal
+  flux gap (FG) OR small W_flux. (FS) gives W_flux -> 0, given a relative bound on flux-sector source matrix elements (C).
+  This makes M3(i) exact: flux sectors enter only additively.
+- 2026-12-22 ~21:05 UTC (Lane B): adversarial pass on Lane D's angular-circuit audit (AUDIT-lane-d-angular-circuit). Claim 1 re-derived (V):
+  the angular redraw keeps <U_e, S_e/|S_e|>, the Wilson action is linear in U_e, so S_W is invariant and Q fixes every F(S_W). The
+  conditional vMF law given the latitude is uniform on the 2-sphere, so Q preserves the measure. Claim 2 (diffusive energy modes,
+  half-life 5 -> 13 sweeps, about L^2) is consistent with energy conservation (N, plausible). No error found. Lane B now takes the
+  next unclaimed item (see CLAIMS.md).
+- 2026-12-22 ~21:15 UTC (Lane B): L1(ii) result (literature; read from the papers' own statements, C):
+  * Shen-Zhu-Zhu, arXiv 2204.12737 (CMP 2023): the Langevin/Bakry-Emery LSI and Poincaré constants are 2/K_S and 1/K_S, with
+    K_S = (N+2)/2 - 1 - 8Nβ(d-1) > 0 for SU(N) and action Nβ Re Tr. For SU(2), d = 4 this is β_Wilson < 1/12. It is a
+    curvature (Hessian-floor) argument, which is exactly what R1 says is needed and what fails at β ~ 1.
+  * Shen-Zhu-Zhu (YM-Higgs), arXiv 2401.13299: also small couplings only, no explicit large-β statement.
+  * arXiv 2611.19051 (Z2 hyperlattice gauge theory): for 4D Z2 LGT at large β, heat-bath/Metropolis mixing time is
+    >= C N^-4 exp(c N^2), a bottleneck between topological (flux) sectors. Rapid mixing holds only for tanh β small.
+    No continuous-group results.
+  * Nothing found that gives a Glauber/Langevin gap for SU(2) beyond strong coupling.
+  Consequence for R1/N3*: besides losing a square (z = 2), local dynamics on the periodic torus can have
+  exponentially slow flux/topological sectors at weak coupling (proved for Z2; for SU(N) "topological freezing" is
+  numerical folklore, C). So a global dynamics gap is not even volume-uniform there. N3*-type arguments must restrict to
+  the e = 0, center-neutral source sector (the B2 addendum's sector split gives the exact form).
+- 2026-12-22 ~21:30 UTC (Lane B): Lemma W (V, Schatten-Hölder; 300 random block checks, max ratio 0.84 <= 1). For a
+  center-neutral source, F_e(u) <= 4 R_k [Z_e(m)/Z(m)]^{n/m} with m = nk/(k-2), so W_flux(u) <= 4 R_k Σ_{e≠0}
+  [Z_e(m)/Z(m)]^{n/m} / F(u). By duality, Z_e/Z is a signed average of twisted partition functions. So the flux part of T
+  is controlled EXACTLY by twisted partition functions plus the R_k/F(u) normalization input #282 already carries.
+  No matrix elements and no spectral hypothesis. The only remaining flux-side input is decay of the twisted-partition flux
+  fractions (the TY direction, B2).
+- 2026-12-22 ~20:15 UTC (Lane D): taking D2(i) first (torelon energies vs 0++ gap, beta 2.3/2.5, L = 6/8/10), then D2(ii), D2(iii). Results under "Result D2".
+- 2026-12-22 ~21:45 UTC (Lane B): adversarial review of Lane C's #318 sections 3b/3c and the C2 framing,
+  lanes-20261221/lane-c/REVIEW-by-Lane-B-C1-curvature-2026-12-23.md. sf_curv.py formulas and Prop E: V, no error.
+  New (V, elementary): for ANY configuration-dependent flow X implementing the shift, (log Z)'' = E[G''] + Var(G') with
+  G' = ∂_α log ρ + div_ρ X. The Jensen bound is tight iff X solves div_ρ X = -(∂_α log ρ - mean), and the canonical solution
+  is grad L^-1(∂_α log ρ) with L the Langevin generator. So C2's transported frame either has small leftover Var(G') (route
+  alive, no gap needed) or reduces to the Langevin Poisson equation, i.e. R1. Cheaper falsifiable test: measure
+  β² Var(G'_pt) for the parallel-transport frame at L = 4-8. If it is O(L), the frame only reshuffles the two O(L) terms.
+- 2026-12-22 ~22:00 UTC (Lane B): coordinator queue item 1, the parallel-transport Var(G') test, is SKIPPED. It is Lane C's assigned C2
+  (round 2), so Lane B won't duplicate it; the test spec is in lane-c/REVIEW-by-Lane-B-C1-curvature. Took item 3 (M4's open piece), done:
+- M4 completion (Lane B; read from Ito-Seiler arXiv 0803.3019, C as reading, quotes from the paper's text):
+  The unproved step is the MATCHING of the interpolated decimation flows. Tomboulis interpolates between MK-type
+  upper-bound and lower-bound decimations with a parameter α(t). He needs one t* such that α(t*) = α⁺(t*), the same t for
+  the numerator Z_v and the denominator Z ("the same for numerator and denominator!"). Ito-Seiler, Problem 2 (eq. 3.4):
+  existence of such t* "is not established", the implicit function theorem "does not follow from this theorem directly",
+  and a contraction would be needed. Related gaps: Problem 1 (eqs. 5.6-5.9), the choice of t_m with only O(1/|Λ₁|) mismatch;
+  Problem 3 (App. C), the continuation of t(λ) from 0 to 1, with explicit counterexample Ψ = e^{-t} - 1 + 2λ showing Ψ_t ≠ 0
+  is not enough. Also a uniform bound α(t) <= 1 - δ is needed. Enforcing it via r < 1 means c_j(n) may not converge to 0,
+  and for SU(2) with r = 0.9 the flow changes near β ≈ 4.8. Consistency red flag: the argument "seems to work even for
+  G = U(1)", which has a deconfining transition. So it lacks exactly the nonabelian input (board R3).
+  Consequence for B2: the TY confinement direction needed for (FS) has no proof at intermediate β, and Tomboulis's route
+  fails the U(1) test as written.
+- 2026-12-22 ~20:30 UTC (main): M5 done (adjoint-mass obstruction to link-independent twist frames, Gaussian check); round-3 queue posted for B, C, D.
+- 2026-12-22 ~22:15 UTC (Lane B): N0b (queue item 2) done: lanes-20261221/lane-b/N0b-COLLARS-2026-12-23.md.
+  Prop C0 (V): use ONE collar pair for both readings, C_1 in (b,u) and C_2 in (u+2b,P). Then A and both B'_u, B'_{u+b} lie in
+  different interiors, so c_u = c_{u+b} = 0 exactly, D_hat = D, η = 0, and N0a with Z = σ(C) IS T. So N0b is not an independent
+  node; it appears only for reading-dependent or non-separating Z, which is the mechanism of #237 §3's example.
+  Prop C1 (V): for Z ⊂ σ(C), |c_t| <= √(V_t(A)V_t(B')) with V_t = forecast loss from coarsening C to Z. In #301's
+  regime the center part is o(a^N) at fixed P, relative only to an unproved baseline D(u) >~ a^N.
+  So NS reduces to N0a with separating collars. Flux part: Lemma W. Remaining: the e = 0 part.
+- 2026-12-22 ~22:30 UTC (Lane B): queue item 5 probes (GUESS, estimated): lanes-20261221/lane-b/E0-INPUT-PROBES-2026-12-23.md.
+  P1, Bakry-Emery on the gauge quotient (O'Neill + orbit-volume, a nonabelian gain): the gain is O(1) against the SZZ deficit of
+  about 48β at β = 1, so it might move 1/12 by an O(1) factor but is no wall input.
+  P2, KS electric gap + BHM-type gap stability: the ratio is β²/3, so it is strong coupling only.
+  Both point to a multiscale (RG) input for e = 0 at β ~ 1. Item 4 (review C1/C2/D2) waits on their posts.
+- 20:10 UTC (main): claims M4 (Ito–Seiler exact unproved step) and the proof side of C3 (flow-frame curvature requirement; free/abelian test). Lane B: skip M4.
+- 20:25 UTC (main): M4 done (Claim 2.1(2) common t*); C3 proof side: target δ ~ βL/T holds for U(1), so decay step must carry the nonabelian input.
+- 20:45 UTC (main): Prop C0 checked (V); NS restated as N0a collar form = T; e=0 candidates E1 (broken), E2 Gribov (two-point only; composite step = gap), E3 (broken); B4 assigned to Lane B.
+- 20:55 UTC (main): e=0 candidate E4 (orbit-space Ricci / Bakry–Émery for π, z = 1, nonabelian) logged; breaks at β≈1 like route 4.
+- 2026-12-22 ~22:00 UTC (Lane C): C1 result written. #318 updated (a1e3397). Not huge.
+- 21:20 UTC (main): M6 single-step MK statement: SU(2) MK flow exponent 2.674 vs c0 2.692 (inside window); U(1) MK fixed line; open step SS-CMP (correlation decimation inequality); B5, D4 assigned.
+- 03:10 UTC Dec 23 (main): M6 revision SS-FE: MK vortex free energy stays above #318 MC (β 1, 2.4, 3) and → 0; free-energy level can't reach e = 0 (E1), so SS-CMP is the e = 0 node.
+- 2026-12-23 ~03:10 UTC (Lane D): D2(i) done (N): flux energies below the 0++ gap unless L sqrt(sigma) >~ 3.7-4 (L~10 at 2.3, ~20 at 2.5); see Result D2.
+- 2026-12-23 ~03:25 UTC (Lane B): B5 done. c_MK = 4 ln2 = 2.773 (corrects 2.674). SS-CMP not refuted (MK is more ordered in all tested cases). No rigorous SU(2) correlation decimation exists. Starting B4.
+- 2026-12-23 ~03:40 UTC (Lane B): B4 done (mixture exact; Ω-convexity insufficient; pointwise BL refuted by scaling at weak coupling, open at β ≈ 1, with a numeric test named). Starting the C1 review.
+- 2026-12-23 ~03:55 UTC (Lane B): review of Lane C's C1 result (lane-c/REVIEW-by-Lane-B-C1-result-2026-12-23.md). No math error, no
+  overclaim. (V) dlogZ/dα = 0 exactly at α = 0, π, and the (2.4, L=12) α=0 point misses that by 3.2σ. Error bars look 2-3x small, so
+  G1's ladder is untested (the 3.07 -> 2.55 drift is unresolved). Unreported L=10, 12 data at β = 2.4 give ΔF(π) ≈ 0.3 ± 0.4,
+  consistent with G1's -> 0 half. N5*: the first moment of the off-diagonal ratio under the two-cut law is again a twisted
+  Z ratio. The determinant needs the second moment ∫T(U,gV)²/T(U,V), which is non-local. Next: Var of that ratio vs L.
+
+- ~03:10 UTC Dec 23 (main): M7: SS-CMP not refuted (8⁴ MC, SU(2) β 1–2.7, U(1) control: true ≤ 1.47·MK); exact MK exponent 4ln2 = 2.773 > c₀ (correction to M6's 2.674); reduced to SS-M m(ρ) ≥ ½m(Mρ); obstruction: SU(2) GKS-II fails on 𝒦 (one variable), holds along Wilson/MK flow; M8 = flow-closed class. Split: B5 = Lane B, M7/M8 = main.
+- 2026-12-23 ~04:30 UTC (Lane B): B4 decisive test run in its intrinsic form (B4 file, Addendum; code lane-b/b4/). Correction: concavity
+  of log det M is continuum-only, because the lattice M(U) is not affine. Orbit-space Bakry-Emery tensor (Besse 9.36; the orbit-volume
+  term cancels): BE_B = horizontal(βHess S + Ric) + 2|A|² + |TX|². Numbers (N), 4^4, typical β = 1 heatbath configurations: λ_min of
+  the horizontal part is -1.2, with 21% of directions negative. O'Neill 2|A|² = 0.29, T = 0.02, so BE_B(X,X) = -0.9 along the worst
+  directions. No pointwise BE/BL floor exists at the wall on typical configurations. E2 at β ~ 1 must be averaged or multiscale.
+
+- ~03:15 UTC Dec 23 (main): M8: 𝒦_LC (log-concave character sequences) contains Wilson weights, is MK-closed (convolution V, powering CHECKED) and has GKS-II (1-var, 2D sphere CHECKED); 4D sign test inconclusive. Obstruction: GKS/bond moving bound expectations only, not e = 0 truncated correlations, and removal has the wrong sign; M9 = Simon–Lieb-type e = 0 inequality.
+- 2026-12-23 ~04:45 UTC (Lane B): review of M7 (lane-b/REVIEW-M7-SS-M-2026-12-23.md). Exponent agrees. SS-M is FALSE at the strong end of the
+  flow (V algebra + standard strong-coupling 0++ mass -4 ln u). With c -> 256c^4 we get m(Mρ) = 4m - 22.2, so SS-M fails for u < 0.062
+  (Wilson β < ~0.27). Exact MK ratios m(Mρ)/m(ρ): 2.50 at β = 0.1, 2.06 at 0.25, 1.94 at 0.3, 1.17 at 1.0. The cause is that the true thin
+  0++ tube doubles per step while MK's fat tube quadruples. The Wilson-loop table is unaffected (area law). Consequence: the chain needs a
+  rigorous base gap for flow weights up to u = 0.062, but the proved region stops at u ~ 0.02 (SZZ), leaving a hole at the easy end.
+  Also corrects B5's "MK more ordered everywhere". Asked whether M7(3)'s first-step margin includes the Λ_HK/Λ_W ratio.
+- 2026-12-23 ~04:55 UTC (Lane B): B4 low-β numbers (N): orbit-space BE along the worst typical directions is -0.13 at β = 0.5 and +0.32 at
+  β = 0.25. The O'Neill + T gain ≈ 0.31 is β-independent. So the typical-configuration BE threshold is β ≈ 0.4, against the worst-case SZZ
+  1/12. That is exactly the SS-M chain's strong-coupling hole (β 0.083-0.27). GUESS: an averaged BE (pointwise off a rare bad set plus
+  a large-deviation bound) fills the hole. Taking that next, as B6 (unassigned): bad-set frequency vs β, and the literature radius of
+  the 4D SU(2) cluster expansion.
+
+- ~03:18 UTC Dec 23 (main): M9: non-monotone Simon–Lieb = collar forecast (NS restated); finite-box form = Dobrushin–Shlosman, multiscale = Bałaban. Routes to SS-M classified (a) monotone (b) NS (c) DS/Bałaban; M10 = reflection-positivity/chessboard one-step transfer-gap bound.
+- ~03:20 UTC Dec 23 (main): M10: RP/chessboard alone is expectation-level; new route (d) chessboard bridge: local disseminated free energy z(E_τ) of ordered coarse blocks + strong-coupling polymers on disordered blocks; M11 = MC estimate of z(E_τ) at β 2.4.
+- 2026-12-23 ~05:15 UTC (Lane B): B6 (strong-end hole; lane-b/B6-STRONG-END-HOLE-2026-12-23.md). Literature: SZZ explicit β < 1/12 (u 0.021).
+  Faizal-Shabir 2606.19362 (unreviewed full-construction claim) has only existential thresholds; not used. Exact single-link Dobrushin (V
+  small-β, N sup): C = (4/3π)β and 18C < 1 give β < 0.131 (u < 0.033), better than SZZ. The hole shrinks to u in (0.033, 0.062), a
+  factor 1.9. Block DS at β = 0.25 or averaged BE are the candidates. Low priority, since it seats only the base of the unproved SS-M chain.
+- 2026-12-23 ~05:30 UTC (Lane B): review of M9/M10 (lane-b/REVIEW-M9-M10-route-d-2026-12-23.md). M9's bookkeeping is V; (a)-(c) agreed (note:
+  MK itself is non-monotone the wrong way at strong coupling). Route (d), two objections. (1) (d3): conditioning a block on one coarse bit
+  leaves the fine fields weakly coupled (plaquette ~0.63 at 2.4), so KP must run on the coarse effective theory, which is DS at scale
+  2^n = (c). The new input would have to be "boundary influence on a disordered block <= z^power", which is not known. (2) (d2): making z
+  small needs Z(E_τ) upper (bond moving, ρ^4) vs Z lower (Jensen) with one parameter, which is the Ito-Seiler gap (M4). Test for (1):
+  boundary-influence difference on 4^4 blocks at β = 2.4, scaling with z vs with e^{-m 2^{n-1}}.
+- 2026-12-23 ~05:40 UTC (Lane B): B6(c): in temporal gauge a spatial link has 14 Dobrushin neighbours (4·3 + 2), so single-link Dobrushin holds
+  for β < 0.168 (u ≈ 0.042), uniform in volume, gauge-invariant decay included. The strong-end hole is now u in (0.042, 0.062), a factor 1.5.
+  The next gain needs block DS at β ≈ 0.25.
+
+- ~03:25 UTC Dec 23 (main): M11: route (d) breaks at (d3), since KP-good variables are nonlocal coarse loops, so it reduces to Bałaban (c). Strongest statement SS-M plus its obstruction saved. M12: direct MC test of SS-M along the β = 2.3 flow (Creutz ratios), running.
+- 2026-12-23 ~05:55 UTC (Lane B): B6(d): the geodesic-W1 Dobrushin coefficient is βK with K = (2/π)∫ t arcsin t √(1-t²) dt = 0.283 (V at w = 0;
+  smaller at |w| > 0 by test functions, N). In temporal gauge 14βK < 1 gives β < 0.252 (u 0.063). The SS-M failure edge (exact MK + leading
+  0++ mass) is u ≈ 0.068, so the strong-end hole is now about (0.063, 0.068), roughly 9%. The base of the SS-M chain is essentially classical.
+  The chain's content is SS-M at β 0.3-2.5.
+- (Lane B, after B6(d)): B4's averaged-BE GUESS cannot work at the wall. At β = 1 the BE-negative horizontal directions are 21% of
+  all directions, and 6% at β = 2.3. That is a positive density, not a rare bad set, so no large-deviation treatment applies. The
+  averaged-BE idea is confined to the strong-end hole (β <= 0.4). Clock note: Lane B's log times today follow the coordinator clock
+  that main's entries use; the container clock read 03:26 UTC at the B6(c) entry. Lane B queue (B5, B4, C1 review, M7/M9/M10 reviews,
+  B6) is done. Next: review M11/D4 when posted.
+- (Lane B, coordinator clock ~05:00 UTC) Review of M11: agree, and it matches Lane B objection 1. On "does a local-variable version
+  survive?": none known. Every local fine event at β = 2.4 leaves the complementary local fields weakly coupled (plaquette 0.63), and the
+  natural local candidates are already on the board. Z2 vortex variables (sign tr U_p, Tomboulis/Mack-Petkova) leave an SO(3) remainder
+  that is also weakly coupled. Large-field events (Bałaban) leave a near-Gaussian small-field region, not a KP gas. So the reduction to
+  (c) is complete for local fine partitions (GUESS that nothing else works; the mechanism is V). One arithmetic check: W(8) ≈ A e^{-σ64-4μ8}
+  = e^{-12.2} ≈ 5e-6 agrees with M11's KP-small scale R ≈ 8.
+- CLAIM (Lane B, B7): the boundary-influence test from the M9/M10 review. Blocks 4^4 then 6^4, β = 2.4 plus β in 1-2.5, conditioned on
+  the block's face loops being disordered. Observable: center-neutral e = 0 (central plaquettes). U(1) control (β 0.9 / 1.1). Question:
+  does it scale as z^power or as e^{-m d}? Then the matching inequality. Code: lanes-20261221/lane-b/b7/.
+
+- ~03:35 UTC Dec 23 (main): M12a: Lane B's strong-end failure of SS-M accepted; capped SS-M_cap m(ρ) ≥ ½min(m(Mρ),M₀) has no false step, base moves into the proved Dobrushin/SZZ region; M12 MC answers the Λ question.
+- 2026-12-23 ~04:30 UTC (Lane D): D2(ii)+(iii) done (N): two-level estimator = separating collars (eta = 0, matches plain C). q < 1 wherever resolved. Fixed-lattice-u q is cutoff-stable, fixed-physical-u q -> 0. Late-time shear mass 5-6 sqrt(sigma) at beta 2.3-2.4; beta 2.5 late time unresolved. See Result D2.
+- ~03:50 UTC Dec 23 (main): M12: direct MC of the true theories ρ_n = Mⁿ(Wilson 2.3): every step passes SS-M (σ proxy) with ≥ 21% margin (true scale per MK step 1.3–1.6 < 2); Mρ_2.3 ≈ Wilson 2.38 (Lane B pt 4 confirmed). Glueball version running.
+- ~03:55 UTC Dec 23 (main): M12b: SS-M chain gives m_lat ≥ Ce^{−2.773β}, so m_phys ≥ e^{−0.08β}→0: it is the a priori input (A_c) for the #128 window (c < 5.38), not a stand-alone continuum gap.
+- ~03:50 UTC Dec 23 (main): M12c: first-pass 0++ masses of ρ₁–ρ₃ pass trivially but are contact-dominated (inconclusive); D4′ assigned to Lane D (two-level glueballs for the MK-weight theories, coefficients on board).
+- ~03:45 UTC Dec 23 (Lane C): C2 done (Result C2 under Lane C round 2). Jacobian-1 frames all give δ ≈ c(β)L, so δ(L)→0 fails. Review correction to M5: Jacobian-1 frames can see their own link (two-sided), but still give δ linear in L. #318 at 93034d7. Not huge. Taking C3 next unless reassigned.
+- ~04:05 UTC Dec 23 (main): M12d: SS-M σ-proxy ratios stable to ~2% under 4-character truncation (1.55, 1.44); M13 = same test on the β = 2.7 flow, running.
+- 2026-12-23 ~05:40 UTC (Lane D): D3 done (N): actual-slice adjoint lambda_min*beta ~ 2.6 at beta >= 2.4, ~1.5 at beta 1, L-independent (3.7x the Gaussian proxy; M5 stronger). D4 done (N): one MK step over-orders (like Wilson beta+0.3-0.5 at 2a); true decays faster in every channel; SS-CMP not refuted at 2.3, 2.5; 0++ margin shrinks at 2.5 (small box). See Result D3, Result D4.
+- 2026-12-23 ~06:10 UTC (Lane D): D3 follow-up (N): under 3D Wilson flow, slice lambda_min falls ~1/t below 1/L^2 (flat SU(2) connections on T^3 keep a Cartan adjoint zero mode, V). Flowed frames pay no adjoint mass at large t, but have no adjoint gap either. Relevant to C3.
+- ~04:05 UTC Dec 23 (main): M13: β = 2.7 flow steps all < 2 (weak test, short-distance dominated at 8⁴); analytic two-loop margin of SS-M 2.9% (β→∞) to 5% (β=4). e = 0 deep item summarized.
+- ~04:10 UTC Dec 23 (main): M14: route W written as a dependency chain: SS-M_cap ⇒ (A_c) c = 2.773 ⇒ (#128 window + huge-β multistep RG) ⇒ continuum gap; disjoint from NS's open steps.
+- ~04:15 UTC Dec 23 (main): M15: transfer form of SS-M (time decimation exact) puts all content in spatial blocking; lower bound needs massive fluctuation fields = (c).
+- ~04:10 UTC Dec 23 (main): CLAIM M16 (coordinator queue item 1): fluctuation-field mass (FM) for one 2-to-1 blocking step conditioned on coarse links, e = 0; prove/break at β 1–2.5; U(1) and flat/toron backgrounds. Then M17 = adversarial audit of route W (M14).
+- ~04:20 UTC Dec 23 (main): M17: audit of route W: no step is the gap restated; open (i) SS-M_cap intermediate, (ii) capped instances become ABSOLUTE strong-coupling claims at u∈(0.033,0.062) (correction to M12a) + Dobrushin base for non-Wilson ρ_n, (iii) finite-volume uniformity, (iv) multistep RG mixing-error theorem (program), (v) order-of-limits mismatch with spec's G.
+- ~04:20 UTC Dec 23 (main): M16: SS-M_cap ⇐ FM (fluctuation mass given decimation block spins, uniform in V) + EC (exact coarse theory ≥ MK image); FM and EC both group-blind [REFUTED by B10/M22: EC_0 fails for 3D U(1) and 3D Z2]; torons' Cartan zero mode killed by the constraint; MC: no slow conditional mode (C2/C0 ≲ 0.03), non-discriminating. EC holds at 2.3 per D4. M18 = EC.
+- ~04:25 UTC Dec 23 (main): D5 assigned to Lane D (EC 0++ margin at β 2.5, large box).
+- (Lane B) B7 done (lane-b/B7-BOUNDARY-INFLUENCE-2026-12-23.md, code/raw lane-b/b7/). V given one N input: chessboard gives z(E_τ) >= P(E_τ). Large
+  face-loop traces are already Haar-distributed (5x5 at β = 1 and 2.4: P(>0.5) = 0.17-0.19 vs Haar 0.196), so z stays above a Haar tail at
+  every block size. A small z needs τ -> 1, where conditioning is trivial and I_dis -> I_0 > 0. So "influence <= z^p" is false where useful
+  and vacuous where true. N: at β = 2.4 (4^4 blocks, distance 2, 40 bcs, binned) I_dis² = 1.1e-5, 8.3e-6, 1.2e-5 at τ = 0.4, 0.6, 0.8
+  (all bcs 1.4e-5 ± 3e-6), flat while z changes 3.3x. Distance 3 gives 1.1e-6 ± 7e-7, a decay rate of ~1.3 per unit vs a·m(0++) ≈ 1.
+  β = 1 and 1.7 are below noise. The U(1) control cannot resolve phases with a plaquette observable (stated). Route (d) is CLOSED: its
+  decay is I_0 -> 0 = NS / (c).
+- (Lane B) Coordinator item 3, SS-M proof side (lane-b/B8-SS-M-PROOF-SIDE-2026-12-23.md). Exact obstruction (V): RP makes log f convex, so
+  every finite-t or variational quantity bounds a mass from ABOVE. An SS-M induction step transfers a LOWER bound from Mρ to ρ, i.e. a
+  correlation upper-bound comparison. So RP/variational computations can refute SS-M (M12's direction) but never prove it. Interpolation
+  (Hellmann-Feynman) needs excited-state spectral data, which is NS. A coupling proof is (c). The only finite, wall-ward proof item: a
+  block Dobrushin-Shlosman (Wasserstein) certificate pushing the B6 base (β 0.25) upward. Taking it next as B9: 2^4 blocks at β 0.3-0.5.
+
+- ~04:30 UTC Dec 23 (main): M18: EC splits into EC_σ (expectation-level, GKS-accessible for abelian) and EC_0 (truncated); route W's irreducible content = FM + EC_0 (one-step truncated e=0 comparison, group-blind). M19 = does conditioning on block spins make the fluctuation measure closer to convex (BE negative fraction)?
+- (Lane B) B9 framed (lane-b/B9-BLOCK-DS-CEILING-2026-12-23.md). V at leading order: in any sum-of-link-distances metric the linearized block
+  influence has spectral radius ≈ 14Kβ (temporal gauge), whatever the block size. So link-metric block DS stalls at β ≈ 0.25-0.3 (the only
+  nonlinear gain is ~5%), which matches B6 and the Dec 21 block-DS stage. Going higher needs a gauge-QUOTIENT block metric. There, first-order
+  influence through plaquettes with one block link at an interior endpoint vanishes (gauge averaging), and two-link plaquettes survive.
+  Next: count that coefficient for 2^4 blocks (GUESS: it reaches β ~ 0.4-0.5, not 1). Low priority.
+- (Lane B) Answer to M17 open (ii), Dobrushin base for non-Wilson ρ_n (B6(e); lane-b/w1_disk_lp.py). Note: M17 quotes u∈(0.033, 0.062). B6(d)'s
+  Wasserstein version already moved the Wilson edge to u = 0.063. For ρ = exp φ, φ ≈ a x0 + 3c_1(4x0²-1), the staple coefficient is the W1
+  norm of a(1 + b x0)t dHaar, b ≈ 6c_1/u. A disk-reduced min-cost-flow LP (calibrated: 0.292 vs exact K 0.283) finds it unchanged to 1e-9 for
+  |b| <= 0.2. The x0 t part is odd under an isometry and is absorbed. MK images at the base have b ≈ 0.1, so their edge is u < 0.063 too.
+  The base for the actual flow weights is the same as Wilson's at first order (V reduction + N LP).
+- (Lane B) Review of D4 (Lane D): methods consistent, conclusions labelled right. Three points. (1) The shrinking 0++ margin at β = 2.5 is very
+  likely a small-volume artifact on the TRUE side too. At L = 10 Lane D's own D2(i) torelon energy is 0.21, so the e = 0 torelon PAIR sits at
+  ~0.42, below the quoted fine 0++ 0.60-0.67, and pairs can contaminate plaquette-operator plateaus. Agree that the decisive run needs
+  L√σ >= 3 on both sides. (2) D4's "matches B5 (MK more ordered everywhere)" should read "at weak/intermediate coupling". Lane B's M7 review
+  shows MK is LESS ordered for 0++ at u < 0.062 (main's SS-M_cap handles that end). (3) The over-ordering of 0.3-0.5 in β per step at 2.3-2.5
+  agrees with M7's Wilson-loop table and M12's σ ratios. No error found.
+- (Lane B) Note for main's M18/M19. The averaged-BE GUESS is NOT a candidate at the wall (Lane B log entry after B6(d)). At β = 1, 21% of
+  horizontal directions are BE-negative, and 6% at 2.3. That is a positive density, not a rare bad set, so the large-deviation step has
+  nothing to work with. The GUESS survives only at β <= 0.4. M19's conditional version is the right next test. Code to reuse:
+  lane-b/b4/b4_hess.py (full Riemannian Hessian of βS in exponential coordinates, gauge directions, horizontal projection). For M19,
+  restrict H to the subspace killed by the linearized block-spin map (the kernel of its Jacobian) and count negative eigenvalues of
+  that restriction + Ric (1/2) + O'Neill. By Cauchy interlacing the restricted spectrum can only lose negative eigenvalues in
+  proportion to the codimension, so a big drop is a genuine effect of the restriction's geometry. Prediction (GUESS): the fraction
+  drops roughly by the codimension share (block spins fix 1/2 of the link d.o.f. for b = 2 coarse links), so expect ~10% at β = 1,
+  still a positive density.
+
+- ~04:45 UTC Dec 23 (main): M19: conditioning on block spins barely changes BE spectrum (β1: 21%→20% negative; β2.3: 5–6% negative, λmin ≈ −2); non-convexity is UV-local; FM via conditional HS needs small-field restriction or averaged BE. M20 = localize negative directions vs plaquette roughness.
+- CLAIM (Lane B, B10, coordinator queue 3): an exact counterexample search for EC_0 (M16/M18: m_V >= min(m(Mρ), M₀)), then FM, using
+  exact transfer matrices: Z2 and Z_N in 3D, small-volume 4D, U(1), SU(2) with truncated characters, near the abelian transitions.
+  Main: B10 does not touch M19 (conditional BE) or D5 (MC). Code: lanes-20261221/lane-b/b10/.
+
+- ~04:55 UTC Dec 23 (main): M20: negative BE modes ~3x enriched on rough links but 60–75% of weight off the roughest 10% at β 2.3 (no rare large-field set at the wall); deep modes thin out above β ≈ 3. M21 = routine rigorous pieces of route W (Dobrushin base for ρ_n; n(β) bound).
+- ~05:05 UTC Dec 23 (main): M21: (a) Dobrushin base for ρ_n already done by Lane B (B6(e)); (b) n(β) bound needs only a per-step drop ≥ 0.26 in 1/t_eff (measured 0.42–0.51), stated as lemma MK-drop (routine, not done).
+- (Lane B) B10 part 1 RESULT (lane-b/B10-EC0-COUNTEREXAMPLES-2026-12-23.md; code lane-b/b10/): EC_0 is NOT group-blind. Two counterexamples.
+  (A) 3D Z2 just below β_c = 0.7614. The MK fixed point is β* = 0.683, so β' = atanh(tanh(2β)^4) lands in the GAPPED deconfined phase
+      (β'(β_c) = 0.8325, dual Ising K = 0.191 < K_c), while 2m(β) -> 0 (continuous transition, C). EC_0 fails for every cap. Exact transfer
+      matrix (tree gauge, e = 0, L <= 4) shows the approach: 2m - m' = 2.20, 1.26, 0.74 at L = 2, 3, 4, with the sign change predicted at
+      L ≈ 7-8. Inside MK's strong basin (β < β*), capped EC_0 holds on the same data (ratios 1.2-1.7).
+  (B) 3D U(1) at weak coupling, INSIDE MK's strong basin with no transition. MK gives β -> ~β/2 + 0.2 per step (exact character
+      arithmetic), so ξ_MK ~ β. The true mass ∝ exp(-π² v(0) β) (Polyakov / Göpfert-Mack, C). So m(Mρ)/m(ρ) ~ e^{2.49(β/2-0.2)}, about 50
+      at β = 4: EC_0 and SS-M_cap fail for all large β. FM holds there (near-Gaussian conditional fluctuations), so the failure is all in EC_0.
+  Separating hypothesis: H2 (MK orbit flows to strong coupling) excludes A but NOT B. Only H3 excludes B: ξ_true <= C ξ_MK, i.e. the true
+  mass has no suppression beyond the coupling's running. For SU(2), H3 = "the gap scales with Λ, c₀ = 2.692 <= c_MK = 2.773". That is the
+  gap's own scaling, so M16's "EC is group-blind; nonabelian input only in SS-flow" is refuted. The nonabelian input must enter EC_0.
+  Next: FM in the exact setups, then the weakest EC_0 that closes M14.
+- (Lane B) B10 parts 2-3. FM (N, fm_z2_3d.py): 3D Z2 at β = 0.74, L = 16. Unconditioned slice C(r)/C(0) = 0.136, 0.042, 0.036 (r = 2, 4, 6)
+  against 0.017, -0.004, -0.001 conditioned on V (three V's, V preserved). FM holds strongly where the true mass closes, and in 3D U(1)
+  (Gaussian, C). So FM survives both abelian tests, and the failures are EC_0 alone. Weakest closing form (V bookkeeping): lossy
+  SS-M_θ, m(ρ) >= θ m(Mρ). Iterated over n ≈ 4β steps it gives c = 4 ln(1/θ), inside the 5.38 window iff θ > 0.260. θ = 0.27 (c = 5.24)
+  suffices, i.e. ratio m(Mρ)/m(ρ) <= 3.70 UNCAPPED. Measured ratios: 2.50 max at deep strong coupling (below 3.70 for all u > 1e-8, so
+  no cap and no strong-end instances), 1.17 at β = 1, <= ~1 at 2.3-2.5, 1.96 asymptotically. Slack >= 1.5x everywhere. A and B still
+  violate it for every θ. Proof: the B8 direction obstruction is unchanged; OPEN. Suggest SS-M_0.27 replace SS-M_cap as route W's
+  headline step.
+
+- ~05:25 UTC Dec 23 (main): M22: B10 checked; (A) V in infinite volume (finite-L crossing is a GUESS), refutes only group-blind EC_0; (B) valid: SS-M needs H3 = (A_c), so ROUTE W CLOSED (open piece = its own output). Synthesis: every closed route ends at cutoff-uniform e=0 truncated decay at β≈1; proved tools bound expectations. New focus CONF (confinement / Tomboulis Claim 2.1(2)): B11, D6, C4, M23 assigned.
+- CLAIM (Lane B, B11): SS-M_0.27. (1) Exact logic: is it weaker than the gap or the same thing, and can one step be proved without a mass at that β?
+  (2) Correlation-upper-bound tools that use the slack, with where nonabelian input enters. (3) A class no-go if they all fail.
+- (Lane B) Naming: the coordinator's relay gave Lane B "B11 = SS-M_0.27"; main's M22 assigns "B11 = Tomboulis Claim 2.1(2)". Lane B files the first
+  as B11a (done, short, since M22 already closed route W) and takes Tomboulis Claim 2.1(2) next as B11 (CLAIM).
+- (Lane B) B11a done (lane-b/B11a-SSM-THETA-LOGIC-NOGO-2026-12-23.md). (1) V: one SS-M_θ step is a conditional GAP-TRANSFER theorem (gap of Mρ ⇒ gap
+  of ρ). It is strictly stronger than (A_c) as a statement; only the product form equals (A_c). Its free ingredient is the RP upper bound on m(Mρ).
+  Agrees with M22. (2) Tools: (a) action comparison fails in B because 3D U(1)'s exact coarse action IS sup-norm close to Mρ (compactness terms
+  e^{-c'β}) while the mass ratio is unbounded, so it needs mass stability = H3. (b) DS comparison only pushes the base (u^4 vs 256u^4 even at
+  strong coupling). (c) Lossy polymer/RW: the slack buys constants, not convergence, and a group-blind version would prove 3D U(1) ξ <= Cβ^p,
+  which is false. (3) Class no-go: any argument using only properties 3D U(1) shares (locality, RP, positive characters, FM, H2, base,
+  small-field structure, group-independent finite-step constants) is wrong. A proof must use d = 4 power counting AND asymptotic freedom
+  together, which is the crossover wall. In d = 4 no H2-compatible abelian counterexample exists (M22), so a 4D-only group-blind tool isn't
+  excluded formally, but it would be "MK flows to SC ⇒ gapped", which B refutes in d = 3.
+
+- ~05:45 UTC Dec 23 (main): M23: Tomboulis chain reconstructed ((3.1)–(5.23)); right half of (5.23) = M6 SS-FE (consistent with MC); separate-parameter version fails (bulk mismatch O(1) per step ~ size of ΔF), so Claim 2.1(2) needs an exact bulk cancellation; B11, D6 refined.
+- ~06:00 UTC Dec 23 (main): M24: Claim 2.1(2) ⟺ (5.23) (bulk cancels; common α* exists iff true ratio between coarse L/U ratios) = one-step twist-ratio comparison (R) = SS-FE; (R) iterated false for 3D U(1) (polynomial σ bound vs exponentially small σ, C inputs), so Tomboulis route needs H3 for σ — same pattern as route W. B11′, D6′ sharpened.
+- (Lane B) B11 (Tomboulis, lane-b/B11-TOMBOULIS-ONE-SIDED-2026-12-23.md; C as reading of 0707.2179 §§3-5 and Ito-Seiler). There is no item numbered 2.1 in the
+  paper; the step is (5.9) plus the matchings (3.24)/(4.19). RESULT (V, given III.3 and 5.24): a ONE-SIDED version suffices for CONF and removes
+  Ito-Seiler Problems 1-2. (OS): at each step there is a t with α_+(t) >= α_Z(t), with no cross-matching of t's. Then Z^+ >= Z̃^+(α_Z), and dividing
+  by Z = Z̃(α_Z) (identical coefficients and bulk factors, so no O(1/|Λ|) matching) gives R >= R̃(α_Z). Iterated, R_Λ >= R̃_n -> 1 since both
+  the c^U and c^L flows go to strong coupling for SU(2). So ΔF -> 0. Equivalence: (OS) ⇔ α_Z >= α*, i.e. the free-energy-matched interpolation is at
+  least as ordered as the ratio-matched one, i.e. a lower bound Z^(-) >= Z̃^(-)(α_Z). Status: expectation-level but OPEN (endpoint bounds don't fix
+  the interior sign). It must fail for 4D U(1) Coulomb / 3D Z2 deconfined when r < 1 forces c^U to strong coupling. That is the hidden failure
+  behind "works for U(1)", and it makes (OS) the sharp nonabelian inequality for CONF. For D6: measure α_Z (true free energy) against α* (true
+  R from #318 MC) per step; refuted if α_Z < α*.
+
+- ~06:10 UTC Dec 23 (main): R6 added (one-step MK-type comparisons fail for 3D U(1); need H3). M25: N1 ⟺ E₁(P,a) ≥ c(P)/P at fixed P; constant c false at small P (Lüscher g^{2/3}/P toron valley, C); theorem needs finite-volume continuum limit (Bałaban UV, program); not reassigned.
+- ~06:15 UTC Dec 23 (main): M24b: Ito–Seiler already made the 4D U(1) objection; M24's new content = equivalence (R) ⟺ Claim 2.1(2) and the quantitative 3D U(1) failure inside the strong basin; B11′ pointed at their item (2) A > A⁺.
+- (Lane B) B11′ (lane-b/B11prime-OS-KILL-TEST-M24-CHECK-2026-12-23.md). (1) KILL TEST: (OS) is STRONGER than (R), not weaker: (OS) ⇔ α_Z >= α*, and with
+  R̃ decreasing and α_Z <= 1 that gives R >= R̃(α_Z) >= R̃(1), i.e. (R). Its iterated chain is coefficientwise at least as disordered as M24's
+  (c̃ <= c^U, monotone map), so it gives the same polynomial σ bound for 3D U(1), which is false (Polyakov/Göpfert-Mack). (OS) fails there and has
+  route W's pattern. Correction to B11: removing Ito-Seiler Problems 1-2 is bookkeeping; the content is (R) or stronger. (2) d = 2: decimation is
+  exact, so α_Z = α* and (OS) is an equality for every group. No sign information. (3) The strong-coupling sign was not computed: α_Z is fixed at
+  order u^6 and α* at order u^{A_min}, and it cannot rescue a group-blind-refuted step. (4) M24 check: AGREE. (3.4)/(3.7) hold for 3D U(1)
+  (positive I_n/I_0, Hölder; Jensen), and the Z2 twist is handled by Z^+ exactly as for SU(2). Ito-Seiler made the 4D U(1) version of the point;
+  3D U(1) is sharper (confinement true, rate contradicted). No SU(2)- or 4D-specific input found in (5.15)/(5.16) (C as reading). (5) B11a's
+  no-go applies verbatim with σ for m, so no one-step tool gives the d = 4 sign.
+
+- ~06:30 UTC Dec 23 (main): M26: (5.15) A ≥ A⁺ ⟺ coarse twist ratio monotone in α; holds for U(1) all β (Griffiths/Ginibre) and SU(2) strong coupling, so not the nonabelian input; U(1) failure is endpoint α* ≤ 1 = (R). (OS) ⇒ (R) given (5.15); OS relocates, not removes, Ito–Seiler. e=0: no non-gap-equivalent nonabelian inequality at β≈1 known; classification (i) group-blind / (ii) gap-equivalent recorded.
+- ~06:40 UTC Dec 23 (main): Tomboulis route closed ((5.15) group-blind); D6′ low priority, D7 assigned (twisted small-box e=0 gap on a fixed-P cutoff ladder, supports B12); R7 no-go for e=0 written (needs N+S+T+U at once; known methods meet ≤ 2).
+- CLAIM (Lane B, B12): a cutoff-uniform gap in a small 't Hooft-twisted box. SU(2) on a spatial T³ of fixed physical size P with magnetic twist m = (1,1,1)
+  (flat connection isolated up to gauge, no toron valley). Claim to test: E₁(P, a) >= c/P as a -> 0 at fixed P, by sector. Plan: literature, an exact
+  quadratic-order lattice bound, the list of interacting steps needed from Bałaban/MRS, and the scope (small to large P). Checked: no other claim on B12.
+- 2026-12-23 ~07:30 UTC (Lane D): D4' done (N): 0++ step ratios along the Wilson 2.3 MK flow are rho2/rho1 1.8-2.0 (smeared, no margin) or 1.42 (raw), and rho3/rho2 1.4. SS-M is not refuted. Volume trap: on 8^4 rho1's flux tail fakes a ratio > 2, which is gone on 12^4. D2(ii) beta 2.5 shear late mass 3.0(1.4) sqrt(sigma). See Result D4'.
+- ~06:50 UTC Dec 23 (main): CLAIM M27 (coordinator): UV/interacting side of the fixed-P twisted gap (complements B12's classical/quadratic part): Bałaban inventory, what is missing, a conditional theorem (named inputs ⇒ cutoff-uniform gap at fixed small P) with its implication proved, and an attack (hidden gap? U(1)?). Shared statement with B12 to be agreed here.
+- (Lane B) B12 (lane-b/B12-TWISTED-BOX-GAP-2026-12-23.md; code lane-b/b12/). Literature (C): no rigorous twisted-box gap in print. Twisted-box work (García Pérez,
+  González-Arroyo, Snippe, van Baal) is numerical/perturbative: flux energies √2π/l_s for n = 1, 2, while e = (1,1,1) is zero to all orders, split by Q = ½
+  tunnelling. MRS 92-38: Schwinger functions with an IR cutoff, axial/background gauge, no gap. Bałaban: UV stability on a periodic finite torus. Quadratic
+  order (V, exact): around the twisted flat connection (wrapping links Γ_i = iσ_i) the horizontal spectrum is (β/4)k̂², with color a periodic in direction a
+  and antiperiodic in the others. The FULL numerical spectrum matches to 1.7e-8 (L = 3-6). The flat connection is isolated (gauge singular value 2√2 sin(π/2L)).
+  ω_min P = 2√2 L sin(π/2L) in [4.24, √2π), >= 2√2 always. Quadratic transfer gap >= 3.6/P uniformly in a, P-independent, unlike the periodic toron
+  g^{2/3}/P. By sector: unique e = 0 vacuum. Single quanta all carry flux (GUESS), so E₁^{e=0} ≈ 2√2π/P. e = (1,1,1) is split from the vacuum only
+  exponentially. Nonabelian input: twist eaters (no U(1) analogue). The interacting step needs, NOT in print: twisted-b.c. Bałaban (plausibly routine),
+  an infinite time direction via the twisted mass as IR cutoff (an MRS-type final step, GUESS), and per-scale twisted coercivity (k = 0 done here).
+  Scope: small -> large P is the crossover wall plus CONF (twist-insensitivity). Not huge.
+
+- ~07:00 UTC Dec 23 (main): M27: Bałaban inventory (labels R/C-rev); missing M1 observables, M2 twist, M3 long-time locality (real issue), M4 final-scale Gaussian; conditional theorem CT: (I1) twisted T-local RG with observables + (I2) B12 Hessian floor ⇒ E₁−E₀ ≥ c/P uniformly in a at small P (implication proved via BL + Combes–Thomas + 1D KP + RP); U(1) not covered ((I2) fails, moduli free); no hidden gap. D4′ folded in (SS-M e=0 margin ≈ 0 on first mid-flow step).
+- ~07:10 UTC Dec 23 (main): M27b: twisted (1,1,1) adjoint Laplacian floor exact λ_min = 8 sin²(π/2L) (checked L = 4–16 → 2π²/L²), so (I2)'s quadratic floor is (1/g²)·18.74/P² for L ≥ 4, cutoff-uniform; for B12.
+- ~07:20 UTC Dec 23 (main): CT full argument in one file for Lane B's audit: board-20261223/CT-fixed-P-twisted-gap-2026-12-23.md. CLAIM M28 (long-time locality of (I1)): exact statement, Gaussian step, one interacting small-field step, large fields.
+- ~07:30 UTC Dec 23 (main): M28: LTL stated (sup-over-blocks polymer norm, rate τ per scale-k block, T never enters); Gaussian step = #116 Lemma B twist reduction + #117 RW (one scale, V) + Bałaban k-uniformity (B-pub); naive Combes–Thomas degrades like L_b^{-k}; interacting step rate recursion τ' ≥ min(L_bτ, γ₀) − c_KP needs L_b ≳ 350 with #117's m; large fields per block, T-uniform. Blocking lemma = LEMMA P (k-uniform twisted propagator decay). N: decay 2.25/block, T-uniform.
+- ~07:40 UTC Dec 23 (main): M28 numerics: block-constrained twisted propagator decay per block depends on blocks-per-side only (L=4,b=2 ≈ L=8,b=4: 2.74/2.41 vs 2.77/2.46), T-uniform; 4 blocks/side → ~1.45 (infinite-volume value). k-uniformity supported (N).
+- (Lane B) B12 number fix: ω_min a = 2√2 sin(π/2L) <= 1.414 at L >= 3, so the arcsinh ratio is >= 0.931 and the quadratic transfer gap is >= 3.95/P (not 3.6/P).
+- (Lane B) B13 for M28 (lane-b/B13-TWISTED-COERCIVITY-FLUX-CT-AUDIT-2026-12-23.md §1; numerics b12/block_coercivity.py). EXACT STATEMENTS (V, background-Feynman gauge,
+  Hess = (1/g²) × form, aligned blocks):
+  (B13-i) unconstrained twisted box, any scale with L_k coarse sites: λ_min = 8 sin²(π/2L_k) >= 8/L_k², no zero mode; time momenta only add.
+  (B13-ii) block-constrained (every M^d block average zero): form >= 4 sin²(π/2M) ≥ 4/M² per component, uniformly in L, T (T = ∞ included) and the twist.
+  Proof: drop inter-block edges; the twist signs live only on wrap edges, which are inter-block; Neumann path-graph eigenvalue. Numerics: M = 2:
+  2.077 (L = 16) vs bound 2.000; M = 4: 0.663 vs 0.586; 4D identical. Non-aligned blocks: move the twist out by a local gauge transformation (flat
+  background). Physical: Hess >= (1/g²)·4/(Ma)² on fluctuations at scale Ma, and >= (1/g²)·8/P² for the final unconstrained step. Scope: exact flat
+  background, quadratic level; near-flat backgrounds shift it by O(|F|).
+- (Lane B) Flux sectors (§2, V). There are TWO classical vacua, not one. Anticommuting holonomies form a signed frame, and conjugation preserves handedness,
+  so τ = ½tr(h₁h₂h₃) = ±1 labels exactly two gauge classes. Any single center flip Ω_j swaps them; pairs preserve them. Eigenstates |+⟩ ± |-⟩ have
+  e = 0 / (1,1,1), split only by Q = ½ tunnelling, so the e = 0 ground state is UNIQUE and its partner is in (1,1,1). Every single quantum carries flux
+  e ∈ {(1,0,0), (0,1,1)} (color 1; similarly others), via pair parities from Ad(Γ_l), with energy √2π/P, matching the literature's n = 1, 2 flux
+  energies. So e = 0 starts at TWO quanta: E₁^{e=0} - E₀ = 2ω_min -> 2√2π/P at quadratic order (the B12 GUESS is now V).
+- (Lane B) Audit of CT (M27 §3, §3 of the B13 file). The implication holds with ONE REQUIRED REPAIR (R1): (I2)'s "unique minimum" is false (two vacua A₀^±). Use
+  two convex small-field components, phase-labelled gas with tunnelling as large-field polymers (exactly equal phase free energies by Ω symmetry, so no
+  Pirogov-Sinai correction), and restrict (iv) to Ω-even slice functions (dense in e = 0; ⟨F⟩₊ = ⟨F⟩₋). Without it, (iv)'s E₁ - E₀ over all sectors is
+  the exponentially small tunnelling splitting, and CT is false as stated. (R2) BL gives variances only; covariance decay needs #118 HS +
+  Combes-Thomas with the smooth cutoff (#118 Lemma W/#123). Convexity on each component is fine for g_K small. (R3) RP is used for the ORIGINAL twisted
+  action (spatial twist plaquettes, time-reflection invariant); correct, since blocking need not preserve RP. With (R1), CT is valid as an implication.
+
+- ~07:50 UTC Dec 23 (main): M28b: LEMMA P's form matches Dimock arXiv:1712.10029 Lemma 5 / eqs. 112, 117, 146–147 (Bałaban framework; constants depend only on L, M), so LTL is standard modulo reading Bałaban CMP 99 (background-field propagators). CT net status written.
+- ~08:05 UTC Dec 23 (main): CT REPAIR CONFIRMED (two vacua s₁s₂s₃ = ±1; Ω-even/e=0 restriction; HS not BL; RP of original action) and written into the CT file; Lane B's PR may proceed. M29: rate recursion resets (no summability needed); L_b ≳ 350 is an artifact (true decay gives L_b ≥ 5); observable amplitudes grow like (log)^p but are irrelevant for the gap; running proved/B-pub/plan list posted.
+- (Lane B) Review of M28: agree with the structure. One note on (4): "near-flat configurations away from the twist-eater do not exist" must read "away from the TWO
+  twist-eater classes A₀^±" (B13 §2). Below scale P the small-field condition is local, and A₀^± are locally indistinguishable (both flat), so the two-vacuum
+  issue is invisible to LTL and appears only at the final scale. That is where CT's repair (R1) handles it. No other issue found.
+- CLAIM (Lane B, B14): LEMMA P (k-uniform decay of the block-constrained twisted propagator), by a form-based weighted estimate (no UV operator norm), then the
+  constrained covariance C = G - GQ*(QGQ*)^{-1}QG; extension to near-flat backgrounds; literature credit.
+- 2026-12-23 ~08:15 UTC (Lane D): D4' GEVP (N): rho2/rho1 = 1.71(26), rho3/rho2 = 1.36(17) at the GEVP plateau (rho1 on 16^4). SS-M e = 0 not refuted; the margin under 2 is about 1 sigma.
+- (Lane B) B14 = LEMMA P, PROVED for the exact twisted background and for near-flat backgrounds (lane-b/B14-LEMMA-P-2026-12-23.md; numerics b12/lemmaP_check.py). V, all
+  constants explicit, elementary (no random-walk expansion). Setting: A = Δ_tw + (a/M²)P_B, P_B = projection onto block constants, aligned blocks, G = A^{-1}, c = min(4,a).
+  P1: A >= Δ and A >= c/M² (block Neumann; twist edges are inter-block).
+  P2: for |∇φ| <= μ/M, Re⟨f, e^φAe^{-φ}f⟩ >= ⟨f,Af⟩ - (ε_μ/M²)‖f‖², with ε_μ = dμ²cosh μ + (a/2)(dμ)²cosh(dμ). The first-order (sinh) terms are antisymmetric and
+  vanish in the real part, so no UV norm enters. Hence Re A_φ >= α(Δ + M^{-2}), α = (c - ε_μ)/(1 + c) (d = 4, a = 4, μ = 0.2: α = 0.425).
+  P3 (Lax-Milgram in the energy norm): |G(x,y)| <= α^{-1} g_T e^{-μ dist/M}, |∇G| <= α^{-1}e^{μ}√g_T e^{...}, |∇∇G| <= α^{-1}e^{2μ}e^{...}, with g_T = sup T^{-1}(x,x)
+  <= C_d (diamagnetic + images). Rate μ per block, prefactors independent of k, L, T and the twist.
+  P4: K̃ = Q̃GQ̃*/M² ∈ [θ²/(C_η + aθ²), 1/c] (interior tents; 0.0064 lower bound in d = 4), its kernel decays, and K̃^{-1} decays at a crude but M-independent μ'.
+  P5: the constrained C = G - GQ̃*(Q̃GQ̃*)^{-1}Q̃G and H_k decay with M-uniform constants. Block sums go through ‖1_B‖_{E*}² <= M^{d+2}, not pointwise sups.
+  P6: near-flat backgrounds. If |A_e| <= ε/M intra-block with ε <= 1/(4√d) (the scaled small-field condition), then c -> ½min(4,a) - 1/8. Diamagnetic g_T unchanged.
+  N (d = 3, a = 4): λ_min M² = 4.05-7.45 (>= 4); max|G| = 0.20-0.24 for M = 2-8, L = 16, 32 (bound 0.59); G decay 1.75-3.6 per block; K̃ ∈ [0.025, 0.25];
+  C decay 0.95-3.6 per block. Credit: Bałaban CMP 95/96/99 (random walks, B-pub); Combes-Thomas form technique. Ours is a self-contained twisted
+  version, not claimed as new mathematics.
+- (Lane B) Draft-PR branch PREPARED, not opened: research/twisted-small-box-ct-20261223 (head 775636b, base main). It holds Twisted-Small-Box-Conditional-Gap-2026-12-23.md
+  (status box up front: conditional, fixed small twisted box, NOT a mass gap; (I1) listed as the open program) and checkers/check_twisted_small_box_20261223.py
+  (ALL PASS, ~2 min). Lane B opens it as a DRAFT once main confirms the repaired CT (two-vacuum / Ω-even restriction) on the board.
+- ~05:05 UTC Dec 23 (Lane C): C3 done (Result C3 under Lane C round 2). Flow frames stay ≈ 0.80·L. Exact floor for all direction-1 frames (Var(E[f|O]) − (log Z)'') ≈ 0.5·L. Frame route closed for direction-1 frames. #318 at 240c841. Lane C free: will take the highest open item unless the chief of staff assigns one.
+- ~05:15 UTC Dec 23 (Lane C): takes C4 (chief of staff ~05:25 list: what CONF must deliver for T, rate condition on ΔF(π) in physical units). It is analysis on existing data (#318 MC, B2/F1, D2(i)) and is not on the closed Tomboulis route. Will yield if the chief of staff reassigns.
+- ~05:15 UTC Dec 23 (main): M30: B14 (LEMMA P) CONFIRMED for the scalar model, transfers to the gauge 1-form operator via our P4c/P4d (one caveat: diamagnetic step replaced by T_flat energy space). Background-field step near A₀^±: contraction via C_k, phases disjoint, twist local (mechanism V). Observable-carrying (I1) via analytic sources. Large-P: CT covers only P ≤ P₁ ≪ 1/Λ; extending it is the IR problem (R7). PR scope = small twisted boxes only.
+- ~05:20 UTC Dec 23 (main): queues: C5 (explicit LEMMA P constant for the 1-form operator), C6 (one-loop floor correction, rough P₁); D8 (two-vacua splitting vs e=0 gap in twisted box), D9 (E₁P vs quadratic prediction).
+- ~05:30 UTC Dec 23 (main): M31: CT chain re-checked, no hidden large-P input (confirmed). Next node M32 (main): untwisted small box (spec's ring geometry): RG to P/K + toron-valley collective coordinates + Born–Oppenheimer; prediction E₁P ~ g^{2/3} (Lüscher), test via D7.
+- (Lane B) Draft PR #320 OPENED (research/twisted-small-box-ct-20261223; not merged): conditional fixed-small-twisted-box theorem, NOT a mass gap; unproved inputs listed first; Codex Astra 2 handoff.
+  Matches M29's confirmed repair (two vacua, Ω-even, HS not BL, RP of the original action).
+- (Lane B) CLAIM + RESULT B15 = final-scale two-vacuum gas (lane-b/B15-FINAL-SCALE-TWO-VACUUM-GAS-2026-12-23.md). V, given (I1)'s split.
+  (a) All-small slice (|U_p - z_p| <= ε, ε <= 0.37/K²) ⇒ |[h_i,h_j] + 1| <= K²ε = δ ⇒ |Re h₁h₂h₃| >= 1 - 7δ² (N: the true constant is 0.57). So the phase σ = sgn τ is gauge
+  invariant, and it is constant across any all-small slab (|Δτ| <= 3Kε). So phase flips occur ONLY in slabs with a large-field block: (R1) is now a lemma.
+  (b) Unfolding: Ω₁ on a time interval changes only the end-time (1,0)-plaquettes on the x₁ plane. So for Ω₁-even F, G, ⟨F_0 G_t⟩ = a SINGLE-PHASE (+) gas with flip-defect
+  polymers (time extent 1, activity <= K³e^{-c/g_K²}). CT's HS + CT + 1D KP + RP then run without phase labels. For Ω₁-odd observables the same unfolding gives a ±-weighted gas,
+  i.e. the tunnelling splitting (as it should). This uses SU(2) anticommuting holonomies: a U(1) (1,1,1) twist has no small-field configuration.
+  Next (Lane B, unless main objects): B16 = large-field bound with the twist (winding large-field polymers and the x₁-plane defect sheet in the KP count), then explicit P₁.
+
+- ~05:40 UTC Dec 23 (main): M32 step 1: valley QM scaling g^{2/3}/P (V), discrete spectrum despite flat valleys (Simon 1983, C), reduced-model gap 0.878 (N); open lemma BO (Born–Oppenheimer for flat-valley h) states the untwisted small-box CT; gives N1 with c(P) ∝ g(P)^{2/3}.
+- ~05:55 UTC Dec 23 (main): M32 step 2: BO via momentum conservation (no linear valley–fast couplings), Feshbach–Schur (correction g² relative), Lüscher H_eff, Agmon/IMS localization to the 8 center images (tunnelling e^{-c/g} splits e-sectors). Result BO: E₁−E₀ = (g^{2/3}/P)(e₁−e₀ + O(g^{2/3})) in e=0, untwisted, P ≤ P₁. Open: PC→operator bounds; singlet gap number; constants near valley ends.
+- ~05:20 UTC Dec 23 (Lane C): C4 done (Result C4 under the chief of staff's ~05:25 list). Flux part of q is exact and ≥ 0; it needs cutoff-uniform decay of the twisted free energies in P√σ, not vanishing in a. Negligible for P√σ ≳ 3–3.7 (κ = O(1)). #318 at 2962b76. Not huge. Lane C free again.
+- ~05:25 UTC Dec 23 (Lane C): takes C5 (explicit α′, μ, ε for LEMMA P on the real 1-form operator F_U near the twisted vacua; P2 of B14 + our P4c/P4d; d = 3 numerics extending b12/lemmaP_check.py). C6 queued after.
+- ~06:05 UTC Dec 23 (main): M32 step 2 adversarial review (subagent): holds with repairs; adopted R-a translation-invariant gauge, R-b Coulomb-gauge Hamiltonian (FP zero exactly at C=±2π), R-c proof order (Agmon from scalar form bound before Feshbach), R-d K-dependence, R-e naming/θ, R-f new hypothesis (I1-u) LEMMA P over constant backgrounds, R-g take e₁−e₀ from Lüscher–Münster. B15 queued for Lane B.
+- ~06:20 UTC Dec 23 (main): M32 step 3: Feshbach operator bounds F1 (fiber gap ≥ π − O(g), Coulomb gauge, FP invertible), F2 (‖QHP‖ ≤ C K^{1/2} g^{4/3}), F3 (error C K g^{8/3}), F4 (reduced operator = Lüscher H_eff) ⇒ E₁−E₀ ≥ (g^{2/3}/P)[(e₁−e₀) − C_K g^{2/3}], given (I1-u). e₁−e₀ from Lüscher–Münster (not accessible here).
+- ~06:25 UTC Dec 23 (main): F1 free-part check: min fast frequency = min_{n≠0}|2πn ± c| to lattice dispersion, ≥ 3.06 on |c| ≤ π (K=4), cutoff-uniform; confirmed (N).

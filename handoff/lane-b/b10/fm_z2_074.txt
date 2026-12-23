@@ -1,0 +1,5 @@
+# Z2 3D L=16 beta=0.74: plaq=0.0547  UNCONDITIONED C(r)/C(0) r=2,4,6: [0.136  0.0419 0.0359]
+  V#0: conditional C(r)/C(0) = [ 0.0067 -0.0039  0.0009]   (V preserved: True)
+  V#1: conditional C(r)/C(0) = [ 0.0289 -0.0064  0.0036]   (V preserved: True)
+  V#2: conditional C(r)/C(0) = [ 0.0142 -0.0007 -0.0075]   (V preserved: True)
+# CONDITIONAL average C(r)/C(0): [ 0.0165 -0.0037 -0.0008]
