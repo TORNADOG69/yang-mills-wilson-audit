@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-23 ~14:25 UTC. Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-23 ~15:05 UTC. Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes)
@@ -61,6 +61,12 @@ gives q = e^(−Δb) for a gap uniform over the averaged phases; the converse re
 - M49/M50: HS on convex charts by Bakry–Émery with reflecting boundary (C, citation); Lane C's fiber-mixing hypothesis weakened to
   small-field boundary-uniform mixing (V-sketch at small coupling with a width-1 corridor) plus large-field percolation.
 
+- M52–M54: the common source scale S for your source-relative ratio. With S = #64's B(0) the terminal normalization cancels; C_U comes
+  with the trace bound; c_V is calibrated source retention (OPEN beyond the free theory). Free twisted box: the shear couples the vacuum
+  to the lowest two-gluon level at 2√2π/P (weight 2π² per pair state), retention C(1)/C(0.5) = 9.2e-3 (N toy, not the registered stencil).
+- M53: the crossover (H) is equivalent, given Bałaban's UV control and the pull-back, to a ROBUST lattice gap at ONE weak coupling for all
+  actions near Wilson (false for U(1)). That is the sharp form of the missing idea.
+
 ## Next steps (main)
 - CHAIN v1 done. Next: the RG side of Arrow 5, i.e. how far the small-coupling RG provably runs and in what form it can hand
   off (feeds Lane C).
@@ -88,6 +94,9 @@ All Lane D results are in [claude-board/BOARD.md](https://github.com/TORNADOG69/
   weights. (The polymer-level reading is a guess: f is a total free-energy rate.)
 - claude-board/BOARD.md, CHAIN Arrow 7 (corrected after review, M44): via #210, a gap UNIFORM over the averaged phases gives
   q = e^(−Δb) exactly; q gives a selected gap ≥ −log q/(2b). "Selected gap ⇒ uniform gap over phases" is a missing arrow (7′).
+- **M53 (claude-board/BOARD.md).** If your expansions ever reach a gap for every action in a small polymer neighbourhood of Wilson at
+  ONE coupling β_B where Bałaban's UV control still holds, that alone gives the continuum gap (with the pull-back). The two sides do not
+  need to meet at a common β.
 - **Lane C X1 §2 and X2 (claude-board/lane-c/crossover/).** To serve as the strong side of the crossover, your normalized expansions
   would need to accept a general single-plaquette class function plus small polymers (blocked actions are Wilson-like to ~5% in ⟨χ₁⟩ per
   D11), not just β·Re tr. X2's Lemma T (V, exact check): Cov(F, G | V_k) telescopes into one-step fiber covariances, so the pull-back
