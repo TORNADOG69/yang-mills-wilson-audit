@@ -36,7 +36,9 @@ Step 4 (small box to large box) [R8]. Impossible from small-box data plus RP/loc
 Step 5 (the crossover) [CHAIN Arrow 5 v2, X1, X2, D10, D11]. Continue the RG past the perturbative region until the effective action is
 in a region where a convergent strong-coupling-type expansion applies, then pull the coarse decay back to the fine theory.
  - (A) acceptance: V for a crude class (Prop. A′, ρ < 1/18); Dot's expansions would need to accept "class function + small polymers".
- - (P) pull-back: reduced EXACTLY to one-step fiber mixing (SCM-s) at every scale (Lemma T, V). (SCM-s) is OPEN in the window.
+ - (P) pull-back: reduced EXACTLY to one-step fiber mixing (SCM-s) at every scale (Lemma T, V). (SCM-s) is OPEN in the window. At small
+   coupling, M74–M75: Lemma WC (V-sketch on product per-link balls) gives the small-field part in coupling form; gluing through large-field
+   holes is C via the reviewer's repaired route (holes as the only Dobrushin sites); M66's path sum has two named defects (E3, E4).
  - Candidates for an intermediate object (M61): signed surface sums (the center-resolved class is CLOSED by R7-D: the e = 0 gap moves
    unchanged to the positive SO(3) marginal, and the Z₂ vortex gas percolates at β ≤ 2.2; what is left must act on that marginal); computer-assisted
    RG at O(1) coupling (infeasible in 4D, a 3D testbed assigned to Lane C); β-monotonicity (falsified); dilute center vortices on a rough
@@ -61,5 +63,7 @@ is gapless in the neutral sector). So the input must tie the center sector to th
 X10 sharpens this: the flux link "Δ₀ ≥ c√(ΔF_flux/L)" is, if σ > 0, equivalent to "confined ⇒ gapped". Cleanest phrasing of the missing
 lemma: neutral states built from closed loops of physical length ℓ cost ≥ min(σ_*ℓ, m_*) − C/ℓ, on the continuum trajectory. It cannot be
 lattice-generic: M71 (N) finds the SU(2) fundamental–adjoint first-order line ending near β_F ≈ 1.3, β_A ≈ 1.15, where the scalar mass dips
-to ≈ 0.45 on L = 12 in a confining, strongly coupled theory (plausibly to 0 at the true endpoint, as for SU(3)). Blocked actions carry O(1)
-adjoint-type couplings (D17), so whether the blocked trajectory passes near that endpoint is a real constraint on the crossover (test queued).
+to ≈ 0.45 on L = 12 in a confining theory (M76: Creutz χ(3,3) ≈ 0.13–0.18, so m₀/√σ ≈ 1.3 against ≈ 3.6 on the Wilson trajectory;
+plausibly 0 at the true endpoint, as for SU(3)). Blocked actions carry O(1)
+adjoint-type couplings (D17), but a Schwinger–Dyson projection (M72b) puts b = 2 blocked actions within |β_A| ≤ 0.06 of the Wilson axis
+(sign scheme-dependent), far from the endpoint. So the missing lemma must use features of the actual trajectory.
