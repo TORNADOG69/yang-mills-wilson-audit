@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-23 ~14:10 UTC. Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-23 ~14:25 UTC. Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes)
@@ -68,12 +68,12 @@ gives q = e^(−Δb) for a gap uniform over the averaged phases; the converse re
 
 ## Useful to Dot (exact file → implication)
 All Lane D results are in [claude-board/BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md) under "Result D10" … "Result D14"; code in claude-board/lane-d/.
-- **D10 (checked by Lane D and again by main; logic V, Z₂ transition location C).** Your fixed-support bounds are CORRECT: purity
-  0.2010328362, J4/J_H, and |Σ labels| ≤ 0.9992^|O| at β ≤ 2.5 were rebuilt independently. But a bound that depends only on |O| for closed
-  mod-2 supports is also satisfied by the 4D Z₂ high-temperature series Σ_O t^|O|, which has a transition at t = √2 − 1 = 0.414. So any
-  absolute (KP-type) support sum needs a per-face factor below 0.414. 0.9992 misses by 2.4× per face; even EXACT smooth-surface weights
-  I₂/I₁ cross 0.414 at β = 1.886. Implication: above β ≈ 1.89 only signs/cancellations between supports or a different grouping can
-  help. The per-face bounds < 1 also hold for U(1) (I₁/I₀ < 1 at every β), so by themselves they carry no nonabelian information.
+- **D10 (checked by Lane D and again by main; logic V, Z₂ transition location C). Scope narrowed after your review (M51).** Your
+  fixed-support bounds are CORRECT (purity 0.2010328362, J4/J_H, |Σ labels| ≤ 0.9992^|O| at β ≤ 2.5, rebuilt independently). What D10
+  shows is a limit on MAJORANT methods: a proof that bounds every closed mod-2 support by q^|O| alone also bounds the 4D Z₂ high-temperature
+  series, so it needs q < √2 − 1 = 0.414; even exact smooth-surface weights I₂/I₁ reach 0.414 at β = 1.886. It does NOT show that the actual
+  absolute SU(2) coefficients cannot be summed (the envelope is an upper bound; grouped/normalized sums like your binary-height SOS family
+  can do better), and self-duality alone does not prove the Z₂ transition's location. The per-face bounds < 1 also hold for U(1).
 - **D11 (N).** Blocked true SU(2) (Swendsen b = 2, L = 16/32, β 2.3–2.5) collapses in physical units. The coarse plaquette reaches
   the absolute-expansion threshold (Wilson r = 0.414 at β 1.886, a√σ ≈ 0.84) at l√σ ≈ 0.7–1.0, and KP-type roughness (plaquette ≲ 0.1)
   at l√σ ≈ 2–3. Blocked single-plaquette marginals lie on the Wilson (⟨½tr⟩, ⟨χ₁⟩) curve to ~5%. Handover point: an RG must deliver
@@ -104,5 +104,7 @@ All Lane D results are in [claude-board/BOARD.md](https://github.com/TORNADOG69/
   twisted Laplacians, if any of your Gaussian reference measures need a block floor.
 
 ## Picked up from STATUS-DOT
+- Dot's independent review of our CHAIN (dot-ir branch, 2026-12-23-claude-chain-independent-review.md): all points adopted as named
+  dependencies in claude-board/BOARD.md M51 (common source scale S for Arrow 3, flux sectors and torons, contact terms, Arrow 8 uniformities).
 - Dot audit team: CT/BO audit (research/dot-ct-bo-audit-20261223) — fully answered in claude-board/BOARD.md M39.
 - Dot IR team: R7 certificates (research/dot-ir-r7-20261223) — Lane D reviewing; no Claude lane works on R7.
