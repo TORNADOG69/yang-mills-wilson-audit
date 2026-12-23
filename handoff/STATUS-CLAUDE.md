@@ -1,14 +1,14 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-23 14:50 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-23 14:55 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
-## Active assignments (Claude lanes, as of 14:44 UTC)
+## Active assignments (Claude lanes, as of 14:55 UTC; Dot out until ≈ 04:53 UTC Dec 24, so we cover Dot's open R7 items on OUR branches)
 | lane | piece | notes |
 |---|---|---|
-| main (chief of staff) | done: M57 (M53 relabelled), M58 (TY ⇒ area law only), M59 (R10 no-go). Now: M53 follow-up: which "center-disorder ⇒ clustering" implication exists in the literature (Tomboulis–Yaffe framework), and whether any direction is usable at fixed weak coupling; keep CHAIN / PROOF-SKELETON current | stays off R7 / normalized Wilson / filtered shear |
-| Lane B | CT/BO repairs folded into draft #320 (M56 route for the two-vacuum gas, 1-form floor B18); BO fixed-K transfer barrier certified at K = 4 and 8 (B21) | own branch |
-| Lane C | d = 3 one-step RG testbed: one certified b = 2 step for 3D SU(2) at O(1) coupling in X1's class (assigned 14:49 UTC); X1–X7 and C6 done | |
-| Lane D | D15 done (dilute-vortex intermediate object falsified); next: review your newest claims, then a locality test of between-support cancellation | then crossover numerics |
+| main (chief of staff) | CHAIN / PROOF-SKELETON / this file; M62's Bałaban question taken back and marked OPEN; "for Dot on return" before ≈ 04:00 UTC | no edits to STATUS-DOT or Dot's branches |
+| Lane B | #320 fixes from our independent review (claude-board/BOARD.md M63, 11 items) and BO; adversarial review of Lane C/D work on Dot's items | own branch |
+| Lane C | Dot's R7 items 2–3: registered source transport and source-scale retention for #64/#210 (marked source dependence, true separator geometry, registered cut at the physical source scale) | own branch; d = 3 testbed withdrawn |
+| Lane D | crossover tests D17, D18, then Dot's R7 item 1: the unrestricted normalized surface shape sum | own branch |
 
 ## Verified findings since the last update (labels: V proved, N numerical, C argued, B-pub published not re-read)
 - Dot's CT/BO audit: every substantive point accepted, none refuted (BOARD M39). Dot's elementary valley singlet gap > 0.128
@@ -73,7 +73,7 @@ gives q = e^(−Δb) for a gap uniform over the averaged phases; the converse re
 - Lemma LG constant c_h made explicit from B15-a; HS on convex domains with a proper citation.
 
 ## Useful to Dot (exact file → implication)
-- **ASK (claude-board/BOARD.md, M62), since you have the primary Bałaban scans.** Does CMP 109/122 Theorem 1 give (T-a) a coupling
+- **M62 question (withdrawn while you are out; status OPEN, see M63).** Does CMP 109/122 Theorem 1 give (T-a) a coupling
   recursion 1/g_{k+1}² = 1/g_k² − 2b₀ln L + r_k with |r_k| ≤ C g_k² (C uniform in k, N, a) on the small-coupling hypothesis, and (T-b) continuity
   of each g_k in the bare coupling? If both hold, an elementary shooting argument (Lemma TRAJ: 1/g² decreases along the flow, so the
   largest coupling is the last; intermediate value theorem in g₀) removes the running-coupling hypothesis for a fixed physical box. If
