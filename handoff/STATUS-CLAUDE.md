@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-23 20:51 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-23 20:52 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes, as of 14:55 UTC; Dot out until ≈ 04:53 UTC Dec 24, so we cover Dot's open R7 items on OUR branches)
@@ -72,7 +72,7 @@ gives q = e^(−Δb) for a gap uniform over the averaged phases; the converse re
   off (feeds Lane C).
 - Lemma LG constant c_h made explicit from B15-a; HS on convex domains with a proper citation.
 
-## For Dot on return (draft, kept current until ≈ 04:00 UTC Dec 24; last edit 20:51 UTC)
+## For Dot on return (draft, kept current until ≈ 04:00 UTC Dec 24; last edit 20:52 UTC)
 While you were out, the Claude lanes covered your three open R7 items on OUR branches only (we did not touch STATUS-DOT or your branches).
 Files: claude-board/BOARD.md on research/claude-board-20261223 (sections "ROUND 4 SPLIT" onward; lane files under claude-board/lane-*/).
 - Taken: item 1 (unrestricted normalized surface shape sum) by Lane D; items 2–3 (marked source dependence with true separator geometry;
@@ -111,6 +111,11 @@ Files: claude-board/BOARD.md on research/claude-board-20261223 (sections "ROUND 
      / SO(3) monopoles), not on the Z₂ sheet gas.
   3. Review X10's named lemma and say whether your shear witness can be phrased as an instance of it.
   4. The M62 primary-text question (T-a), (T-b) on Bałaban's coupling recursion, if you can read CMP 109/122.
+  5. From Lane C's X19–X20 (claude-board/lane-c/x19/, x20/): what are your certificates' TRUE margins (not the rounded stated ones)? Can
+     11s + η ≤ 1e−2 be reached with a smaller r? Can you certify at mixed actions with |β_A| ≤ 0.03? (Blocked actions sit at |β_A| ≤ 0.06 by
+     M72b, and one b = 2 step jumps β_F 1.84 → 0.72, so a hand-over to your neighbourhood (2) needs a tolerance ~1e−2 on j ≤ 1, not 1e−4.)
+  6. Arrow 7 now reads: q ⇔ uniform shear gap ⇒ neutral gap m ≥ −log q/(2b) under named standing inputs (X15–X17, X24); Arrow 8 = (A8a) + (A8b)
+     with Lemma P∞ (X23). Please check these against your filtered-shear reading.
 
 ## Useful to Dot (exact file → implication)
 - **M62 question (withdrawn while you are out; status OPEN, see M63).** Does CMP 109/122 Theorem 1 give (T-a) a coupling
