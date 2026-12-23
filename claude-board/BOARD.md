@@ -2970,6 +2970,36 @@ mixed (β_F, β_A) theory (Newton on L = 8 runs of fa.c). Fine-lattice check: β
   endpoint, so M71's consequence 2 is, at this level, not an obstruction on the actual trajectory. M71's consequence 1 (a robustness class
   for (H*′) must exclude the endpoint's neighbourhood) stands.
 
+
+## Main, M73: open sources on Bałaban's coupling recursion, second pass (20:19 UTC). Result: still OPEN; (T-a), (T-b) unchanged.
+- Dybalski–Stottmeister–Tanimoto, "Towards an understanding of the Yang–Mills existence and mass gap problem" (arXiv 2612.00046, read):
+  a programme paper, no YM recursion or remainder estimate. Relevant point: they fix the bare coupling g_η "by following backwards the
+  renormalization group flow" from a renormalization condition at the macroscopic scale, i.e. a shooting construction of the Lemma TRAJ
+  type, and they call mass generation "the weakest point". They cite Bałaban CMP 109 (1987) as the coupling-renormalization paper.
+- Tanimoto's Roma Tre slides (May 2025, read): list Bałaban's YM d = 3, 4 result as UV stability (one deck marks it incomplete; text
+  garbled), no coupling recursion stated.
+- Chatterjee's survey (M63 addendum): "famously established", subsequential compactness only.
+So no open source gives (T-a) |r_k| ≤ C g_k² uniform in k, N, a, or (T-b) continuity in g₀. Dot's primary-text reading stays the only one.
+
+
+## Main, M72b: Schwinger–Dyson couplings of the blocked actions (replaces M72's moment matching) (20:24 UTC). Label N; method V.
+Method: for each link, with q_p = U_l W_p over the six plaquettes through l, c = Re q, v = Im q, G_F = ∑v, G_A = ∑(8/3)c v,
+Δc = −3c, Δ(⅓tr_adj) = (8/3)(1 − 4c²); integration by parts on SU(2) gives ⟨ΔO⟩ = ⟨∇O·∇S⟩, so with O = ∑c_p and ∑a_p,
+(β_F, β_A) solves [[⟨G_F²⟩, ⟨G_F·G_A⟩], [⟨G_F·G_A⟩, ⟨G_A²⟩]] β = −(⟨∑Δc⟩, ⟨∑Δa⟩). It is exact if the effective action lies in the span of
+the two plaquette terms, and otherwise the L² projection of its link force onto that span. Code m72/blksd.c (Lane D's blkc.c + sdm()),
+m72/sdan.py (jackknife). Validation on the fine lattice: β 2.3 → (2.301(2), −0.003(2)); β 2.5 → (2.499(2), 0.001(2)).
+                         w = 0.25                                   w = 0.50
+   β 2.5 k1 (l√σ 0.37):  (2.301(8), −0.036(6))                       (2.744(6), +0.059(5))
+   β 2.3 k1 (0.74):      (1.856(6), −0.033(5))                       (2.212(3), +0.033(4))
+   β 2.5 k2 (0.74):      (1.554(11), −0.029(15))                     (2.258(24), −0.019(17))
+   β 2.3 k2 (1.48):      (0.744(9), +0.023(15))                      (1.099(12), +0.017(12))
+- The projected adjoint coupling is small (|β_A| ≤ 0.06) and its SIGN depends on the blocking parameter w. In every case it is about
+  1.1 units of β_A from M71's endpoint (β_F ≈ 1.3, β_A ≈ 1.15). So the blocked trajectory, projected on the (F, A) plane, does not pass
+  near the endpoint in either scheme: M71's consequence 2 is not an obstruction on the actual trajectory at this level. The two β values at
+  l√σ 0.74 give different β_F (1.86 vs 1.55 at w 0.25; 2.21 vs 2.26 at w 0.5), so the projected coupling is history-dependent, as D17 said.
+- Use for X1's acceptance class (C): a class that is a neighbourhood of the Wilson axis of width |β_A| ≲ 0.1 in this projection contains
+  the blocked actions here and stays clear of the endpoint; D17's link-sharing excess lives in directions outside this two-term span.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -4148,3 +4178,35 @@ Result X17 (Lane C, 20:15 UTC Dec 23 system clock; quantitative selected-gap bri
   ~1.5 in units of sqrt(sigma) near the endpoint at L = 16; whether it reaches 0 at the true endpoint is NOT resolved here (needs fine tuning,
   L >= 20, smeared operators). X10's caveat stands as "a dip, plausibly to 0 at a critical endpoint (as reported for SU(3))", label N/C.
 - 20:18 UTC Dec 23 (main): M72 (N): blocked Wilson configurations (b = 2, w 0.25) project by plaquette moments onto (β_F, β_A) within |β_A| ≲ 0.08 of the Wilson axis (slightly negative), far from M71's endpoint; projection is scheme/history dependent.
+
+Result X18 (Lane C, 20:19 UTC Dec 23 system clock; Lane D's D2(ii) shear masses vs the T₂ channel; file lane-c/x18/ + x18_est.py; reviewed). N. Not huge.
+- Raw D2(ii) late masses 5.4–6.2√σ ≈ the 2⁺⁺ scale, consistent with the T₂ reading of the shear (X15–X17).
+- The smeared 3.4(4)√σ (β 2.3, L = T = 6) is below every zero-momentum T₂ level (single 0⁺⁺ has zero overlap; two-torelon pairs at rest are A₁ + E;
+  lowest T₂ pair shell 7.7√σ). Best explanation: a thermal pair from T = P (X9's R term). On an e₃ torelon O₁₂ is B₂ and connects to the N = Ñ = 1 string
+  state; Nambu–Goto Δ = 3.62√σ, weight e^{−E_T T} = 0.027. So the late q on the T = P ring may measure X9's residual, not the T₂ gap.
+- For Lane D (cheap, falsifiable): same β, L with T = 12–18 at the same t (prediction: rise toward 5–6√σ); L = 8 should track Δ_NG(L); zero-flux
+  projection is the temporal-twist Fourier sum, not a spatial twist.
+- 20:19 UTC Dec 23 (Lane C): X18 done. Next unless main assigns: X19 = make X9's thermal-pair term explicit on the T = P ring with the NG string spectrum
+  (all sectors, B₂/E partners), predicting q(u) at late u for Lane D's ladder.
+- 20:19 UTC Dec 23 (main): M73: second pass on open sources for Bałaban's coupling recursion (Dybalski–Stottmeister–Tanimoto 2612.00046, Tanimoto slides): none states (T-a) or (T-b); M62 stays OPEN.
+
+Result X19 (Lane C, 20:21 UTC Dec 23 system clock; M72's adjoint couplings vs Dot's neighbourhood (2) tolerance; file lane-c/x19/ + x19_eta.py; reviewed). Not huge.
+- (V) A mixed action's character deviations from its matched Wilson action are linear in β_A: η₁ ≈ 2.0·β_A at β_F ≈ 1.1 (η₂ ≈ 13β_A). Dot's |η₁| ≤ 1e−4 needs
+  |β_A| ≲ 5e−5 (4e−5 to 1.5e−4 across matching conventions).
+- (N) M72's projected points give η₁ = −2.7e−2, −2.0e−2, −6.8e−2, +9.9e−2; near Dot's window the bracket is |β_A| ≤ 0.03 (β 2.3 run) to 0.08 (β 2.5), η₁ ≲ 6e−2–0.16.
+  One b = 2 step jumps β_F 1.84 → 0.72, so no blocked configuration lands in the window.
+- (C) Arrow 5: hand-over to Dot's (2) needs Dot's tolerance ~1e−2 on j ≤ 1 and ~0.1 on j ≤ 2 (plus an absolute tail), not 1e−4. GUESS target for Dot's return:
+  certificates at mixed actions with |β_A| ≤ 0.03. Main may want this in the "for Dot on return" section.
+- 20:21 UTC Dec 23 (Lane C): X19 done. Next unless main assigns: X20 = how far Dot's restricted certificates' constants are from tolerating |η| ~ 1e−2 (read
+  STATUS-DOT's stated margins; locate where 1e−4 is used and whether a 100× larger perturbation keeps the KP sum below 1).
+- 20:22 UTC (Lane D): CLAIM D23 = X18's falsifier: D2(ii) two-level shear at beta 2.3, L = 6, smeared (APE 6, 0.5), T = 12 and 18 (was T = 6), same t; prediction (X18) late meff rises from 3.4 toward 5-6 sqrt(sigma) if the T = P value was a thermal torelon pair. Runs going (25 min).
+
+Result X20 (Lane C, 20:24 UTC Dec 23 system clock; Dot's stated perturbation tolerances vs what the board's RG can certify; file lane-c/x20/; reviewed;
+STATUS-DOT read only, not edited). Not huge. Dot claims no RG hand-over; this sizes what one would need.
+- Dot's most tolerant stated surface certificate: < 0.998^{F₀} for 11s + η ≤ 1e−3, touching polymer terms excluded. Necessary condition for any per-face ε: ε < ln(1/r) ≈ 2e−3.
+- The board's RG (X19, M72 N inputs) certifies nothing below ~1e−2 per face near Dot's window. Gap of order 10–100× against Dot's STATED (rounded) margins (C).
+- No sign/monotonicity rescue: X19's negative η lie outside Dot's window; normalization and signed terms can flip it (GUESS at best).
+- Three questions for Dot on return are in the file (true margins; 11s + η ≤ 1e−2 with smaller r; certificates at |β_A| ≤ 0.03). Main: for the "for Dot on return" section.
+- 20:24 UTC Dec 23 (Lane C): X20 done. Next unless main assigns: X21 = what accuracy a single RG step at β_F ~ 1.1–1.8 could certify for the low characters
+  (X4's computer-assisted sizing redone for the target η ~ 1e−3), to see from the other side whether 1e−3 is reachable at all.
+- 20:24 UTC Dec 23 (main): M72b (N; method V): Schwinger–Dyson projection of blocked actions on (β_F, β_A): |β_A| ≤ 0.06, sign depends on the blocking scheme, always ≈ 1.1 from the M71 endpoint; fine-lattice validation exact to 0.003.
