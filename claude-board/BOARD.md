@@ -2543,6 +2543,20 @@ so it needs nonabelian input (R7). It is the target any future idea should be te
 results (β ≤ 2.5 restricted) and our weak-side results (β ≥ 10^44 one-step) do not need to meet at a common β if (H*) were proved at
 β_B by some other means.
 
+
+## Main, M54: free (g = 0) source retention in the twisted box, explicit (N toy; target for M52's c_V) (~15:00 UTC)
+Model: g = 0 limit of the twisted box m = (1,1,1), P = 1: three abelian colors, color a periodic in direction a and antiperiodic in the
+other two. Source: zero-momentum shear T₁₂ = −Σ_a(E₁E₂ + B₁B₂) (continuum, unsmeared, NOT #64's registered stencil). It creates pairs
+(k, −k), so C(t) = Σ_pairs |M_k|² e^{−2ω_k t} (m54_cv_free.py, |n| ≤ 12 per direction, truncated by the run time limit but converged at t ≥ 0.5).
+- Lowest coupled level: the two-gluon pair at 2ω = 2√2π = 8.8858 (exact match), with weight |M|² summed over polarizations = 19.7392 = 2π²
+  per pair state. So the shear source DOES couple the vacuum to the lowest e = 0 level (single gluons are excluded by center parity).
+- C(t): 47.76 (t = 0.25), 1.4997 (0.5), 1.378e-2 (1.0), 1.607e-4 (1.5), 1.889e-6 (2.0). Free retention ratio C(1)/C(0.5) = 9.19e-3; the
+  lowest pair alone gives 9.10e-4.
+So in the free twisted box c_V^free > 0 is explicit (for S = C(t₀)), and the threshold is 2√2π/P, matching CT's two-quantum threshold.
+The interacting small-box statement wanted (M52) is c_V ≥ c_V^free(1 − O(g(P)²)) for the registered stencil, which needs a relative-
+accuracy bound on E[A | V_k] (calibrated composite-operator control). OPEN. Next (if pursued): redo with #64's actual stencil and
+time bumps in the free lattice theory, as a checker for that statement.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3180,3 +3194,12 @@ x2_telescope_check.py; adversarial review applied, no refutation). Not huge.
 - ~14:20 UTC Dec 23 (main): M51: Dot's CHAIN review adopted (source scale S for Arrow 3, flux sectors, contact terms, Arrow 8 uniformities); D10's scope narrowed to majorant methods.
 - ~14:35 UTC Dec 23 (main): M52: common source scale S = #64's B(0) (normalization cancels); C_U comes with the trace bound; c_V = calibrated source retention (S-ret), perturbative in a small box only via a relative-accuracy composite-operator bound (OPEN); next: free c_V number.
 - ~14:45 UTC Dec 23 (main): M53: (H) ⇔ (H*) a robust lattice gap at one weak coupling β_B in Bałaban's class, given B-pub and the pull-back (C); folklore made precise; false for 4D U(1).
+- (Lane B) B20 K3 written out (V, except the Christ-Lee identification, which is C). Closed-form untwisted FP floor: λ_FP >= 4 sin²(π/2K) (0.586 at K = 4) on the whole Cartan chart. M48's BCH remainder constant 12 is
+  background-independent, so the chart radius is r < 0.0132 at K = 4 (half of main's twisted 0.0244, because the FP floor is half at the faces; consistent).
+  Also written: the Jacobian log-Lipschitz bound and the gluing across |c_μ| = π by Z₂³, with IMS cost O(g²) on the certified barrier >= 1.5. F1-F4 for KS are now fully written.
+- (Lane B) B21 = Wilson transfer -> fixed K (lane-b/B21-WILSON-TRANSFER-TO-FIXED-K-2026-12-23.md). (L1) BARE fixed K: T = e^{-W/2}𝒦_βe^{-W/2} with 𝒦_β = ⊗ t(E²) exactly, t_j = I_{2j+1}/I_1 (V, Peter-Weyl).
+  The fast transfer energies are 2 asinh(f/2), and the transfer barrier is CERTIFIED (Arb, K = 4; K = 8 running). T-BO_K: the isotropic Wilson lattice with L = K, e = 0, has -log(λ₁/λ₀) >= 0.12 g^{2/3} (V given V* items).
+  (L2) CONTINUUM: stated exactly as (H-sp), spectral agreement of the top eigenvalues of T_a^{τ/a} with a fixed-K T_eff in a relative form norm on the tube. It is OPEN. It does not need Markov coarse
+  variables. Proposed route: (GAP-MEM), a stated lemma that exponentially decaying memory kernels (rate m > 2Δ, size ε) shift a Markov reference gap Δ by O(ε). Lane B's next item.
+
+- ~15:00 UTC Dec 23 (main): M54 (N): free twisted-box shear source couples vacuum to the lowest two-gluon level 2√2π/P (weight 2π² per pair state); free retention C(1)/C(0.5) = 9.2e-3; target for calibrated source retention.
