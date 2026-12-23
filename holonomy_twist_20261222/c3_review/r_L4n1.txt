@@ -1,0 +1,3 @@
+REV2 beta=2.4 L=4 n=1 configs=1400 delta_H=3.955+-0.007 delta_F(direct G'')=3.216+-0.013 [frozen only 2.656+-0.016, Ydot term -0.489+-0.003, X.grad divX -0.071+-0.002]  delta_F(identity)=3.280+-0.095  (logZ)''_H=-1.201+-0.184 (logZ)''_F=-1.138+-0.109 gap=0.063+-0.091  Var(h_F)=2.079+-0.101 divpart=-0.169+-0.018 E[h]=-0.153+-0.091
+   div X (mean of 4 probes): mean 0.0088 std 0.1635; corr(g1F, divX) -0.424; 2E[g1F divX]=-0.209
+time 233.80503392219543

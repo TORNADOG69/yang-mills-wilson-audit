@@ -215,6 +215,83 @@ Jacobian-1 baseline, the weighted two-sided frame (δ/L ≈ 0.85 at β = 2.4). T
 - It is falsified unless δ_flow/L decreases in L over L = 4–8, or sits a factor ≥ 2 below the baseline.
 - By main's C3-proof, even success is only a curvature bound. A twist ⇒ decay mechanism for SU(2) would still be needed.
 
+## 3f. Board assignment C3 (restricted): flow-defined frames with a genuine Jacobian. Result (N): same linear L-scaling, and an exact floor for the whole class
+
+**Setup (V).** Let X = Σ_a Y_a(U) ξ^R_a on the bulk direction-1 links, with ξ^R_a: U ↦ e_aU, Y(·,T) = k/L and Y(·,0) = 0. Y may depend on every
+link, so X is no longer right-invariant. Only the constant-coefficient fields ξ^R_a are Haar-divergence-free, so div X = Σ_a ∂^R_a Y_a.
+
+Let Ψ_ε be the flow of X and G_ε = −βS_{α+ε}(Ψ_ε U) + log J_ε, with (log J_ε)' = (div X)∘Ψ_ε. At ε = 0:
+- G' = h := f + X·∇(−βS) + div X, where f = ∂_α(−βS).
+- (log Z)'' = E[G''] + Var(h).
+
+E[G'] = (log Z)' = 0 at α = 0, because the global conjugation k → −k is a symmetry. The frame's curvature bound is δ_X = −E[G''].
+
+**Frame F_n** (`holonomy_twist_20261222/sf_flow.py`). Stout-smear the whole configuration n steps with ρ = 0.1, keeping the boundary links
+fixed (a discrete Wilson flow to time 0.1·n; it raises the plaquette 0.665 → 0.897 at n = 1). Then take the covariant-harmonic frame of the
+smeared (2,3,4)-links.
+
+**Two estimators.** Both give δ_F, and they agree within errors.
+- **Direct (review, `c3_review/rev2.py`).** δ_F = −E[G''_flow], where G''_flow = G''_frozen + D(−βS)[Ẏ] + X·∇divX and Ẏ = X·∇Y.
+  This uses the second-order flow expansion exp(εY + ε²Ẏ/2)U. Its errors are 5–50× smaller, and the table uses it.
+- **Identity (first draft).** δ_F = Var(h) − (log Z)''_H, with Var(h) = E[h₁h₂] from two independent Hutchinson probes for div X.
+  Its errors were about 2× too small, because of heavy tails: E[h] = 0 exactly, but the measured values give χ² ≈ 13 on 4 dof.
+  The first draft's L = 6 entry (5.23 ± 0.11) was 4σ off, so it is replaced.
+
+**Divergence checks.** The Hutchinson divergence passes known-divergence tests (`c3_review/rev1.py`; exact vs Hutchinson):
+- Y = Im U₁: −40.01 vs −40.2 ± 1.3.
+- Y = Im U₁(x+2̂): 0 vs −0.6 ± 1.4.
+- Y = Im(U₁U₂(x+1̂)): 7.26 vs 6.1 ± 1.3.
+- The real F₁ frame by exact basis trace at L = 4: −0.019 vs 0.035 ± 0.031.
+
+**Table (N, β = 2.4, α = 0, T = L; 10-batch means).**
+
+| frame | L=4 | L=6 | L=8 | δ/L |
+|---|---|---|---|---|
+| H (Jacobian 1, §3e) | 3.95 | 5.93 | 7.92 | 0.99, 0.99, 0.99 |
+| two-sided weighted (§3e, Jacobian 1) | | 5.11 | 6.84 | 0.85, 0.85 |
+| F₁ (flow time 0.1), direct | 3.216 ± 0.013 | 4.808 ± 0.018 | 6.418 ± 0.015 | 0.804, 0.801, 0.802 |
+| F₅ (0.5) | 4.320 ± 0.018 (direct) | 6.3 ± 0.4 (identity) | 9.5 ± 0.7 (identity) | 1.08, 1.05, 1.19 |
+| F₂₀ (2.0), identity | 5.33 ± 0.13 | 10.1 ± 0.9 | | 1.33, 1.69 |
+| **class floor δ\*** (any X on direction-1 links, see below) | ≲ 2.30 ± 0.09 | ≲ 2.6 ± 0.4 | ≲ 4.1 ± 0.4 | ≈ 0.57, 0.43, 0.51 |
+
+- **How F₁ splits.** Inside −E[G''], the non-frozen Ẏ term adds +0.49, +0.73, +0.97 to δ (L = 4, 6, 8), and the log-Jacobian term X·∇divX adds
+  +0.07, +0.11, +0.14. So the Jacobian slightly raises δ.
+- **Why F₁ still beats H.** The frozen part is much lower: 2.66, 3.97, 5.31.
+
+**Strongest verified statement (N, β = 2.4).** Flow-defined frames keep the linear L-scaling.
+- F₁ beats H by 18.7%, 19.0%, 18.8% and the best Jacobian-1 frame by about 6%. δ_F₁/L is constant to 0.5% over L = 4–8.
+- More flow is worse. F₂₀ grows faster than L: a frame that is smooth on flowed links is misaligned with the rough links the action sees.
+- The C3 criterion (a factor ≥ 2 below the 0.85·L baseline, or δ/L decreasing over L = 4–8) is **not met: falsified** for F_n, n ∈ {1, 5, 20}, ρ = 0.1.
+
+**Exact floor for the class (V, found by the review).** Take any field X supported on the bulk direction-1 links, with any Jacobian. This covers
+every frame in §3e and §3f. Let O be all other links.
+- On a compact group with no boundary, E[div_ρ X | O] = ∫div(ρX)dU₁ / ∫ρ dU₁ = 0, so E[h | O] = E[f | O].
+- Hence Var(h) ≥ Var(E[f|O]), and with δ_X = Var(h) − (log Z)'':
+
+    inf_X δ_X = Var(E[f | O]) − (log Z)'',
+
+  attained by the conditional Poisson solution in the direction-1 variables, which is solvable because f − E[f|O] has conditional mean 0.
+- The floor is frame-independent.
+- If frames may also move the other links, the infimum is 0 (δ = −(log Z)''). In that case the minimal-norm optimum is the full Langevin
+  Poisson solution (Lane B), and board fact R1 applies.
+
+**Measured floor (N).** Var(E[f|O]) is estimated from above by ⟨f, K^m f⟩, with K = P₀P₁P₀ the exact heat-bath projections on the two parity
+classes of direction-1 links (`c3_review/rev3.py`). The bound decreases in m and levels off by m ≈ 8–16.
+- Results: δ* ≲ 2.30 ± 0.09, 2.6 ± 0.4, 4.1 ± 0.4 at L = 4, 6, 8, i.e. ≈ 0.5·L.
+- These are upper bounds, read as estimates under that convergence. They do not by themselves prove that δ* grows.
+- Consequences:
+  - The tested frames sit 1.4–1.8× above the class optimum.
+  - The factor-2 target (0.43·L) is out of reach for any direction-1 frame at L = 4 and 8, and marginal at L = 6.
+  - At T = L the O(n)-type target δ = O(β) uniform in L would need Var(E[f|O]) bounded in L. The data suggest it grows about linearly (N, noisy).
+    This assumes |(log Z)''| = O(β), which is also only measured.
+
+**What is left.** Main's C3-proof applies here too: the curvature route is only half of an O(n)-type argument, since U(1) satisfies the curvature
+bound and has no gap. Frames supported on direction-1 links have an exact floor that numerically grows like L. Lane C therefore recommends
+dropping the frame/curvature route **for direction-1 frames**. Keep #318 for its exact identities (Props H, E, B, T, D, and the flux form used by B2).
+- GUESS: the linear floor is a lattice-scale effect. Conditioning on all other links freezes the UV fluctuations that the true curvature's
+  variance cancellation needs.
+- GUESS: at fixed β, growing L means a bigger box at fixed lattice spacing, not a continuum limit, so no continuum statement is made.
+
 ## 4. What would be needed (OPEN)
 
 - **Gauge Prop. 3.1.** A bound (log Z)''(α) ≥ −δ(L) on [0,π] with δ(L)→0 (OpenAI's O(n) rate is C/log L), uniformly in β, for this or a similar continuous gauge-invariant family. With Z′(0)=0 and Z even, it gives ΔF(π) ≤ δ(L)π²/2, i.e. Z_vortex/Z → 1 at every β. By Prop. G, any proof must use a configuration-dependent frame. By §3e (N), the Jacobian-1 frames tried (transported, smoothed, covariant-harmonic, two-sided) still give δ ≈ c(β)L, so a proof needs either a frame that propagates the twist into the bulk beyond the lattice-scale boundary layer, or a genuine Jacobian (C3).
@@ -246,7 +323,11 @@ Jacobian-1 baseline, the weighted two-sided frame (δ/L ≈ 0.85 at β = 2.4). T
   - `sf_pt.py BETA L T ALPHA SWEEPS SEED [NSMOOTH]`: §3e frames B, P, S_n, H. About 8 min at L = 8, 2000 sweeps.
   - `sf_ceiling.py BETA L T SWEEPS SEED`: frozen form vs finite differences, and indefiniteness.
   - `c2_review/two.py`, `two_w.py`, `rev.py`: the reviewer's two-sided and weighted frames, profiles and τ_int (`BETA L SWEEPS SEED`).
-- Raw outputs: `all-results-20261222.txt`, `curvature-results-20261222.txt`, `c1-results-20261222.txt`, `c2-results-20261223.txt`, `c2_review/*.txt`.
+  - `sf_flow.py BETA L SWEEPS SEED NSMEAR`: §3f flow frames, identity estimator.
+  - `c3_review/rev2.py BETA L SWEEPS SEED NSMEAR`: direct estimator.
+  - `c3_review/rev1.py`: divergence tests.
+  - `c3_review/rev3.py BETA L OUTER SEED`: class floor ⟨f,K^m f⟩.
+- Raw outputs: `all-results-20261222.txt`, `curvature-results-20261222.txt`, `c1-results-20261222.txt`, `c2-results-20261223.txt`, `c2_review/*.txt`, `c3-flow-results-20261223.txt`, `c3_review/*.txt`.
 
 ## Handoff note for Codex Astra 2
 
@@ -256,16 +337,17 @@ Jacobian-1 baseline, the weighted two-sided frame (δ/L ≈ 0.85 at β = 2.4). T
   - Prop. G.
   - Props B, T, D (§3d).
   - §3e: for Jacobian-1 frames (class L₀ and causal), (log Z)'' = E[G''] + Var(G'). The frozen-form formula and its per-plaquette spectrum (positive directions whenever P ≠ 1).
+  - §3f: the flow identity for any Jacobian, and the exact class floor inf δ = Var(E[f|O]) − (log Z)'' for frames on direction-1 links.
 - **Checked (N):**
   - ΔF(π) ≈ 0 at β = 1. It decreases with L at β = 2.4 and 3. The fixed-physical-size ladder is 3.07, 3.00, 2.55.
   - §3e: every Jacobian-1 frame tried gives δ ≈ c(β)L (c_H = 0.20, 0.99, 1.22, 2.01 at β = 1, 2.4, 3, 6). The best is two-sided weighted, 0.85L at β = 2.4. The true curvature has no linear-in-L term.
   - δ_H is a boundary layer one or two spacings deep. M5's L√β form is not confirmed.
+  - §3f: flow frames F₁ reach 0.80·L (18.7% below H, about 6% below the best Jacobian-1 frame). More flow is worse. The class floor is ≈ 0.5·L.
 - **Open:**
-  - A frame that carries the twist into the bulk (δ/L decreasing).
-  - The conditional-average ceiling for L₀ and causal frames.
-  - C3 (flow frame with Jacobian) against the two-sided baseline.
+  - Whether Var(E[f|O]) really grows in L. That needs a lower bound, not just the upper bounds ⟨f,K^m f⟩.
+  - Frames that also move direction-2,3,4 links. These amount to the Langevin Poisson problem (R1).
   - A gauge replacement for the twist ⇒ decay step (main's C3-proof: needed even if C3 succeeds).
-- **Next step:** C3 restricted, as stated at the end of §3e. Alternatively, the conditional-average ceiling. For the latter, sample the direction-1 links given the others with a short inner heat bath, average P and B, and maximize the averaged form. If its maximum is still ≈ c·L, the whole L₀ class is closed.
+- **Next step:** none on the frame route (C2 and C3 are both negative; see §3f). Take the next board assignment. If someone revisits it, the decisive quantity is Var(E[f|O]) vs L at β = 2.4, from `c3_review/rev3.py` at L = 10–12 with more outer samples.
 - **Run:** checker as above. `python3 -I holonomy_twist_20261222/sf_pt.py 2.4 6 6 0 2000 1` reproduces a §3e row in about 3 min.
 
 **Review.** An independent adversarial review re-ran the checker (207/207), finite-difference checks and 14 short Monte Carlo runs. It found nothing broken among the PROVED claims. Its fixes are applied above: the vortex constant convention, the Prop. S and Prop. G wording, the U(1) single-sector caveat, the cross-check precision, the odd-L guard and the labels.
@@ -273,3 +355,5 @@ Jacobian-1 baseline, the weighted two-sided frame (δ/L ≈ 0.85 at β = 2.4). T
 **Review of §3d.** A second adversarial review reproduced every C1 number. It found the identities correct, and asked for fixes that are applied above: the scope of Prop. T (time-type twist, projected T), the larger symmetry group in Prop. D, the scope of the obstruction paragraph, and the data caveats.
 
 **Review of §3e.** A third adversarial review re-ran the checker (664/664) and reproduced the β = 2.4 and β = 6 entries. It found eight issues, all fixed above. (1) Two-sided and right translations are Jacobian-1 frames that see their own link, so the first draft's "only a genuine Jacobian beats H" was false. (2) The C3 threshold was already met by Jacobian-1 frames. (3) H is optimal only for the P = 1 form. (4) The M5 comparison: it is a boundary layer, not √β. (5) The consistency check failed at more points. (6) The error-bar claim. (7) The L = 10 placeholders were dropped, because those runs hit the time limit. (8) The ceiling output is saved and the saddle value relabelled.
+
+**Review of §3f.** A fourth adversarial review checked the flow identity, the stout step, the boundary handling and the unbiasedness of E[h₁h₂]. It found six issues, all fixed above. (1) It supplied a direct estimator. (2) The L = 6 entry was 4σ off. (3) The "slow decrease" hedge was wrong (δ/L is constant to 0.5%). (4) The Jacobian sentence was wrong. (5) The divH sanity check tested nothing; it was replaced by known-divergence tests. (6) The "no better" title was too strong. It also found the exact class floor that is now the main V statement of §3f.
