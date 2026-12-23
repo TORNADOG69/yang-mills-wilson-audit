@@ -1,0 +1,24 @@
+# Weak vertex mediator: exact positive class plus small quasi-local polymer action
+
+23 December 2026. Narrow correlated mediator subfamily a(z,h)=1+ψ(z,h), |ψ|≤δ small, actual annealed gauge marginal belongs to homogeneous single-plaquette mixture plus small quasi-local log interactions. This is a concrete X1-style class membership, not weak-coupling gauge gap or arbitrary effective law.
+
+## 1. Exact label integration expansion
+Mediator joint law as prior note, vertex priors ν, plaquette priors π and local coupling t(z), all corners factor a. For fixed gauge U define homogeneous plaquette class
+ w_p(U_p)=∫π(dz)e^(-β t(z)E_p)
+and normalized independent single-site plaquette label law π_{U_p}(dz)=π(dz)e^(-β tE)/w_p(U_p). Vertex labels independent ν. Integrate labels:
+ marginal weight =∏_p w_p(U_p) × E_prod(U) ∏_{incidence edges (p,x)} (1+ψ(z_p,h_x)).
+All positive real original law. Bipartite incidence graph maximum degree Δ=24 (each plaquette degree4; vertex incident 6 orientation pairs ×4 corners=24). Expand product over incidence edge subsets. Components defined by sharing label vertices; each finite nonempty connected edge set γ is polymer with activity
+ z_γ(U)= E_prod(U) ∏_{e∈γ} ψ_e.
+Independent label sites ensure factorization of disconnected components, so exact hard-core polymer gas with incompatibility sharing any vertex. |z_γ(U)|≤δ^|γ| uniformly ALL real gauge configurations, β, volume. Activity depends only plaquette gauge variables at z-sites touched by γ. No gauge mixing assumption. Count connected edge sets of size m containing a chosen label vertex ≤Δ^(2m) (choose deterministic depth/Euler traversal of doubled connected edge graph, closed walk length2m visiting all edges; distinct sets recover from edge walk). Geometry support diam O(m), size≤m.
+
+Choose κ>0 fixed, a(γ)=|V(γ)|≤2m (connected nonempty). For δ sufficiently small explicitly Δ² δ e^(2+2κ)≤1/4, sum over polymers incident any label vertex |z_γ| e^(a(γ)+2κ m)≤Σ(1/4)^m≤1/3. Then for γ, sum incompatible activities ≤|V(γ)|/3≤a(γ), KP criterion with exponential tilt. Standard hard-core polymer cluster expansion yields log partition sum absolutely convergent, rooted cluster norm (with extra e^κ total edge size) bounded C δ per label vertex; exact log since positive real partition and expansion connected at δ=0. Thus annealed gauge action
+ S_eff(U)=−Σ_p log w_p(U_p) +Σ_X Φ_X(U),
+Φ_X=negative cluster log terms grouped by gauge plaquette footprint, with
+ sup_p Σ_{X∋p} e^(κ'(|X|+diam X)) ||Φ_X||∞≤C δ
+for fixed small κ' (union connected label incidence supports may include paths through vertices, diameter≤C total edges). This is actual homogeneous mixture class plus small real quasi-local log polymers of X1 type. Reflection/gauge symmetries preserved by expansion. δ independent beta and volume. Exact positivity from original law, not claiming arbitrary added polymers RP; this particular mediator has positive transfer already proved. Complex U or source-polydisc polymer derivatives require separate bound on π_{U}(z) and marked dependence; not inferred from real uniform sup.
+
+## 2. Conditional label mixing at fixed gauge U
+Single-site conditional label densities on bipartite graph have onsite ν or π_{U_p}, neighbor factors 1+ψ. Changing one neighbor multiplies weight ratio in [(1−δ)/(1+δ),(1+δ)/(1−δ)], after normalization within squared interval. Total variation influence ≤Cδ uniformly onsite data (even zero weights if label support fixed), max row degree24. For δ small so 24Cδ<1, Dobrushin contraction gives exponential conditional label influence/mixing uniformly fixed U and arbitrary label boundary pins. This is mixing of LABELS GIVEN U only. Marginal labels after integrating gauge may still inherit gauge long-range dependence; no conclusion about full joint or gauge gap. Similarly posterior labels given coarse/shell data need not satisfy same Dobrushin, because integrating active U induces interactions. Thus cannot automatically turn conditional label concentration into smaller hidden-history mean variance without controlling induced posterior.
+
+## 3. Relevance to handover and scope
+Combines actual positive transfer/#36 for mediator class, natural local curvature tails, marked conditional contour and width-proportional hiding (when t(z) narrow), with exact small-polymer effective gauge action representation for weak mediator interactions. This supplies one explicit accepted structural family to test coarse class robustness, unlike generic arbitrary correlated labels which can carry global phase mixtures. It does NOT imply mass gap at one weak beta_B: homogeneous Wilson itself remains unresolved, strong-coupling acceptance region doesn't contain weak class merely because polymer correction small. Need prove actual RG effective actions enter/retain such class, robust gap H* for base class at fixed weak coupling, physical source transport. No continuum claim.
