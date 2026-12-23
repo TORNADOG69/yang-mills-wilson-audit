@@ -1,0 +1,6 @@
+beta=1.0 conf 0: link roughness mean 1.365, 90% quantile 1.769 | neg modes: mean roughness 1.501, weight on top-10% rough links 0.175 (deep<-0.5: 0.231, n=179) | pos modes 0.082
+beta=1.0 conf 1: link roughness mean 1.378, 90% quantile 1.784 | neg modes: mean roughness 1.523, weight on top-10% rough links 0.174 (deep<-0.5: 0.229, n=201) | pos modes 0.081
+beta=2.3 conf 0: link roughness mean 0.801, 90% quantile 1.249 | neg modes: mean roughness 1.050, weight on top-10% rough links 0.304 (deep<-0.5: 0.387, n=64) | pos modes 0.086
+beta=2.3 conf 1: link roughness mean 0.845, 90% quantile 1.247 | neg modes: mean roughness 1.040, weight on top-10% rough links 0.251 (deep<-0.5: 0.300, n=89) | pos modes 0.086
+beta=3.0 conf 0: link roughness mean 0.549, 90% quantile 0.840 | neg modes: mean roughness 0.693, weight on top-10% rough links 0.275 (deep<-0.5: 0.350, n=11) | pos modes 0.096
+beta=3.0 conf 1: link roughness mean 0.564, 90% quantile 0.838 | neg modes: mean roughness 0.737, weight on top-10% rough links 0.304 (deep<-0.5: 0.420, n=11) | pos modes 0.097

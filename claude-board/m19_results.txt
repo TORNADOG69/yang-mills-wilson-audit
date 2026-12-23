@@ -1,0 +1,6 @@
+beta=1.0 L=4 conf 0: FULL lmin=-1.166 fracneg=0.211 | CONDITIONED lmin=-1.114 fracneg=0.191 dim=2160
+beta=1.0 L=4 conf 1: FULL lmin=-1.245 fracneg=0.219 | CONDITIONED lmin=-1.124 fracneg=0.202 dim=2160
+beta=1.0 L=4 conf 2: FULL lmin=-1.264 fracneg=0.214 | CONDITIONED lmin=-1.213 fracneg=0.200 dim=2160
+beta=2.3 L=4 conf 0: FULL lmin=-2.468 fracneg=0.051 | CONDITIONED lmin=-2.431 fracneg=0.052 dim=2160
+beta=2.3 L=4 conf 1: FULL lmin=-2.100 fracneg=0.058 | CONDITIONED lmin=-2.036 fracneg=0.057 dim=2160
+beta=2.3 L=4 conf 2: FULL lmin=-2.045 fracneg=0.058 | CONDITIONED lmin=-1.978 fracneg=0.058 dim=2160

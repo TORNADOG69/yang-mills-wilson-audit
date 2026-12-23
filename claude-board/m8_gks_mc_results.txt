@@ -1,0 +1,18 @@
+beta=1.5 L=4: most negative connected plaquette correlation -1.49e-04 +- 2.5e-05 (z=-5.8) at planes (0, 1),(0, 3) r=(np.int64(3), np.int64(2), np.int64(1), np.int64(0)); # with z<-4: 18 of 9216
+   (0, 3) (0, 1) (np.int64(1), np.int64(2), np.int64(3), np.int64(0)) -1.49e-04 z=-5.8
+   (0, 1) (0, 3) (np.int64(3), np.int64(2), np.int64(1), np.int64(0)) -1.49e-04 z=-5.8
+   (1, 2) (0, 2) (np.int64(2), np.int64(0), np.int64(2), np.int64(3)) -4.87e-04 z=-5.7
+   (0, 2) (1, 2) (np.int64(2), np.int64(0), np.int64(2), np.int64(1)) -4.87e-04 z=-5.7
+   (2, 3) (0, 3) (np.int64(3), np.int64(3), np.int64(1), np.int64(1)) -2.80e-04 z=-5.4
+beta=2.4 L=4: most negative connected plaquette correlation -2.22e-04 +- 4.6e-05 (z=-4.8) at planes (0, 1),(0, 2) r=(np.int64(1), np.int64(3), np.int64(1), np.int64(3)); # with z<-4: 10 of 9216
+   (0, 1) (0, 2) (np.int64(1), np.int64(3), np.int64(1), np.int64(3)) -2.22e-04 z=-4.8
+   (0, 2) (0, 1) (np.int64(3), np.int64(1), np.int64(3), np.int64(1)) -2.22e-04 z=-4.8
+   (0, 1) (1, 2) (np.int64(2), np.int64(2), np.int64(1), np.int64(1)) -2.31e-04 z=-4.6
+   (1, 2) (0, 1) (np.int64(2), np.int64(2), np.int64(3), np.int64(3)) -2.31e-04 z=-4.6
+   (2, 3) (0, 3) (np.int64(2), np.int64(3), np.int64(1), np.int64(3)) -1.67e-04 z=-4.5
+beta=2.4 L=4: most negative connected plaquette correlation -1.75e-04 +- 3.0e-05 (z=-5.9) at planes (0, 2),(1, 3) r=(np.int64(2), np.int64(0), np.int64(2), np.int64(2)); # with z<-4: 8 of 9216
+   (1, 3) (0, 2) (np.int64(2), np.int64(0), np.int64(2), np.int64(2)) -1.75e-04 z=-5.9
+   (0, 2) (1, 3) (np.int64(2), np.int64(0), np.int64(2), np.int64(2)) -1.75e-04 z=-5.9
+   (2, 3) (0, 3) (np.int64(2), np.int64(3), np.int64(2), np.int64(2)) -1.35e-04 z=-4.9
+   (0, 3) (2, 3) (np.int64(2), np.int64(1), np.int64(2), np.int64(2)) -1.35e-04 z=-4.9
+   (1, 2) (2, 3) (np.int64(0), np.int64(0), np.int64(2), np.int64(2)) -1.65e-04 z=-4.6
