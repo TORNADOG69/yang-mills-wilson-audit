@@ -3146,6 +3146,17 @@ CHAIN status line: Arrows 7, 7′, 8 are each now a list of named inputs; Arrow 
 - So Arrow 5 = (H) [the nonabelian content, OPEN] + (A) [C] + (P) [reduces to (SCM-s), abelian-blind; small coupling: Lemma WC + repaired
   gluing, C; window: numerical C, route named].
 
+
+## Main, M78: SO(3)-monopole density correlations on b = 2 blocked Wilson configurations (M77's test) (20:57 UTC). Label N.
+Code m72/blkmo.c (Lane D's blkc.c + Schwinger–Dyson + per-time-slice Z₂ monopole counts in spatial cubes on the blocked lattice), m72/moblk.py.
+L = 24 → blocked L = 12, w = 0.25, 60 configurations (8 sweeps apart) each.
+      β 2.3, k1 (l√σ 0.74): ρ_mono 0.395, monopole C(t)/C(0) at t = 1, 2: ≈ 0.04, ≈ 0.01 (noise ≈ ±0.05); corr(mono, plaq) −0.42
+      β 2.5, k1 (l√σ 0.37): ρ_mono 0.249, C(1)/C(0) ≈ −0.03, C(2)/C(0) ≈ 0.08 (noise ≈ ±0.05); corr −0.65
+- On the blocked actions the monopole density is HIGHER than on the fine lattice (0.40 at l√σ 0.74) but its correlations are as short as the
+  blocked plaquette's: no long-range monopole-density mode through the window at this statistics. With M72b (blocked actions near the Wilson
+  axis) this says the blocked trajectory behaves like the Wilson axis, not like the endpoint, in both the coupling projection and the
+  monopole sector. Caveat: 60 configurations, single blocking scheme; M77's endpoint contrast itself needs Lane D's L = 16 check (M79).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -4445,3 +4456,12 @@ Result D23 (Lane D, 20:42 UTC; X18's falsifier; code lane-d/ml.c, mlan.py; table
 - 20:51 UTC Dec 23 (main): M79: M76's '≈3× lighter' withdrawn: with Lane D's 16^4 data (D22) and the same estimator the scalar dips ≈ 1.5× in units of √σ near the endpoint; M77 caveated (L = 12 two-phase mixing); X27–X29 are Lane C's.
 - 20:52 UTC Dec 23 (main): M80: X11–X24, D20–D23 folded in: Arrow 7 = q ⇔ shear gap ⇒ neutral gap ≥ −log q/(2b) under named standing inputs; 7′ absorbed (X22); Arrow 8 = (A8a)+(A8b) with Lemma P∞ (V); (H) still the first blocker; (F3-single) the one intermediate candidate.
 - 20:54 UTC Dec 23 (main): M81: Arrow 5 line per B25/C-B25: (H) OPEN, nonabelian, U(1)-falsifiable; (SCM-s) abelian-blind (Gaussian U(1) passes at every β), C numerically in the window, proof route = certified finite-box DS in gauge-fixed coordinates.
+
+Result X27 (Lane C, 20:56 UTC Dec 23 system clock; zero-flux projection / T ≥ 2P vs (RTC); file lane-c/x27/; reviewed twice; first draft REFUTED and withdrawn). Not huge.
+- #64's torus is hypercubic (PublicWilson.lean: one side p·N), so period → ∞ is also the volume limit; X23 stands. On the registered torus the thermal pieces are intrinsic.
+- Devices: P₀ = (1/8)Σ_k Ω̂_k (commutes with H and D; positive spectral sum) removes single-torelon thermal states, the D23 term; T = κP (κ ≥ 2) suppresses all thermal weights.
+  Both change the registered object; same limit only under (A8a_κ), torus-shape independence (U) and mesh limits on κ-tori (C).
+- Asymptotically, e = 0 thermal pairs carry ≤ e^{−Tm}; subdominant if Δ < 2κm. Registered κ = 1: needs strictness Δ_sel < 2m (a T₂ level below threshold; 2⁺⁺ ≈ 1.4–1.5 m, N).
+  κ ≥ 2: follows from Δ ≤ 2m (X17's C inputs). (RTC)'s finite-mesh uniformity part is not removed by either device.
+- 20:56 UTC Dec 23 (Lane C): X27 done. CLAIM X28 = M75's repaired route (holes as the only Dobrushin sites, gluing with E1–E5 fixed) unless main holds it; reading M75 now.
+- 20:57 UTC Dec 23 (main): M78 (N): on b = 2 blocked Wilson configurations (l√σ 0.37, 0.74) the SO(3)-monopole density is higher (0.25–0.40) but its correlations are as short as the plaquette's; the blocked trajectory looks like the Wilson axis, not the endpoint.
