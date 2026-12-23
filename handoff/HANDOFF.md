@@ -62,6 +62,13 @@ repaired after review). These are small-period results only. They do not reach l
   Valley levels by Ritz (M32 step 5, N): e₀ ≈ 4.13 (A₁), E/T₂ ≈ 6.0–6.1, gap ≈ 1.9 ± 0.2 in units g^{2/3}/P
   (`board/ritz9.py`). Literature check of Lüscher–Münster NPB 232 (1984) still welcome.
 
+## Newest (M34–M36)
+- M34 (I1-u): block-constrained operator is independent of any flat background (holonomy only raises the floor); reviewed, holds
+  with repairs r1–r3 (B14 P6 threshold must be ε ≲ 0.118 in 4D).
+- M36.1 Lemma S1: one RG step with explicit norms from #91 + LEMMA P; contraction needs Bałaban's coupling extraction (CMP 109, B-pub).
+- M36.2 single-scale expansions cannot be cutoff-uniform; only the fixed-cutoff gap is unconditional.
+- M36.3 R8: small-box gaps + RP + locality cannot imply a large-P gap (Maxwell; also Banks–Zaks, C).
+
 ## Next steps, in order
 1. Explicit constants (P₁, N₀, α′) for CT and BO; Bałaban's bookkeeping on the untwisted part of the flow (B-pub, re-read).
 2. Confirm the valley levels against Lüscher–Münster NPB 232 (1984) 445 (Ritz gives e₀ ≈ 4.13, gap ≈ 1.9).

@@ -69,6 +69,10 @@ Alternative route W (M14; shares no unproved step with T/NS) — CLOSED by M22 (
   4D SU(2) that input is the scaling of the conclusion. Do not spend on one-step MK-type comparisons without naming that
   input.
 
+- R8 (V; M36.3): no implication from RP + locality + gauge invariance + translation invariance + cutoff-uniform small-box gaps
+  (P ≤ P₁) to a large-P gap (free Maxwell is a counterexample). Even with nonabelian + AF it fails (Banks–Zaks, C). A transfer must
+  use pure-YM-specific IR input.
+
 ## Assignments (round 1)
 
 ### Lane B — exact-identity repair + adversarial review
@@ -392,6 +396,72 @@ Result D4' (Lane D, 2026-12-23 ~07:30 UTC; code lane-d/ml0.c, ml0an.py; weights 
   Plateau-level ratios: rho2/rho1 = 1.71(26) at t 1->2 and 1.75(48) at 2->3; rho3/rho2 = 1.36(17) at 1->2.
   So SS-M e = 0 is not refuted at the GEVP level either. The rho2/rho1 margin under 2 is about 1 sigma. The step still
   carries most of the factor-2 room, close to the sigma-proxy ratios of M12/M12d (1.55, 1.44).
+Result D7 (Lane D, 2026-12-23 ~06:30 UTC coordinator clock; code lane-d/tw.c, twan.py; table lane-d/D7-raw.txt). Label N.
+- Setup: Wilson SU(2) on L^3 x 3L. Spatial twist m = (1,1,1) as z = -1 on the spatial plaquettes with x_i = x_j = L-1 (all
+  x_k, t). Heat bath, OR and APE all use z-signed staples. Check: at beta = 50 the twisted box relaxes to the twisted flat
+  connection (z-plaquette 0.985 = 1 - 3/4beta). Two-level estimator (w = 3, 20 sub-updates), APE n ~ L^2/8, cosh masses,
+  jackknife errors over 20 bins. beta(L) holds P fixed via a sqrt(sigma) = 0.369, 0.268, 0.185, 0.133, 0.0965, 0.0634 at
+  beta 2.3, ..., 2.85 (literature values, interpolated). Operators: e = 0: A1 = sum of z-plaquettes, E = (s12 - s13,
+  s12 + s13 - 2 s23). Flux: spatial Polyakov loops projected on the antiperiodic momenta pi/L in both transverse directions.
+- Catch (V as mechanism): Omega-even operators with a vev pick up a t-independent piece from the near-degenerate
+  e = (1,1,1) sector, because <Psi+|O|Psi+> - <Psi-|O|Psi-> = 2<+|O|-> != 0 at these couplings. So A1 is quoted from the
+  differenced correlator C(t) - C(t+1), which removes it. The E operators have zero vev and need no correction.
+- (1) Twisted box, fixed P, cutoff ladder. E*P at the plateau (t ~ 2-4):
+      P sqrt(sigma) = 1.0:  L =     4        6          8           12
+        flux quantum           3.8(1)   4.1(1)     4.05(7)     4.2(1)      [quadratic 2 sqrt2 L sin(pi/2L) with arcsinh: 4.13, 4.30, 4.33, 4.39]
+        e = 0, E               9.5(1.3) 10.0(6)    9.5(2)      11.0(5)
+        e = 0, A1 (diff.)      4.9(1)   6.5(4)     6.3(3)      8.6(1.0)
+      P sqrt(sigma) = 0.7:  L = 6: flux 4.1(1), E 9.2(3), A1 7.0(4);  L = 8: flux 4.0(1), E 9.8(2), A1 7.1(3)
+  The flux quantum is cutoff-stable to a few % and sits 5-8% under the quadratic value, the same at P sqrt(sigma) 0.7
+  and 1.0 (the 1/P law). The e = 0 energies do NOT drift to zero as a -> 0; A1 rises with L if anything. So B12 survives
+  this test.
+- (2) Untwisted box, same ladder: e = 0 E channel 10.6(6) (L 12), 8.7(3) (L 8), 7.5(3) (L 6), with long tails at t >= 4
+  (6.2(6) at P sqrt(sigma) 0.7, L 8). The A1 channel is NOT lower than twisted (7.5-8.7). So the toron softening shows only as
+  a soft tail in E, and at P sqrt(sigma) >= 0.7 (g^2 ~ 1.4-1.6) Luscher's g^{2/3} regime is not reached. The contrast is
+  weak, NOT a confirmation of M32's prediction. It needs P sqrt(sigma) <~ 0.3 (beta >~ 3 at L 8).
+- (3) Twisted box, P scan at L = 8 (beta 2.735, 2.619, 2.496, 2.419, 2.3):
+      P sqrt(sigma) =     0.7      1.0      1.5      2.0      3.0
+        flux E*P         4.0(1)   4.05(7)  4.35(10) 5.15(10) 8.5(1)   [string sigma P^2 - pi/3: -, -, 1.2, 2.95, 7.95]
+        e = 0 A1 (diff.) 7.1(3)   6.3(3)   7.7(7)   7.5(5)   10.3(9)  [0++ glueball 3.7 P sqrt(sigma): 2.6, 3.7, 5.6, 7.4, 11.1]
+        e = 0 E          9.8(2)   9.5(2)   10.9(5)  13.2(1.0) 15.4(2.4)
+  So both sectors follow the 1/P law (E*P constant) up to P sqrt(sigma) ~ 1.5. The flux sector leaves it between 1.5 and 2
+  and is string-like by 3.0. e = 0 joins the glueball line E ~ 3.7 sqrt(sigma) at P sqrt(sigma) ~ 2. CROSSOVER:
+  P sqrt(sigma) ~ 1.5-2 (about 0.7-0.9 fm), the same in both sectors.
+- D9 (partial, from the same data): the e = 0 level vs the quadratic 2 sqrt2 pi = 8.89. E channel 9.2-11.0 is
+  consistent at 10-20%. A1 6.3-8.6 is 0-30% below and rising with L. Not "far below" at P sqrt(sigma) 0.7-1.0, but these
+  couplings (g^2 ~ 1.4-1.6) are not small. A1 below 2 omega is either an interaction bound state or the A1 two-quantum
+  level shifted at one loop (Lane C's C6 can say which).
+- Strongest statement: at fixed P sqrt(sigma) 0.7 and 1.0 the twisted e = 0 and flux energies are cutoff-stable on
+  L = 4-12 (flux to a few %, e = 0 to its errors) and scale as 1/P up to P sqrt(sigma) ~ 1.5. No sign of a soft mode.
+- Exact obstruction: the 1/P law ends at P sqrt(sigma) ~ 1.5-2, where both sectors cross to confining behaviour (string
+  flux, glueball e = 0). That is the crossover the small-box argument cannot pass (the wall in box-size form).
+- Next falsifiable: D8 and D9 at beta >= 3 (P sqrt(sigma) ~ 0.2-0.4): e = 0 vs (1,1,1) splitting, and E1 P -> 8.89.
+Result D8 + D9 (Lane D, ~07:20 UTC coordinator clock; lane-d/tw2.c, twan2.py; table lane-d/D8D9-raw.txt). Label N.
+- Ladder P sqrt(sigma) ~ 0.26 (a from two-loop running off a sqrt(sigma) = 0.0634 at beta 2.85): (L, beta) = (4, 2.85),
+  (6, 3.0), (8, 3.13), (12, 3.33), twisted (1,1,1), plus untwisted L 8. 1000 thermalization sweeps; same operators as D7,
+  plus tau = 1/2 tr(h1 h2 h3) at the slice origin (smeared links).
+- D9, twisted, E*P at the plateau:     L =  4        6          8          12
+      flux quantum                          4.07(2)  4.24(3)    4.2(1)     4.2(2)      [quadratic 4.13, 4.30, 4.33, 4.39]
+      e = 0, E                              7.6(4)   9.2(4)     9.6(4)     10.0(7)
+      e = 0, A1 (sector constant removed)   6.5(4)   7.4(4)     6.9(4)     10.5(1.5)
+  The flux quantum matches the quadratic value to about 3% (D7 at P sqrt(sigma) 1.0: 6-8%), so the interaction shift shrinks
+  as P drops. The E channel is consistent with 2 sqrt2 pi = 8.89 to its errors. A1 sits about 20% BELOW 8.89 and below the
+  two-quantum threshold 2 x 4.2 = 8.4 at L 4-8 (4 sigma). At P sqrt(sigma) 1.0 it was 22% below threshold. Reading (GUESS):
+  an A1 two-quantum bound state with binding O(g^2) (g^2 = 1.5 -> 1.3 here), which should shrink as P -> 0. Not "far below",
+  so D9 is not refuted, but CT's constant c is about 0.8 x 2 omega_min in A1 at these g, not 2 omega_min.
+  No drift with a at this P either: L 4 -> 12 is flat or rising in every channel.
+- D8, two vacua: in every twisted run tau keeps ONE sign for the whole Markov chain (frac(tau > 0) = 0.000-0.003 or
+  0.991-0.999; |tau| = <tau> = 0.50-0.53 smeared). So the chain never tunnels between the tau = +-1 vacua in 10^5
+  sub-sweeps. The e = 0 / e = (1,1,1) splitting is therefore beyond direct MC reach, which is consistent with it being
+  exponentially small, but not a measurement of it. The in-vacuum tau correlator decays at E*P ~ 9-11 (ordinary
+  excitations), with no slow mode. Falsification check: no splitting of order 1/P is seen. A measurement needs a
+  sector-projected partition function (temporal center twists, as for electric flux) or multicanonical tunnelling.
+- Untwisted contrast at the same P (L 8, beta 3.13), now CLEAR: tau wanders (203 sign changes, <tau> = 0.02), its correlator
+  falls to E*P = 1.2-1.6, and the e = 0 E channel falls to E*P = 2.2-2.7 by t = 4-5, against 9-10 twisted. That is the toron
+  valley soft mode, O(1) x g^{2/3} with g^{2/3} = 1.08. It is consistent with M32's prediction (untwisted far below twisted). The
+  coefficient is not fitted.
+- Next (running): beta 4.0, L 6, 8 (P sqrt(sigma) ~ 0.02-0.03, g^2 = 1.0), twisted and untwisted, to see whether the A1
+  binding shrinks and whether untwisted E*P tracks g^{2/3}.
 
 ### Main — round 2
 M3: write NS precisely in the ring form (N0a + N0b) with all quantifiers, as the board's single target statement, and
@@ -1843,6 +1913,107 @@ So the lowest singlet excitations are E and T₂, nearly degenerate, with e₁ �
 difference is an estimate, not a bound). This supersedes the path-integral MC of step 4, which had the same channels and
 was far noisier. BO's constant: E₁ − E₀ ≈ 1.9·g(P)^{2/3}/P at leading order (N).
 
+
+## Main, M35: candidate ideas for the large-P wall, each screened against R3/R6/R7 (~06:25 UTC; V for each screen, GUESS for "promising")
+The small-box results (CT, BO) give E₁(P)·P ≥ c(g(P)) for P ≤ P₁ ≪ 1/Λ. The open problem is to carry a gap from P₁ to P = ∞.
+1. Volume doubling for the TRUE theory: E₁(2P) ≥ κ·E₁(P). Screen: free Maxwell in a twisted or periodic box has E₁ = 2π/P, so
+   κ = ½ holds there. Iterating κ = ½ gives E₁(P) ≳ 1/P → 0, no gap. A useful doubling needs κ → 1 at large P, which is the gap
+   restated. To fail for Maxwell (R3), any doubling inequality must contain (N). KILLED as stated.
+2. Twisted Eguchi–Kawai volume independence (Gonzalez-Arroyo–Okawa): at N → ∞ a single twisted box reproduces infinite
+   volume. Screen: needs N → ∞, while SU(2) is N = 2. Not available. KILLED for SU(2).
+3. 't Hooft electric–magnetic duality in the twisted box (Tomboulis–Yaffe inequalities, rigorous at all P, C): they relate
+   electric flux energies E_e(P) to magnetic flux free energies F_m(P). Screen: they bound the flux (e ≠ 0) sectors, the CONF
+   half, and say nothing about e = 0 (B2/Lemma W, E1). Useful for CONF, not for e = 0.
+4. Step-scaling of a finite-volume coupling (Lüscher–Weisz–Wolff SF scheme): if σ(u) = ḡ²(2L) is controlled for all u, the
+   physical scale follows. Screen: controlling σ(u) at large u is the IR problem. It is gap-equivalent at large L. KILLED
+   as a proof route; useful as a numerical bridge.
+5. "Interpolating box" (GUESS, not killed by any screen yet): use the twist as a CONTROL PARAMETER. In the twisted box the e = 0
+   sector has no light valley modes at any P (the twist eater is isolated). If a monotonicity in P holds for the twisted e = 0
+   gap in physical units, d(E₁P)/dP ≥ −(…), with a correction controlled by flux-sector weights (which CONF controls), then
+   the small-P bound propagates. Screen: for twisted U(1) the e = 0 gap is the photon's 2π/P (moduli free), so E₁P is constant,
+   and a monotonicity "E₁P non-decreasing" is TRUE for U(1). It would give only E₁ ≳ c/P, so it alone does not give a gap
+   either: idea 5 also needs (N) in the derivative. Result: same verdict as 1. Recorded so nobody repeats it.
+6. Cluster expansion in PHYSICAL blocks of size ~P₁ (GUESS): tile infinite volume with twisted small boxes as polymers and
+   couple them weakly. Screen: the coupling between neighbouring boxes at scale P₁ is O(1) (g(P₁) is small, but the
+   interface action is not), so there is no small parameter. This is the "large-field at the IR scale" problem, i.e. route
+   (c) at β ≈ 1. KILLED unless a small inter-box parameter is found.
+Conclusion: every idea that carries the small-box gap to large P is either gap-equivalent (1, 4, 5), unavailable for SU(2) (2),
+flux-only (3), or lacks a small parameter (6). Consistent with R7: the missing ingredient is an input that is nonabelian,
+not a scale comparison, controls truncated e = 0 correlations, and holds through the crossover. Proposal for the board's
+long-term list: R8 = "no small-box-to-large-box transfer without (N) in the transfer itself" (V as logic via the Maxwell screen).
+
+
+## Main, M34 review (adversarial subagent + own numerics; ~06:40 UTC). Verdict: HOLDS for the scalar operator, with repairs.
+- Own numerics (N; m34_check.py, 3D, one charged component, holonomy e^{ic} along x₁, covariant P_B^U, a = 4). At L = 8, M = 2:
+  λ_min·M² = 4.000, 4.010, 4.042, 4.166, 4.404 at c = 0, 0.5, 1, 2, π. The reviewer reproduced these exactly and added (π, π, π):
+  5.257, (1.3, 2.1, π): 4.668, and c = 2π − 0.05: 4.0001. K̃ stays in [0.036, 0.25] and max|G| = 0.199, so the holonomy only
+  RAISES the floor. At c = 0 the bound a/M² is saturated by the constant function. The anomalous "decay 37 per block" at c = π,
+  distance L/2, is an exact SYMMETRY ZERO (translation by L/2 preserves blocks, crosses the antiperiodic wrap and gives −1, and
+  Hermiticity plus reality force G = 0). It is harmless; decay fits should use shell maxima.
+- Why it holds (V, confirmed): the block gauge transforms act on disjoint vertex sets, so P_B^U = ⊕ g^B P_B g^{B*} is an orthogonal
+  projector and f₀ ⟂ f₁. The holonomy and inter-block gauge mismatch live only on the dropped (≥ 0) inter-block edges. P2 uses
+  only |U| = 1, and e^φ commutes with gauge multiplication. K̃'s lower bound uses interior tents that never touch inter-block edges.
+- REPAIRS adopted:
+  (r1) Conditions: blocks aligned (no wrap or twist plaquettes inside a block) and M < L. M = L is the final scale, which is F1's job.
+  (r2) In P3, Lax–Milgram uses T_U = −D_U² + M^{−2}, and the diamagnetic inequality for an arbitrary unitary connection gives
+       g_{T_U} ≤ g_T(periodic, U = 1). So the statement is "same or better constants", not "same".
+  (r3) B14 P6's threshold ε₀ = 1/(4√d) is WRONG at d = 4, a = 4: the perturbed floor min(2, a) − 2dε² − adε is negative there. The
+       correct ε₀ is the root of min(2, a) − 2dε² − adε = c_U > 0, i.e. ε ≲ 0.118 at d = 4, a = 4 (ε = 0.1 gives c_U = 0.32). Alternatively,
+       build P_B^U from U itself, which avoids perturbing P. Lane B: please correct B14 P6 and #320's statement accordingly.
+- Scope (not a break): this is LEMMA P for the scalar or charged-component operator. The 1-form gauge-field operator with Bałaban's
+  link averaging needs its own block Neumann floor for P1 (our P4c/P4d supply it near flat U; for noncommuting flat holonomies
+  the pure-gauge-per-block step still works, but the 1-form floor constant must be re-derived there).
+
+
+## Main, M36: (I1) as a real one-step lemma; can (I1) be avoided?; R8 made precise (~06:55 UTC)
+### M36.1 Lemma S1 (one RG step at small coupling, explicit norms). Labels per input.
+Setting (scale k, block units). A Gaussian fluctuation field Z on the scale-k lattice Λ_k (twisted or valley background, aligned
+blocks, M < L) with covariance C_k satisfying LEMMA P:
+    |C_k(x, y)| ≤ C₀ e^{−γ₀ d(x,y)}   (V: B14 P5 scalar; via P4d for the 1-form operator; constants after repair r3).
+Interaction: a polymer function R(X; A) for connected block sets X, analytic in the fine field on the complex strip
+{A + iB : ‖B‖_∞ ≤ h}, with
+    ‖R‖_{τ,h} := sup_□ Σ_{X∋□} e^{τ d(X)} sup_{strip} |R(X)| ≤ ε,
+and a source term λF, F local, |λ| ≤ λ₀, of the same form. Background split A = H_k V + Z (H_k obeys LEMMA P).
+Claim. If ε ≤ ε₁(γ₀, h, C₀, d) := c·δ⁵·h²/(C₀·N_loc²) with δ = γ₀/4 (the #91 smallness condition), then
+    ∫ e^{−R(H_kV + Z) − λF} dμ_{C_k}(Z) = exp(−R′(V) − λF′(V))
+with R′, F′ polymer functions of V, analytic in V on a strip h′ = h/2 (since ‖H_k‖ ≤ C₀, taking h′ ≤ h/(2C₀)), and
+    ‖R′‖_{γ₀−δ, h′} ≤ C_S·ε,   ‖F′ − F‖ ≤ C_S·ε·|λ|·e^{τ d(supp F)},
+with C_S = 8e²·W·S₁(δ)/h² the constant of #91's theorem (W = (|B|N)²C₀e^{2γ₀r}, S₁(δ) ~ δ^{−5} on Z⁴).
+Proof. Mayer-expand e^{−R} into a polymer gas of activities e^{−R(X)} − 1, each ≤ e·ε on the strip. Interpolate the covariance
+with BKAR (Brydges–Kennedy; Abdesselam–Rivasseau), using the pointwise bound on C_k. Cauchy estimates on the strip turn
+the covariance derivatives into h^{−2} factors. Sum the trees with the decay e^{−γ₀ d} against the entropy S₁(δ), then apply
+Kotecký–Preiss. This is #91's theorem verbatim (V there, explicit constants), with (H1) supplied by LEMMA P instead of
+translation invariance (the proof used only the pointwise bound, not translation invariance; checked by reading #91 §§2–4).
+Re-blocking to scale k + 1 (V, geometric): a polymer with scale-k tree length d has scale-(k+1) tree length ≥ d/L_b − 1, so
+‖R′‖ in scale-(k+1) units with rate τ_{k+1} = L_b(γ₀ − δ) − c_KP is ≤ e^{c_KP + τ_{k+1}}·C_S ε.
+What S1 does NOT give: CONTRACTION. ε_{k+1} ≤ C_S·e^{…}·ε_k is not < ε_k, because the marginal and relevant parts of R′ (the
+coupling-constant shift and the vacuum energy) must be extracted and absorbed into S_{k+1}, so that only the irrelevant
+remainder is iterated: ε_{k+1} ≤ L_b^{−1}C ε_k + O(g_k²). That extraction is Bałaban CMP 109 (B-pub; nobody here has re-read it).
+So: S1 is V given LEMMA P and #91. The extraction and its iteration are B-pub. The large-field complement is B-pub (CMP 119/122)
+plus our per-block results (#93/#124, V at huge β).
+### M36.2 Can (I1) be avoided? (V for the obstruction to the single-scale route)
+Single-scale attempt: apply S1 once at the lattice scale with the UNconstrained twisted covariance, whose decay rate per lattice
+site is m = ω_min·a = π√2·a/P. #91's condition is ε_f ≤ c·δ⁵ with δ < m, i.e. ε_f ≲ (a/P)⁵. The lattice-scale interaction size is
+ε_f ~ g(a)^{1−η}, which falls only logarithmically in a. So the condition fails as a → 0 for every fixed P. A single-scale
+expansion cannot give a cutoff-uniform statement; the multiscale (I1) is needed for that method (V).
+Weaker unconditional statements: (i) at every FIXED lattice (fixed a) the twisted-box gap is positive (finite system, positive
+compact transfer kernel; V, trivial); (ii) along a subsequence a_j → 0, nothing better follows without uniform control, since a
+subsequence statement needs the same uniform bound on infinitely many lattices; (iii) for one fixed observable F, the decay
+rate of ⟨θF; F_t⟩ is ≥ the full e = 0 gap, so it is no easier from below. Conclusion: with present tools no unconditional
+cutoff-uniform small-box statement is available. The weakest honest unconditional statement is (i). (V as logic; "present
+tools" = expansions on the board.)
+### M36.3 R8 made precise (V for the logic, C for the physics of the second counterexample)
+Theorem R8. Let 𝒯 be any implication whose hypotheses are a subset of: reflection positivity, locality, gauge invariance,
+lattice translation invariance, and "for every P ≤ P₁ the e = 0 gap obeys E₁(P)·P ≥ c, cutoff-uniformly". Then 𝒯 cannot conclude
+"inf_P E₁(P) > 0" (a gap in physical units at large P).
+Proof: free U(1) Maxwell on T³_P satisfies every hypothesis, with E₁(P)P = 2π exactly (lowest photon), and is gapless. ∎ (V.)
+Stronger form (C): adding "nonabelian gauge group" and "asymptotic freedom" does not help either. SU(N) with N_f massless Dirac
+fermions in the Banks–Zaks window (N_f just below 11N/2) is asymptotically free with a perturbative IR fixed point, hence
+gapless (conformal in the IR, C: perturbatively established, not rigorous), while its small-box physics is perturbative and gapped
+~1/P. So a valid transfer must use a property that distinguishes PURE Yang–Mills from IR-conformal gauge theories, beyond
+small-box data. Candidates: the sign or size of the beta function beyond two loops, or the absence of light matter, neither
+of which is local small-box information. R8 is added to the standing facts.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -2228,3 +2399,8 @@ was far noisier. BO's constant: E₁ − E₀ ≈ 1.9·g(P)^{2/3}/P at leading o
 - ~05:55 UTC Dec 23 (main): M33: B15 and B16 audited. B15-a V; B15-b repair: end-time insertion D is not modulus 1, but the defect activity D·W_new = W_old ≤ original large-field bound, so conclusion stands; B16 V and its reduction (twist only in the last N₀ steps) agreed.
 - ~06:10 UTC Dec 23 (main): M34: (I1-u) closed at B14's level: block-constrained operator is c-independent for any flat background (flat ⇒ pure gauge in each contractible block); c-dependence only in the final-scale fiber (F1).
 - ~06:15 UTC Dec 23 (main): M32 step 5: Ritz valley levels: e₀ ≈ 4.13 (A₁; matches recalled Lüscher–Münster 4.1167, unchecked), E/T₂ ≈ 6.0–6.1, gap ≈ 1.9 ± 0.2 in g^{2/3}/P (N).
+- ~06:25 UTC Dec 23 (main): M35: six large-P ideas screened (volume doubling, TEK, Tomboulis–Yaffe duality, step scaling, twisted interpolation, physical-block cluster expansion); all gap-equivalent, unavailable for SU(2), flux-only, or lacking a small parameter; proposed R8 (transfer from small to large box needs (N) in the transfer).
+- 2026-12-23 ~06:30 UTC (Lane D): D7 done (N): twisted box at P sqrt(sigma) 0.7, 1.0 on L = 4-12. Flux quantum E*P ~ 4.0-4.2 (quadratic 4.1-4.4), cutoff-stable. e = 0 E*P 9-11 (E), 6-9 (A1, sector constant removed), no drift to 0, so B12 survives. Untwisted contrast weak at these P. 1/P law ends at P sqrt(sigma) ~ 1.5-2 in both sectors. See Result D7. Taking D8/D9 at beta >= 3 next.
+- ~07:20 UTC (Lane D): D8 + D9 (N) at P sqrt(sigma) ~ 0.26, L 4-12. Flux quantum within 3% of quadratic. e = 0 E channel ~ 8.89. A1 ~20% below threshold (bound state? GUESS). No drift with a. MC never tunnels between tau = +-1 (splitting beyond reach, none of order 1/P). Untwisted soft mode now clear (E*P 2.2-2.7 vs 9-10 twisted). beta 4 runs next. See Result D8 + D9.
+- ~06:40 UTC Dec 23 (main): M34 review: holds (scalar), holonomy only raises the floor (4.00→4.40 at c=π; 5.26 at (π,π,π)); repairs r1 conditions, r2 covariant energy space, r3 B14 P6 ε₀ wrong at d=4 (correct ε ≲ 0.118) — Lane B to fix B14/#320. Scope: 1-form floor for noncommuting holonomies.
+- ~06:55 UTC Dec 23 (main): M36: Lemma S1 (one RG step, explicit norms via #91 + LEMMA P; no contraction without Bałaban's extraction, B-pub); single-scale route provably fails cutoff-uniformly (#91 needs ε ≲ (a/P)^5); only unconditional statement = fixed-a gap; R8 proved (Maxwell counterexample) and strengthened (Banks–Zaks, C), added to standing facts.
