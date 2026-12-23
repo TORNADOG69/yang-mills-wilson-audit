@@ -1,0 +1,9 @@
+H optimality (P=1 energy): E_H=3.162318; perturbed >= E_H in 40/40
+profile L*|Y_H|(t) = 0.000 0.021 0.053 0.116 0.245 0.500 1.000
+B      delta=-E[G'']=31.9784+-0.0299  Var_withinbatch=13.2199+-2.6537  E[G'^2](mean0)=38.4720+-7.8838  mean G'=1.5018  tau(G')=1.95 tau(G'')=0.84  logZ''(mean0)=6.4936
+S4     delta=-E[G'']=12.3144+-0.0842  Var_withinbatch=4.8239+-0.7738  E[G'^2](mean0)=7.2703+-0.9619  mean G'=0.6916  tau(G')=0.65 tau(G'')=1.96  logZ''(mean0)=-5.0441
+H      delta=-E[G'']=12.0757+-0.0536  Var_withinbatch=2.6851+-0.4819  E[G'^2](mean0)=7.6058+-1.1915  mean G'=0.9794  tau(G')=1.80 tau(G'')=1.66  logZ''(mean0)=-4.4699
+Hw0.5  delta=-E[G'']=11.7250+-0.0611  Var_withinbatch=3.1855+-0.5581  E[G'^2](mean0)=6.8405+-1.0327  mean G'=0.9310  tau(G')=1.19 tau(G'')=1.43  logZ''(mean0)=-4.8846
+Hw0.7  delta=-E[G'']=11.6505+-0.0562  Var_withinbatch=2.7914+-0.5075  E[G'^2](mean0)=6.9487+-1.0403  mean G'=0.9503  tau(G')=1.53 tau(G'')=1.58  logZ''(mean0)=-4.7019
+Hw1.4  delta=-E[G'']=12.8429+-0.0529  Var_withinbatch=2.8108+-0.4817  E[G'^2](mean0)=8.6642+-1.4384  mean G'=1.0159  tau(G')=2.14 tau(G'')=1.65  logZ''(mean0)=-4.1787
+time 21s

@@ -164,4 +164,37 @@ for t in range(T + 1):
 assert np.allclose(W[1][0], [1., 0, 0, 0]) and np.allclose(W[1][T], [1., 0, 0, 0])
 assert np.isclose(lattice(L, T, 0.0, U=W), lattice(L, T, np.pi, U=Vpi)); ok += 1
 print('7. paired (diagonal) center twist alpha=pi is mapped back to alpha=0 by Omega with equal action: PASS')
+
+# 8. C2 frozen second variation of one (1,nu) plaquette under U_1(x) -> e^{eps a} U_1(x), U_1(x+nu) -> e^{eps c} U_1(x+nu):
+#    Re P(eps) = Re(e^{eps a} P e^{-eps d}), d = Ad(U_nu(x)) c;  d^2/deps^2 at 0 = Re(a^2 P - 2 a P d + P d^2)
+def qexp_v(v):
+    n = np.linalg.norm(v); return np.concatenate([[np.cos(n)], (np.sin(n)/n if n > 0 else 1.0)*v])
+for _ in range(200):
+    P = rq(); a = np.concatenate([[0.], rng.normal(size=3)]); d = np.concatenate([[0.], rng.normal(size=3)])
+    h = 1e-4
+    f = lambda e: qmul(qmul(qexp_v(e*a[1:]), P), qexp_v(-e*d[1:]))[0]
+    fd = (f(h) + f(-h) - 2*f(0))/h**2
+    ex = qmul(qmul(a, a), P)[0] - 2*qmul(qmul(a, P), d)[0] + qmul(P, qmul(d, d))[0]
+    assert abs(fd - ex) < 1e-5*(1 + abs(ex)); ok += 1
+print('8. frozen second variation of a substituted (1,nu) plaquette = Re(a^2 P - 2aPd + P d^2) (200 cases): PASS')
+
+# 9. spectrum of that 6x6 form in (a, c) (R orthogonal drops out): {1-p0 (x2), -1-p0 (x2), -p0+|p0|, -p0-|p0|};
+#    so every non-flat plaquette has a POSITIVE direction 1 - Re P > 0 (no pointwise ceiling over frames)
+Ei = np.eye(4)[1:]
+for _ in range(200):
+    P = rq()
+    B = np.array([[qmul(qmul(Ei[i], P), Ei[j])[0] for j in range(3)] for i in range(3)])
+    M = np.block([[-P[0]*np.eye(3), -B], [-B.T, -P[0]*np.eye(3)]])
+    pred = sorted([1 - P[0]]*2 + [-1 - P[0]]*2 + [-P[0] + abs(P[0]), -P[0] - abs(P[0])])
+    assert np.allclose(np.sort(np.linalg.eigvalsh(M)), pred, atol=1e-10); ok += 1
+print('9. per-plaquette frozen form spectrum {1-p0 (2), -1-p0 (2), -p0+-|p0|} (200 cases): PASS')
+
+# 10. flat configuration, linear frame Y(x,t) = (t/T) k/L (= transported = covariant-harmonic frame on flat links):
+#     frozen G'' = -beta * L^3 * T * (1/(L T))^2 = -beta L / T  (the classical twist curvature)
+for (L, T, beta) in [(4, 3, 1.7), (6, 6, 2.4), (5, 8, 0.9)]:
+    kk = np.array([0., 0., 1.])
+    G = lambda e: beta*sum(L**3*qmul(qexp_v(e*(t/T)*kk/L), qexp_v(-e*((t + 1)/T)*kk/L))[0] for t in range(T))
+    h = 1e-3; fd = (G(h) + G(-h) - 2*G(0))/h**2
+    assert abs(fd - (-beta*L/T)) < 1e-5*beta*L; ok += 1
+print('10. flat links: linear (= transported = harmonic) frame gives the classical curvature -beta L/T: PASS')
 print(f'ALL {ok} checks PASS')

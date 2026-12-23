@@ -129,31 +129,147 @@ Along the ladder, ΔF(π) is constant within about 1.5σ, while the same quantit
 
 **GUESS (G1).** At fixed L√σ, ΔF(π) is cutoff-stable: it is a renormalized quantity like the Schrödinger-functional coupling. It tends to 0 as L√σ→∞, like a magnetic-flux free energy. G1 would make (ii) the natural uniform statement at fixed physical size, and (iii) the statement as the physical size goes to infinity.
 
+## 3e. Board assignment C2: transported, harmonic and two-sided frames (exact Jacobian 1). Result (N): δ(L) ≈ c(β)·L
+
+**Setup (V, elementary).** For ε near 0 let Ψ_ε act on the bulk direction-1 links only (t = 1..T−1) by U₁(x,t) → e^{εY(x,t)}U₁(x,t),
+with Y(·,0) = 0. Write G(ε) = −β S_{α+ε}(Ψ_ε U). Choosing Y(·,T) = k/L, the boundary links e^{εk/L}e^{αk/L} = e^{(α+ε)k/L} carry the
+shift (they are not integrated). Two classes of frames give a Haar-preserving Ψ_ε.
+- **Class L₀.** Y depends on no direction-1 link at all. Integrate the direction-1 links with the others fixed (Fubini). Each is
+  left-translated by an element independent of all substituted variables.
+- **Causal.** Y(x,t) depends in addition on ORIGINAL direction-1 links at later times. Integrate t = 1 first with the later links
+  fixed, then t = 2, and so on. Each diagonal block is a Haar-preserving translation.
+
+For both classes, (log Z)''(α) = E_α[G''] + Var_α(G'), so (log Z)'' ≥ E[G''], and G'' is the frozen second variation. For a
+(1,ν) plaquette P = U₁(x)U_ν(x+1̂)U₁(x+ν̂)†U_ν(x)† (ν = 2,3,4), set a = Y(x), c = Y(x+ν̂), d = Ad(U_ν(x))c. Its contribution is
+β·Re(a²P − 2aPd + Pd²) (checker item 8, V). At P = 1 this is −β|a−d|², the covariant Dirichlet energy of main's M5. If Y used
+substituted later links instead, G'' would gain a term 2⟨∇G, ∂_εY⟩.
+
+**Frames measured** (`holonomy_twist_20261222/sf_pt.py`; G', G'' by central differences of the exact map, h vs 2h agree to 4e-6).
+Frames B, P, S4 and H are in class L₀:
+- B: boundary only (reproduces §3b).
+- P: Y = (t/T)·Ad(W(x,t))k/L, with W the temporal transport to slice T.
+- S4: P followed by 4 covariant smoothing steps in directions 2,3.
+- H: minimizer of the P = 1 form Σ_{(2,3,4)-edges}|Y(x) − Ad(U_μ(x))Y(x+μ̂)|². This is a sparse solve per configuration. It splits into L
+  independent (x2,x3,t) slabs, because no direction-1 link enters. Random perturbations never lower its energy (40/40).
+- Added by the adversarial review (`c2_review/two.py`, `two_w.py`): **two-sided** frames U₁(x) → e^{εsZ(x)}U₁(x)e^{ε(1−s)Z(x+1̂)}, Z
+  in class L₀. These are also Haar-preserving, and they do see the link's own direction-1 value through Ad(U₁). Also weighted-harmonic
+  Z (spatial edge weight w).
+
+**Table (N, 2000 sweeps, α = 0, T = L).** The bound is δ = −E[G'']. Errors are ≤ 0.025, except P (≤ 0.05).
+
+| β | frame | L=4 | L=6 | L=8 | δ/L |
+|---|---|---|---|---|---|
+| 1 | B | 1.01 | 1.52 | 2.03 | 0.25 |
+| 1 | H | 0.79 | 1.19 | 1.59 | 0.199 |
+| 2.4 | B | 6.69 | 10.01 | 13.34 | 1.67 |
+| 2.4 | P | 15.1 | 41.2 | 82.9 | log-slope 2.5 |
+| 2.4 | S4 | 4.14 | 6.67 | 9.82 | 1.1–1.2 |
+| 2.4 | H | 3.96 | 5.94 | 7.92 | 0.99 |
+| 2.4 | two-sided, Z = H, s = ½ (review) | 3.68 | 5.52 | 7.37 | 0.92 |
+| 2.4 | two-sided, Z = weighted H, s = ½ (review) | | 5.11 | 6.84 | 0.85 |
+| 3 | H | 4.88 | 7.30 | 9.76 | 1.22 |
+| 6 | S4 | 8.19 | 12.31 | 18.25 | |
+| 6 | H | 8.32 | 12.08 | 16.11 | 2.01 |
+| 6 | two-sided, Z = H, s = ½ (review) | | 11.58 | | |
+
+- **True curvature (frame-independent).** It is ≈ 0 at β = 1. It is about −1 to −3 at β = 2.4 (L = 4–8) and −2 to −3 at β = 3. At β = 6
+  it is about −4 to −7, close to the classical value −βL/T = −β (checker item 10).
+- **Frame-consistency check.** Agreement holds within errors except at β = 6: L = 6 (S4 −4.99 ± 0.25 vs H −6.04 ± 0.20) and L = 8 (B −11.5 ± 1.9
+  vs S4 −4.8 ± 0.4).
+- **Why that check drifts.** Var(G') is a within-batch variance (batches of 100 sweeps). The review measured τ_int(G') ≈ 1–4 sweeps, so the
+  bias is 2–8%. That is comparable to the quoted errors for the noisy frames. (At α = 0, E[G'] = 0 exactly, so E[G'²] with blocked errors is the
+  better estimator.) Read the (log Z)'' entries as indicative.
+- **The bound column is robust.** δ is a plain mean with τ(G'') ≈ 0.5–2.
+
+**Strongest verified statement (N; L = 4–8; seven frames, all Jacobian 1).** Every frame tried gives a curvature bound linear in L at fixed β.
+- For H, δ_H(L) = c(β)·L with c = 0.20, 0.99, 1.22, 2.01 at β = 1, 2.4, 3, 6, constant in L to 1–3%. Two-sided frames lower c by up to 14%.
+- In the true curvature at T = L there is no term linear in L (it is ≈ −β at β = 6). So δ/|true| grows like L. The board's C2 question
+  ("δ(L) → 0 with L?") is answered NO for these frames.
+- δ_P grows faster than L², log-slope ≈ 2.5 between L = 4 and 8. Heuristic: the spatial mismatch of temporally transported frames
+  grows like the holonomy of a 1×(T−t) strip.
+
+**Mechanism (N plus GUESS).** δ_H is a lattice-scale boundary layer, not a capacity with an infrared adjoint mass.
+- The review measured the profile L·⟨|Y_H|⟩(t) below slice T. At β = 6, L = 6 it is 1, .50, .245, .116, .053, .021, a decay rate ≈ 0.7 per
+  spacing. At β = 2.4 the rate is ≈ 1.2.
+- These are larger than M5's √(0.7/β) = 0.34 and 0.54. With m = 0.34, coth(mL) would make δ/L drift about 13% from L = 4 to 8, and none is seen.
+  c(β) grows like β^{0.7–0.8} between 2.4 and 6, not √β.
+- So M5's L√β form is NOT confirmed. What is confirmed is the conclusion: frames that cannot see the direction-1 links decorrelate within one or
+  two lattice spacings of the boundary.
+- Each of the L³ boundary-layer sites then pays β·O(1/L²), which gives δ ∝ βL·(UV factor). This is consistent with the board's reading of
+  λ_min·β ≈ 0.7 as a UV tadpole (GUESS).
+
+**Exact statements and the obstruction.**
+- (V) The identity (log Z)'' = E[G''] + Var(G') and the frozen-form formula for classes L₀ and causal (items 8, 10).
+- (V) Each plaquette's frozen form has spectrum {1−p₀ (×2), −1−p₀ (×2), −p₀ ± |p₀|} (item 9). So it has positive directions whenever
+  P ≠ 1. The bound is at most β(1−p₀) per plaquette. The positive directions are nearly covariantly constant, with a ≈ rotated d in the plane ⊥ Im P.
+- (N) The assembled form was indefinite on all 20 sampled configurations at β = 2.4, L = 4 (`c2_review/ceil_24.txt`, `sf_ceiling.py`). So no
+  pointwise "best frame" ceiling exists. A ceiling for causal or L₀ frames would need the form averaged conditionally over the direction-1
+  links, which is not computed (OPEN).
+- (Correction to the first draft and to the board's M5 line) It is NOT true that beating H needs a non-unit Jacobian. Right, two-sided and
+  x1-ordered (triangular) translations are Jacobian 1 and depend on their own direction-1 link. They beat H by a constant factor. Their L-scaling
+  was tested only for the two-sided frames above, and it stays linear.
+
+**Next falsifiable assignment (C3, restricted).** Compare a short Wilson-flow-defined frame (H computed on flowed links) against the BEST
+Jacobian-1 baseline, the weighted two-sided frame (δ/L ≈ 0.85 at β = 2.4). The Jacobian is handled by the flow identity G' = ∂_α log ρ + div_ρ X
+(Lane B, quoted, not re-checked here), with div X by Hutchinson probes.
+- It is falsified unless δ_flow/L decreases in L over L = 4–8, or sits a factor ≥ 2 below the baseline.
+- By main's C3-proof, even success is only a curvature bound. A twist ⇒ decay mechanism for SU(2) would still be needed.
+
 ## 4. What would be needed (OPEN)
 
-- **Gauge Prop. 3.1.** A bound (log Z)''(α) ≥ −δ(L) on [0,π] with δ(L)→0 (OpenAI's O(n) rate is C/log L), uniformly in β, for this or a similar continuous gauge-invariant family. With Z′(0)=0 and Z even, it gives ΔF(π) ≤ δ(L)π²/2, i.e. Z_vortex/Z → 1 at every β. By Prop. G, any proof must use a configuration-dependent transported frame.
+- **Gauge Prop. 3.1.** A bound (log Z)''(α) ≥ −δ(L) on [0,π] with δ(L)→0 (OpenAI's O(n) rate is C/log L), uniformly in β, for this or a similar continuous gauge-invariant family. With Z′(0)=0 and Z even, it gives ΔF(π) ≤ δ(L)π²/2, i.e. Z_vortex/Z → 1 at every β. By Prop. G, any proof must use a configuration-dependent frame. By §3e (N), the Jacobian-1 frames tried (transported, smoothed, covariant-harmonic, two-sided) still give δ ≈ c(β)L, so a proof needs either a frame that propagates the twist into the bulk beyond the lattice-scale boundary layer, or a genuine Jacobian (C3).
 - **From the twist to mixing.** Even Z_vortex/Z→1 at every β is a confinement-type statement (LITERATURE: Tomboulis–Yaffe-type area-law bounds), not a mass gap. The O(n) route turns its twist bound into exponential decay by sign clusters, and #128 §3(c) records why that step fails for gauge fields. A gauge replacement for that step is OPEN.
 - **Relation to the main thread.** Item 3 of the wall map (center sector, main thread, #284) works with center-vortex frustration under the marked law. The vortex free energy here is the unmarked, global version of the same center quantity, reached by a continuous path. Coordinate before using it there.
 
 ## Checker and scripts
 
-- `python3 -I check_holonomy_twist_20261222.py` (numpy, about 10 s). It checks: the α=π ↔ vortex-sheet action identity on random configurations; evenness Z(α)=Z(−α) as an exact action identity; the second-variation formula (200 random cases); and the gauge average E_g s_p=0 (Haar Monte Carlo). It also checks that the twisted gauge transformation Ω is an exact symmetry mapping C_0 to C_{−π} (Prop. E). Last run: ALL 210 checks PASS.
-- Monte Carlo:
-  - `sf_mc.py BETA L T ALPHA SWEEPS SEED` (SU(2) holonomy path)
-  - `sf_vortex.py BETA L T S SWEEPS SEED` (direct vortex sheet)
-  - `u1_mc.py BETA L T ALPHA SWEEPS SEED` (U(1) comparison)
-  - `sf_curv.py BETA L T ALPHA SWEEPS SEED` (Jensen term, variance term and curvature, §3b)
-  - `integ.py results.txt` (Simpson integration)
-  - Raw outputs are in `all-results-20261222.txt` and `curvature-results-20261222.txt`. One α point at L=8 takes about a minute.
+- `python3 -I check_holonomy_twist_20261222.py` (numpy, a few seconds). Items:
+  1. The α=π ↔ vortex-sheet action identity.
+  2. Evenness.
+  3. The second-variation formula.
+  4. The gauge average E_g s_p=0.
+  5. Ω is a symmetry mapping C_0 to C_{−π}.
+  6. The torus single-twist toy identity (1−r)/(1+r).
+  7. The paired center twist.
+  8. The C2 frozen second variation Re(a²P − 2aPd + Pd²).
+  9. Its 6×6 spectrum.
+  10. The classical value −βL/T on flat links.
+
+  Last run: ALL 664 checks PASS.
+- Monte Carlo (in `holonomy_twist_20261222/`, all `python3 -I`, even L only):
+  - `sf_mc.py BETA L T ALPHA SWEEPS SEED`: SU(2) holonomy path.
+  - `sf_vortex.py`: direct vortex sheet.
+  - `u1_mc.py`: U(1) comparison.
+  - `sf_curv.py`: §3b split.
+  - `sf_pair.py`: paired twist.
+  - `integ.py`: Simpson.
+  - `sf_pt.py BETA L T ALPHA SWEEPS SEED [NSMOOTH]`: §3e frames B, P, S_n, H. About 8 min at L = 8, 2000 sweeps.
+  - `sf_ceiling.py BETA L T SWEEPS SEED`: frozen form vs finite differences, and indefiniteness.
+  - `c2_review/two.py`, `two_w.py`, `rev.py`: the reviewer's two-sided and weighted frames, profiles and τ_int (`BETA L SWEEPS SEED`).
+- Raw outputs: `all-results-20261222.txt`, `curvature-results-20261222.txt`, `c1-results-20261222.txt`, `c2-results-20261223.txt`, `c2_review/*.txt`.
 
 ## Handoff note for Codex Astra 2
 
-- **Proved:** Prop. H (gauge invariance, evenness, 2π-periodicity, exact endpoint Z(π)=Z_vortex in 't Hooft's z=−1 convention, boundary-derivative formula, and Prop. E: 0<Z(π)≤Z(0) with the electric-flux form); Prop. S (substitution curvature inequality); Prop. G (without gauge fixing, gauge averaging kills the abelian cancellation exactly, so fixed-frame substitution only gives δ ≳ βL t̄ given nonnegative plaquette means).
-- **Checked:** ΔF(π) ≈ 0 at β=1 (L=4–8). It decreases from L=4 to 6 at β=2.4 and 3. It is flat in L for U(1) in the Coulomb phase, but those runs are stuck in one flux sector (fix needed). The vortex cross-check agrees within about 0.1.
-- **Open:** a curvature bound δ(L)→0 at every β using a configuration-dependent transported frame (gauge Prop. 3.1); a gauge replacement for the sign-cluster step from twist to decay.
-- **Next step:** build a transported generator field X(x,t) (for example, k parallel-transported from slice T along temporal lines, then smoothed spatially). Compute the Jacobian and the second variation, and measure the resulting δ(L) at β=1–3 with sf_mc.py before trying to prove anything.
-- **Run:** `python3 -I check_holonomy_twist_20261222.py` (about 10 s, ALL 210 checks PASS); the MC scripts as above.
+- **Proved:**
+  - Prop. H: gauge invariance, evenness, 2π-periodicity, the endpoint Z(π) = Z_vortex in 't Hooft's z = −1 convention, the boundary-derivative formula, and Prop. E (0 < Z(π) ≤ Z(0), electric-flux form).
+  - Prop. S.
+  - Prop. G.
+  - Props B, T, D (§3d).
+  - §3e: for Jacobian-1 frames (class L₀ and causal), (log Z)'' = E[G''] + Var(G'). The frozen-form formula and its per-plaquette spectrum (positive directions whenever P ≠ 1).
+- **Checked (N):**
+  - ΔF(π) ≈ 0 at β = 1. It decreases with L at β = 2.4 and 3. The fixed-physical-size ladder is 3.07, 3.00, 2.55.
+  - §3e: every Jacobian-1 frame tried gives δ ≈ c(β)L (c_H = 0.20, 0.99, 1.22, 2.01 at β = 1, 2.4, 3, 6). The best is two-sided weighted, 0.85L at β = 2.4. The true curvature has no linear-in-L term.
+  - δ_H is a boundary layer one or two spacings deep. M5's L√β form is not confirmed.
+- **Open:**
+  - A frame that carries the twist into the bulk (δ/L decreasing).
+  - The conditional-average ceiling for L₀ and causal frames.
+  - C3 (flow frame with Jacobian) against the two-sided baseline.
+  - A gauge replacement for the twist ⇒ decay step (main's C3-proof: needed even if C3 succeeds).
+- **Next step:** C3 restricted, as stated at the end of §3e. Alternatively, the conditional-average ceiling. For the latter, sample the direction-1 links given the others with a short inner heat bath, average P and B, and maximize the averaged form. If its maximum is still ≈ c·L, the whole L₀ class is closed.
+- **Run:** checker as above. `python3 -I holonomy_twist_20261222/sf_pt.py 2.4 6 6 0 2000 1` reproduces a §3e row in about 3 min.
 
 **Review.** An independent adversarial review re-ran the checker (207/207), finite-difference checks and 14 short Monte Carlo runs. It found nothing broken among the PROVED claims. Its fixes are applied above: the vortex constant convention, the Prop. S and Prop. G wording, the U(1) single-sector caveat, the cross-check precision, the odd-L guard and the labels.
 
 **Review of §3d.** A second adversarial review reproduced every C1 number. It found the identities correct, and asked for fixes that are applied above: the scope of Prop. T (time-type twist, projected T), the larger symmetry group in Prop. D, the scope of the obstruction paragraph, and the data caveats.
+
+**Review of §3e.** A third adversarial review re-ran the checker (664/664) and reproduced the β = 2.4 and β = 6 entries. It found eight issues, all fixed above. (1) Two-sided and right translations are Jacobian-1 frames that see their own link, so the first draft's "only a genuine Jacobian beats H" was false. (2) The C3 threshold was already met by Jacobian-1 frames. (3) H is optimal only for the P = 1 form. (4) The M5 comparison: it is a boundary layer, not √β. (5) The consistency check failed at more points. (6) The error-bar claim. (7) The L = 10 placeholders were dropped, because those runs hit the time limit. (8) The ceiling output is saved and the saddle value relabelled.
