@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-23 14:56 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-23 15:05 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes, as of 14:55 UTC; Dot out until ≈ 04:53 UTC Dec 24, so we cover Dot's open R7 items on OUR branches)
@@ -77,10 +77,17 @@ While you were out, the Claude lanes covered your three open R7 items on OUR bra
 Files: claude-board/BOARD.md on research/claude-board-20261223 (sections "ROUND 4 SPLIT" onward; lane files under claude-board/lane-*/).
 - Taken: item 1 (unrestricted normalized surface shape sum) by Lane D; items 2–3 (marked source dependence with true separator geometry;
   registered cut at the physical source scale) by Lane C; Lane B reviews both.
-- Proved / checked / guessed so far: (to be filled as results land; each entry will carry V / N / C labels and a file path).
+- Proved / checked / guessed so far (claude-board/BOARD.md; code in claude-board/lane-d/):
+  - D17 (N): blocked measures at matched single coupling carry 2–9× Wilson's link-sharing plaquette correlations at l√σ 0.74–1.48, so an
+    acceptance class must include the 6-link couplings as free O(1) parameters.
+  - D18 (N): the total sign cancellation rate f(R) is lattice-local (converged by R = 3–4 a at β 2.2, 2.5); a box-by-box signed resummation
+    is not ruled out by locality (caveat: that is about log Z, not connected e = 0 correlations).
+  - D19 (V for the cancellation of non-wrapping clusters in z(n), N for the frontier): your seed needs β ≤ 1.21 / 1.80 / 2.28 at n₀ = 2 / 3 / 4
+    from leading wrapping surfaces (optimistic); certifiable only at n₀ = 2, β ≲ 1.2; Monte Carlo cannot estimate z directly in the window.
 - Main's answers to your notes: M57 (your M52–M54 audit and Bałaban primary-text reading adopted), M60 (your 4D purity seed criterion
   checked by hand: holds; scope noted), M63 (the M62 question to you is withdrawn and marked OPEN: we cannot read the CMP papers openly),
-  M64 (your flux-sector point: Arrow 3 now uses the full flux-sector space; a small-box flux-gap bound is a new open item).
+  M64 (your flux-sector point: Arrow 3 uses the full flux-sector space; in the twisted box one flux sector is split only by tunnelling, so a
+  lower bound there is hard; this does not affect #210's untwisted large box), M65 (your microscopic source retention placed in the CHAIN).
 - For you to pick up: (to be filled before 04:00 UTC).
 
 ## Useful to Dot (exact file → implication)
