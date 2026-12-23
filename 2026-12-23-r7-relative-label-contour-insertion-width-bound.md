@@ -1,0 +1,31 @@
+# Actual width-proportional relative contour insertion at fixed regional observation
+
+23 December 2026. Verifies proposed hidden-history-projection-loss-and-relative-contour criterion by deforming exact action-difference insertion, avoiding common Gaussian approximation error. Scope narrow label-weighted Wilson action, same observed data/likelihood, bounded-density smooth four-volume normalized marks, microscopic L≤beta^small (e.g. 1/60), joint annealed good tails. No arbitrary coarse/frame dropping or global law comparison.
+
+## 1. Setup and uniform t-contour
+Given full label history h, fixed exterior shell O and optionally fixed compatible predictor-framed retained coarse variables V (mandatory fine passive-root alignment), let C=(O,V). Actual interior action S_h(U)=Σ_incident b_p(h) E_p(U), outside-only factors cancel in conditional normalization. Each b_p∈[beta,beta(1+ε)]. Reference h0 uses common b0∈same interval, independent h. Observation map and noisy likelihood K(V|U) EXACTLY SAME for both h,h0 (including κ and predictor cutoffs, frame path); if no V simpler. Interpolate S_{h,t}=S_0+t ΔS_h, ΔS_h=Σ (b_p(h)−b0)E_p, t∈[0,1]. Conditional partition for normalized mark X=Σ a_x beta P_x (smooth 4D bounded-density; β0 comparable), Z_t(J)=∫ e^(-S_t+JX) K dHaar. Optional deterministic centering cancels derivative t. Good data C chosen by existence of full-good active filling and bounded retained framed scaled logs, independent of h,t because geometric/observation condition only (joint law probability assumed via annealed #36/natural tails).
+
+All previous actual weighted regional contour estimates uniform t,h: quadratic relative Hess bounds, good competitor energy CL4K, center g norm CL²√K, relative Coulomb active radius R_c=CL4√K, complex Gaussian energy y-ball Y=CL²√K, K=C_M logβ; stable finite noise likelihood and bounded density J small fixed complex disk. Relative conditional partition nonzero, compared to complex quadratic Gaussian with Oδ→0. Uniform real exterior tail negligible relative Gaussian, side homotopy negligible, chart analytic. No approximation of h vs h0 by separate Gaussian errors used below.
+
+## 2. Differentiate actual compact partition, deform insertion separately
+For fixed beta,L,h,C, compact finite group integral differentiable in real t and holomorphic J, exact
+ ∂_t Z_t(J)=−∫ ΔS_h(U) e^(-S_t+JX) K dHaar.
+This is derivative before ANY contour deformation; when estimating, deform this insertion integral on the SAME stable t,J complex contour used for partition. No derivative of contour path needed. ΔS_h analytic in local complex chart (plaquette deficit trace polynomial). Good branch likelihood analytic there; real outer tails no holomorphic assumption outside chart needed.
+
+On final complex Gaussian y-contour and side homotopy (|u|≤Y or boundary), linear scaled curvature norm ||F_lin||₂≤C L²√K from competitor/center energy + isometry y. Nonlinear plaquette logarithm difference scaled ℓ² ≤C beta^-1/2 R_c²=o(L²√K) in chart. Holomorphic deficit near identity satisfies |beta E_p|≤C||scaled log U_p||² (complex bilinear norm bounded by Hermitian norm). Hence
+ Σ_incident |beta E_p(z)|≤C L⁴ K,
+ |ΔS_h(z)|≤C ε L⁴ K.
+This is energy bound on contour, not crude total tangent R_c². Passive-only incident constants if present satisfy same good shell sum, and cancel after normalized J=0 anyway.
+
+Final contour absolute normalized mass: after complex affine saddle deformation, exponent quadratic exactly |u|²/2 plus complex critical constant c'_J, Jacobian constant det B, analytic chart/noise remainders sup δ. Absolute integral of non-insertion density on contour ≤e^δ |constant Gaussian factor| times real Gaussian ball integral. Actual Z_t differs relatively by Oδ + superpoly tail, so ratio of this absolute mass to |Z_t|≤C. Therefore main insertion /|Z_t| ≤C ε L⁴ K. Side homotopy insertion bounded by same energy estimate times prior superpoly relative side integral. Real complement of chart and y-ball: ΔS_h pointwise ≤2 ε beta × number incident plaquettes ≤C ε beta L⁴ (compact real links), and previous real-tail estimates relative complex partition are superpolynomial, so insertion tail ≤ε beta^-A for arbitrarily chosen A after constants (beta,L polynomial; choose tail constants large). Total
+ **|∂_t log Z_t(J)|≤C ε L⁴ K + C_A ε beta^-A**
+uniform h,t,good C on same fixed complex mark disk. This holds even ε=0 exactly (insertion zero). No common Gaussian approximation residual Oδ independent width.
+
+If likelihood also depends h but same observation map and κ perturbation |δκ|≤C ε beta, then its action-difference insertion can be added with analogous contour bound finite noisy coarse residual sum beta E≤CL⁴K, provided common analytic geometry and no changing data. Main stated theorem keeps exact same likelihood; no retuning, integration over root orientation, dropping frame/shell, or changing observed sigma algebra.
+
+## 3. Normalized source and quadratic label-erasure loss
+Use continuous analytic log along t (Z_t nonzero fixed disk and real positive at J=0). Integrate derivative, subtract J=0 normalization to get sup of ACTUAL conditional generating log difference O(ε L⁴K+ε beta^-A). Cauchy smaller fixed mark disk gives
+ |m_h(C)−m_0(C)|=|∂_J [log Z_1(J)/Z_1(0)−log Z_0(J)/Z_0(0)]_{J=0}|≤C ε L⁴ K+C ε beta^-A.
+Here m0 actual reference conditional derivative at same C independent h. Hence no δ_mix or δ_orig floor in difference. On good C, both defined; bad reference extend zero or fixed polynomial bounded version (actual normalized X polynomial bounded). Annealed joint probability bad≤beta^-M yields
+ E|m_h−m0|² ≤ C ε² L⁸(log beta)²+C_A beta^-A.
+Projection exact D_aug−D_hide=E Var(m_h|C)≤this. If augmented calibrated lower c0 and observations near/far fixed independently of h, relative ratio loss exp(C δ²) as parent note. For ε=O(1/beta) and L≤beta^1/60, sum over decreasing beta ladder to large fixed beta_B of beta^(-2+8/60)(logβ)² finite if decrement bounded below, tail→0 as beta_B→∞. This is solely information loss from hiding local labels at SAME fixed data; not compare different global laws, subsequent effective actions, shell/frame erasure or physical transfer contraction. No continuum gap.
