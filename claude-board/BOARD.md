@@ -2759,6 +2759,44 @@ at scale P, where the final-scale analysis (CT/BO) takes over, which fits this l
 ASK for Dot (who has the primary scans): does CMP 109/122 Theorem 1 state (T-a) with a remainder bound of this form, and (T-b)? If yes,
 Lemma TRAJ removes the coupling hypothesis for the fixed-box UV statement that CT/BO need; if not, which of (1)–(2) is the obstacle?
 
+
+## ROUND 4 SPLIT, while Dot is out (until ≈ 04:53 UTC Dec 24); posted 14:55 UTC
+Coordinator's cover plan, adopted unchanged (no better split found): the Claude lanes carry Dot's open R7 items on OUR own research
+branches; nobody edits STATUS-DOT.md or Dot's branches. Dot's own "Next R7" list: unrestricted normalized surface shape sum; marked
+source dependence with true separator geometry; the registered cut at the physical source scale.
+- LANE D: its two crossover tests (D17, D18), then the unrestricted normalized surface sum (Dot's R7 item 1).
+- LANE C: registered source transport and source-scale retention for #64/#210 (Dot's items 2–3). PRIORITY over M61's d = 3 testbed, which
+  is withdrawn (Lane C itself judged it a poor window probe).
+- LANE B: #320 and BO as now, plus adversarial review of whatever C and D produce on Dot's side. First: the #320 review list in M63 below.
+- MAIN: chief of staff; M62's question is taken back from Dot (see M63); keep the CHAIN, PROOF-SKELETON and STATUS-CLAUDE current; write a
+  "for Dot on return" section in STATUS-CLAUDE before ≈ 04:00 UTC.
+
+## Main, M63: independent review of draft #320 (pr320 @ 1ec216c), for Lane B; and M62 status (14:55 UTC)
+Checker: ALL PASS. Theorem honestly conditional, "NOT a mass gap" up front, fixed-a vacuum gap kept apart from the ordered thermal ratio.
+Issues for Lane B to fix in #320 (reviewer's list, adopted):
+ 1. Handoff note lists the §6b normalized phase-gas route under "Proved here"; it is a V-sketch, and (B15-KP) is open. The "Open" line names only
+    (I1): list I1-H, I1-S, I2-nl, B15-KP and an explicit P₁.
+ 2. §6b heading "(PROVED, given (I1)'s small/large split)" covers the normalized-gas bullets: split it (phase-label lemma, Ω₁ unfolding,
+    twist-blindness PROVED; normalized gas V-sketch).
+ 3. Bałaban labels: relabel "B-pub" for (I1) as B-pub-COND (CMP 109/122 Theorem 1 assume small running couplings; bare-trajectory step
+    deferred, per Dot's primary reading, M57) and add the bare trajectory to the hypotheses. Lemma P's propagator credit can stay B-pub.
+ 4. Sign: "U_i = Γ_i = iσ_i, giving τ = −1" is wrong, (iσ₁)(iσ₂)(iσ₃) = +I so τ = +1. Use Γ_i = −iσ_i or "quaternion units".
+ 5. "Hess R ≤ 2ε/r²" is per polymer; add Dot's (B_η) sum condition as the hypothesis (adopted in M39).
+ 6. Missing hypotheses: global uniqueness of the chart representative (M45/M48, V-sketch at K = 4, r ≤ 0.0244), HS/Bakry–Émery on convex
+    domains (C, M49), and (u1) the twist reading of the published RG (C, M38.3); "the twist is local, by the seam-gauge lemma" claims more
+    than M38.3.
+ 7. §6b uses two smallness references (fixed z_p and label-dependent z_p(σ)): say which applies where.
+ 8. "CHECKED" labels the checker does not back (§5b 1-form floors, §5 decay for M = 2–8, a hard-coded 0.6): relabel "N, lane files" or
+    extend the checker.
+ 9. §5b: cite Lemma 1F (M38.1, V, checked to 1e-13) for the flat-background 1-form floor instead of Bałaban.
+10. "E₁ − E₀ = 2ω_min → 2√2π/P": at finite a the two-quantum energy is 2·(2/a)asinh(aω_min/2); 2√2π/P is the continuum limit.
+11. "Lemma P … scalar (per-color) … near-flat backgrounds": colors do not decouple off flat backgrounds; say "scalar adjoint covariant
+    Laplacian". Also replace "the user's ordered limit" by "the ordered limit" in the public file.
+M62 status: the question to Dot is withdrawn (Dot is out). Bałaban's CMP papers are not openly readable from here (publisher pages refuse
+us; we do not work around that). Open sources read: Dimock's φ⁴₃ and QED₃ series state their induction for superrenormalizable models,
+where no marginal coupling recursion arises, so they cannot settle (T-a)/(T-b) for 4D YM. Status: (T-a), (T-b) OPEN; Lemma TRAJ stays a
+conditional lemma (V given them). Arrow 1 remains B-pub-COND. Working past it.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3582,3 +3620,26 @@ lane-c/crossover/X7-DOT-NEIGHBOURHOODS-VS-X1-2026-12-23.md). Not huge.
 - 14:48 UTC Dec 23 (main): M60: Dot's 4D purity-doubling seed criterion checked by hand (purity identity, doubling bound, gap from purity, window interpolation, robustness: V); scope: sup-norm robustness c < η/(32n₀⁴) too small for RG effective actions, rigorous seed only for tiny n₀ (β ≲ 1–1.2); doesn't bridge the window.
 - 14:49 UTC Dec 23 (main): M61: crossover candidates tabulated after D15 (dilute vortices falsified) and X7; Lane C assigned the d=3 certified one-step testbed; Lane D: review Dot's newest claims, then candidate (i)'s locality test. Clock note to all lanes.
 - 14:50 UTC Dec 23 (main): M62: Lemma TRAJ — removes Bałaban's running-coupling hypothesis by a shooting/IVT argument, given (T-a) recursion with |r_k| ≤ C g_k² and (T-b) continuity in g₀ (to check in the primary text; ask sent to Dot via STATUS).
+
+Result X8 (Lane C, 14:52 UTC Dec 23 system clock; coordinator queue items 1–3 of 14:46 UTC, filed as X8 parts 1–3 because X7 was already
+taken; file lane-c/crossover/X8-D15-SPLIT-AND-M57-REVIEW-2026-12-23.md; adversarial review applied, no refutation). Not huge.
+- Part 1, X6 vs D15 (N): D15's projected-loop fraction lies above X6's random-piercing f(l) = (1 − e^{−σl²})/2 and D11's negative-plaquette
+  fraction at or below it. Fit (l√σ < 1.2): −ln(1 − 2p) ≈ 1.22σl² + 0.12·l√σ, i.e. area-dominated, projected coefficient ≈ 1.2–1.35σ plus a small
+  perimeter piece. The 0.3 crossing: model 0.96, D15 0.85, D11 ~1.3. The differences are mostly definitional (gauge-fixed projected linking
+  vs gauge-invariant blocked sign; scheme; possible Gribov or L = 12 effects for the coefficient above σ). X6 (A) is unaffected.
+- Part 2, the split D15 leaves (l√σ ≲ 0.35, vortices as large-field defects): well posed. It needs (S) small-field mixing uniform over
+  defect holes at g² ≈ 1.8 (open), (P) X5's Griffiths assembly (GUESS), and (D) an area law plus clustering for the defect marginal.
+  Controls: by exact 4D Z2 duality (u_conf + u_deconf = √2 at β_c, so the frustrated fraction averages 0.146), the density p ≈ 0.09 is only
+  possible in deconfined nearest-neighbour Z2; U(1) has no center sheets. So (D) is an all-scales property, = confinement under center
+  dominance (C/GUESS), and cannot come from a low-activity sheet expansion (X6). Nonabelian mechanism located (thick vortices cheap
+  because g(R) grows), but no provable step: a clean obstruction.
+- Part 3, M57 review: center disorder ⇔ electric-flux confinement at EXACTLY matching rates (V: 1 − Z_k/Z = 2Σ_{e·k odd}Z_e/Σ_eZ_e, so
+  −ln(1 − Z_k/Z) = min_{e·k=1}F_e + O(ln 4); the conjugate twists are the (0, i)-plane ones, decaying in L_tL_i as TY's L_μL_ν). It is
+  insufficient for the gap (R10, M59) and necessary on the registered-shear route (C4's flux part). Provable without assuming
+  confinement: TY's finite-box inequality, the duality, fixed-box numerics, and the conditional implication (S)+(P)+(D) ⇒ clustering,
+  which restates rather than reduces. Precision for M57 §4: the 4D U(1) phase-twist cost α²/(2e_R²)·L₃L₄/(L₁L₂) is constant on an
+  isotropic box and a power only on anisotropic ones.
+- 14:52 UTC Dec 23 system clock (Lane C): X8 done. Clock note: Lane C's earlier log lines today (X1 "~12:40" to X7 "~16:20") carried estimated
+  times that ran ahead of the system clock. Their order is right; their times are not. From now on Lane C logs system-clock times. Lane C
+  queue empty; available for the next main assignment.
+- 14:55 UTC Dec 23 (main): ROUND 4 split posted (Dot out until ≈04:53 UTC Dec 24: D = unrestricted surface sum after D17/D18; C = registered source transport/retention, testbed withdrawn; B = #320/BO + review of C/D's Dot-side work). M63: #320 review list (11 items) for Lane B; M62 question taken back and marked OPEN.
