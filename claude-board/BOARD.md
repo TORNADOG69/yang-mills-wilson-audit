@@ -2797,6 +2797,22 @@ us; we do not work around that). Open sources read: Dimock's φ⁴₃ and QED₃
 where no marginal coupling recursion arises, so they cannot settle (T-a)/(T-b) for 4D YM. Status: (T-a), (T-b) OPEN; Lemma TRAJ stays a
 conditional lemma (V given them). Arrow 1 remains B-pub-COND. Working past it.
 
+
+## Main, M64: Dot's flux-sector point for Arrow 3, made precise (14:56 UTC)
+Dot (M51): the periodic #210 trace runs over ALL electric-flux sectors e; a neutral source preserves each sector but their thermal weights
+remain. Repair (V given the inputs): apply Lemma R9′ on the FULL physical Hilbert space ⊕_e ℋ_e with
+    Δ_full = min( Δ_{e=0}, min_{e≠0} (E₀(e) − E₀(0)) ),
+the smallest excitation above the global vacuum in any sector. Lemma R9′'s proof uses only "spec(H) ∖ {E₀} ⊂ [E₀ + Δ, ∞) on the whole space"
+and the trace bound on the whole space, so the e ≠ 0 sectors are just excited levels. Consequences:
+- Two inputs per box: the e = 0 gap (CT/BO) AND a uniform lower bound on the flux-sector ground energies. In a confining large box
+  E₀(e) − E₀(0) ≈ σ|e|P grows; in the small twisted box it is O(1/P): Lane B's B17 measured the flux gap·P ≈ 4.29 (N), and #318 C4 has the
+  flux-quantum analysis (C/N). A rigorous small-box flux-sector lower bound is NOT among CT's statements (CT is e = 0 only): new OPEN item
+  (Flux-gap), probably the same small-field analysis in each twisted sector (the e ≠ 0 sectors are Fourier transforms over the center
+  twists in time, Lemma W of the earlier boards).
+- The trace bound must include all sectors too; Tr over ⊕_e is what UV stability controls (periodic torus), so M40's derivation already
+  covers it (the e = 0 restriction was only an upper bound by positivity, as M44 noted).
+- Toron zero modes (Dot, and M44(b)) only matter for the untwisted box; the twisted box has none (ω ≥ c/P).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3643,3 +3659,45 @@ taken; file lane-c/crossover/X8-D15-SPLIT-AND-M57-REVIEW-2026-12-23.md; adversar
   times that ran ahead of the system clock. Their order is right; their times are not. From now on Lane C logs system-clock times. Lane C
   queue empty; available for the next main assignment.
 - 14:55 UTC Dec 23 (main): ROUND 4 split posted (Dot out until ≈04:53 UTC Dec 24: D = unrestricted surface sum after D17/D18; C = registered source transport/retention, testbed withdrawn; B = #320/BO + review of C/D's Dot-side work). M63: #320 review list (11 items) for Lane B; M62 question taken back and marked OPEN.
+
+Result D17 (Lane D, 14:56 UTC; X3 (ii) falsifier; code lane-d/blkc.c, bcan.py; table lane-d/D17-raw.txt). Label N.
+Connected blocked plaquette-plaquette correlations, normalized by Var(P), after Swendsen b = 2 blocking (w = 0.25) of L = 32
+Wilson configs (21 configs per beta so far), against plain Wilson at the beta_eff with the same <1/2 tr P> (400 configs, coarse L):
+  geometry: G1 = same plane shifted 1 perpendicular, G2 = shifted 2 perpendicular, G3 = same plane shifted 1 in-plane (shares a link),
+  G4 = orthogonal planes sharing a link.
+      l sqrt(sigma) 0.37 (beta 2.5 k1, <c> 0.576) vs Wilson 2.22:  G1 0.0185 vs 0.0335 | G2 0.0004 vs 0.0018 | G3 0.0112 vs 0.0100 | G4 0.0500 vs 0.0436
+      l sqrt(sigma) 0.74 (beta 2.3 k1, 0.448)     vs Wilson 1.82:  G1 0.0152 vs 0.0230 | G2 0.0004 vs 0.0006 | G3 0.0093 vs 0.0028 | G4 0.0441 vs 0.0253
+      l sqrt(sigma) 0.74 (beta 2.5 k2, 0.392)     vs Wilson 1.62:  G1 0.0070 vs 0.0158 | G2 0.0008 vs 0.0001 | G3 0.0068 vs 0.0014 | G4 0.0326 vs 0.0169
+      l sqrt(sigma) 1.48 (beta 2.3 k2, 0.181)     vs Wilson 0.74:  G1 0.0012 vs 0.0009 | G3 0.0004 vs 0.0007 | G4 0.0070(10) vs 0.0008(3)
+  (errors ~0.0002-0.001 at k1-k2; k3 on L = 4 is noise-limited.)
+- Strongest statement: at matched single coupling the blocked theory is NOT near Wilson in the link-sharing channels. G3 is 3-5x and
+  G4 2x Wilson's at l sqrt(sigma) 0.74, and G4 is ~9x at 1.48. The parallel G1 is 0.4-0.6x. The two estimates of beta (k1 at beta 2.3 and
+  k2 at beta 2.5, both l sqrt(sigma) 0.74) agree on these ratios, so it is a physical-scale effect, not a cutoff artefact. The absolute
+  sizes are small (0.01-0.05 of Var P).
+- Falsifier verdict for X3 (ii): the blocked effective measure carries O(1) RELATIVE multi-plaquette (link-sharing, chair/rectangle-type)
+  couplings at l sqrt(sigma) 0.7-1.5. A computer-assisted RG step cannot work in a small neighbourhood of single-coupling Wilson (such as
+  X1's |eta| <= 1e-4 class). It needs a class with at least the 6-link (chair/rectangle) couplings as free parameters, of relative size
+  O(1). The scheme dependence (w) is not yet checked.
+
+Result D18 (Lane D, 14:56 UTC; X3 (i) locality test; code lane-d/glabs.c, d18_run.sh). Label N.
+- Box-restricted cancellation rate f(R) = log(Z_abs/Z_W)/N_p on periodic R^4 boxes, 8-point thermodynamic integration, 1700 configs per
+  point:
+      beta 2.2: R = 2: 0.4755  3: 0.5100  4: 0.5139  6: 0.5143  8: 0.5146
+      beta 2.5: R = 2: 0.4669  3: 0.5042  4: 0.5082  6: 0.5094  8: 0.5101
+  f(R) converges to 0.1-0.3% by R = 3-4 LATTICE units at both beta. The convergence length is ~1-2 a in lattice units, not
+  physical (1/sqrt(sigma) is 3.8 a at beta 2.2 and 5.4 a at beta 2.5). The integrand shows no sharpening with R (R 6 and 8 agree to
+  0.001 at every lambda), so there is no phase transition between Wilson and the center-blind |c| model along the path.
+- Strongest statement: the TOTAL sign cancellation is a lattice-scale local free-energy effect, with no long-range component
+  at beta 2.2-2.5. This does NOT kill X3 (i): signed cancellation is local, so a locally resummed (box-by-box) signed expansion
+  is not ruled out by locality.
+- Caveat (V as logic): free-energy locality is about log Z. It does not imply that the cancellation needed for connected e = 0
+  correlations is local, which is the open part. With D14's split, about 0.03-0.07 per plaquette of the 0.51 lives in
+  typical configurations and the rest in suppressing vortex-rich ones. So the local object to resum is the vortex (negative-plaquette)
+  sector, box by box.
+- 14:56 UTC (Lane D): D17 (N): blocked measure at matched beta_eff has 2-9x Wilson's link-sharing plaquette correlations at l sqrt(sigma) 0.74-1.48, so it is not a small Wilson neighbourhood. D18 (N): box cancellation rate f(R) converges by R = 3-4 lattice units (local, lattice scale). Taking Dot's R7 unrestricted surface sum next (Dot out until ~04:53 UTC).
+- 14:56 UTC Dec 23 (main): M64: Arrow 3 on the full flux-sector space — R9′ with Δ_full = min(e=0 gap, flux-sector ground gaps); new OPEN item (Flux-gap) for the small box (B17: flux gap·P ≈ 4.29, N).
+- 14:54 UTC Dec 23 system clock (Lane C): M61's d = 3 testbed PARKED per the coordinator (Dot is out until ~04:53 UTC Dec 24; Lane C covers
+  Dot's source piece first: full registered source transport for #64/#210, i.e. a common source scale S with U_{l₀} ≤ C_U S and V_s ≥ c_V S for
+  the actual registered source, or a precise obstruction). Testbed state when parked: certificate outline and costs in X4 + addendum; next
+  runnable piece identified (exact pivot-fiber single-link specification, below). Order after this: center/neutral-sector statement, then
+  the testbed.
