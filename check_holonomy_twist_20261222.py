@@ -252,4 +252,17 @@ w0c = 2*np.cosh(0.2) - 2
 fails = [u for u in range(1, 5) if (corrc(u - 1) + corrc(u + 1) - 2*corrc(u))/Zc < w0c*np.exp(-0.2*u)]
 assert fails == [1, 2, 3, 4]; ok += 1
 print('12. C4 spectral: F_e >= 0, exact q formula, corrected bounds with S_e(u1) and the e^{P E_00} normalization (100 rings); first-draft f_0 bound fails on the review toy: PASS')
+# 13. Dot's remark on C4.3 (dot-ct-bo-audit branch): the thermal filtered pair exponent is a_n + a_m, so the bound needs
+#     DE* = min(DE_vac, 2 g_e) (g_e = first excitation of the sector, any coupling), not DE_vac (first level coupled to the vacuum).
+#     Toy: sector levels {0, 1, 2, 10}; A couples 0<->10 and 1<->2 only. The DE_vac = 10 bound fails; the DE* = min(10, 2) bound holds.
+Et = np.array([0.0, 1.0, 2.0, 10.0]); Ot = np.zeros((4, 4)); Ot[0, 3] = Ot[3, 0] = 1.0; Ot[1, 2] = Ot[2, 1] = 1.0
+for P in (12, 20, 30):
+    ct = lambda u: sum(np.exp(-(P - u)*Et[i] - u*Et[j])*Ot[i, j]**2 for i in range(4) for j in range(4))
+    Ft = lambda u: ct(u - 1) + ct(u + 1) - 2*ct(u)
+    u1 = 1
+    S1 = sum(np.exp(-u1*(Et[i] + Et[j]))*(2*np.cosh(Et[i] - Et[j]) - 2)*Ot[i, j]**2 for i in range(4) for j in range(4) if i != j)
+    bad = [u for u in range(u1 + 1, P//2 + 1) if Ft(u) > S1*np.exp(-(u - u1)*10.0)*(1 + 1e-9)]
+    good = all(Ft(u) <= S1*np.exp(-(u - u1)*min(10.0, 2*1.0))*(1 + 1e-9) for u in range(u1, P//2 + 1))
+    assert bad and good; ok += 1
+print("13. Dot's C4.3 remark: the vacuum-coupled DE bound fails on the toy, the corrected DE* = min(DE_vac, 2 g_e) bound holds: PASS")
 print(f'ALL {ok} checks PASS')

@@ -321,10 +321,13 @@ weights alone (Lane B's B2 chain, written out):
 
 (Checker item 11, random Z₂³ toys.)
 
-**Prop. C4.3 (V; corrected after review).** Let a_n = E_n − E_{e,0} in sector e, ΔE_e the first level strictly above E_{e,0} coupled by A (degeneracy
-is harmless), Δ₀ the e = 0 gap, and w₀ the vacuum-to-lightest-coupled-state filtered term. For 1 ≤ u₁ ≤ u ≤ P/2:
+**Prop. C4.3 (V; corrected after review, and again after Dot's remark of Dec 23).** Let a_n = E_n − E_{e,0} in sector e, g_e the first level strictly
+above E_{e,0} (any coupling), ΔE_e^vac the first level coupled to the sector vacuum by A, and ΔE_e := min(ΔE_e^vac, 2g_e) (degeneracy is harmless), Δ₀ the e = 0 gap, and w₀ the vacuum-to-lightest-coupled-state filtered term. For 1 ≤ u₁ ≤ u ≤ P/2:
 - F_e(u)·Z e^{PE_{e,0}} ≤ S_e(u₁) e^{−(u−u₁)ΔE_e}, with S_e(u₁) = Σ_{n≠m} e^{−u₁(a_n+a_m)}(2cosh ω_nm − 2)|A_nm|². This is finite for u₁ ≥ 1, because T is
   trace class. The first draft's S_e without the u₁-damping is +∞ on the real lattice: in the one-link character basis its partial sums grow without bound.
+- Why ΔE_e and not ΔE_e^vac (Dot's remark, dot-ct-bo-audit branch): in the periodic trace a filtered pair (n, m), n ≠ m, carries e^{−(P−u)a_n − u a_m} ≤
+  e^{−u(a_n + a_m)} for u ≤ P/2. If one of n, m is the sector vacuum, the other is coupled to it, so a_n + a_m ≥ ΔE_e^vac. Otherwise both are excited,
+  so a_n + a_m ≥ 2g_e. A first draft used ΔE_e^vac alone; that is false (checker item 13: levels {0, 1, 2, 10}, A coupling 0↔10 and 1↔2).
 - F₀(u)·Z e^{PE₀,₀} ≥ w₀ e^{−uΔ₀}.
 
 Hence
@@ -337,7 +340,11 @@ checker item 12) and is replaced by the line above.
 Notes on the bound:
 - For cutoff uniformity, u₁ must be a fixed physical time t₁/a. At fixed lattice u₁, S_e(u₁)/w₀ picks up UV states.
 - The bound grows in u when Δ₀ > ΔE and is flat otherwise. #210's watchpoints are pre-midpoint (u+b ≤ P/2), so the worst factor is e^{(P/2)(Δ₀−ΔE)₊}.
-- (Checker item 12: random rings; the exact q formula and both corrected bounds.)
+- (Checker item 12: random rings; the exact q formula and both corrected bounds. Item 13: Dot's toy.)
+- Effect on the thresholds (`holonomy_twist_20261222/c4_dot_fix.py`, string model, GUESS as a model): in a flux sector the lowest excitations are
+  transverse-momentum states, g_e = √(x² − 2π/3 + (2π/x)²) − e₀, so ΔE* = min(e₁ − e₀, 2g_e) is smaller than the e₁ − e₀ used before.
+  The NG-model threshold for ε*/κ < 0.1 moves from P√σ ≥ 2.16 to 2.45, and for < 0.01 from 2.74 to 3.35. The worst case (ΔE → 0: 3.24 and 3.69) is
+  unchanged, so the headline "negligible for P√σ ≳ 3–3.7" stands.
 
 **The rate condition (V as an implication; C for the κ input).** Suppose q₀ ≤ q̄ < 1 at the late watchpoints, with b fixed in physical units. Then the
 full q < 1 holds there if
