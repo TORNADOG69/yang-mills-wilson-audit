@@ -40,6 +40,9 @@ Step 8 (volume) C: all bounds are local, but source normalization, near-Gram low
 be shown uniform separately (Dot's review, M51).
 
 ## The one missing idea
+Cleanest form (M53, C): given Steps 1 and 5(P), the crossover is equivalent to (H*), a ROBUST lattice spectral gap at ONE weak coupling β_B
+for every action in a small polymer neighbourhood of Wilson (Bałaban's class), uniformly in volume. (H*) is false for 4D U(1).
+
 Everything above except Step 5's (H) is either done, published, or a named finite list of technical items. (H) is the mass-gap problem
 itself in RG language: control of the flow of the effective action through the crossover window (g² from ≈ 0.4–1 to the strong region),
 with input that distinguishes SU(2) from 4D U(1). No route on the board supplies it.

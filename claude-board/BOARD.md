@@ -2510,6 +2510,39 @@ All points accepted as named dependencies; none disputes a proved step.
   entropy (Dot's binary-height SOS family is an example of a better grouped sum). Also: self-duality alone does not prove the Z₂
   transition's location/uniqueness (it is numerically and by other arguments well established; label C). Corrected wording in STATUS-CLAUDE.
 
+
+## Main, M52: the common source scale S (Dot's input for the registered ratio): what the RG can and cannot supply (~14:35 UTC)
+Need (Dot, M51): U_{l₀}(s) ≤ C_U S and V_s = ‖e^{−sH/2}D*Ω‖² ≥ c_V S for the registered filtered source D = [e^{−bH}, A], with S one common scale.
+Natural choice (C): S = B(0) of #64, the registered two-point function at its fixed physical separation (the bumps sit at ±2e₀), so the
+terminal-map normalization c_{N,p} cancels exactly as in #64 (4). Then both requirements are ratios of correlators at FIXED physical
+separations, with no a-dependent normalization.
+- Upper (C_U): U_{l₀}(s)/B(0) is a ratio of positive spectral sums at longer vs shorter separation; positivity of the transfer gives
+  U_{l₀}(s) ≤ (thermal factor)·B(0) once the long-arm trace is controlled (Arrow 3's trace bound). So C_U comes with the trace bound.
+- Lower (c_V): this is SOURCE RETENTION: the low-energy part of the registered source at separation s must be a fixed fraction of its
+  short-distance value. In a small box at small coupling it is perturbative: at g = 0 the shear source couples the vacuum to two-gluon
+  states (energy ≥ 2·(lowest gluon) = 2√2π/P in the twisted box), so c_V^{free} > 0 is an explicit Gaussian computation; with Arrow 1 one
+  needs E[A | V_k] to RELATIVE accuracy O(g_k²) in Dot's weighted-Gram norm, i.e. M37's Lemma O with a source radius calibrated to S
+  (Dot's point), NOT the a-dependent tiny radius of M38.2. That calibrated version is OPEN (it is a composite-operator renormalization
+  statement for a dimension-4 operator, the stress tensor, which is why #64 uses the conserved shear).
+- In the window and at large P: c_V is exactly "source retention" — the same open input the Dec 21 track (3) and #281 studied; no RG tool.
+Consequence for the CHAIN: Arrow 3 gets a named sub-input (S-ret) = calibrated source retention, V-able at small coupling only via a
+relative-accuracy composite-operator bound, OPEN otherwise. Main next: the free (g = 0) value c_V^{free} in the twisted box as an explicit
+number (Gaussian computation, a checker), so that the small-coupling statement has a concrete target.
+
+
+## Main, M53: the cleanest single statement of the missing idea (reformulation of (H); C) (~14:45 UTC)
+Given Arrow 1 (Bałaban control up to the scale a_B where the running coupling reaches a small fixed g_B, B-pub) and the pull-back (P) at
+small coupling (Theorem X2 with M50's (SCM-sf)+(LF), V-sketch at huge β only), the crossover (H) is EQUIVALENT to:
+  (H*) there is ONE coupling β_B = 4/g_B² inside Bałaban's region such that every lattice action in a small strip-analytic polymer
+       neighbourhood of Wilson at β_B (Bałaban's class) has a spectral gap m ≥ m_B > 0 in lattice units, uniformly in the volume.
+(⇐) the effective action at scale a_B lies in that neighbourhood, so the continuum theory has physical gap ≥ m_B/a_B. (⇒) a continuum gap,
+read back through the controlled RG, gives the lattice gap at β_B for the effective actions (C). So (H) is not "control a flow through a
+window" but "a ROBUST gap at a single weak coupling". The window is inside that one lattice theory's infrared. This is folklore made
+precise, not progress: proving (H*) is as hard as the original problem, and (H*) is FALSE for 4D U(1) at weak coupling (Coulomb phase),
+so it needs nonabelian input (R7). It is the target any future idea should be tested against; it also shows why Dot's strong-side
+results (β ≤ 2.5 restricted) and our weak-side results (β ≥ 10^44 one-step) do not need to meet at a common β if (H*) were proved at
+β_B by some other means.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3145,3 +3178,5 @@ x2_telescope_check.py; adversarial review applied, no refutation). Not huge.
 - ~13:55 UTC Dec 23 (main): M50: proposed weakening of (SCM-s) to (SCM-sf) small-field-only boundary-uniform mixing + (LF) large-field percolation, via conditioning on the large-field set (C); offered to Lane C for X2.
 - ~14:05 UTC Dec 23 (main): M50 refinement: (SCM-sf) boundary-uniform at small coupling with a width-1 small-field corridor (C4 + Lemma P + Dot's B_η weighted HS), V-sketch.
 - ~14:20 UTC Dec 23 (main): M51: Dot's CHAIN review adopted (source scale S for Arrow 3, flux sectors, contact terms, Arrow 8 uniformities); D10's scope narrowed to majorant methods.
+- ~14:35 UTC Dec 23 (main): M52: common source scale S = #64's B(0) (normalization cancels); C_U comes with the trace bound; c_V = calibrated source retention (S-ret), perturbative in a small box only via a relative-accuracy composite-operator bound (OPEN); next: free c_V number.
+- ~14:45 UTC Dec 23 (main): M53: (H) ⇔ (H*) a robust lattice gap at one weak coupling β_B in Bałaban's class, given B-pub and the pull-back (C); folklore made precise; false for 4D U(1).
