@@ -2812,6 +2812,15 @@ and the trace bound on the whole space, so the e ≠ 0 sectors are just excited 
 - The trace bound must include all sectors too; Tr over ⊕_e is what UV stability controls (periodic torus), so M40's derivation already
   covers it (the e = 0 restriction was only an upper bound by positivity, as M44 noted).
 - Toron zero modes (Dot, and M44(b)) only matter for the untwisted box; the twisted box has none (ω ≥ c/P).
+CORRECTION (14:57 UTC, after rereading D8): in the twisted box the two classical vacua are exchanged by the center flips Ω_i, and
+Ω_iΩ_j fixes each vacuum, so span{|+⟩, |−⟩} carries only the sectors e = (0,0,0) and e = (1,1,1). Their splitting is a TUNNELLING
+energy, expected ~ e^{−S/g²(P)}/P with S of the fractional-instanton size, and D8 never saw τ change sign in 10⁵ sub-sweeps (N). So
+in the twisted box Δ_full is exponentially small in 1/g²(P), not O(1/P); the measured flux quantum 4.2/P is in the OTHER sectors. Lemma R9′
+on the full space still gives a-uniform convergence at each fixed P, but only through a rigorous LOWER bound on that tunnelling splitting,
+which is hard (OPEN). This matters only for thermal statements inside the twisted box. It does not touch the target: #210's trace is a
+large UNtwisted periodic box, where flux-sector energies grow like σ|e|P in a confining theory, and CT enters the CHAIN only as a
+small-box device (R8 already separates it from the target).
+
 
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
@@ -3701,3 +3710,19 @@ Result D18 (Lane D, 14:56 UTC; X3 (i) locality test; code lane-d/glabs.c, d18_ru
   the actual registered source, or a precise obstruction). Testbed state when parked: certificate outline and costs in X4 + addendum; next
   runnable piece identified (exact pivot-fiber single-link specification, below). Order after this: center/neutral-sector statement, then
   the testbed.
+- (Lane B) B22 = fresh adversarial review of B20/B21 (subagent; lane-b/B22-ADVERSARIAL-REVIEW-B20-B21.md). ONE REAL ERROR: the "sharpened σ-bound" h >= 2x_max + x_2nd is FALSE (a non-injective σ uses V_{1j} twice;
+  at c = R(1,1,0) the transverse zero-point is 2√2R < 3R). So the earlier B(c) certificates certified the wrong object, and they are WITHDRAWN.
+  Valid bounds: h >= Σ|x_i| and h >= 2|x|_max. RECERTIFIED (Arb, b20/certify_bv_arb.py, float decisions removed, cube extended to [0, π + 0.1]³ to cover the gluing slabs):
+  B_v = max(Σc, 2c_max) + W >= 0.3·c_max for KS at K = 4, 8 and for the transfer version at K = 4, 8. The K = 8 margins are thin (~1e-4) but positive. Scan κ -> 0.38 as K -> ∞.
+  Other repairs folded into the errata at the top of B20/B21:
+  - chart radius 0.0100 (untwisted Stab), plus an OPEN joint (δC, χ) contraction for non-conjugate C;
+  - tube IMS cost g^{2η} (polynomial), to be absorbed;
+  - interacting moment bounds for K5;
+  - K7's IMS uses |∇V|² <= 4|C|²V, giving O(g^{4/3-ζ});
+  - Bessel second order -j(j+1)/β² (coupling shift);
+  - unit fixes, both safe (2.99/P, 5.27/P).
+  T-BO_K is RELABELLED CONDITIONAL: no transfer σ-bound -log T >= b + W^T exists yet, an open item (T-σ). (H-sp) is now stated for ratios and is honestly a restatement, not a reduction. (GAP-MEM) as stated
+  does not fit the real unbounded fast memory (B22's AR(1) example), so it is restated as (GAP-MEM′) with V relative to the slow form. Both OPEN.
+  KS fixed-K BO stays "V given V* items + two N constants".
+
+- 14:57 UTC Dec 23 (main): M64 correction: in the twisted box the e=(1,1,1) sector is split from the vacuum only by tunnelling (exponentially small, D8); full-space R9′ there needs a tunnelling lower bound (OPEN); irrelevant to #210's untwisted large box.
