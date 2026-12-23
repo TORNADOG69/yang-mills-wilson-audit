@@ -1,0 +1,9 @@
+// Exact numerical ingredients for nearest-group restoration at beta=28/25
+const gcd=(a,b)=>{if(a<0n)a=-a;while(b){let r=a%b;a=b;b=r}return a||1n};const F=(a,b=1)=>{a=BigInt(a);b=BigInt(b);let d=gcd(a,b);return [a/d,b/d]},plus=(a,b)=>F(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),sub=(a,b)=>F(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),mul=(a,b)=>F(a[0]*b[0],a[1]*b[1]),div=(a,b)=>F(a[0]*b[1],a[1]*b[0]),pow=(a,n)=>F(a[0]**BigInt(n),a[1]**BigInt(n)),gt=(a,b)=>a[0]*b[1]>b[0]*a[1];
+const fac=n=>{let t=1n;for(let k=1;k<=n;k++)t*=BigInt(k);return t};const beta=F(28,25);
+function I(n,x){const x2=div(pow(x,2),F(4));let term=div(pow(div(x,F(2)),n),F(fac(n))),sum=term;for(let k=1;k<=14;k++){term=div(mul(term,x2),F(k*(n+k)));sum=plus(sum,term)}term=div(mul(term,x2),F(15*(n+15)));return {lo:sum,hi:plus(sum,div(term,sub(F(1),div(x2,F(16*(n+16))))))}}
+function expUpper(x){let term=F(1),sum=term;for(let k=1;k<=18;k++){term=div(mul(term,x),F(k));sum=plus(sum,term)}term=div(mul(term,x),F(19));return plus(sum,div(term,sub(F(1),div(x,F(20)))))}
+const x=mul(F(4),beta),zlo=div(mul(F(2),I(1,x).lo),x);if(!gt(zlo,expUpper(F(1904,1000))))throw Error('log z0');
+for(let [k,ru,c] of [[1,F(267,1000),F(221,1000)],[2,F(471,1000),F(185,1000)]]){let x=mul(F(k),beta);if(!gt(ru,div(I(2,x).hi,I(1,x).lo)))throw Error('Bessel ratio '+k);if(!gt(mul(F(119,1000),mul(F(2),sub(F(1),pow(ru,2)))),c))throw Error('group constant '+k)}
+for(let [m,lo,ru,constant] of [[2,F(143,1000),F(267,1000),F(265,1000)],[3,F(1311,10000),F(471,1000),F(204,1000)]]){let t=mul(F(m),beta),zl=div(mul(F(2),I(1,t).lo),t);if(!gt(zl,expUpper(mul(F(m*m),lo))))throw Error('sharper log z0');if(!gt(mul(lo,mul(F(2),sub(F(1),pow(ru,2)))),constant))throw Error('sharper group constant')}
+console.log('PASS sharper whole-component group .204 and .265');
