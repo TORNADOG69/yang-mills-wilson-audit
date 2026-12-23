@@ -27,4 +27,8 @@ assert("all higher k ratio < 1",lt(mul(Q(3,2),pow(t,3)),Q(1)));
 assert("short-square arrival row",lt(add(mul(Q(3),sh),mul(lo,vL)),mul(rho,vS)));
 assert("long-square arrival row",lt(mul(Q(4),sh),mul(rho,vL)));
 assert("nonsquare arrival row",lt(mul(Q(5),mul(lo,vL)),mul(rho,vN)));
+for (const [A,b] of [[6,Q(69,1000)],[7,Q(3462,100000)],[8,Q(1754,100000)],[9,Q(889,100000)]]) assert("epsilon"+A+" directed upper",lt(eps(A),b));
+assert("dependent-word A9 fanout",lt(mul(mul(mul(Q(19),Q(137,1000)),pow(Q(508,1000),4)),Q(101,100)),Q(176,1000)));
+assert("large-word fanout decreasing",lt(mul(mul(Q(21,19),Q(508,1000)),Q(1000,999)),Q(1)));
+for (const [A,m,b] of [[5,2,Q(137,1000)],[6,3,Q(69,1000)],[7,6,Q(3462,100000)],[8,11,Q(1754,100000)],[9,20,Q(889,100000)]]) assert("mixed slot A"+A,lt(mul(mul(Q(m-1),b),Q(1000,1000-A)),Q(18,100)));
 console.log("ALL EXACT RATIONAL CHECKS PASS");
