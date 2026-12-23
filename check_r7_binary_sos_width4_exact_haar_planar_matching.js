@@ -1,0 +1,22 @@
+// Exact rational matching-recovered cavity transfer upper, width4 two zero separators
+const gcd=(a,b)=>{if(a<0n)a=-a;while(b){let r=a%b;a=b;b=r}return a||1n};const F=(a,b=1)=>{a=BigInt(a);b=BigInt(b);let d=gcd(a,b);return [a/d,b/d]},plus=(a,b)=>F(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),sub=(a,b)=>F(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),mul=(a,b)=>F(a[0]*b[0],a[1]*b[1]),div=(a,b)=>F(a[0]*b[1],a[1]*b[0]),pow=(a,n)=>F(a[0]**BigInt(n),a[1]**BigInt(n)),gt=(a,b)=>a[0]*b[1]>b[0]*a[1];
+const fac=n=>{let z=1n;for(let i=2;i<=n;i++)z*=BigInt(i);return z};
+function I(n){let t=F(14n**BigInt(n),25n**BigInt(n)*fac(n)),S=t;for(let k=1;k<=6;k++){t=mul(t,F(196,625*k*(n+k)));S=plus(S,t)}t=mul(t,F(196,625*7*(n+7)));return {lo:S,hi:plus(S,div(t,sub(F(1),F(196,625*8*(n+8)))))}} 
+const r=div(I(2).hi,I(1).lo),zExact=mul(F(25,14),I(1).hi),z=F(11653,10000),a=F(4912,10000),t=F(9054,10000),lam=F(180,100),eta=F(967,1000);
+if(!gt(z,zExact)||!gt(a,mul(r,pow(zExact,4)))||!gt(t,mul(r,pow(zExact,8))))throw Error('rational envelope');
+if(!gt(mul(pow(eta,9),pow(mul(F(25,14),I(1).lo),2)),F(1)))throw Error('eta exact z0 recovery bound');
+const width=4,n=16,pop=x=>{let k=0;for(;x;x>>=1)k+=x&1;return k},ok=(u,v)=>{for(let j=0;j<width-1;j++){let a=(u>>j)&3,b=(v>>j)&3;if((a===1&&b===2)||(a===2&&b===1))return false}return true};
+const states=[];for(let u=0;u<n;u++)for(let v=0;v<n;v++)if(ok(u,v))states.push([u,v]);const ix=new Map(states.map(([u,v],i)=>[u*n+v,i]));
+const bit=(x,j)=>j<0||j>=width?0:(x>>j)&1,bd=(u,v,j)=>{let a=[bit(u,j-1),bit(v,j-1),bit(u,j),bit(v,j)];return a.some(y=>y!==a[0])};
+const x=[70505840,14845437,15157487,15416290,15157487,3182053,15732502,15909075,14845437,3125726,3182053,3236852,15416290,3236852,15909075,16200004,72276601,16149635,15396181,16622828,3450074,15920002,15218672,3399889,3233170,16904929,3510302,16221307,72534604,16281184,15474925,15799895,14529675,16325585,3414334,3250684,16004677,14738167,80681174,15604915,15562697,14339948,15137489,13483608,18158640,3512258,3264605,3013682,15349593,13701721,72534604,16325585,16281184,3414334,15799895,16004677,15474925,3250684,14529675,14738167,79533242,17751344,17844830,3707459,16018058,16973470,3523023,14752623,80809161,15742949,14999629,15742949,14773360,13596560,14999629,13596560,12513441,89893035,17378678,15055958,13910786,17498649,3604202,14164384,13510519,16665755,3415475,13039459,12439642,72276601,15218672,16622828,16904929,16149635,3399889,3450074,3510302,15396181,3233170,15920002,16221307,74097534,16552816,16884351,16552816,3699536,3505518,16884351,3505518,16243530,79533242,17844830,16973470,17751344,3707459,3523023,16018058,14752623,88462447,17113178,17060002,15732455,19746215,3817405,3543447,3264086,15363804,13717305,80681174,18158640,15562697,3264605,15137489,15349593,15604915,3512258,14339948,3013682,13483608,13701721,88462447,19746215,17060002,3543447,15363804,17113178,3817405,15732455,3264086,13717305,89893035,17498649,16665755,15055958,14164384,13039459,17378678,3604202,3415475,13910786,13510519,12439642,100000000,19330515,16733651,15453938,16733651,3442769,13582519,12960305,19330515,3738265,3442769,3161542,15453938,3161542,12960305,12371881];
+if(states.length!==178||x.length!==178||x.some(v=>v<=0))throw Error('states');
+for(let i=0;i<states.length;i++){let [u,v]=states[i],sum=F(0);for(let w=0;w<n;w++)if(ok(v,w)){
+ let P=bit(v,0)+bit(v,width-1)+pop((v^(v>>1))&((1<<(width-1))-1))+pop(v^w),B=0,Q=0,N=0;
+ for(let j=-1;j<=width;j++){let q=bit(v,j),diff=[bit(u,j),bit(v,j+1),bit(w,j),bit(v,j-1)].map(y=>y!==q);if(diff.some(Boolean))B++;if(diff.every(Boolean))Q++;if(diff.filter(Boolean).length===2&&diff.some((x,k)=>x&&diff[(k+1)%4]))N++}
+ for(let j=0;j<=width;j++)if(bit(v,j-1)===bit(v,j)&&bd(u,v,j)!==bd(v,w,j))N++;
+ for(let j=-1;j<=width;j++)if(bit(u,j)===bit(v,j)&&bd(u,v,j)!==bd(u,v,j+1))N++;
+ sum=plus(sum,mul(F(x[ix.get(v*n+w)]),mul(mul(pow(a,P),pow(z,B-Q)),pow(eta,N))));
+ }if(gt(sum,mul(lam,F(x[i]))))throw Error('Collatz upper row '+i)}
+if(!gt(pow(F(9995,10000),6144),mul(mul(pow(t,6144),pow(lam,1024)),F(178))))throw Error('finite trace pressure');
+if(!gt(sub(F(1),pow(F(14,75),36)),pow(F(9995,9996),36)))throw Error('all label tail');
+console.log('PASS recovered width4 binary SOS, rho<1.80, Lx>=1024 all labels<.9996^baseArea');
