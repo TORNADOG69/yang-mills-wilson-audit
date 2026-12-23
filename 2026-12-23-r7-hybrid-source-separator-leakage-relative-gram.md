@@ -1,0 +1,107 @@
+# Source-relative separator leakage in the positive dense/smooth cap hybrid
+
+Status: exact conditional leakage estimate for the audited restricted hybrid's positive seam law; required relative Gram criterion; actual smooth-annulus plus small log-factor counterexample and asymptotically sharp source ratio. No full Wilson comparison, no registered #64 source substitution, no continuum claim.
+
+## 1. Input and source/filtration scope
+
+Read the audited hybrid 2026-12-23-r7-cap-conditioned-dense-smooth-hybrid-positive-network.md and stability 2026-12-23-r7-small-log-polymer-stability-of-cap-network.md. Positive exact seam measure has old smooth factors (private block surface character factors) and new positive factors exp(Φ_j) obtained from convergent real signed dense log. At finite volume these are genuine positive functions of seam states. Individual dense activities are not positive internal probability laws; do not define a microscopic dense-source conditional expectation from them. The theorem below concerns a seam-local actual P, or a real L² source in disjoint positive private smooth blocks whose conditional expectation given all seams is a function of its own fixed cap scope A. For latter source and seam-only observation σ-fields replace it by this exact conditional function (tower). Arbitrary fixed rooted polynomial on those supports, including multi-trace and signed time filter wholly inside region, allowed without changing coefficients. If raw exterior observables are included, require separately verified conditional factorization reducing their observations to the chosen seam variables; not asserted here.
+
+Let X be a near separator cap set, A source cap set inside, Z cap variables outside near separator (all disjoint), W⊂Z far observation cap set. N=σ(X,Z), F=σ(W), so F⊂N exactly. The ordinary tower E[P|F]=E[E[P|N]|F] NEVER fails for these genuine nested σ-fields. What the dense log factors can break is the extra Markov claim E[P|N]=E[P|X]. Assume deleting/pinning X disconnects A from Z in the OLD smooth factor graph: no old smooth factor that survives with >1 unfixed arguments bridges the resulting partition. This is a hypothesis on actual hyperedge scopes, not just drawing a geometric cut through faces. New dense log factors may cross.
+
+Use β≤2.5 and existing weighted factor incidence path proof, with nonbacktracking row ratio q≤.995 and arrival potentials p∈[.8,2], root weighted first-step destination mass≤1.302. For new factors define
+ δ=sup_v Σ_{j:v∈S_j} (|S_j|−1) e^{σ L_j} ||Φ_j||∞≤.001,
+where L_j bounds geometric step length, and choose σ to fit old area tilt .001 A and actual hybrid dense tilt L_C (in hybrid σ=1/(10ℓ), δ≤1536·2^-990). For log factor use η_j=tanh(osc Φ_j/2)≤||Φ_j||∞. Old smooth step η_f=ε_A. Positive factor pin-deletion path recursion holds in class allowing inconsistent factorwise pins, as previously audited; partial pinning only decreases effective scopes. Countable factors via uniform finite-volume log convergence.
+
+## 2. Weighted bypass influence has an additional small dense factor prefactor
+
+In the conditional law given arbitrary X pin, each surviving factor path from v∈A to t∈Z contains at least one NEW dense log factor, by the OLD smooth separator hypothesis. Let P_bypass(v,t) be symmetric path overcount of product of step η_f over nonbacktracking walks avoiding pinned X and containing at least one dense edge. It bounds exact single-site influence by the prior deletion recursion; extra pins (needed for joint coupling) cannot increase this path set or create an all-smooth route.
+
+Quantitative weighted row bound: work on arrival states (vertex, incoming factor type/index) with old potential p∈[.8,2]. Existing rows after tilt have normalized sum≤q≤.995. The dense-only transition row normalized sum ≤2δ/.8=2.5δ, since each outgoing dense choice destination potential≤2. Root no-incoming dense destination mass≤2δ, full root destination mass≤1.302. Mark one dense step along every bypass path (e.g. first one); overcount by all choices of marked dense step, unrestricted earlier/future nonbacktracking walks. If marked step is first, total terminal unweighted tilted mass ≤(2δ/.8) Σ_{l≥0} q^l. If marked step is later, total ≤(1.302/.8)(2.5δ) Σ_{k,l≥0} q^(k+l). Potential ratios telescope along path; terminal stripping loses at most1/.8. Therefore uniformly in root v,
+ Σ_t e^{σ d(v,t)} P_bypass(v,t) ≤ 7 δ/(1−q)^2.
+Here exp of lattice distance is bounded by product of the old/new allotted step tilts by triangle inequality; adding root terminal walks only enlarges. Constant7 is conservative (2.5δ/(1−q)+4.069δ/(1−q)^2≤6.569δ/(1−q)^2). Symmetry of path weights under reversal unaffected by potential trick. This proof uses same original row contraction after pins or original unrestricted overcount, not a fresh uniform row hypothesis.
+
+Joint conditional influence between disjoint sets A,Z under any pin X: telescope changes in A coordinates with remaining A pins fixed, and sequential couple Z coordinates conditional on matched prefixes, as in prior multi-cap theorem. Additional pins in same factorwise class preserve no-old-path property. Thus both directional joint TV coefficients ≤Σ_{v∈A,t∈Z}P_bypass(v,t). Let R=d(A,Z)=min geometric distance. Symmetric row bound gives
+ **Δ(A,Z|X), Δ(Z,A|X) ≤ ℓ_leak := min(1, [7 δ/(1−q)^2] min(|A|,|Z|) exp(−σ R)).**
+Finite volume positive log factors have bounded relative joint-to-product marginal density on these sets (incident factor range sums finite, unary reference arbitrary); compact conditional operator oscillation proof upgrades to conditional normalized L² maximal correlation ≤ℓ_leak, uniformly X. For fixed A the factor min sizes is bounded even if Z is entire huge exterior. The dense prefactor is very small in the actual restricted hybrid and decays exponentially with R, but the source near norm may be much smaller.
+
+## 3. Exact actual near/far decomposition and relative Gram criterion
+
+Center P by actual global mean. Define
+ h_N=E[P|N], h_X=E[P|X], h_F=E[P|F], r=h_N−h_X.
+Because X⊂N, r⊥h_X and ||h_N||²=||h_X||²+||r||². Conditional maximal correlation in §2, applied pointwise given X=x to P(A) and all functions of Z, yields
+ **||r||² ≤ ℓ_leak² E Var(P|X).**
+If P is a raw private-block source replaced by boundary conditional Q(A), apply with E Var(Q|X), possibly smaller; using P gives a valid weaker bound. Source mean after pin need not vanish: center conditionally exactly. No sup amplitude used.
+
+Let ρ be actual maximal correlation between disjoint X and W in the FULL hybrid seam law. Prior weighted path bound gives ρ≤min(1,C_0 min(|X|,|W|) exp(−σ d(X,W))), or sharper restricted tensor/product result when available. Since h_X centered,
+ ||h_F||=||E[h_N|F]|| ≤ ρ ||h_X|| + ||E[r|F]|| ≤ ρ sqrt(||h_N||²−||r||²)+||r||.
+This uses only tower for genuine nested F⊂N, never assumes h_N cap-only. Consequently if h_N nonzero and t=||r||/||h_N||,
+ **||h_F||²/||h_N||² ≤ min(1,[ρ sqrt(1−t²)+t]²).**
+A sufficient source-specific condition is ℓ_leak² E Var(P|X) ≤ η² ||h_N||² with ρ+η<1, then ratio≤(ρ+η)². If near forecast identically zero far is zero; no divide by zero.
+
+For a fixed polynomial family P_c=Σ c_λ Φ_λ on the actual source scope, define G_N actual near forecast Gram, G_res the Gram of Φ_λ−E[Φ_λ|X] after centering, G_r the leakage difference Gram. Exact linear reasoning gives
+ G_r ≤ ℓ_leak² G_res
+in Loewner order (singular channels allowed). An independently checked inequality ℓ_leak² G_res≤η²G_N on actual coefficient span is sufficient; for one actual c just require its quadratic form. Equivalently directly prove G_r≤η² G_N, possibly sharper. This identifies the missing calibration: it is a near-source-relative comparison, not a total variance or absolute activity bound. Fixed finite rank alone does not bound the ratio G_res/G_N, and a polynomial local variance lower bound does not control long conditional forecast attenuation. No comparison between different period measures is provided.
+
+## 4. Explicit positive cap model obstruction even with genuine old smooth bridge and fixed rooted source
+
+Take three disjoint cap loops S,X,Y, base positive smooth annuli of areas A (S→X) and B (X→Y), integrated kernels Q_A,Q_B as in prior note. Add a single extra positive long-scope log factor Φ(S,Y)=log Q_C(S,Y), an ordinary private smooth annulus between S and Y, but regarded as a new log edge crossing old separator X. This is an actual positive integrated Wilson cap-triangle (when realized by disjoint private annuli); it is not claimed to arise from the specific dense signed polymer expansion. It refutes inference from the small weighted log norm alone. Couplings all ordinary positive at fixed β∈(0,2.5]. Areas can be increased by detours; abstract cap network exact formulas do not require an embedding in physically ordered planar cuts. Take C→∞, A=2C and B fixed or growing. Let α=r_1^A, ε=r_1^C, τ=r_1^B; then α=o(ε), ε→0. The scope has size 2, log sup O(ε), since Q_C=1+εχ_1(S)χ_1(Y)+O(ε²) uniformly. For any allowed distance bound L_Φ proportional to C with σ L_Φ<(-log r_1) C minus a fixed positive fraction, as in hybrid where σ very small and surface area controls geometric length, its weighted log row norm exp(σ L_Φ)||Φ||∞→0. In particular at all sufficiently large C it satisfies arbitrarily stringent small δ. This keeps long-range edge cost explicit.
+
+The exact fixed rooted source P=χ_1(S) (contractible fundamental trace) is centered by simultaneous cap center flip (all three kernels invariant under flipping both endpoints). Old base alone has nonzero near response αχ_1(X). Under new exact joint law
+ dμ∝Q_A(s,x)Q_B(x,y)Q_C(s,y)dHaar^3.
+For near N=σ(X,Y), far F=σ(Y), denominator of source conditional is
+ ∫ Q_A(s,x)Q_C(s,y)ds=Q_{A+C}(x,y)=1+O(α ε)
+by character orthogonality, uniformly. The numerator is αχ_1(x)+εχ_1(y)+O(α ε): each single-factor contribution exact, product of deviations bounded uniformly by O(αε). Thus
+ h_N=αχ_1(X)+εχ_1(Y)+O(αε)
+uniformly, and h_N/ε→χ_1(Y) since α=o ε. Actual X,Y marginal proportional Q_B(x,y)Q_{A+C}(x,y), differs from normalized Q_B law by O(αε) uniformly in relative density (Q_B positive). Its Y marginal→Haar, Eχ_1²→1. Tower gives h_F/ε→χ_1(Y) uniformly, so
+ **||h_N||²/ε²→1, ||h_F||²/ε²→1, actual relative ratio→1**
+despite the added weighted log norm→0 and old near source response not identically zero. If B→∞, actual X–Y maximal correlation→0 also by factor kernel bound Q_B Q_{A+C}→1. Thus ordinary separator mixing can be excellent but leaked signal dominates actual small near norm. The source is fixed, not selected to cancel depending on A,B,C. It is a gauge-invariant trace observable, not the registered full shear. This counterexample concerns arbitrary small positive long log factors satisfying the stability input, not a construction of the exact dense log cluster λ from the hybrid or full isotropic Wilson.
+
+## 5. Sharper source-relative bypass scaling in same triangle
+
+The same explicit model gives quantitative ratio throughout the competition α versus ε. For α,ε→0 and any B≥4, using the near expansion and marginal relative density 1+O(αε) vs Q_B, exact Q_B character moment Eχ_1(X)χ_1(Y)=τ,
+ ||h_N||²=α²+ε²+2αετ+o(α²+ε²)
+uniformly B. Because conditional X|Y under actual μ differs from Q_B(x,y) Haar by relative density O(αε), E[χ_1(X)|Y]=τχ_1(Y)+O(αε), hence
+ h_F=(ατ+ε)χ_1(Y)+O(αε),
+ ||h_F||²=(ατ+ε)²+o(α²+ε²).
+Therefore if B→∞ and ε/α→k∈[0,∞], actual ratio→k²/(1+k²), including 1 at infinity. This fully normalized calculation exhibits the necessary scale: compare the bypass amplitude to the ACTUAL old transported source amplitude (including cancellations), not the bare local source variance or absolute log smallness. In exact hybrid one must prove appropriate relative suppression for the actual dense cluster insertions or calibrate the near Gram; this general counterexample cannot decide whether their special rooted signed coefficients enforce such a relation.
+
+## 6. Next source-specific target and scope
+
+The hybrid proof supplies a positive cap marginal and tiny path-weighted dense perturbations. The new result proves a rigorous bypass defect bound with a dense prefactor and actual source residual Gram. It narrows required new work to a relative bound on leak near forecast channels (or a direct source-specific cancellation comparing dense cluster derivatives with smooth source propagation), rather than another absolute decay argument. Elementary dense mixed coupling derivatives are not arbitrary positive microscopic observables in signed dense interior, so their normalized source forecast requires separate representation. Full Wilson decomposition into this restricted hybrid, actual registered #64 support/physical normalization, and β→∞ continuum uniformity all remain unproved. No repo writes.
+
+## 7. Constructive relative calibration for a genuinely shielded source with fixed-band last tube
+
+The absolute bypass bound CAN be converted to a source-relative theorem in a nontrivial restricted hybrid geometry, even if the source signal has already become arbitrarily small through a long root chain. Assume:
+
+1. Source cap S connects through an arbitrary-length chain of ordinary single-sheet smooth annuli to one cap U. All internal chain cap priors Haar, no extra unary/smooth factors or dense log scopes touching the source-side interior (including S, excluding U). Private annulus interiors separate. The full outer network attaches to source chain only through U. Couplings along root chain may vary. P is any fixed finite gauge-invariant cap polynomial of degree≤d (or arbitrary raw cap matrix-entry polynomial whose gauge-class Haar projection has fixed finite character band n≤d). It may be signed and have arbitrary cancellations. This is a restricted one-cap source, not the registered full shear. A fixed polynomial in raw seam variables has a finite character band under integration against χ_n(H) by Peter–Weyl in each raw link, so no elementary trace substitution needed.
+2. After integrating root chain, U prior Haar and exactly one remaining nonunary OLD smooth factor Q_a(U,X), a fixed area a annulus to near cap X, with β_p∈[1,2.5]. No unary at U. All other outer positive factors arbitrary subject to hybrid assumptions. Dense log factors may touch U and cross X, but total nonunary sup range incident U ≤δ, a consequence of weighted log budget. Old separator X disconnects U from all other exterior cap states Z. Near N=σ(X,Z), far F=σ(W⊂Z). Extra outer unobserved caps may be integrated if their base factors have no U dependence other than the same bounded log tilt.
+3. Actual marginal density of X wrt Haar bounded below κ_X>0 uniformly. This follows directly from hybrid local factor ranges if total unary log oscillation at X bounded by L_X: since ≤6 old nonunary smooth factors, ε≤.284, and new incident log sup sum≤δ,
+ κ_X≥exp(−L_X−2δ)[(1−.284)/(1+.284)]^6.
+Indeed conditional raw factor product ratio max/min has that reciprocal, and marginal inherits the same lower density. Arbitrary unbounded unary fields would invalidate a uniform κ_X assumption and are not silently allowed here.
+
+By exact character convolution through shielded root chain, centered h_U=E[P−EP|U] is a finite class polynomial in χ_n(U), n≤d, including possibly constant from actual centering. Its coefficients may be incredibly small or cancel, but no lower bound on individual coefficients is assumed. In particular root chain length/area does not enter the following calibration. Exact root separation gives h_N=E[h_U|X,Z], h_F=E[h_U|F].
+
+Given exterior X=x,Z=z, the conditional U density is proportional to Q_a(u,x) e^{V(u,x,z)} Haar, where |V|≤δ after omitting U-independent log terms. Base Q_a(u,x) is normalized Haar density. Relative conditional density to base lies in [e^(−2δ),e^(2δ)] (integrating outer unobserved variables independent of U in base preserves same bounds). Thus
+ |h_N(x,z)−(S_0 h_U)(x)|≤(e^(2δ)−1) sqrt(1+b_a)||h_U||_Haar,
+where S_0 is the Haar annulus convolution and b_a≤.284. Cauchy-Schwarz in Q_a proves the bound; constants unaffected but no need to use that refinement. On finite character band, S_0 diagonal with positive eigenvalues product over a faces of r_n(β_p), every n≤d at least λ=r_d(1)^a>0 by monotonicity of Bessel ratios. Therefore
+ **||h_N|| ≥ c_d ||h_U||_Haar, c_d=√κ_X λ−(e^(2δ)−1)√(1+b_a).**
+All norms actual except labeled Haar. If c_d>0 this is an actual source-relative last-step lower independent of root chain length or cancellations. It does NOT compare near signal to bare P variance. Also actual U marginal density≤e^(2δ)(1+b_a) by conditional bound, so ||h_U||≤e^δ√(1+b_a)||h_U||_Haar.
+
+Apply §§2–3 to source h_U(U) (single-cap scope), exactly the source entering near forecast, rather than bare P. Leakage ratio obeys
+ ||r||/||h_N|| ≤ η_d := ℓ_leak e^δ√(1+b_a)/c_d.
+Thus **||h_F||²≤min(1,(ρ+η_d)²)||h_N||²** with ρ≤C0 exp(−σ d(X,W)), ℓ_leak≤[7δ/(1−q)^2] exp(−σ d(U,Z)). Genuine relative contraction whenever ρ+η_d<1. The loss from very long source chain cancels exactly; local last-step finite-band singular floor is what converts an absolute bypass estimate into a relative one. If h_U=0 everything vanishes. This theorem still needs root shield and one fixed-area final conduit (or a separately certified finite-band local operator lower), not generic hybrid geometry.
+
+Explicit admissible constants in actual restricted hybrid: δ≤1536·2^−990<2^−979, q≤.995. Take a=4 smooth prism, degree d≤32, L_X≤log 2 (including no unary). We have I_1(1)<1 from elementary positive series, so r_d(1)≥2^(−(d+1))/(d+1)!≥2^−231 for d≤32 (33!<2^(6·33)). Hence λ≥2^−924. Since old factor ratio (1−.284)/(1+.284)>1/2 and unary lower≥1/2, κ_X≥2^−8 for this tiny δ, √κ_X≥2^−4. The error term (e^(2δ)−1)√1.284≤8δ<2^−976, giving c_d≥2^−929. Also ℓ_leak≤280000δ<2^−960 and e^δ√1.284<2, hence η_d<2^−30 even WITHOUT source-to-outside distance improvement. Consequently whenever far set distance makes ρ≤1/2, actual ratio≤(1/2+2^−30)^2, uniformly arbitrary root-chain length and polynomial coefficients in that fixed band. These very conservative degree/area constants are explicit; no assertion all possible registered coefficients have d≤32 or fit the one-cap shield. This is a meaningful positive source-calibration result in the actual restricted hybrid law, not a continuum claim.
+
+### 7a. Fixed multi-cap source, nonlinear polynomial and total degree budget
+
+The preceding calibration extends to s independent shielded source-cap chains S_i→U_i, each arbitrary length, with last fixed-area a_i annulus U_i→X_i. Interactions among outer X_i and other outer caps are allowed through the full hybrid; no old smooth couplings involving U_i other than its own final annulus and incoming shield chain. Dense scopes may couple U_i to each other and exterior, incident total sup ≤sδ by union bound. Root chains have no other active factors on their interiors, hence conditional joint root law given U_i factorizes, but the source P itself may be ANY nonlinear polynomial on all root caps, products, signed sums, multi-traces. Source insertion does not change Gibbs law. Under actual centering, h_U is a finite tensor class band Σ_{n_i} c_{n_1,...,n_s} ∏χ_{n_i}(U_i) with total degree Σ n_i≤D if P has that fixed total character degree (in particular finite holonomy polynomial total degree D; fixed raw cap polynomial degree gives a conservative total bound by Peter–Weyl on disjoint raw seams). No additive-source restriction or separate source variance comparison.
+
+Base last conditional kernel is ∏ Q_{a_i}(U_i,X_i), normalized Haar on U group at fixed X. Actual conditional ratio to base lies in [exp(−2sδ),exp(2sδ)]. Tensor annulus singular floor on total-degree band at β≥1 and max a_i≤a_* is at least λ_D=r_D(1)^{a_*}, NOT r_D(1)^{s a_*}: decreasing successive Bessel ratios give r_{n+m}≤r_n r_m (multiply the m later ratios bounded by first m), hence ∏ r_{n_i}(1)≥r_{Σ n_i}(1)≥r_D(1). Tensor eigenvalues ∏ r_{n_i}^{a_i}≥(∏ r_{n_i}(1))^{a_*}. This remains true after arbitrarily long source chain transport, which changes only coefficients.
+
+Joint X-group marginal density lower wrt product Haar at least κ_{X,s}=exp(−Σ_i L_{X_i}−2sδ)[(1−.284)/(1+.284)]^(6s), by conditional ratio range of incident factors (overcount allowed). As before
+ ||h_N|| ≥ c_{D,s}||h_U||_{Haar^s},
+ c_{D,s}=√κ_{X,s} λ_D−(exp(2sδ)−1)(1+.284)^(s/2).
+Actual U marginal density upper ≤exp(2sδ)(1+.284)^s. Old separator full X group disconnects U group from Z. Apply bypass inequality with source scope U group (min count≤s) and get η_{D,s}=ℓ_leak exp(sδ)(1+.284)^(s/2)/c_{D,s}. Same exact relative far ratio≤min(1,(ρ+η_{D,s})²), ρ≤C0 s exp(−σ d(X,W)).
+
+For the explicit hybrid constants and s≤4, total degree D≤32, each final a_i=4, unary log osc L_Xi≤log2: λ_D≥2^−924 as above, κ_{X,s}≥2^−8s, so principal lower≥2^−940. Error ≤32δ<2^−974, giving c≥2^−941. Also ℓ_leak≤4·280000δ<2^−958 and actual U density square-root multiplier exp(sδ)(1+.284)^(s/2)<2, hence η_{D,s}<2^−16. For ρ≤1/2 by sufficient far distance, exact actual ratio≤(1/2+2^−16)², independent of root chain lengths and source coefficient cancellations. This fixed multi-cap result includes nonlinear source couplings/multi-trace polynomials, but shielded independent source-transport domains and fixed final conduits remain necessary assumptions. It does not establish the registered #64 geometry or a full-lattice comparison.

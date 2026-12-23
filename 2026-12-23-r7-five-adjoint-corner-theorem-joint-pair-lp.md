@@ -1,0 +1,17 @@
+# Five-adjoint-corner theorem from exact adjacent joint-pair surgery
+
+For any fixed 4D even-period nondegenerate Wilson character assignment with F fundamental and A adjoint faces, all others trivial, at most FIVE adjoint faces per raw vertex, we prove
+  |term| ≤ .999^(F+A), beta_p≤2.5.
+No support sum, connected source normalization or continuum claim.
+
+Use exact adjacent pair surgery note 2026-12-23-r7-adjacent-two-adjoint-joint-surgery.md and prior four-corner theorem. For every old fundamental graph H and absent edge subset T, set upper U_empty=1, U_T=0 when a node with old degree0 has exactly one adjoint incidence. Else compute U_T via minimum of (i) the earlier average single-adjoint inequality and (ii) the new average of all eligible adjacent-pair inequalities (if any). All coefficients of lower subset R_B>0 substituted by existing U_B; negative coefficients dropped using exact nonnegative squared tensor norm. This processes subset sizes in increasing order. For eligible I={uv,uw}, after doubling all edges T\I, the shared node must have degree4 and leaf degrees 4 or6; these are the three exact conditional class cases with Λ=7/4,15/8,31/15. Other pairs simply omitted; single-edge bound always remains. The new control closes the prior single-edge LP feasible countermodels without any assumption of a sign for original scalar spin foams.
+
+Exact singleton calibration data: prior triangle and three 4-cycle masks from four-corner note; added five old graph masks1769471,3668863,3514367,3537407,6725631. Their missing-edge K counts all independently direct-replayed by check_r7_dense_five_corner_singleton_calibrations.js; pairing tuple counts 820125 for c19 pentagons, 273375 for two c18 graphs, 164025 for final c18 graph. The actual r=9K/[Z4(m+2)(n+2)] is bounded by its recorded upper thousandth (strict exact cross multiplication). Every other singleton uses general weighted same-loop L(m,n). All nine calibrations are explicit in final checker, no dependence on a black-box large K table.
+
+With Q_H=2^c J_H and c=old fundamental corner count, exact rational acceptance criterion at each vertex is
+  254^c 567^k Q_H² U_T² < 999^(c+k),
+where k adjoint corner count; pure empty row uses equality. This is the same density allocation as four-corner theorem. Multiply fourth roots and distribute every face equally across its four corners; gives .999^(F+A). Exact checker check_r7_direct_adjoint_five_corner.js passed all 560 previously checked pure graph orbit records and all admissible absent subsets of sizes1–5:
+  5668, 30753, 111099, 298104, 629030.
+Diagnostic max per occupied-face factors by k1–5: .8868073548, .9215023641, .9659557407, .9728487180, .9969273867. All acceptance comparisons are rational BigInt, diagnostic floats not used. A .997 bound could likely also pass nonempty k5, but current certified q=.999; no stronger claim necessary.
+
+Independent corrected pair checker check_r7_adjacent_adjoint_joint_outside_classes.js: distinct stub positions preserved even if same outside path label, exact maxima 7/4,15/8,31/15 verified over all 57 classes. Prior dense triangle and four-cycle singleton replay checkers remain prerequisites. Combined all-k5 checker completed PASS. These are finite local graph inequalities and fixed-support exponential coefficient estimates. The full 4D representation-support entropy and connected normalization remain unproved.
