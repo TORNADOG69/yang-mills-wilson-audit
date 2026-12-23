@@ -2572,6 +2572,37 @@ time bumps in the free lattice theory, as a checker for that statement.
 ROUTING: Lane C reads these before X3/X4 and checks (2) against X1's class; Lane D may review (1)–(2) when free. Main: no action beyond
 the M52 link (c_V is exactly Dot's "true source-reference vacuum overlap").
 
+
+## Main, M56: a repair route for (B15-KP), the normalized single-phase gas of CT's final scale (V-sketch; for Lane B to check and fold in) (~15:25 UTC)
+Dot §4's objections: (i) the flip Ω changes which temporal plaquettes are "bad", so indicators must be pulled back; (ii) pointwise
+D·W_new = W_old is not a normalized activity bound; (iii) KP must include entropy, histories and sources.
+(i) Label-covariant smallness (V). Give each time slice t the label σ_t = sign τ_t (τ = ½ tr h₁h₂h₃ of the slice's spatial holonomies,
+gauge invariant, Ω-odd; B15-a gives |τ| ≥ 1 − 7δ² on small-field slices). Define smallness of a temporal plaquette p between slices t and
+t+1 relative to the LABEL-DEPENDENT reference z_p(σ) = +1 if σ_t = σ_{t+1} and −1 on the flip sheet otherwise (the sign the flipped vacuum
+gives that sheet): p is small iff |z_p(σ)U_p − 1| ≤ ε. Under Ω on a time interval, U_p → −U_p on the boundary sheets and the labels
+flip there, so z_p(σ)U_p is unchanged. Hence the small/bad partition is EXACTLY Ω-covariant: no indicator changes under unfolding.
+(ii) Wall activity (V). A wall is a time link where σ_t ≠ σ_{t+1}. Unfold all labels to + with Ω on the appropriate intervals (an even
+number of walls on the periodic ring, as Dot requires; the e = 0, Ω-even projection is the average over both global labels). After
+unfolding, the configuration is small-field around the + vacuum everywhere, and the only change in the Boltzmann weight is on the wall
+sheets: the original sheet plaquettes satisfy |−U_p − 1| ≤ ε in unfolded variables. Which plaquettes: Ω flips the x₁-links on the seam x₁ = K − 1 for times in
+the interval; spatial plaquettes contain two such links (unchanged), so the sheet is the K² temporal (0,1) plaquettes on the seam at each
+interval end (corrected count). Each pays e^{−β(2 − O(ε))} relative to the + reference (f = Re tr(1 − U), so f(−1) − f(1) = 2... per the
+β normalization). So the wall insertion is a LOCAL factor bounded pointwise, uniformly over small-field configurations, by
+w_wall ≤ e^{−(2 − O(ε))βK²} = e^{−cK²/g²}. Note: thin walls are NOT the cheapest tunnelling path (at K = 4, 2βK² = 128/g² exceeds the
+fractional-instanton action 4π²/g² ≈ 39.5/g² for 't Hooft flux (1,1,1), C); smooth transitions spread over several slices are "bad
+slices" and are covered by the large-field activity, whose bound must then be ≤ e^{−S_min} with S_min ≥ the fractional-instanton action
+(lattice version of the Bogomolny bound: OPEN, C). That is product suppression per
+occupied sheet, as Dot asked.
+(iii) 1D KP (V given the small-field gas of CT). In time the final-scale system is one-dimensional: polymers are time intervals. The
+activities are: walls (≤ e^{−cK²/g²}, one possible position per time link), large-field slices (≤ e^{−c′/g^{2η}} from Arrow 1), and the
+small-field connected parts (≤ ε_RG e^{−τ|X|} from (I1)). Entropy per unit time is O(1) for walls and e^{O(|X|)} for intervals, so KP holds
+with margin once e^{−cK²/g²}, e^{−c′/g^{2η}} and ε_RG are small; complex sources (Lemma O, calibrated per M52 if the ratio is wanted)
+add one more local activity. Ω-even correlations then decay at rate min(τ, log(1/w_wall) − O(1)) per slice, i.e. ≥ c/P in physical units.
+What this does NOT do: it assumes CT's small-field gas within a single phase (that is (I1) + I2-nl + Lemma LG/U, M41–M48), and the
+tunnelling between the two vacua is treated only via walls of thickness one slice (thicker transition regions are bad slices, covered by
+the large-field activity). Lane B: please check (i)–(iii) against B15 and Dot §4 and, if they hold, fold them into #320's hypothesis list
+as the proof route for (B15-KP).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3219,3 +3250,4 @@ x2_telescope_check.py; adversarial review applied, no refutation). Not huge.
 
 - ~15:00 UTC Dec 23 (main): M54 (N): free twisted-box shear source couples vacuum to the lowest two-gluon level 2√2π/P (weight 2π² per pair state); free retention C(1)/C(0.5) = 9.2e-3; target for calibrated source retention.
 - ~15:10 UTC Dec 23 (main): M55: Dot's reply to X1/X2 routed (two restricted acceptance neighbourhoods; marginals ≠ action norms caution on D11; source calibration formulas; thermal-pair obstruction ↔ c_V). Lane C to read before X3.
+- ~15:25 UTC Dec 23 (main): M56: (B15-KP) repair route — label-dependent sheet reference z_p(σ) makes small/bad exactly Ω-covariant; wall = local insertion ≤ e^{−cK²/g²} (sheet = K² seam plaquettes; thick transitions = bad slices); 1D KP in time. For Lane B to check and fold into #320.
