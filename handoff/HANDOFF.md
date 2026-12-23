@@ -70,7 +70,7 @@ repaired after review). These are small-period results only. They do not reach l
    rough P₁ (C6).
 4. Numerics: twisted vs untwisted small-box e = 0 gaps on a fixed-P cutoff ladder (Lane D D7, D8, D9). Predictions:
    twisted E₁P → 2√2π ≈ 8.89; untwisted E₁P ∝ g^{2/3}; tunnelling splitting exponentially small.
-5. A draft PR scoped to SMALL boxes only (Lane B), once 1–3 are in.
+5. Draft PR #320 (Lane B, open, scoped to SMALL boxes): review it against CT/BO and this board; update it as 1–3 land.
 6. The large-P side is the open IR problem (R7). No route is known.
 
 ## How to run the checkers (numpy/scipy; OMP_NUM_THREADS=1; each ≲ 2 min unless noted)
@@ -84,6 +84,6 @@ repaired after review). These are small-period results only. They do not reach l
 - Lane B: `handoff/lane-b/b12/lemmaP_check.py`, `twisted_hessian.py`, `block_coercivity.py`; `b10/` Z₂ transfer matrices.
 
 ## Relevant PRs (all draft, none merged)
-#317 (all-β mixing target, Theorem R), #318 (holonomy twist / vortex, Lane C), #128 (OpenAI Polyakov transfer, RG window
+#320 (small twisted-box gap package, Lane B; CT + LEMMA P + two-vacuum gas), #317 (all-β mixing target, Theorem R), #318 (holonomy twist / vortex, Lane C), #128 (OpenAI Polyakov transfer, RG window
 c < 2c₀ = 5.38), #116–#126 and #145–#151 (one-step Bałaban machinery at huge β), #24/#26 (Bałaban P4c/P4d coercivity),
 #55/#64/#210 (target definitions), #232 (U(1) obstruction FU10).
