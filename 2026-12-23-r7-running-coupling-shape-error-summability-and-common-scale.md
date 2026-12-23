@@ -1,0 +1,27 @@
+# Running-coupling summability obstruction and projective source transport criterion
+
+23 December 2026. Exact conditional bookkeeping, not a claim about the actual Yang-Mills running trajectory. The original-law microscopic composition proof only reaches M≤β^ε. A later effective-law reset requires both a scale-by-scale accepted law/source interface and a relative physical ratio error that does not diverge over an asymptotically free trajectory.
+
+## 1. Why the present O(1/L) relative residual cannot simply be iterated
+
+Consider a candidate running ladder β_0→∞, β_j decreases to fixed β_B≫1, and blocking ratios L_j≥3 with
+  c_1 log L_j ≤ β_j−β_{j+1} ≤ c_2 log L_j,   L_j≤C β_j^ε,   0<ε<1.
+This is a simplified positive-coupling bookkeeping premise, not proved for the actual selected trajectory. Take the first descent through [B/2,B] for large B=β_0. Each step decreases β by at most C′ log B, so at least c B/log B steps are needed (endpoint rounding harmless). Each L_j^−p ≥ c′ B^−εp in that window. Hence the *budget* Σ L_j^−p in that window grows at least c B^{1−εp}/log B for εp<1. A bound by C L_j^−p on actual errors does not imply the errors attain this lower bound; the point is that the available sum-of-upper-bounds argument cannot ensure bounded accumulated defect. At ε=1/48 the current p=1, or even a squared error p=2, is far too weak. At εp=1, geometric windows yield Σ_{dyadic B} 1/log B, divergent as log log β_0. Choosing maximally allowed L_j≈β_j^ε shows εp>1 is sufficient for uniform summability in the large-β part by comparing each shell: at most C B/log B steps per dyadic shell times C B^−εp, geometric convergence. The fixed small-β final segment is a separate finite/nonperturbative wall.
+
+This does not refute actual microscopic estimates. It says a future reset cannot be closed by blindly summing O(1/L) relative errors. Exact early-stage composition avoids this only within one original chart; it does not yet cover a physical scale.
+
+## 2. Common scalar renormalization cancels exactly; only shape error matters
+
+Let P,Q be centered source vectors in a Hilbert space of the actual normalized measure, and N,F orthogonal conditional-expectation projectors onto near/far observations (or contractions into actual corresponding marked Hilbert spaces; the norm argument only needs linearity). Define D_s(P)=||sP||² for s=N,F, with D_N,D_F>0 in the comparison. Suppose P=cQ+R, c≠0. The exact ratio identity is
+  D_F(P)/D_N(P) = (D_F(Q)/D_N(Q)) × (1+2Re t_F+u_F)/(1+2Re t_N+u_N),
+where t_s=〈sQ,sR〉/(c ||sQ||²) for real c (use consistent complex conjugation for complex), u_s=||sR||²/(|c|²||sQ||²). Common |c|² cancels. If ||sR||≤ε |c| ||sQ|| both s, ε<1, then the absolute log-ratio error ≤2 log[(1+ε)/(1−ε)]. If R projections orthogonal to sQ for both s, the error ≤ log(1+ε²), hence quadratic. But even this is not sufficient for the current slow microscopic error exponent in §1.
+
+A sharper version uses common aligned scalar drift λ, not separate errors: write projected sR=λ c sQ+ r_s for both s with the SAME λ and λ≠−1. Then P=c(1+λ)Q+R′, proj R′=r_s, so only remainder errors normalized by |c(1+λ)| matter. If sR has precisely common proportional correction, ratio is unchanged even if that scalar correction is large or not summable. In actual RG comparisons between measures, apply this vector identity on each common lifted/normalized joint law (or use the exact real-action ratio derivative separately). Do not assume norm comparison between different unrelated spaces is a source identity.
+
+## 3. A concrete sufficient physical reset interface
+
+A successful accepted trajectory with (i) actual source projection/calibration and common scalar coefficient c_j, (ii) matching near/far marks in normalized law, (iii) cumulative *log ratio* defects with bounded total strict budget, (iv) a genuine target-scale source decay q_*<1 beating that defect budget, gives R_0≤q_* exp(Σδ_j)<1 in the ordered regime. The sign direction depends on the particular pullback comparison; the statement assumes the needed one-sided R_j≤exp(δ_j)R_{j+1}. Sufficient δ_j∼β_j^{−1−κ} with κ>0 under minimum decrement c log3, or δ_j∼L_j^{−p} with εp>1 and near-maximal L_j. Better: exact cancellations in δ_j of common source renormalization or opposite near/far action changes; the previously proved source-square marked interpolation derivative is one identity exposing these. Neither ordinary unmarked action norms nor positive source coefficients alone establish δ_j. M53 robust lattice decay at fixed weak coupling, actual source-relative short-arm normalization and period/volume limits are additionally open. No continuum result.
+
+This criterion prioritizes *projective source-shape error* and its near/far difference, not incremental improvement of positive microscopic norm exponents. It is compatible with actual source running dimensions and marks, but those must be supplied; it does not turn an abstract Gaussian reset into Wilson dynamics.
+
+Independent audit PASS: completed dyadic shells entry/exit overshoot O(log B), so number of steps is Ω(B/log B); near-maximal L and lower decrement give O(B/log B). Critical εp=1 budget harmonic in log₂ B, uniform β^(-1−κ) sum controlled by c1 log3 spacing. Ratio formulas and common scalar cancellation correct for real c; for complex and inner product linear in second slot use t_s=〈c sQ,sR〉/(|c|²||sQ||²). The obstruction concerns the sum of available bounds, not a lower bound on the actual errors. No assumption of actual RG trajectory or physical contraction.
