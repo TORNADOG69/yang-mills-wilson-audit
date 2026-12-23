@@ -3,14 +3,14 @@
 **Status, read first.**
 - This is NOT a mass gap result and does not solve the Yang-Mills problem. Its geometry is a fixed small spatial box T³_P with 't Hooft twist
   m = (1,1,1) and infinite Euclidean time. Its target is a FIXED-a VACUUM gap: E₁ - E₀ >= c/P in the e = 0 sector, with c independent of a, for P <= P₁.
-- Even fully proved, it would NOT give the user's ordered limit (a -> 0 first at finite period, then period -> ∞) for the filtered thermal source
+- Even fully proved, it would NOT give the ordered limit (a -> 0 first at finite period, then period -> ∞) for the filtered thermal source
   ratio. An exact positive-transfer model has a uniform vacuum gap and yet a cutoff-first filtered source ratio -> 1 (Dot's audit, item 12 of our
   review). It also says nothing about large P (section 7).
 - PROVED here (elementary, explicit constants):
   - the two classical vacua A₀^± and the center-flip structure;
   - the exact twisted quadratic spectrum, with the finite-a transfer energy 2 asinh(√λ/2) accounted for (quadratic gap >= 3.95/P);
-  - per-scale block coercivity of the scalar/per-color operator;
-  - Lemma P for the scalar (per-color) operator, including near-flat backgrounds with ε <= 1/√72 at d = 4;
+  - per-scale block coercivity of the scalar adjoint covariant Laplacian (per color at the flat twisted background);
+  - Lemma P for the scalar adjoint covariant Laplacian, including near-flat backgrounds with ε <= 1/√72 at d = 4 (off flat backgrounds the colors do not decouple; the statement is for the covariant operator);
   - the final-scale phase-label lemma (ε <= 1/(4K²)) and the Ω₁ unfolding;
   - twist-blindness of large-field bounds;
   - CT as an implication FROM the hypotheses below.
@@ -22,8 +22,13 @@
     e^{-(2-O(ε))βK²} and 1D KP. It is a V-sketch, conditional on the single-phase small-field gas;
   - an explicit P₁;
   - the 1-form (link-averaged) version of Lemma P, beyond the floor. The floor itself at A₀^± is reduced to the untwisted floor (section 5b).
-  Much of (I1) is Bałaban as published (B-pub), not re-proved here.
-- Labels: PROVED = proof in this file; CHECKED = numerics in the checker; B-pub = published, not re-proved; C = literature; GUESS.
+  - the bare-trajectory step: Bałaban's CMP 109/122 Theorem 1 assumes small running couplings, and the step from the bare coupling is deferred there;
+  - global uniqueness of the chart representative (main's M45/M48, V-sketch at K = 4, r <= 0.0244);
+  - HS/Bakry-Émery on convex domains (C);
+  - the twist reading of the published RG (C).
+  Much of (I1) is Bałaban as published but CONDITIONAL on the running couplings (B-pub-COND), not re-proved here.
+- Labels: PROVED = proof in this file; CHECKED = numerics in the checker; N = numerics in the project's lane files only; B-pub = published, not re-proved;
+  B-pub-COND = published under a hypothesis; C = literature; GUESS.
 - Independent audits: main's M29/M33/M34 and Dot's CT audit (branch research/dot-ct-bo-audit-20261223). Every point of the latter was checked, and the
   repairs are adopted (lane-b B19 on the project board).
 
@@ -36,7 +41,7 @@
 - Twisted flat connections have pairwise anticommuting holonomies (h₁, h₂, h₃). Those form a signed orthonormal frame of pure unit
   quaternions. Conjugation is SO(3), which preserves handedness, so there are EXACTLY TWO gauge classes A₀^±, labelled by the gauge
   invariant τ = ½ tr(h₁h₂h₃) = ±1.
-- Representative: the twist eater with U_i = Γ_i = iσ_i on the wrapping links, giving τ = -1.
+- Representative: the twist eater with the quaternion units (i, j, k) on the wrapping links (as matrices Γ_i = -iσ_i), giving τ = ½ tr(ijk) = -1. (With Γ_i = +iσ_i one gets τ = +1, the other class.)
 - A single Ω_j swaps τ. A pair Ω_jΩ_k preserves each class, compensated by the constant gauge transformation Ad(Γ_l).
 - So the ground states are |+⟩ ± |-⟩ with e = 0 and e = (1,1,1), split only by Q = ½ tunnelling (C: García Pérez, González-Arroyo, Snippe,
   van Baal). The e = 0 sector is a quantum sector: it contains exactly one of the two tunnelling-split combinations of the two classical vacua.
@@ -48,7 +53,7 @@
 - There is no zero mode (gauge singular value 2√2 sin(π/2L) > 0).
 - ω_min P = 2√2 L sin(π/2L) ∈ [4.24, √2π) for L >= 3. The quadratic transfer-matrix gap is >= 0.931·ω_min >= 3.95/P, uniformly in a.
 - Flux of single quanta: from the pair parities of Ad(Γ_l), a color-a quantum has e ∈ {(1,0,0), (0,1,1)}-type, never 0. So
-  E₁^{e=0} - E₀ = 2ω_min -> 2√2π/P at quadratic order. Single-quantum energies √2π/P match the literature's leading flux energies (C).
+  E₁^{e=0} - E₀ = 2·(2/a)asinh(aω_min/2) at quadratic order and finite a, which tends to 2√2π/P in the continuum. Single-quantum energies √2π/P match the literature's leading flux energies (C).
 - Contrast: in the untwisted box, constant Cartan moduli give Lüscher's g^{2/3}/P toron valley (C). The twist removes them.
 - Nonabelian input: twist eaters (anticommuting holonomies) do not exist for U(1).
 
@@ -58,7 +63,7 @@ In background-Feynman gauge at the flat twisted background, with Hess = (1/g²) 
 - (B13-ii) block-constrained (all M^d block averages zero): form >= 4 sin²(π/2M) >= 4/M² per component, uniformly in L, T and the twist.
   Proof: drop inter-block edges, which carry every twist sign, and use the zero-mean Neumann eigenvalue of the M-cube.
 
-## 5. Lemma P: k-uniform propagator decay (PROVED; CHECKED)
+## 5. Lemma P: k-uniform propagator decay (PROVED; coercivity CHECKED in the checker; decay numerics N)
 - Let A = Δ_tw + (a/M²)P_B (P_B = projection onto block constants), G = A^{-1}, c = min(4, a).
   (i) A >= Δ and A >= c/M².
   (ii) For |∇φ| <= μ/M: Re⟨f, e^{φ}Ae^{-φ}f⟩ >= ⟨f,Af⟩ - ε_μ‖f‖²/M², with ε_μ = dμ²cosh μ + (a/2)(dμ)²cosh(dμ). First-order terms are antisymmetric
@@ -71,13 +76,13 @@ In background-Feynman gauge at the flat twisted background, with Hess = (1/g²) 
       M-independent constants. Periodic sides must be >= M, and blocks aligned.
   (vi) Near-flat backgrounds with intra-block |A_e| <= ε/M keep all of this with floor [½ min(4,a) - (2d + ad²)ε²]/M² (Dot's sharper form of the correction; an
       earlier draft's ε <= 1/(4√d) was wrong at d = 4). At d = 4, a = 4 the floor is >= 1/M² for ε <= 1/√72 = 0.118. Blocks must be aligned and M < L. This is the
-      SCALAR (per-color) operator. The 1-form operator with link averages is a separate open item.
+      SCALAR adjoint covariant Laplacian. The 1-form operator with link averages is a separate open item.
 - Numerics (d = 3): max|G| = 0.20-0.24 for M = 2-8, decay 1.75-3.6 per block.
 - Credit: Bałaban CMP 95/96/99 proves bounds of this form by random-walk expansions (B-pub). The proof here is a self-contained twisted version.
 
-## 5b. 1-form floor with link averages at the twisted vacua (PROVED as a reduction; CHECKED)
+## 5b. 1-form floor with link averages at the twisted vacua (PROVED as a reduction; numbers N)
 At A₀^± the colors decouple into Z₂-twisted real 1-forms. Lifting to the double cover in the two antiperiodic directions maps the twisted kernel of the link-average map into
-the untwisted one (aligned blocks), so floor_twisted(L) >= floor_untwisted(cover). The twist costs nothing. The untwisted link-averaged floor is Bałaban's (B-pub).
+the untwisted one (aligned blocks), so floor_twisted(L) >= floor_untwisted(cover). The twist costs nothing. The untwisted flat-background link-averaged floor is main's Lemma 1F (V, checked to 1e-13), also in Bałaban (B-pub).
 Numerically (d = 3), floor·M² = 8.00/9.00/9.37 untwisted vs 9.22/10.23/10.60 twisted for M = 2, 3, 4.
 
 ## 6. The conditional theorem CT and its proof (CT from the project board's M27, with the two-vacuum repair)
@@ -85,15 +90,15 @@ Numerically (d = 3), floor·M² = 8.00/9.00/9.37 untwisted vs 9.22/10.23/10.60 t
   (I1) [OPEN program] After integrating out scales a … P/K, the e = 0 truncated correlations at scale >= P/K are given, uniformly in a and T,
        by a two-gas expansion. Small-field regions have S_eff = S₀ + R with ‖R‖_{e^{τ|X|}} <= ε(g_K); large-field polymers have activity
        <= e^{-c/g_K²} per block. Reduction: long-time locality follows from Lemma P (PROVED here) plus polymer bookkeeping with a large block
-       factor (B-pub; also our earlier PRs at huge β); observables enter as analytic sources (standard). The twist is local, by the seam-gauge
-       lemma of an earlier PR; winding polymers are suppressed.
-  (I1-H) [OPEN] (I1) holds in a norm analytic in a complex tube of radius r uniform in a, T and the coarse field, so Hess R <= 2ε/r² (a sup norm alone
+       factor (B-pub-COND; also our earlier PRs at huge β); observables enter as complex local sources (main's Lemma O). The twist: NON-WRAPPING polymers are
+       twist-independent by the seam-gauge lemma, and winding polymers are suppressed. That the published RG applies in the twisted box is a reading (C), not a theorem here.
+  (I1-H) [OPEN] (I1) holds in a norm analytic in a complex tube of radius r uniform in a, T and the coarse field, so Hess R <= 2ε/r² PER POLYMER, together with Dot's summed weighted condition B_η < ∞ (a sup norm alone
        does not control Hessians: R = ε cos Nx).
   (I1-S) [OPEN] (I1) carries sources from a dense algebra of ORIGINAL fine slice functions (local Wilson-loop polynomials are dense at fixed a).
        Coarse observables alone could miss a slow invisible mode.
   (I2-q) [PROVED, sections 2-4] The quadratic Hessian floor at A₀^±, which are exchanged by Ω_j.
   (I2-nl) [OPEN] A uniform nonlinear gauge-fixed floor on a convex chart around each A₀^±, including Faddeev-Popov and cutoff terms.
-- Proof of (I1, I1-H, I1-S) + (I2-q, I2-nl) + a normalized anchored KP bound for the Ω-even defect gas ⇒ E₁ - E₀ >= c/P in the e = 0 sector, for P <= P₁:
+- Proof of (I1, I1-H, I1-S) + (I2-q, I2-nl) + chart uniqueness + (B15-KP) ⇒ E₁ - E₀ >= c/P in the e = 0 sector, for P <= P₁:
   - Helffer-Sjöstrand + Combes-Thomas on each convex component (smooth cutoff, as in our earlier small-field PRs). Brascamp-Lieb alone gives
     only variances.
   - A phase-labelled two-gas Kotecký-Preiss expansion in the effectively 1D geometry. Phase flips are tunnelling events, hence large-field
@@ -103,14 +108,14 @@ Numerically (d = 3), floor·M² = 8.00/9.00/9.37 untwisted vs 9.22/10.23/10.60 t
     functions, which are dense in the e = 0 subspace.
   - Without the restriction to Ω-even functions, "E₁ - E₀" would be the exponentially small tunnelling splitting and the statement would be false.
 
-## 6b. Final-scale two-vacuum gas and large fields with the twist (PROVED, given (I1)'s small/large split)
-- Phase label. If every plaquette of a time slice satisfies |U_p - z_p| <= ε <= 1/(4K²) (K³ blocks at the final scale), then the wrap holonomies
+## 6b. Final-scale two-vacuum gas and large fields with the twist (phase label, unfolding and twist-blindness PROVED given (I1)'s split; normalized gas V-sketch)
+- Phase label (PROVED; uses the FIXED reference z_p). If every plaquette of a time slice satisfies |U_p - z_p| <= ε <= 1/(4K²) (K³ blocks at the final scale), then the wrap holonomies
   satisfy |[h_i,h_j] + 1| <= K²ε = δ and |½ tr h₁h₂h₃| >= 1 - 7δ². So the phase sgn τ is gauge invariant. It cannot change across a slab whose
   plaquettes are all small. Phase flips are therefore large-field polymers.
 - Unfolding. Applying the center flip Ω₁ on each '-' time interval maps the Ω₁-even correlations exactly onto a single-phase gas, with flip-defect
   polymers whose activity is the original weight of a slab containing a large-field block. This is bounded by the usual large-field cost,
   applied to the product, not to the Boltzmann ratio alone. Ω₁-odd correlations instead give the tunnelling splitting.
-- Normalized gas (route for (B15-KP), V-sketch):
+- Normalized gas (route for (B15-KP), V-sketch; uses the LABEL-DEPENDENT reference z_p(σ) for temporal plaquettes, and the fixed z_p for spatial ones):
   - Call a temporal plaquette between slices t, t+1 small relative to the LABEL-DEPENDENT reference z_p(σ) (-1 on the flip sheet when σ_t ≠ σ_{t+1}, else +1). Under Ω₁ on an
     interval, U_p and z_p(σ) flip together on the boundary sheets, so the small/large partition is exactly Ω-covariant.
   - After unfolding, a thin wall is an insertion on K² sheet plaquettes, bounded pointwise by e^{-(2-O(ε))βK²}. Thicker transitions contain a non-small plaquette and are
@@ -131,10 +136,11 @@ Numerically (d = 3), floor·M² = 8.00/9.00/9.37 untwisted vs 9.22/10.23/10.60 t
 invariant, the flux table and the coercivity / Lemma P bounds. Expected last line: `ALL PASS`.
 
 ## Handoff note for Codex Astra 2
-- Proved here: the 1-form floor reduction at A₀^± (section 5b); the route for the normalized phase gas (section 6b); the phase-label lemma and the Ω₁ unfolding (section 6b); twist-blindness of large-field bounds; the two-vacuum structure; the exact twisted quadratic spectrum and cutoff-uniform quadratic gap
+- Proved here: the 1-form floor reduction at A₀^± (section 5b); the phase-label lemma and the Ω₁ unfolding (section 6b); twist-blindness of large-field bounds; the two-vacuum structure; the exact twisted quadratic spectrum and cutoff-uniform quadratic gap
   (>= 3.95/P; e = 0 starts at 2ω_min); per-scale coercivity (B13-i/ii); Lemma P with explicit constants, including near-flat backgrounds;
   CT as an implication, with the Ω-even repair.
-- Open, the main item: (I1) as a theorem. That is Bałaban's small/large-field RG with observables in the twisted box, bounds local in Euclidean
+- Sketched (V-sketch), not proved: the normalized phase-gas route for (B15-KP) (section 6b).
+- Open: (I1) with (I1-H), (I1-S) and the bare-trajectory step; (I2-nl); (B15-KP); chart uniqueness beyond the V-sketch; an explicit P₁. The main item is (I1) as a theorem. That is Bałaban's small/large-field RG with observables in the twisted box, bounds local in Euclidean
   time, and the coupling renormalization. Next concrete piece: the one-step interacting small-field estimate using Lemma P (rate recursion
   τ_{k+1} >= min(L_b τ_k, γ₀) - c_KP needs γ₀ > c_KP in coarse-block units, so a large block factor L_b).
 - Not claimed: anything at large P, and anything about the β ≈ 1 wall.

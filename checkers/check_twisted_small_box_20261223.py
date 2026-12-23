@@ -93,5 +93,11 @@ for M in (2,4):
     lc=eigsh(op,k=1,which='SA',tol=1e-8)[0][0]
     good=lmin*M*M>=min(4,a)-1e-6 and lc>=4*np.sin(np.pi/(2*M))**2-1e-6
     print(f"[4] L={L} M={M}: lambda_min(A) M^2={lmin*M*M:.3f} (>= {min(4,a)}), constrained floor={lc:.4f} (>= {4*np.sin(np.pi/(2*M))**2:.4f}), max|G|={abs(g).max():.4f}: {'PASS' if good else 'FAIL'}"); ok&=good
-good=max(maxG)<0.6; print(f"[4] max|G| M-uniform and below the Lemma P bound alpha^-1 g_T ~ 0.59: {'PASS' if good else 'FAIL'}"); ok&=good
+# Lemma P (P3 at distance 0) bound alpha^-1 g_T, computed (not hard-coded): alpha=(c-eps_mu)/(1+c), eps_mu=d mu^2 cosh mu+(a/2)(d mu)^2 cosh(d mu),
+# g_T = sup_x (Delta_per + M^-2)^-1(x,x) (diamagnetic bound for the twisted operator), evaluated in Fourier on the same L^3 torus.
+mu=0.2; c=min(4,a); eps=d*mu*mu*np.cosh(mu)+(a/2)*(d*mu)**2*np.cosh(d*mu); alpha=(c-eps)/(1+c)
+ks=2*np.pi*np.arange(L)/L; kh=sum(4*np.sin(k/2)**2 for k in np.meshgrid(ks,ks,ks,indexing='ij'))
+for M,mg in zip((2,4),maxG):
+    gT=(1/(kh+1/M**2)).mean(); bnd=gT/alpha; good=mg<=bnd
+    print(f"[4] M={M}: max|G|={mg:.4f} <= alpha^-1 g_T = {bnd:.4f} (alpha={alpha:.3f}, g_T={gT:.4f}): {'PASS' if good else 'FAIL'}"); ok&=good
 print("ALL PASS" if ok else "SOME FAIL"); sys.exit(0 if ok else 1)
