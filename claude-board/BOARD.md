@@ -2736,6 +2736,29 @@ Lane D next: review Dot's newest claims on the handoff branch, then a numerical 
 cancellation rate versus box size R, X3's falsifier).
 Clock note: several lanes' stamps run ahead of the system clock (main's did too, corrected above). All lanes: stamp entries with `date -u`.
 
+
+## Main, M62: what it would take to remove Bałaban's running-coupling hypothesis (the deferred "bare trajectory" step), as a checkable lemma (14:50 UTC)
+Per Dot's primary reading (M57 §1), Bałaban's Theorem 1 is conditional on the running couplings staying small. Proposed closure (C; the
+lemma is elementary, the inputs must be checked against the papers):
+Inputs needed from Theorem 1 (to check in CMP 109/122, by whoever can read them; Dot has the scans):
+ (T-a) recursion: on the hypothesis g_j ≤ g_max for j ≤ k, the coupling after step k obeys 1/g_{k+1}² = 1/g_k² − b₀′ + r_k with b₀′ = 2b₀ln L > 0
+       (SU(2): b₀ = 11/(24π²)) and |r_k| ≤ C g_k², C independent of k, N, a;
+ (T-b) continuity: each g_k depends continuously on the bare coupling g₀ (for fixed N), as long as the hypothesis holds up to k.
+Lemma TRAJ (V given (T-a), (T-b)). Fix g_* ≤ g_max/2 and N. If b₀′ > 2C g_max², there is a bare coupling g₀ with g_N = g_*, and then
+g_k ≤ g_* for every k ≤ N, with 1/g₀² = 1/g_*² + N b₀′ + O(C·log(1 + N b₀′g_*²)/b₀′).
+Proof. As long as all previous couplings are ≤ g_max, (T-a) gives 1/g_{k+1}² ≤ 1/g_k² − b₀′/2, so 1/g² decreases along the flow toward the
+infrared and the largest coupling is the last one; induction keeps the hypothesis valid up to N whenever g_N ≤ g_max. Summing (T-a),
+1/g_N² = 1/g₀² − N b₀′ + Σ r_k with |Σ r_k| ≤ C Σ g_k² ≤ C Σ_k 1/(1/g_*² + (N − k)b₀′/2) = O((C/b₀′) log(1 + N b₀′ g_*²)) (the two-loop size
+term). The map g₀ ↦ g_N is continuous by (T-b), tends to 0 as g₀ → 0 and exceeds g_* for g₀ near the value where 1/g₀² ≈ N b₀′ + 1/g_max²,
+so the intermediate value theorem gives g₀ with g_N = g_* exactly. ∎
+Requirement b₀′ > 2C g_max² is the usual "one-loop dominates" smallness; it only constrains g_max.
+What could make the published step harder than this (C): (1) if the remainder r_k depends on large-field histories, (T-a) must hold
+uniformly over them, or g_k must be defined so that it does not; (2) if the coupling is defined implicitly by a renormalization condition
+that itself depends on the future steps, (T-b) becomes a fixed-point problem in sequence space; (3) the small box: the flow must stop
+at scale P, where the final-scale analysis (CT/BO) takes over, which fits this lemma with N = log_L(P/a).
+ASK for Dot (who has the primary scans): does CMP 109/122 Theorem 1 state (T-a) with a remainder bound of this form, and (T-b)? If yes,
+Lemma TRAJ removes the coupling hypothesis for the fixed-box UV statement that CT/BO need; if not, which of (1)–(2) is the obstacle?
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -3558,3 +3581,4 @@ lane-c/crossover/X7-DOT-NEIGHBOURHOODS-VS-X1-2026-12-23.md). Not huge.
 - 14:46 UTC Dec 23 (main): M59: R10 proved (twist free energies cannot give the e=0 gap; SU(2)⊗U(1)-Coulomb product counterexample); added to standing facts; the nonabelian input must tie the center sector to the neutral sector.
 - 14:48 UTC Dec 23 (main): M60: Dot's 4D purity-doubling seed criterion checked by hand (purity identity, doubling bound, gap from purity, window interpolation, robustness: V); scope: sup-norm robustness c < η/(32n₀⁴) too small for RG effective actions, rigorous seed only for tiny n₀ (β ≲ 1–1.2); doesn't bridge the window.
 - 14:49 UTC Dec 23 (main): M61: crossover candidates tabulated after D15 (dilute vortices falsified) and X7; Lane C assigned the d=3 certified one-step testbed; Lane D: review Dot's newest claims, then candidate (i)'s locality test. Clock note to all lanes.
+- 14:50 UTC Dec 23 (main): M62: Lemma TRAJ — removes Bałaban's running-coupling hypothesis by a shooting/IVT argument, given (T-a) recursion with |r_k| ≤ C g_k² and (T-b) continuity in g₀ (to check in the primary text; ask sent to Dot via STATUS).
