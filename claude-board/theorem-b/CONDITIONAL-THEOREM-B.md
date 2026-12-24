@@ -49,42 +49,52 @@ With m = log(500/473)/(L + a₀) ≈ 0.0555/(L + a₀):
     period), which implies #210's order. Through #210 and #64 (their hypotheses, not ours) this gives a selected gap ≥ sup_q (−log q)/(2b) = m/2.
 
 
-## 3′. Theorem B′: #210's order, without (EB_δ) (V given its inputs; the bridge is Dot's, research/dot-ir-r7-20261223 commit 5deb0da; audited by Lane C X50, lane-c/x50/, ACCEPT WITH FIXES)
-Inputs (sourced by Lane C X54, X55; B52 re-reading the quantifiers): (B1) uniformly over every trajectory and local section that the
-Accepted hypothesis allows (in the Lean spec β = β(N, p) is existential: β(N, p, 0) = β̄, band [β̂/2, 2β̂], one-loop Running |β − β̂_m| ≤
-ε log(1/a_m), not stated monotone, so B1 must hold on every such (N, p) row with mesh ≤ a₀; Dot's same-row/cofinal B1, D34); (A4) separated
-arity-four convergence in the stated order: V by X54, this is a field of Accepted (public_limit, all arities; AcceptanceSpec lines 47, 161),
-which #55/#64/#210 already assume, so it is part of the target's own hypothesis and needs no identification with the Lean witness C;
-(P) liminf_P liminf_a Freg > 0 for each fixed aligned u (A(0) > 0 as defined at #64 line 91, on #55's hypotheses, which are Accepted fields
-plus markdown steps; G(u) > 0 by #210's argument; C); (S3) the slab dictionary: the registered arity-r smear equals
-Tr(T^{n₁}X₁⋯T^{n_r}X_r)/Tr T^{P/a} with τ = 2 slabs, one normalization per insertion, X* = X since the mesh 1/D_N has D_N odd and P_q is even
-about its anchor's site plane (Lemma X55, C on standard Lüscher/Osterwalder–Seiler transfer facts; #209 assumes this identity).
-Conclusion: for every fixed aligned u, limsup_P limsup_a F(u + b)/F(u) ≤ e^{−bm}, m as in (i); hence #210's sufficient hypothesis holds
-in #210's own quantifier order (late extracted periods, then sufficiently fine meshes at each) for every q ∈ (e^{−bm}, 1).
-Proof (V, X50 §1–2). Notation: d = b + τ (τ the slab padding), s′ = s + b, l′ = P − s′ − 2d, η := P/2 − s′ − 2d (not (EB_δ)'s δ), r ∈ (0, 2η].
-At each (P, a): ratio ≤ e^{−bm} + sqrt(Creg ν(P))/(sqrt(Z_P) Freg), by Cauchy–Schwarz in Hilbert–Schmidt norm (Hölder 2/4/4):
-Tr(Q P_{l′} A) ≤ ν(P)^{1/2} Tr(P_η A P_η A)^{1/2} with A = D P_{s′} D* ≥ 0, then the convex symmetric arm bound Tr(P_η A P_η A) ≤ Tr(P_{2η−r} A P_r A),
-total time P, positive transfer; 16 separated arity-four terms. ν(P) ≤ 0.832 e^{−m(P/2 − a)} uniformly in a ≤ a₀ for P ≥ 4(L + a₀)
-(§4(a), (d), from (B1); a mesh-uniform gap alone does NOT give this, X50 counterexample S1); Creg bounded by (A4); Freg bounded below by (P).
-Difference from Theorem B: B′ drops (EB_δ) but gives only limsup_P limsup_a, not (ii)'s limsup_P sup_{a ≤ a₀} (X50 §4); and its arity-four input is an Accepted field
-(X54) rather than an estimate. The arity-four input is load-bearing (X50: X + λY with λ = e^{mP/2}
-keeps Freg > 0 but Creg → ∞, ratio 0.396). A zero-free source bound is not needed on this route (X50, V as a dependency statement).
+## 3′. Theorem B′: #210's order, without (EB_δ) (V given its inputs; the bridge is Dot's, research/dot-ir-r7-20261223 commit 5deb0da; audited by Lane C X50, ACCEPT WITH FIXES; inputs sourced by X54–X56; cold read X57 and B52 applied)
+Notation for §3′–§3″: P_t := e^{−tH} (t physical time; not the period P), Q := P_{≥1}, ν(P) := Tr(Q e^{−PH}) = Z_P − 1, d = b + τ (τ the
+padding of each thick slab, physical), s′ = s + b = u, l′ = P − s′ − 2d (this matches §1's l − b when c₀ = 2τ), η := P/2 − s′ − 2d (not
+(EB_δ)'s δ), A = D P_{s′} D* ≥ 0, Ccl(r) := Tr(P_{2η−r} A P_r A), Creg := Ccl/Z_P, Freg := F/Z_P (κ factors cancel, X50).
+Preliminary bound used in B′ and B″ (V): §4(d) gives ν(m′a) < 0.832 with m′ = ⌈N/2⌉, N = P/a, for P ≥ 4(L + a₀); by (i),
+ν(P) ≤ e^{−m(P − m′a)} ν(m′a) and P − m′a ≥ P/2 − a/2, so ν(P) ≤ 0.832 e^{−m(P/2 − a₀/2)} uniformly in a ≤ a₀, and Z_P ≤ 1.832.
+Inputs. (B1_ev) for every late extracted period P, the seed z_a(⌈L/a⌉) ≤ 0.022 holds for all registered a ≤ a₁(P) ≤ a₀, along each (N, p)
+row that Accepted allows (in the Lean spec β = β(N, p) is existential: β(N, p, 0) = β̄, band [β̂/2, 2β̂], one-loop Running with ε log(1/a)
+slack; B52: the eventual form is well posed, the physical scale is pinned along the extraction (C); the form uniform over all rows is
+undecided). (B1_ev) is implied by (B1) on each row, so this only weakens the hypothesis; a₀ stays in m and in P ≥ 4(L + a₀). (A4)
+separated arity-four convergence at FIXED separations in the stated order: V by X54, a field of Accepted (public_limit, all arities;
+AcceptanceSpec lines 47, 161), which #55/#64/#210 already assume, so it is part of the target's own hypothesis and needs no
+identification with the Lean witness. (P) positivity in the ordered sense: for each fixed aligned u, liminf over late extracted P of
+liminf_a Freg > 0 (not along a joint or diagonal (N, p) sequence, not uniformly in u; A(0) > 0 as defined at #64 line 91, G(u) > 0 by
+#210's argument; #64 §§1–2's markdown steps re-derived in X56, which need continuous O(4) covariance, an Accepted field; C). (S3) the slab
+dictionary: the registered arity-r smear equals Tr(T^{n₁}X₁⋯T^{n_r}X_r)/Tr T^{P/a} with thick slabs of padding τ, one normalization per
+insertion, and X* = X since the mesh 1/D_N has D_N odd and P_q is even about its anchor's site plane (Lemma X55, C on standard
+Lüscher/Osterwalder–Seiler transfer facts; #209 assumes this identity).
+Choice of r: r is a FIXED aligned value independent of P (r ∈ bℕ, e.g. r = 2b), and P ≥ max(4(L + a₀), 2(u + 2d) + r). This is load-
+bearing: (A4) controls only fixed-separation limits, so Creg is bounded by (A4) for fixed r, not for r ~ η.
+Conclusion: for every fixed aligned u, along each row that (B1_ev) covers, with m = log(500/473)/(L + a₀):
+limsup_P limsup_a F(u + b)/F(u) ≤ e^{−bm}; hence #210's sufficient hypothesis holds in #210's own quantifier order (late extracted periods,
+then sufficiently fine meshes at each) for every q ∈ (e^{−bm}, 1).
+Proof (V, X50 §1–2). At each (P, a): ratio ≤ e^{−bm} + sqrt(Creg ν(P))/(sqrt(Z_P) Freg), by Cauchy–Schwarz in Hilbert–Schmidt norm
+(Hölder 2/4/4) Tr(Q P_{l′} A) ≤ ν(P)^{1/2} Tr(P_η A P_η A)^{1/2}, then the convex symmetric arm bound Tr(P_η A P_η A) ≤ Ccl(r) (log-convex and
+symmetric about η), total time P, positive transfer; Ccl(r) is a signed sum of 16 separated arity-four terms. The preliminary bound gives
+ν(P) → 0 exponentially (a mesh-uniform gap alone does NOT give this, X50 counterexample S1); Creg stays bounded by (A4) at fixed r; Freg is
+bounded below by (P). ∎
+Difference from Theorem B: B′ drops (EB_δ) but gives only limsup_P limsup_a, not (ii)'s limsup_P sup_{a ≤ a₀} (X50 §4); its arity-four input
+is an Accepted field (X54) rather than an estimate. The arity-four input is load-bearing (X50: X + λY with λ = e^{mP/2} keeps Freg > 0 but
+Creg → ∞, ratio 0.396). A zero-free source bound is not needed on this route (X50, X51; V as a dependency statement).
 
-
-## 3″. Theorem B″: the uniform form with a four-point source bound in place of (EB_δ) (V given its inputs; Lane C X51 corollary, X53; fresh review theorem-b/REVIEW-X51-H4.md, HOLD WITH FIXES, applied)
-Inputs: (B1) exactly as in §2 (Theorem B's B1 on the registered family, coupling depending on a only; the (N, p) caveat belongs to B′); and
-(H4) for the fixed aligned u (with s′ = u, d = b + τ, η = P/2 − s′ − 2d and a fixed lattice rule for r ∈ (0, η], e.g. r = the lattice value
-nearest below η, which is the weakest admissible choice since Ccl(r) decreases on (0, η]): V_s(a, P) > 0 for all registered a ≤ a₀ and P ≥ P₀,
-and Λ₄ := sup_{a ≤ a₀, P ≥ P₀} Ccl/(Z_P V_s²) < ∞, where Ccl := Tr(P_{2η−r} A P_r A), A = D P_{s′} D*, V_s from the same X (no κ factors;
-P ranges over registered periods with P/a ∈ ℕ and P ≥ P₀ ≥ max(4(L + a₀), 2(s′ + 2d + r))).
+## 3″. Theorem B″: the uniform form with a four-point source bound in place of (EB_δ) (V given its inputs; Lane C X51 corollary, X53; fresh review theorem-b/REVIEW-X51-H4.md and cold read X57, fixes applied)
+Inputs: (B1) exactly as in §2 (on the registered family, coupling depending on a only); and (H4) for the fixed aligned u, with r chosen by
+a fixed lattice rule in (0, η] (e.g. the lattice value nearest below η, the weakest admissible choice since Ccl(r) decreases on (0, η]; here
+r ≈ η is fine because (H4) is a direct sup bound): V_s(a, P) > 0 for all registered a ≤ a₀ and P ≥ P₀, and
+Λ₄ := sup_{a ≤ a₀, P ≥ P₀} Ccl/(Z_P V_s²) < ∞, V_s from the same X, P over registered periods with P/a ∈ ℕ and P ≥ P₀ ≥ max(4(L + a₀),
+2(s′ + 2d) + 2a₀).
 Conclusion: limsup_P sup_{a ≤ a₀} F(u + b)/F(u) ≤ e^{−bm}, the uniform form of (ii), with no (EB_δ), no zero-free bound and no Lean premise.
 Proof (V). X50's exact inequality gives ratio ≤ e^{−bm} + sqrt(Ccl ν(P))/F; F ≥ V_s (vacuum row, HΩ = 0) and Ccl ≤ Λ₄ Z_P V_s² give
-ratio ≤ e^{−bm} + sqrt(Λ₄ Z_P ν(P)); §4(a), (d) give Z_P ≤ 1.832 and ν(P) ≤ 0.832 e^{−m(P/2 − a₀)} uniformly in a ≤ a₀ for P ≥ 4(L + a₀). ∎
-Status of (H4): an alternative source input, not shown weaker or stronger than (EB_δ) (they are incomparable as stated: (EB_δ) allows
-subexponential growth of C_δ, (H4) does not; the weaker (H4′) sup_a Ccl/(Z_P V_s²) = o(e^{m(P/2 − a₀)}) also suffices). It is weaker than
-(SRC-K′)(exponential tilt) + (Σ1′_B) (X51). It is contact-blind (X53: for centred quadratic insertions Ccl is a polynomial in off-diagonal
-covariance blocks only) and holds for smeared free Maxwell given standard lattice kernel facts and inf_{a,P} V_s > 0 (joint sup argued, C);
-it is not gap-strength (Maxwell is gapless). X50's X + λY with λ = e^{mP/2} satisfies B1 and violates (H4), so (H4) is genuinely load-bearing.
+ratio ≤ e^{−bm} + sqrt(Λ₄ Z_P ν(P)); the preliminary bound of §3′ (uniform in a ≤ a₀) finishes it. ∎
+Status of (H4): an alternative source input; no implication either way with (EB_δ) is known ((EB_δ) allows subexponential growth of C_δ,
+(H4) does not; the weaker (H4′) sup_a Ccl/(Z_P V_s²) = o(e^{m(P/2 − a₀/2)}) also suffices). It is weaker than (SRC-K′)(exponential tilt) +
+(Σ1′_B) (X51). It is contact-blind (X53: for centred quadratic insertions Ccl is a polynomial in off-diagonal covariance blocks only) and
+holds for smeared free Maxwell given standard lattice kernel facts and inf_{a,P} V_s > 0 on the P³ torus (joint sup argued, C); it is not
+gap-strength (Maxwell is gapless). X50's X + λY with λ = e^{mP/2} satisfies B1 and violates (H4), so (H4) is genuinely load-bearing.
 OPEN for SU(2).
 
 ## 4. Proof
@@ -130,13 +140,15 @@ clustering rate ≥ m in that box, uniformly in the box; existence and nontrivia
 hypotheses) the registered-shear route itself gives m/2, not m.
 
 ## 6. What this theorem does not give (applies to Theorems B, B′ and B″ alike)
-- Not a proof of any input: Theorem B's (B1), (EB_δ); Theorem B″'s (B1), (H4); Theorem B′'s (B1) over every Accepted trajectory, (A4) (an Accepted field, assumed by the target itself), (P), (S3). (B1) is gap-strength. On its own it already implies conclusion (i), a uniform-in-a spectral gap on every
+- Not a proof of any input: Theorem B's (B1), (EB_δ); Theorem B″'s (B1), (H4); Theorem B′'s (B1_ev) on each Accepted row, (A4) (an Accepted field, assumed by the target itself), (P), (S3). (B1) is gap-strength. On its own it already implies conclusion (i), a uniform-in-a spectral gap on every
   spatial torus of side ≥ 2(L + a₀). The reverse needs more (finite-volume spectral and density-of-states control, M103). (EB_δ) is an open
   source-regularity bound. Neither is known for SU(2)
   on any registered sequence a → 0, and every route on the board to (B1) runs into the β ≈ 1 crossover.
 - Not the existence of a continuum theory. Theorems B and B″ construct and assume no continuum limit of any Schwinger function (at fixed period, in
   infinite volume, or along a subsequence); (ii) is a statement about finite-(a, P) ratios only. Theorem B′ assumes the ordered mesh-then-period
   limits (A4) and the positivity (P), and constructs none.
+- Not a scale setting. B′'s rows are the Accepted family's existential (N, p) trajectories; that the physical scale is pinned along the
+  extraction is argued (B52, C), and whether (B1) can hold uniformly over all rows is undecided.
 - Not the OS (or Wightman) axioms, OS reconstruction, a continuum Hilbert space or a continuum Hamiltonian.
 - Not uniqueness. Nothing about uniqueness of the continuum limit (independence of the registered sequence, the extraction or the phase), or
   of the infinite-volume vacuum. Simplicity of the top eigenvalue is proved only at each finite (a, P).
