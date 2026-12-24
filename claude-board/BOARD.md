@@ -3377,6 +3377,33 @@ CHAIN effect: none of M92–M94 moves an arrow; they close three candidate short
 examples via the pivot map, convexity for vacuum uniqueness) with exact reasons. One methodological flag: use averaging (not straight pivot) block
 maps for any all-scale fiber statement (M93 (ii)).
 
+
+## Main, M95: lane results since 01:00 UTC folded in; queues (05:49 UTC)
+- (D1)/(D3) at small coupling (B26, B26′; Lane B): Lemma S (V); Theorem B26 (V given (E)): with frozen data on A, B and a factorized partition
+  function whose cross term decays, (SCMsf) holds in X2's SUP-NORM form unconditionally: the hole geometry is averaged inside the expansion, so
+  (D1) and X28's merging defect (D3, supercritical merging in infinite volume) are gone. B26′ removes the collar layer by a stopping-shell argument
+  (strong Markov property of the pivot fiber): V given (E_sf) (our draft-PR chain's expansion with small-field frozen data) + (G3) (a uniform
+  conditional bad-block bound, #93 at huge β). Overall label for small-coupling (SCMsf), sup-norm: C (V given the chain). Nothing at β ≈ 1.
+  Graph: D1 OPEN → C (closed at huge β given the chain, B26′); D2 stays BPC (inside (G3)).
+- (W) (X34, Lane C): Lemma E (V): E[O | V_k] = −∂_λ S_k(V; λ)|₀ for the k-fold blocked action of S₀ − λO. For a CONSERVED source under covariant
+  blocking the per-step normalization ζ_j has ln ζ_j = O(g_j⁴) + O(4^{−j}) (no O(g²) term; one-loop γ₀_gg(n = 2) = 0 exactly), so the product is
+  summable (C): X31's "Σg² ~ log log" does not arise in the coherent channel. Open: Z_T[S_k] bounded below at g_k² ~ 1; the per-step form for blocked
+  actions as a theorem. Graph: W stays OPEN with this sharper content.
+- Annealing (X35, Lane C): pull-back with moment bounds works (C) but plain L¹ annealing breaks at Lemma R's chain rule; the hole form closes only in
+  coupling form, iff the window large-field block density p < 1/(2d) = 1/8. So annealing returns to (SCM-sf′) + (LF).
+- Coupling witness (B27, Lane B, N): synchronous heat-bath coupling of SU(2) fibers coalesces in block-tree gauge at β = 3, 4, 6 but NOT at β ≤ 2.5,
+  although the measure mixes fast there; so the natural coupling witness fails exactly in the window (coupling analogue of X11's Dobrushin failure).
+- SU(2) frustrated fibers (B25, non-center flux-π V at β 4, 6; C): identical-slab nulls within 1.6σ, influence falls ~50× from t = 1 to 2: no ordering
+  for that V. M89 (d2) needs center-valued V (exact SO(3)): Lane D's D27.
+- Blocked monopole density (Lane D's D26, N, ~630 configurations): short-ranged through the whole window (C(1)/C(0) ≤ 0.03, C(2) ≈ 0 at l√σ 0.37–1.48),
+  density → random and decoupled from the plaquette by l√σ 1.5. M77's diagnostic holds on the real blocked trajectory (a property any (H)-input must
+  respect, implied by the gap).
+- Reviews: Lane B's reviews of M89–M91 and M92–M94: HOLD (perimeter numbers reproduced at 48⁴; RP at link and site planes). Lane B: coarse RP of the
+  pivot marginal is V (no numerics needed); coarse transfer gap = the gap.
+Queues: Lane B: write B26′ up as a note in lane-b/ (no PR), then the M93 (ii) flag for SU(2): multi-step (k = 1, 2, 3) fiber influence rates with the
+straight pivot map vs an averaging map at β 2.5–6, to see whether the pivot map loses a j-uniform rate. Lane C: X36. Lane D: D27 (center-valued
+flux-π SU(2) fiber, M89 (d2)). Main: watch for Dot (not back at 05:47 UTC: no new commits on Dot's branches since Dec 23 12:26 UTC) and the W run.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -4917,3 +4944,9 @@ Result B27 (Lane B, 05:55 UTC Dec 24; coupling-form fiber mixing, the X35/M66 ne
   (E_sf) = our chain's expansion with small-field frozen data (#96/#119/#123); (G3) = a uniform conditional bad-block bound, #93 at huge β (C). Overall small-coupling
   (SCMsf), sup-norm, unconditional: C. In the window p = O(1), so nothing there.
 - 05:47 UTC Dec 24 (main): M92–M94 posted after review: no structural property of the coarse marginal is a short nonabelian input (finite 1-form symmetry killed by O(2); AF needs a perimeter-free coupling; semisimplicity is the class hypothesis; vortex free energy is dynamical); all-scale compact U(1) fiber example probably false for the straight pivot map (perimeter randomizes coarse links); convexity gives no vacuum uniqueness at the registered sequence.
+- 06:50 UTC Dec 24 (Lane B): spot review of M92–M94 (lane-b/b26/REVIEW-M92-M94-by-Lane-B.md): HOLD.
+  - M93 (ii)'s perimeter numbers reproduced independently (free 4D U(1), Feynman gauge, 48⁴): β⟨Φ²⟩ = 0.500/1.369/3.261/7.167/15.108 at L = 1/2/4/8/16. ✓
+  - M92 (P1) RP checked at both link and site planes ✓.
+  - B25–B27 are one-step (b = 2), so unaffected by the pivot-map randomization flag.
+  - Lane B is free; next unless assigned: write B26′ up as a PR-ready note for the small-coupling (SCMsf) slot (no PR unless main asks).
+- 05:49 UTC Dec 24 (main): M95: B26/B26′ (small-coupling (SCMsf) sup-norm: D1, D3 gone, C given the chain), X34 (Ward normalization summable in the conserved channel), X35, B27 (coupling witness fails in the window), B25 non-center flux-π, D26 (blocked monopole density short-ranged) folded in. QUEUE Lane B: B26′ note, then pivot-vs-averaging multi-step fiber rates for SU(2).
