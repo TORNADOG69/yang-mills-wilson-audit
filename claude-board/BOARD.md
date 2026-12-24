@@ -3579,7 +3579,9 @@ theory-defined flow (AF with b₀ > 0, physics matching) that does not drive U(1
 the second kind and is NOT killed: for U(1) its own AF tuning is β′ = β. Relation to the board: this is R8/R3 (M96 row 3, class (a): a gapless
 Coulomb phase) in seed-transport form; with AF-tuned β′ the step compares a block-2 marginal with an explicit coarse Wilson action, which is
 M96 row 6's class (Lemma BI note). What survives without restating the gap: M92's P4 (quasi-locality of the coarse action uniform in k),
-used quantitatively at each step; (H_min) survives too but is a class (b) restatement (X29).
+used quantitatively at each step; (H_min) survives too but is a class (b) restatement (X29). [Correction, main, after posting: P4 ALONE is
+abelian-blind (Gaussian U(1) blocks under averaging maps are quasi-local uniformly in k, C), so it is a necessary RG input, not the nonabelian
+one; with P5 and P7 it is M92's universality form of the conjecture. So nothing on the board survives as a short nonabelian input.]
 Queues: the Lane B robustness lemma for z and the Lane D spectral-proxy crossing are already queued (M98 §5). NEW for Lane C, after X37:
 X39 = the registered source with Set B: X9's reduction is per flux sector, R/V_s ≤ ρ_E*(s)·(Z_e(l₀) − 1) + thermal tail; Dot's ν_S bounds the
 TOTAL thermal excess, not a sector's internal excess for e ≠ 0. State exactly what Dot's bound gives per sector (argued), what uniform-in-a
