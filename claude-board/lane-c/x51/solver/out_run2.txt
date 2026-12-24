@@ -1,0 +1,20 @@
+== (a) P scan, exp family tau=0.5, b=1, s=0.5, r_arm=1: best bound and K at fixed r
+P=12: r0=1.3441 K(r=0.3)=0.00895 Vs=4.4217e-01 nu=6.19e-06 err_actual=5.76e-05 err_X50=5.45e-04 bound=5.09e-01 ratio=0.1515 e^-bm=0.3679
+P=16: r0=1.3441 K(r=0.3)=0.00795 Vs=4.4217e-01 nu=1.13e-07 err_actual=8.02e-07 err_X50=5.11e-05 bound=6.86e-02 ratio=0.1515 e^-bm=0.3679
+P=24: r0=1.3441 K(r=0.3)=0.00795 Vs=4.4217e-01 nu=3.78e-11 err_actual=2.49e-10 err_X50=9.33e-07 bound=1.26e-03 ratio=0.1515 e^-bm=0.3679
+P=32: r0=1.3441 K(r=0.3)=0.00795 Vs=4.4217e-01 nu=1.27e-14 err_actual=8.33e-14 err_X50=1.71e-08 bound=2.30e-05 ratio=0.1515 e^-bm=0.3679
+P=48: r0=1.3441 K(r=0.3)=0.00795 Vs=4.4217e-01 nu=1.43e-21 err_actual=6.28e-17 err_X50=5.73e-12 bound=7.71e-09 ratio=0.1515 e^-bm=0.3679
+== (b) grid refinement of K at r=0.3, P=16
+8 0.007895396323313646
+12 0.007955726660072594
+20 0.007953504392947173
+28 0.007958089289815654
+== (c) UV contact model. Hilbert space n+1, extra state E_UV=Lam^2; Y = |0><UV| + h.c. in H eigenbasis
+Lam=  1 fam=thin: r0=0.8107 best r=0.5896 K=0.184 r^2Vs=3.604e-01 Vs=1.0368e+00 Ccl/ZP=1.783e-02 Ccl/(ZP Vs^2)=1.659e-02 err_actual=1.67e-06 errbound=2.93e-02 idres=1.0e-12
+Lam=  1 fam=lin : r0=2.411 best r=1.168 K=0.377 r^2Vs=1.415e+00 Vs=1.0368e+00 Ccl/ZP=1.783e-02 Ccl/(ZP Vs^2)=1.659e-02 err_actual=1.67e-06 errbound=1.10e-02 idres=7.9e-13
+Lam=  3 fam=thin: r0=0.445 best r=0.3597 K=0.106 r^2Vs=1.254e-01 Vs=9.6930e-01 Ccl/ZP=1.769e-02 Ccl/(ZP Vs^2)=1.882e-02 err_actual=1.78e-06 errbound=7.20e-02 idres=7.0e-10
+Lam=  3 fam=lin : r0=2.411 best r=1.168 K=0.376 r^2Vs=1.323e+00 Vs=9.6930e-01 Ccl/ZP=1.769e-02 Ccl/(ZP Vs^2)=1.882e-02 err_actual=1.78e-06 errbound=1.17e-02 idres=2.5e-12
+Lam= 10 fam=thin: r0=0.1542 best r=0.1371 K=0.0449 r^2Vs=1.796e-02 Vs=9.5577e-01 Ccl/ZP=1.769e-02 Ccl/(ZP Vs^2)=1.936e-02 err_actual=1.81e-06 errbound=4.45e-01 idres=1.3e-08
+Lam= 10 fam=lin : r0=2.411 best r=1.168 K=0.376 r^2Vs=1.305e+00 Vs=9.5577e-01 Ccl/ZP=1.769e-02 Ccl/(ZP Vs^2)=1.936e-02 err_actual=1.81e-06 errbound=1.19e-02 idres=1.3e-11
+Lam= 30 fam=thin: r0=0.05225 best r=0.04645 K=0.00538 r^2Vs=2.063e-03 Vs=9.5577e-01 Ccl/ZP=1.769e-02 Ccl/(ZP Vs^2)=1.936e-02 err_actual=1.81e-06 errbound=3.58e+00 idres=1.4e-08
+Lam= 30 fam=lin : r0=2.411 best r=1.168 K=0.376 r^2Vs=1.305e+00 Vs=9.5577e-01 Ccl/ZP=1.769e-02 Ccl/(ZP Vs^2)=1.936e-02 err_actual=1.81e-06 errbound=1.19e-02 idres=7.8e-10

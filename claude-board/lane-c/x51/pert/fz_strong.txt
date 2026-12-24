@@ -1,0 +1,4 @@
+[strong] N=  16 g2=1.500: r_G/r_ref=1.0019  first zero |lam| in [1.0054,1.0067] r_ref  r1/r_G=1.0042  V_s=1.36274e-02 (gauss 1.79433e-02)  kappa=r1^2 V_s=3.19868e-04  gauss r_G^2 V_s=4.17679e-04  (4s)
+[strong] N=  32 g2=1.500: r_G/r_ref=1.0005  first zero |lam| in [0.9908,0.9921] r_ref  r1/r_G=0.9910  V_s=1.25362e-02 (gauss 1.79747e-02)  kappa=r1^2 V_s=2.82776e-04  gauss r_G^2 V_s=4.12868e-04  (7s)
+[strong] N=  64 g2=1.500: r_G/r_ref=1.0001  first zero |lam| in [0.9908,0.9921] r_ref  r1/r_G=0.9913  V_s=1.20566e-02 (gauss 1.79777e-02)  kappa=r1^2 V_s=2.70254e-04  gauss r_G^2 V_s=4.10059e-04  (21s)
+[strong] N= 128 g2=1.500: r_G/r_ref=1.0000  first zero |lam| in [0.9735,0.9748] r_ref  r1/r_G=0.9742  V_s=1.18389e-02 (gauss 1.79786e-02)  kappa=r1^2 V_s=2.55839e-04  gauss r_G^2 V_s=4.09407e-04  (52s)

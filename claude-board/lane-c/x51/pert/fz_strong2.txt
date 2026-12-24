@@ -1,0 +1,1 @@
+[strong] N= 256 g2=1.500: r_G/r_ref=1.0000  first zero |lam| in [0.9217,0.9230] r_ref  r1/r_G=0.9224  V_s=1.17614e-02 (gauss 1.79788e-02)  kappa=r1^2 V_s=2.27769e-04  gauss r_G^2 V_s=4.09244e-04  (138s)

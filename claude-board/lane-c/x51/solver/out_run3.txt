@@ -1,0 +1,4 @@
+Lam=1: max|zeta-1|=1.2e-15  best r=20 K=2.23 r^2Vs=415 errbound=1.511e-03 err_X50=1.18e-04 err_actual=1.67e-06
+Lam=10: max|zeta-1|=1.2e-15  best r=20 K=2.22 r^2Vs=382 errbound=1.635e-03 err_X50=1.27e-04 err_actual=1.81e-06
+Lam=30: max|zeta-1|=1.2e-15  best r=20 K=2.22 r^2Vs=382 errbound=1.635e-03 err_X50=1.27e-04 err_actual=1.81e-06
+Lam=100: max|zeta-1|=1.2e-15  best r=20 K=2.22 r^2Vs=382 errbound=1.635e-03 err_X50=1.27e-04 err_actual=1.81e-06

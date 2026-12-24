@@ -1,0 +1,2 @@
+models 160 max identity resid (torus zeta) 0.002411244684135928 (vacuum zeta) 0.0024112446181915985 error-bound violations 0
+min slack: {'term': np.float64(29.650937358450324), 'cluster': np.float64(1682.4511335341435), 'err': np.float64(103.89783446946909), 'errX50': np.float64(82.03622366051545), 'vac_term': np.float64(29.9394556644737)}

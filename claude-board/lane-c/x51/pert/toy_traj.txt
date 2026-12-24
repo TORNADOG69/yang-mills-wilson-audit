@@ -1,0 +1,8 @@
+[gauss] N=  16: ||B||=3.2772 max h=3.2833 ||B||/maxh=0.9981 r_G=0.1526 a*VarX=5.1595 V_s=1.79433e-02 r_G^2 V_s=4.17679e-04
+[gauss] N=  32: ||B||=3.2991 max h=3.3007 ||B||/maxh=0.9995 r_G=0.1516 a*VarX=5.2425 V_s=1.79747e-02 r_G^2 V_s=4.12868e-04
+[gauss] N=  64: ||B||=3.3107 max h=3.3110 ||B||/maxh=0.9999 r_G=0.1510 a*VarX=5.3228 V_s=1.79777e-02 r_G^2 V_s=4.10059e-04
+[gauss] N= 128: ||B||=3.3134 max h=3.3135 ||B||/maxh=1.0000 r_G=0.1509 a*VarX=5.3619 V_s=1.79786e-02 r_G^2 V_s=4.09407e-04
+[gauss] N= 256: ||B||=3.3140 max h=3.3141 ||B||/maxh=1.0000 r_G=0.1509 a*VarX=5.3814 V_s=1.79788e-02 r_G^2 V_s=4.09244e-04
+[traj] N=  16 g2=0.500 Ng=2048: r_ref=1/(2max h)=0.1523  V_s=1.66010e-02  r_ref^2 V_s=3.84989e-04  windings (rho: #zeros, pts) [(0.5, np.float64(-0.0), 256), (0.8, np.float64(-0.0), 256), (0.9, np.float64(-0.0), 256), (0.95, np.float64(0.0), 256), (1.0, np.float64(-0.0), 278), (1.05, np.float64(12.0), 434), (1.1, np.float64(18.0), 506)]  first circle with zeros: 1.05  (3s)
+[traj] N=  32 g2=0.400 Ng=2048: r_ref=1/(2max h)=0.1515  V_s=1.66274e-02  r_ref^2 V_s=3.81562e-04  windings (rho: #zeros, pts) [(0.5, np.float64(0.0), 256), (0.8, np.float64(0.0), 256), (0.9, np.float64(-0.0), 256), (0.95, np.float64(-0.0), 260), (1.0, np.float64(2.0), 312), (1.05, np.float64(42.0), 784), (1.1, np.float64(82.0), 1250)]  first circle with zeros: 1.0  (8s)
+[traj] N=  64 g2=0.333 Ng=2048: r_ref=1/(2max h)=0.1510  V_s=1.67454e-02  r_ref^2 V_s=3.81859e-04  windings (rho: #zeros, pts) [(0.5, np.float64(0.0), 256), (0.8, np.float64(0.0), 262), (0.9, np.float64(-0.0), 268), (0.95, np.float64(0.0), 278), (1.0, np.float64(4.0), 344), (1.05, np.float64(160.0), 2482), (1.1, np.float64(202.0), 4078)]  first circle with zeros: 1.0  (40s)

@@ -1,0 +1,32 @@
+   rho 0.935 winding 0.0
+   rho 0.9775 winding -0.0
+   rho 0.9988 winding -0.0
+   rho 1.0094 winding 4.0
+   rho 1.0041 winding 2.0
+   rho 1.0014 winding -0.0
+   rho 1.0027 winding 2.0
+[fixed] N=  16 g2=0.500: r_G/r_ref=1.0019  first zero |lam| in [1.0014,1.0027] r_ref  r1/r_G=1.0002  V_s=1.66010e-02 (gauss 1.79433e-02)  kappa=r1^2 V_s=3.86585e-04  gauss r_G^2 V_s=4.17679e-04  (6s)
+   rho 0.935 winding -0.0
+   rho 0.9775 winding 0.0
+   rho 0.9988 winding 2.0
+   rho 0.9881 winding 0.0
+   rho 0.9934 winding -0.0
+   rho 0.9961 winding 0.0
+   rho 0.9974 winding -0.0
+[fixed] N=  32 g2=0.500: r_G/r_ref=1.0005  first zero |lam| in [0.9974,0.9988] r_ref  r1/r_G=0.9976  V_s=1.62404e-02 (gauss 1.79747e-02)  kappa=r1^2 V_s=3.71255e-04  gauss r_G^2 V_s=4.12868e-04  (14s)
+   rho 0.935 winding 0.0
+   rho 0.9775 winding 0.0
+   rho 0.9988 winding 2.0
+   rho 0.9881 winding -0.0
+   rho 0.9934 winding -0.0
+   rho 0.9961 winding 0.0
+   rho 0.9974 winding -0.0
+[fixed] N=  64 g2=0.500: r_G/r_ref=1.0001  first zero |lam| in [0.9974,0.9988] r_ref  r1/r_G=0.9980  V_s=1.60526e-02 (gauss 1.79777e-02)  kappa=r1^2 V_s=3.64662e-04  gauss r_G^2 V_s=4.10059e-04  (26s)
+   rho 0.935 winding -0.0
+   rho 0.9775 winding -0.0
+   rho 0.9988 winding 4.0
+   rho 0.9881 winding 0.0
+   rho 0.9934 winding 0.0
+   rho 0.9961 winding 0.0
+   rho 0.9974 winding -0.0
+[fixed] N= 128 g2=0.500: r_G/r_ref=1.0000  first zero |lam| in [0.9974,0.9988] r_ref  r1/r_G=0.9981  V_s=1.59646e-02 (gauss 1.79786e-02)  kappa=r1^2 V_s=3.62133e-04  gauss r_G^2 V_s=4.09407e-04  (189s)

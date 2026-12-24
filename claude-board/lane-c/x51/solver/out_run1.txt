@@ -1,0 +1,104 @@
+fam=thin n=4 tau=0.0 P=14.0: r0(torus)=1.106 r0(vac)=1.106  identity resid=1.92e-12 centred-moment resid=4.89e-13
+   Ccl/ZP=5.2517e-04  Vs=2.1588e-01 nu=1.108e-08  err_actual=1.058e-07 err_X50=1.117e-05
+   r=0.08845 K=0.0002037 max|4pt|=9.903e-04 e^4K/r^4=1.635e+04 16bound=2.617e+05 errbound=4.988e-01 r^2Vs=1.689e-03
+   r=0.1978 K=0.00118 max|4pt|=9.903e-04 e^4K/r^4=6.567e+02 16bound=1.051e+04 errbound=9.995e-02 r^2Vs=8.445e-03
+   r=0.3071 K=0.003487 max|4pt|=9.903e-04 e^4K/r^4=1.140e+02 16bound=1.824e+03 errbound=4.164e-02 r^2Vs=2.036e-02
+   r=0.4164 K=0.008273 max|4pt|=9.903e-04 e^4K/r^4=3.437e+01 16bound=5.499e+02 errbound=2.287e-02 r^2Vs=3.744e-02
+   r=0.5258 K=0.01794 max|4pt|=9.903e-04 e^4K/r^4=1.406e+01 16bound=2.250e+02 errbound=1.462e-02 r^2Vs=5.968e-02
+   r=0.6351 K=0.03743 max|4pt|=9.902e-04 e^4K/r^4=7.139e+00 16bound=1.142e+02 errbound=1.042e-02 r^2Vs=8.708e-02
+   r=0.7444 K=0.07641 max|4pt|=9.896e-04 e^4K/r^4=4.420e+00 16bound=7.072e+01 errbound=8.200e-03 r^2Vs=1.196e-01
+   r=0.8538 K=0.1563 max|4pt|=9.796e-04 e^4K/r^4=3.517e+00 16bound=5.628e+01 errbound=7.315e-03 r^2Vs=1.574e-01
+   r=0.9631 K=0.3283 max|4pt|=8.813e-04 e^4K/r^4=4.321e+00 16bound=6.914e+01 errbound=8.108e-03 r^2Vs=2.002e-01
+   r=1.072 K=0.5776 max|4pt|=4.635e-04 e^4K/r^4=7.620e+00 16bound=1.219e+02 errbound=1.077e-02 r^2Vs=2.483e-01
+   BEST r=0.8538: slack 4pt 3.59e+03, cluster 1.07e+05, err vs X50 655, err vs actual 6.92e+04
+fam=thin n=7 tau=0.0 P=14.0: r0(torus)=0.8463 r0(vac)=0.8463  identity resid=2.34e-13 centred-moment resid=1.08e-14
+   Ccl/ZP=5.6740e-02  Vs=9.2250e-01 nu=4.986e-07  err_actual=1.033e-05 err_X50=1.823e-04
+   r=0.06771 K=0.001564 max|4pt|=2.470e-01 e^4K/r^4=4.789e+04 16bound=7.662e+05 errbound=1.340e+00 r^2Vs=4.229e-03
+   r=0.1514 K=0.007994 max|4pt|=2.470e-01 e^4K/r^4=1.965e+03 16bound=3.144e+04 errbound=2.715e-01 r^2Vs=2.114e-02
+   r=0.2351 K=0.01918 max|4pt|=2.470e-01 e^4K/r^4=3.535e+02 16bound=5.656e+03 errbound=1.151e-01 r^2Vs=5.098e-02
+   r=0.3188 K=0.03765 max|4pt|=2.470e-01 e^4K/r^4=1.126e+02 16bound=1.801e+03 errbound=6.497e-02 r^2Vs=9.374e-02
+   r=0.4025 K=0.06855 max|4pt|=2.470e-01 e^4K/r^4=5.014e+01 16bound=8.022e+02 errbound=4.336e-02 r^2Vs=1.494e-01
+   r=0.4862 K=0.1211 max|4pt|=2.470e-01 e^4K/r^4=2.906e+01 16bound=4.649e+02 errbound=3.301e-02 r^2Vs=2.180e-01
+   r=0.5699 K=0.22 max|4pt|=2.468e-01 e^4K/r^4=2.287e+01 16bound=3.658e+02 errbound=2.928e-02 r^2Vs=2.996e-01
+   r=0.6535 K=0.4038 max|4pt|=2.440e-01 e^4K/r^4=2.756e+01 16bound=4.410e+02 errbound=3.215e-02 r^2Vs=3.940e-01
+   r=0.7372 K=0.7374 max|4pt|=2.153e-01 e^4K/r^4=6.464e+01 16bound=1.034e+03 errbound=4.923e-02 r^2Vs=5.014e-01
+   r=0.8209 K=1.16 max|4pt|=8.160e-02 e^4K/r^4=2.276e+02 16bound=3.642e+03 errbound=9.239e-02 r^2Vs=6.217e-01
+   BEST r=0.5699: slack 4pt 92.6, cluster 6.45e+03, err vs X50 161, err vs actual 2.83e+03
+fam=exp n=4 tau=0.5 P=16.0: r0(torus)=1.604 r0(vac)=1.604  identity resid=1.24e-11 centred-moment resid=1.30e-12
+   Ccl/ZP=1.1031e-04  Vs=1.6234e-01 nu=2.244e-09  err_actual=1.500e-07 err_X50=3.065e-06
+   r=0.1284 K=0.0003062 max|4pt|=3.370e-04 e^4K/r^4=3.689e+03 16bound=5.902e+04 errbound=1.418e-01 r^2Vs=2.675e-03
+   r=0.287 K=0.002111 max|4pt|=3.370e-04 e^4K/r^4=1.486e+02 16bound=2.378e+03 errbound=2.846e-02 r^2Vs=1.337e-02
+   r=0.4457 K=0.006813 max|4pt|=3.370e-04 e^4K/r^4=2.605e+01 16bound=4.167e+02 errbound=1.191e-02 r^2Vs=3.225e-02
+   r=0.6043 K=0.01599 max|4pt|=3.370e-04 e^4K/r^4=7.992e+00 16bound=1.279e+02 errbound=6.600e-03 r^2Vs=5.929e-02
+   r=0.763 K=0.03177 max|4pt|=3.370e-04 e^4K/r^4=3.350e+00 16bound=5.361e+01 errbound=4.273e-03 r^2Vs=9.451e-02
+   r=0.9217 K=0.06122 max|4pt|=3.370e-04 e^4K/r^4=1.770e+00 16bound=2.833e+01 errbound=3.106e-03 r^2Vs=1.379e-01
+   r=1.08 K=0.1147 max|4pt|=3.368e-04 e^4K/r^4=1.161e+00 16bound=1.858e+01 errbound=2.516e-03 r^2Vs=1.895e-01
+   r=1.239 K=0.2678 max|4pt|=3.331e-04 e^4K/r^4=1.239e+00 16bound=1.982e+01 errbound=2.598e-03 r^2Vs=2.492e-01
+   r=1.398 K=0.6905 max|4pt|=2.911e-04 e^4K/r^4=4.148e+00 16bound=6.637e+01 errbound=4.755e-03 r^2Vs=3.171e-01
+   r=1.556 K=2.08 max|4pt|=2.851e-04 e^4K/r^4=7.009e+02 16bound=1.121e+04 errbound=6.181e-02 r^2Vs=3.932e-01
+   BEST r=1.08: slack 4pt 3.45e+03, cluster 1.68e+05, err vs X50 821, err vs actual 1.68e+04
+fam=exp n=7 tau=0.5 P=16.0: r0(torus)=0.7155 r0(vac)=0.7155  identity resid=4.84e-13 centred-moment resid=6.91e-14
+   Ccl/ZP=3.7222e-02  Vs=1.0628e+00 nu=9.132e-11  err_actual=3.484e-08 err_X50=1.735e-06
+   r=0.05724 K=0.0007363 max|4pt|=8.888e-02 e^4K/r^4=9.341e+04 16bound=1.495e+06 errbound=2.198e-02 r^2Vs=3.482e-03
+   r=0.128 K=0.004087 max|4pt|=8.888e-02 e^4K/r^4=3.787e+03 16bound=6.059e+04 errbound=4.426e-03 r^2Vs=1.741e-02
+   r=0.1988 K=0.01066 max|4pt|=8.888e-02 e^4K/r^4=6.687e+02 16bound=1.070e+04 errbound=1.860e-03 r^2Vs=4.199e-02
+   r=0.2695 K=0.02133 max|4pt|=8.888e-02 e^4K/r^4=2.064e+02 16bound=3.302e+03 errbound=1.033e-03 r^2Vs=7.720e-02
+   r=0.3403 K=0.03908 max|4pt|=8.888e-02 e^4K/r^4=8.721e+01 16bound=1.395e+03 errbound=6.717e-04 r^2Vs=1.231e-01
+   r=0.411 K=0.06699 max|4pt|=8.888e-02 e^4K/r^4=4.580e+01 16bound=7.328e+02 errbound=4.868e-04 r^2Vs=1.796e-01
+   r=0.4818 K=0.1135 max|4pt|=8.890e-02 e^4K/r^4=2.922e+01 16bound=4.675e+02 errbound=3.888e-04 r^2Vs=2.467e-01
+   r=0.5525 K=0.2078 max|4pt|=8.911e-02 e^4K/r^4=2.463e+01 16bound=3.941e+02 errbound=3.570e-04 r^2Vs=3.245e-01
+   r=0.6233 K=0.4599 max|4pt|=9.098e-02 e^4K/r^4=4.170e+01 16bound=6.672e+02 errbound=4.645e-04 r^2Vs=4.129e-01
+   r=0.6941 K=1.26 max|4pt|=4.849e-02 e^4K/r^4=6.657e+02 16bound=1.065e+04 errbound=1.856e-03 r^2Vs=5.120e-01
+   BEST r=0.5525: slack 4pt 276, cluster 1.06e+04, err vs X50 206, err vs actual 1.02e+04
+fam=wick n=4 tau=0.5 P=16.0: r0(torus)=0.5543 r0(vac)=0.5543  identity resid=6.49e-13 centred-moment resid=2.41e-14
+   Ccl/ZP=1.2710e-01  Vs=1.1617e+00 nu=7.722e-08  err_actual=6.350e-06 err_X50=8.528e-05
+   r=0.04434 K=0.0009942 max|4pt|=6.272e-01 e^4K/r^4=2.597e+05 16bound=4.155e+06 errbound=9.752e-01 r^2Vs=2.284e-03
+   r=0.09916 K=0.004842 max|4pt|=6.272e-01 e^4K/r^4=1.055e+04 16bound=1.688e+05 errbound=1.965e-01 r^2Vs=1.142e-02
+   r=0.154 K=0.01211 max|4pt|=6.272e-01 e^4K/r^4=1.868e+03 16bound=2.988e+04 errbound=8.271e-02 r^2Vs=2.754e-02
+   r=0.2088 K=0.0246 max|4pt|=6.272e-01 e^4K/r^4=5.807e+02 16bound=9.292e+03 errbound=4.612e-02 r^2Vs=5.064e-02
+   r=0.2636 K=0.04524 max|4pt|=6.272e-01 e^4K/r^4=2.482e+02 16bound=3.972e+03 errbound=3.015e-02 r^2Vs=8.071e-02
+   r=0.3184 K=0.0818 max|4pt|=6.273e-01 e^4K/r^4=1.349e+02 16bound=2.159e+03 errbound=2.223e-02 r^2Vs=1.178e-01
+   r=0.3732 K=0.1498 max|4pt|=6.279e-01 e^4K/r^4=9.384e+01 16bound=1.501e+03 errbound=1.854e-02 r^2Vs=1.618e-01
+   r=0.428 K=0.291 max|4pt|=6.375e-01 e^4K/r^4=9.541e+01 16bound=1.527e+03 errbound=1.869e-02 r^2Vs=2.128e-01
+   r=0.4828 K=0.6372 max|4pt|=7.555e-01 e^4K/r^4=2.354e+02 16bound=3.766e+03 errbound=2.936e-02 r^2Vs=2.708e-01
+   r=0.5377 K=1.836 max|4pt|=4.596e+00 e^4K/r^4=1.854e+04 16bound=2.967e+05 errbound=2.606e-01 r^2Vs=3.358e-01
+   BEST r=0.3732: slack 4pt 149, cluster 1.18e+04, err vs X50 217, err vs actual 2.92e+03
+fam=wick n=7 tau=0.5 P=16.0: r0(torus)=0.9981 r0(vac)=0.9981  identity resid=1.91e-12 centred-moment resid=1.36e-13
+   Ccl/ZP=7.1789e-03  Vs=2.5015e-01 nu=1.838e-07  err_actual=1.145e-05 err_X50=1.452e-04
+   r=0.07985 K=0.000883 max|4pt|=4.180e-02 e^4K/r^4=2.469e+04 16bound=3.950e+05 errbound=2.155e+00 r^2Vs=1.595e-03
+   r=0.1785 K=0.004884 max|4pt|=4.180e-02 e^4K/r^4=1.003e+03 16bound=1.606e+04 errbound=4.344e-01 r^2Vs=7.974e-03
+   r=0.2772 K=0.0129 max|4pt|=4.180e-02 e^4K/r^4=1.782e+02 16bound=2.852e+03 errbound=1.831e-01 r^2Vs=1.923e-02
+   r=0.3759 K=0.02549 max|4pt|=4.180e-02 e^4K/r^4=5.544e+01 16bound=8.870e+02 errbound=1.021e-01 r^2Vs=3.535e-02
+   r=0.4746 K=0.04448 max|4pt|=4.180e-02 e^4K/r^4=2.354e+01 16bound=3.767e+02 errbound=6.653e-02 r^2Vs=5.635e-02
+   r=0.5733 K=0.07534 max|4pt|=4.180e-02 e^4K/r^4=1.251e+01 16bound=2.001e+02 errbound=4.850e-02 r^2Vs=8.223e-02
+   r=0.672 K=0.1326 max|4pt|=4.177e-02 e^4K/r^4=8.332e+00 16bound=1.333e+02 errbound=3.958e-02 r^2Vs=1.130e-01
+   r=0.7707 K=0.2266 max|4pt|=4.129e-02 e^4K/r^4=7.015e+00 16bound=1.122e+02 errbound=3.632e-02 r^2Vs=1.486e-01
+   r=0.8694 K=0.4638 max|4pt|=3.619e-02 e^4K/r^4=1.119e+01 16bound=1.790e+02 errbound=4.586e-02 r^2Vs=1.891e-01
+   r=0.9681 K=0.9342 max|4pt|=9.819e-03 e^4K/r^4=4.778e+01 16bound=7.644e+02 errbound=9.478e-02 r^2Vs=2.345e-01
+   BEST r=0.7707: slack 4pt 170, cluster 1.56e+04, err vs X50 250, err vs actual 3.17e+03
+fam=lin n=4 tau=0.5 P=16.0: r0(torus)=0.532 r0(vac)=0.532  identity resid=3.83e-13 centred-moment resid=4.72e-13
+   Ccl/ZP=4.4491e-02  Vs=1.0599e+00 nu=4.897e-11  err_actual=3.661e-08 err_X50=1.393e-06
+   r=0.04256 K=0.0004744 max|4pt|=1.100e-01 e^4K/r^4=3.053e+05 16bound=4.885e+06 errbound=2.919e-02 r^2Vs=1.920e-03
+   r=0.09517 K=0.002966 max|4pt|=1.100e-01 e^4K/r^4=1.233e+04 16bound=1.973e+05 errbound=5.866e-03 r^2Vs=9.600e-03
+   r=0.1478 K=0.00914 max|4pt|=1.100e-01 e^4K/r^4=2.175e+03 16bound=3.479e+04 errbound=2.463e-03 r^2Vs=2.315e-02
+   r=0.2004 K=0.02202 max|4pt|=1.100e-01 e^4K/r^4=6.772e+02 16bound=1.084e+04 errbound=1.374e-03 r^2Vs=4.256e-02
+   r=0.253 K=0.04721 max|4pt|=1.100e-01 e^4K/r^4=2.948e+02 16bound=4.717e+03 errbound=9.068e-04 r^2Vs=6.784e-02
+   r=0.3056 K=0.09504 max|4pt|=1.100e-01 e^4K/r^4=1.677e+02 16bound=2.682e+03 errbound=6.839e-04 r^2Vs=9.899e-02
+   r=0.3582 K=0.1839 max|4pt|=1.102e-01 e^4K/r^4=1.267e+02 16bound=2.028e+03 errbound=5.946e-04 r^2Vs=1.360e-01
+   r=0.4108 K=0.3728 max|4pt|=1.125e-01 e^4K/r^4=1.560e+02 16bound=2.495e+03 errbound=6.596e-04 r^2Vs=1.789e-01
+   r=0.4634 K=0.8374 max|4pt|=1.429e-01 e^4K/r^4=6.177e+02 16bound=9.883e+03 errbound=1.313e-03 r^2Vs=2.276e-01
+   r=0.5161 K=2.299 max|4pt|=2.539e+00 e^4K/r^4=1.389e+05 16bound=2.222e+06 errbound=1.968e-02 r^2Vs=2.823e-01
+   BEST r=0.3582: slack 4pt 1.15e+03, cluster 4.56e+04, err vs X50 427, err vs actual 1.62e+04
+fam=lin n=7 tau=0.5 P=16.0: r0(torus)=1.123 r0(vac)=1.123  identity resid=1.77e-12 centred-moment resid=8.01e-14
+   Ccl/ZP=1.9257e-02  Vs=7.0002e-01 nu=2.399e-11  err_actual=2.618e-08 err_X50=9.710e-07
+   r=0.08984 K=0.001377 max|4pt|=4.718e-02 e^4K/r^4=1.543e+04 16bound=2.469e+05 errbound=6.954e-03 r^2Vs=5.650e-03
+   r=0.2009 K=0.008495 max|4pt|=4.718e-02 e^4K/r^4=6.351e+02 16bound=1.016e+04 errbound=1.411e-03 r^2Vs=2.825e-02
+   r=0.312 K=0.02548 max|4pt|=4.718e-02 e^4K/r^4=1.169e+02 16bound=1.871e+03 errbound=6.053e-04 r^2Vs=6.812e-02
+   r=0.423 K=0.05849 max|4pt|=4.718e-02 e^4K/r^4=3.946e+01 16bound=6.314e+02 errbound=3.517e-04 r^2Vs=1.253e-01
+   r=0.5341 K=0.1159 max|4pt|=4.718e-02 e^4K/r^4=1.954e+01 16bound=3.127e+02 errbound=2.475e-04 r^2Vs=1.997e-01
+   r=0.6451 K=0.208 max|4pt|=4.718e-02 e^4K/r^4=1.327e+01 16bound=2.123e+02 errbound=2.039e-04 r^2Vs=2.913e-01
+   r=0.7562 K=0.3899 max|4pt|=4.725e-02 e^4K/r^4=1.455e+01 16bound=2.328e+02 errbound=2.135e-04 r^2Vs=4.003e-01
+   r=0.8672 K=0.7134 max|4pt|=4.827e-02 e^4K/r^4=3.067e+01 16bound=4.907e+02 errbound=3.100e-04 r^2Vs=5.265e-01
+   r=0.9783 K=1.302 max|4pt|=6.129e-02 e^4K/r^4=1.993e+02 16bound=3.189e+03 errbound=7.903e-04 r^2Vs=6.700e-01
+   r=1.089 K=2.83 max|4pt|=1.089e+00 e^4K/r^4=5.858e+04 16bound=9.372e+05 errbound=1.355e-02 r^2Vs=8.307e-01
+   BEST r=0.6451: slack 4pt 281, cluster 1.1e+04, err vs X50 210, err vs actual 7.79e+03

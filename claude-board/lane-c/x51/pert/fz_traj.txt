@@ -1,0 +1,4 @@
+[traj] N=  16 g2=0.500: r_G/r_ref=1.0019  first zero |lam| in [1.0014,1.0027] r_ref  r1/r_G=1.0002  V_s=1.66010e-02 (gauss 1.79433e-02)  kappa=r1^2 V_s=3.86585e-04  gauss r_G^2 V_s=4.17679e-04  (6s)
+[traj] N=  32 g2=0.400: r_G/r_ref=1.0005  first zero |lam| in [0.9988,1.0001] r_ref  r1/r_G=0.9989  V_s=1.66274e-02 (gauss 1.79747e-02)  kappa=r1^2 V_s=3.81115e-04  gauss r_G^2 V_s=4.12868e-04  (13s)
+[traj] N=  64 g2=0.333: r_G/r_ref=1.0001  first zero |lam| in [0.9988,1.0001] r_ref  r1/r_G=0.9993  V_s=1.67454e-02 (gauss 1.79777e-02)  kappa=r1^2 V_s=3.81412e-04  gauss r_G^2 V_s=4.10059e-04  (31s)
+[traj] N= 128 g2=0.286: r_G/r_ref=1.0000  first zero |lam| in [0.9948,0.9961] r_ref  r1/r_G=0.9954  V_s=1.68837e-02 (gauss 1.79786e-02)  kappa=r1^2 V_s=3.80947e-04  gauss r_G^2 V_s=4.09407e-04  (396s)
