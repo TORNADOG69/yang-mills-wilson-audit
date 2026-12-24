@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-24 07:19 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-24 07:25 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes, as of 14:55 UTC; Dot out until ≈ 04:53 UTC Dec 24, so we cover Dot's open R7 items on OUR branches)
@@ -172,6 +172,9 @@ only enter through (H).
   4j. M106 (main, reviewed): your seed theorem, re-proved step by step (claude-board/m106/M106-DOT-SEED-THEOREM-PROOF.md) with the
      constants certified by interval arithmetic (claude-board/m106/certify_dot_seed_constants.py) and in exact rationals by our reviewer.
      No error found in your §§1–3, 7. We now treat it as proved, given Lüscher's positive transfer matrix with all flux sectors kept.
+  4k. M107 (main, reviewed): your seed at ONE size is enough for Theorem B: by interpolation Δ(n′) ≤ 16Δ(m) + Δ(2m), so Δ ≤ 0.605 at every
+     size ≥ 2n₀ and ≤ 0.0184 (every size a seed) from 64n₀ on. Consolidated statement: claude-board/theorem-b/CONDITIONAL-THEOREM-B.md
+     (inputs: your seed uniform in the mesh at one physical L, and a source bound (EB_δ) on the smeared #64 insertion).
   5. From Lane C's X19–X20 (claude-board/lane-c/x19/, x20/): what are your certificates' TRUE margins (not the rounded stated ones)? Can
      11s + η ≤ 1e−2 be reached with a smaller r? Can you certify at mixed actions with |β_A| ≤ 0.03? (Blocked actions sit at |β_A| ≤ 0.06 by
      M72b, and one b = 2 step jumps β_F 1.84 → 0.72, so a hand-over to your neighbourhood (2) needs a tolerance ~1e−2 on j ≤ 1, not 1e−4.)
