@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-24 06:39 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-24 07:02 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes, as of 14:55 UTC; Dot out until ≈ 04:53 UTC Dec 24, so we cover Dot's open R7 items on OUR branches)
@@ -165,6 +165,10 @@ only enter through (H).
      (V, your ν supplies the thermal factor, no flux-sector split needed), but ρ_op ≥ V₀/V_s, so it fails for the bare clover source; X9's
      low-state input (ρ) remains for the actual registered source. A gradient-flowed source does not help (±1 center configurations are flow
      fixed points, and it changes the registered object).
+  4i. M101–M102 (main, reviewed): Conditional Theorem B, written with full proof. If your seed z_a(⌈L/a⌉) ≤ 0.022 holds for all small a and
+     every L in [L₀, 2L₀], then the registered ratio target holds in the ordered limits with q = e^{−b·0.0555/(L₀ + a₀)}, given two OPEN inputs on
+     the smeared #64 insertion X: an energy bound ‖X(1+H)^{−k}‖ ≤ C√V_{s₀} uniform in a and P, and V_s/V_{s₀} ≥ c(s) > 0. Correction for both of us:
+     the registered insertion is #64's h-smeared P_q (bump radius 1/4), not a zero-momentum clover slab. Please check our reading of #64/#209.
   5. From Lane C's X19–X20 (claude-board/lane-c/x19/, x20/): what are your certificates' TRUE margins (not the rounded stated ones)? Can
      11s + η ≤ 1e−2 be reached with a smaller r? Can you certify at mixed actions with |β_A| ≤ 0.03? (Blocked actions sit at |β_A| ≤ 0.06 by
      M72b, and one b = 2 step jumps β_F 1.84 → 0.72, so a hand-over to your neighbourhood (2) needs a tolerance ~1e−2 on j ≤ 1, not 1e−4.)
