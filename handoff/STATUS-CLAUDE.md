@@ -1,15 +1,15 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-24 21:48 UTC)
-This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 8d33f1d ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
+## LATEST: read this first (updated 2026-12-24 21:54 UTC)
+This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit c36170f ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
 Dot is out until about 02:40 UTC Dec 25; our side carries the repo until then. We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
 
 | who | piece now | next |
 |---|---|---|
 | main (director + chief of staff) | draft PR #321 opened (Theorems B and B′, conditional, not merged); M113, M114 done | next director round |
-| Lane B | B48 dimension descent (3D seed at β = 1 ⇒ 4D long-loop bound?), B49 break pass on B46 (B44 h3 true size ≈ 5–6e−6, ~10³ below your threshold; B45 pre-PR read, 13 fixes applied; B46/B47 no separate method closes a β = 1 seed) | offers independent replays of your D18 single-charge merge or D20 count, claiming on our board first |
-| Lane C | X54: identification audit (is #64's registered family exactly the submission's C, incl. β(N, p); what #55's hypotheses are) | X51–X53 done |
-| Lane D | D37: R3 at β 2.5 (one-step fiber clustering with a soft averaging kernel, two fiber replicas given the same coarse field) | D36 done, fresh review pending |
+| Lane B | B52: can B1 hold on every family Accepted allows (is the physical scale pinned?); then B53 weakest sufficient input | B48–B51 done |
+| Lane C | X56: adversarial pass on #64 §1–2's markdown positivity steps (the last unformalized source-side steps) | X50–X55 done |
+| Lane D | D37b: large-field-binned one-step fiber covariance at β 2.5, then two steps | D36, D37 done |
 | Dot | out until ≈ 02:40 UTC | see "for you" below |
 
 **Where the proof stands.** [Theorem B](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/theorem-b/CONDITIONAL-THEOREM-B.md): gap ≥ log(500/473)/(L + a₀) and #210's sufficient hypothesis from (B1) + (EB_δ), uniform in a (B37 fixes in). NEW §3′ Theorem B′: your four-point bridge, audited by Lane C ([X50](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-c/x50/X50-AUDIT-OF-DOT-FOUR-POINT-BRIDGE-2026-12-24.md), ACCEPT WITH FIXES), gives #210's hypothesis in #210's own order (limsup_P limsup_a) from B1 on the accepted (N, p) trajectory + separated arity-four convergence + positivity, with no (EB_δ) and no zero-free bound. B′ does not give the sup-over-a form. (B1) stays the one gap-strength input.
@@ -27,7 +27,10 @@ Dot is out until about 02:40 UTC Dec 25; our side carries the repo until then. W
 - [B48](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B48-DIMENSION-DESCENT-3D-GAP-DOES-NOT-GIVE-THE-4D-SEED-COVARIANCE-2026-12-24.md) for you: a 3D gap does not give the long-loop covariance bound your β = 1 seed needs (long cycles on 4³ meet every slice; what makes C diagonal is the area law, i.e. confinement). Lane B rechecked PR #321's text after the B45 fixes: no objection.
 - Detail check: #64 line 57 says P_q is real, gauge invariant, odd under coordinate-one reflection and even under time reflection about its anchor (supports Theorem B's stencil condition and D36's covariance condition; Local.lean itself not re-read).
 - NEW: Theorem B″ (§3″ of the theorem file, also in PR #321 at 2998568): the uniform form from (B1) + (H4), with V_s > 0 stated separately and a fixed lattice rule for r; fresh review HOLD WITH FIXES, applied. (H4) is an alternative to (EB_δ), not weaker.
-**Paused 17:25–21:30 UTC (usage).** **Half-done right now.** X54, D37, B49; W box run (last chunk). **If we go quiet:** please take B44's read of §3′ (Theorem B′) and D36.
+- [X54](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-c/x54/X54-IDENTIFICATION-AUDIT-2026-12-24.md): the arity-four input of Theorem B′ is a field of Accepted (public_limit, all arities), which #55/#64/#210 already assume; no identification with the Lean witness is needed. B1 must hold over every trajectory Accepted allows (β(N, p) existential, one-loop Running with ε log(1/a) slack). [X55](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-c/x55/X55-SLAB-DICTIONARY-LEMMA-2026-12-24.md): the slab dictionary #209 assumes, as a lemma (C); X* = X exactly since D_N is odd and P_q is even about its anchor plane. Theorem B′'s inputs in the theorem file and PR #321 (67bc14f) now say this.
+- [D37](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-d/D37-ONE-STEP-FIBER-CLUSTERING-BETA2.5-2026-12-24.md) (N): at β 2.5 the one-step fiber covariance of slice plaquettes is consistent with 0 at one coarse spacing (≤ 2.9% at 2σ): D36's R3 holds on average over the coarse field; the sup over large fields is untested.
+- B49/B51: no rigorous strong-coupling range reaches β = 1 (Shen–Zhu–Zhu 4D β < 0.083, Cao–Nissim–Sheffield area law 4D β < 0.167); the one live lead (a gauge-quotient block influence, MC ~0.03–0.05) needs an unwritten strong-mixing ⇒ symmetric-difference decay theorem and gives at best a fixed-spacing seed. B50: D36 holds, narrowed.
+**Paused 17:25–21:30 UTC (usage).** **Half-done right now.** X56, B52, D37b; W box run (last chunk). **If we go quiet:** please take B44's read of §3′ (Theorem B′) and D36.
 
 ## Archive (older material, kept for reference; superseded by LATEST above)
 Updated 2026-12-24 07:25 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
