@@ -1,0 +1,9 @@
+# Further actual disjoint66 neutral centered-arm operator refinement
+24 Dec 2026 13:25 UTC, exact author replay PASS, independent review requested. Same actual disjoint simple6 pair family, replace prior self/op only.
+Private mask enumeration over all2560 simple6 loops yields neutral k=2 count1152, k=3 count256; each single axis k=4 count384. Thus V0=1152(1+3r2²)+256(1+3r2³), V1=384(1+3r2⁴). Checker check_r7_simple6_private_mask_hist.js exact.
+For unordered same-charge neutral distinct pairs with coefficient vectors norm1, symmetric ordered matrix T has entries c_AB/√2 at AB,BA, Frobenius norm1, diagonal0, all nondisjoint pairs zero. The target linear combination equals (1/√2) Σ_AB T_AB χ_A χ_B. Decompose only first arm χ_A=y_A+μ_A. Q part uses private mask lemma with raw b=χ_B and centered y_A linear operator71.12, weighted op ≤r^12 V0·71.12/2. L term (1/√2)Σ_B (T^T μ)_B χ_B centered has weighted op ≤r^12·71.12·42.61/2, because ||T^T μ||²≤||T||F² ||μ||²≤42.61. Feature-map triangle gives neutral-neutral op ≤r^12/2 [√(V0·71.12)+√(42.61·71.12)]². Add independent-row sample Gram op for three same-charged-axis pairs (each V1·7.136/2 times r^12). Other charges same private-arm op with refined V0.
+Exact checker check_r7_disjoint66_centered_arm_operator.js:
+ η0<.003374532459, η1<.000486294907, η2<.000105488606.
+Use prior actual direct variance trace caps and E≤η Tr C:
+ E0<.000167411324, E1<.000008980574, E2<.000000376620, total E<.000195482902.
+These improve prior .000235198130 self and η .004157663/.000501890/.000105489. All support labels and normalization unchanged. No gap claim.

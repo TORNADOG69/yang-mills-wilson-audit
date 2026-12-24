@@ -1,0 +1,22 @@
+const N=64, dirs=[0,1,2],idx=(x,y,z)=>x+4*y+16*z,xyz=x=>[x%4,Math.floor(x/4)%4,Math.floor(x/16)];function step(x,d,s){let a=xyz(x);a[d]=(a[d]+s+4)%4;return idx(...a)}const nbr=Array.from({length:64},(_,x)=>Array.from({length:6},(_,i)=>step(x,i>>1,i%2?-1:1)));function edge(x,y){for(let d=0;d<3;d++){if(step(x,d,1)===y)return 3*x+d;if(step(y,d,1)===x)return 3*y+d}throw Error("bad")};const ewrap=Array.from({length:192},(_,e)=>xyz(Math.floor(e/3))[e%3]===3?1<<(e%3):0);function loops(L){let out=[];for(let root=0;root<64;root++){let path=[root],used=1n<<BigInt(root);function dfs(x,mask){if(path.length===L){if(!nbr[x].includes(root)||path[1]>x)return;let ee=[],q=0;for(let i=0;i<L;i++){let e=edge(path[i],path[(i+1)%L]);ee.push(e);q^=ewrap[e]}out.push({v:path.slice(),vm:mask,e:ee.sort((a,b)=>a-b),q});return}for(let y of nbr[x])if(y>root&&!(mask&(1n<<BigInt(y)))){path.push(y);dfs(y,mask|(1n<<BigInt(y)));path.pop()}}dfs(root,used)}return out}
+const L4=loops(4),L6=loops(6),L8=loops(8);let counts=l=>Array.from({length:8},(_,q)=>l.filter(a=>a.q===q).length);
+const CF=Array.from({length:192},()=>new Uint8Array(192));for(let e=0;e<192;e++)CF[e][e]=1;for(let x=0;x<64;x++)for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){let es=[3*x+i,3*x+j,3*step(x,i,1)+j,3*step(x,j,1)+i];for(let e of es)for(let f of es)CF[e][f]=1}
+const POP=Uint8Array.from({length:4096},(_,x)=>x.toString(2).replace(/0/g,'').length), BIT=Array.from({length:192},(_,e)=>1n<<BigInt(e)), perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+const transforms=[];for(let p of perms)for(let s=0;s<8;s++)for(let t=0;t<64;t++){let sh=xyz(t),vm=Array.from({length:64},(_,v)=>{let a=xyz(v);return idx(...p.map((d,j)=>(sh[j]+((s>>j&1)?-a[d]:a[d])+4)%4))});let em=Uint8Array.from({length:192},(_,e)=>edge(vm[e/3|0],vm[step(e/3|0,e%3,1)]));transforms.push(em)}
+const emask=es=>es.reduce((m,e)=>m|BIT[e],0n);for(let l of L4.concat(L6,L8))l.em=emask(l.e);
+function tm(l,t){let m=0n;for(let e of l.e)m|=BIT[t[e]];return m}
+function orbits(X,Y,typ){let mx=new Map(X.map((x,i)=>[x.em,i])),my=new Map(Y.map((y,i)=>[y.em,i])),seen=new Set,reps=[];for(let i=0;i<X.length;i++)if(!seen.has(i)){let a=X[i],os=new Set,stab=[];for(let t of transforms){let j=mx.get(tm(a,t));if(j===undefined)throw Error("A orb");os.add(j);if(j===i)stab.push(t)}for(let j of os)seen.add(j);let by=new Set;for(let j=0;j<Y.length;j++){if(by.has(j)||(a.vm&Y[j].vm))continue;let b=Y[j],s=new Set;for(let t of stab){let l=my.get(tm(b,t));if(l===undefined||(a.vm&Y[l].vm))throw Error("B orb");s.add(l)}for(let l of s)by.add(l);reps.push({a,b,n:os.size*s.size,typ,q:a.q^b.q})}}return reps}
+
+const orbitMap=new Map(L8.map((l,i)=>[l.em,i])), seen=new Set,rep=[];
+for(let i=0;i<L8.length;i++)if(!seen.has(i)){let a=L8[i],ss=new Set;for(let t of transforms)ss.add(orbitMap.get(tm(a,t)));for(let j of ss)seen.add(j);rep.push({a,n:ss.size})}
+if(rep.length!==35||seen.size!==39840)throw Error('orbit count');
+function pick(l){let best=0,bm=0;for(let z=0;z<256;z++){let k=POP[z];if(k<=best)continue;let ok=true;for(let i=0;i<8&&ok;i++)if(z>>i&1)for(let j=0;j<i;j++)if((z>>j&1)&&CF[l.e[i]][l.e[j]]){ok=false;break}if(ok){best=k;bm=z}}return l.e.filter((_,i)=>bm>>i&1)}
+for(let l of L8)l.sel=pick(l);
+let out=[0n,0n,0n,0n],cnt=[0n,0n,0n,0n],hist=Array.from({length:4},()=>Array(11).fill(0n));
+const U=10n**12n,D=1000000n,R=341953n,div=(a,b)=>(a+b-1n)/b,pr=Array.from({length:11},(_,i)=>div(U*R**BigInt(i),D**BigInt(i)));
+function keep(A,B){let a=A.sel.filter(x=>!(B.em&BIT[x])),b=B.sel.filter(x=>!(A.em&BIT[x]));let m=new Int8Array(b.length).fill(-1),out=0;
+function aug(i,seen){for(let j=0;j<b.length;j++)if(!seen[j]&&CF[a[i]][b[j]]){seen[j]=1;if(m[j]<0||aug(m[j],seen)){m[j]=i;return true}}return false}
+for(let i=0;i<a.length;i++)if(aug(i,new Uint8Array(b.length)))out++;return a.length+b.length-out;}
+for(let {a,n} of rep){let z=POP[a.q],m=BigInt(n);let local=0n; for(let b of L8)if(b.q===a.q){let k=keep(a,b);local+=U+3n*pr[a.sel.length]+3n*pr[b.sel.length]+9n*pr[k];hist[z][k]+=m;cnt[z]+=m;}out[z]+=m*local}
+const ns=[13248,7872,992,0];for(let i=0;i<4;i++)if(cnt[i]!==BigInt(ns[i]**2)*(i===1||i===2?3n:1n))throw Error('pair count');
+const avg=out.map((x,i)=>div(x,i===1||i===2?3n:1n));console.log(JSON.stringify({rep:rep.length,counts:cnt.map(String),hist:hist.map(a=>a.map(String)),trace:avg.map(String)}));

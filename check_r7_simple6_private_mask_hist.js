@@ -1,0 +1,13 @@
+const N=64, dirs=[0,1,2],idx=(x,y,z)=>x+4*y+16*z,xyz=x=>[x%4,Math.floor(x/4)%4,Math.floor(x/16)];function step(x,d,s){let a=xyz(x);a[d]=(a[d]+s+4)%4;return idx(...a)}const nbr=Array.from({length:64},(_,x)=>Array.from({length:6},(_,i)=>step(x,i>>1,i%2?-1:1)));function edge(x,y){for(let d=0;d<3;d++){if(step(x,d,1)===y)return 3*x+d;if(step(y,d,1)===x)return 3*y+d}throw Error("bad")};const ewrap=Array.from({length:192},(_,e)=>xyz(Math.floor(e/3))[e%3]===3?1<<(e%3):0);function loops(L){let out=[];for(let root=0;root<64;root++){let path=[root],used=1n<<BigInt(root);function dfs(x,mask){if(path.length===L){if(!nbr[x].includes(root)||path[1]>x)return;let ee=[],q=0;for(let i=0;i<L;i++){let e=edge(path[i],path[(i+1)%L]);ee.push(e);q^=ewrap[e]}out.push({v:path.slice(),vm:mask,e:ee.sort((a,b)=>a-b),q});return}for(let y of nbr[x])if(y>root&&!(mask&(1n<<BigInt(y)))){path.push(y);dfs(y,mask|(1n<<BigInt(y)));path.pop()}}dfs(root,used)}return out}
+const L4=loops(4),L6=loops(6),L8=loops(8);let counts=l=>Array.from({length:8},(_,q)=>l.filter(a=>a.q===q).length);
+const CF=Array.from({length:192},()=>new Uint8Array(192));for(let e=0;e<192;e++)CF[e][e]=1;for(let x=0;x<64;x++)for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){let es=[3*x+i,3*x+j,3*step(x,i,1)+j,3*step(x,j,1)+i];for(let e of es)for(let f of es)CF[e][f]=1}
+const POP=Uint8Array.from({length:4096},(_,x)=>x.toString(2).replace(/0/g,'').length), BIT=Array.from({length:192},(_,e)=>1n<<BigInt(e)), perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+const transforms=[];for(let p of perms)for(let s=0;s<8;s++)for(let t=0;t<64;t++){let sh=xyz(t),vm=Array.from({length:64},(_,v)=>{let a=xyz(v);return idx(...p.map((d,j)=>(sh[j]+((s>>j&1)?-a[d]:a[d])+4)%4))});let em=Uint8Array.from({length:192},(_,e)=>edge(vm[e/3|0],vm[step(e/3|0,e%3,1)]));transforms.push(em)}
+const emask=es=>es.reduce((m,e)=>m|BIT[e],0n);for(let l of L4.concat(L6,L8))l.em=emask(l.e);
+function tm(l,t){let m=0n;for(let e of l.e)m|=BIT[t[e]];return m}
+
+function mis(l){let best=0;for(let z=0;z<64;z++){let k=POP[z];if(k<=best)continue;let ok=true;for(let i=0;i<6&&ok;i++)if(z>>i&1)for(let j=0;j<i;j++)if((z>>j&1)&&CF[l.e[i]][l.e[j]]){ok=false;break}if(ok)best=k}return best}
+let hist={},Vsum=Array(8).fill(0n);const U=10n**12n,D=1000000n,R=341953n,div=(a,b)=>(a+b-1n)/b,V=k=>U+div(3n*U*R**BigInt(k),D**BigInt(k));
+const sp=[0,1,2,4];
+for(let h of L6){let k=mis(h);Vsum[h.q]+=V(k);let key=[h.q,k];hist[key]=(hist[key]||0)+1}
+if(hist["0,2"]!==1152||hist["0,3"]!==256||hist["1,4"]!==384||hist["2,4"]!==384||hist["4,4"]!==384)throw Error('hist');console.log(JSON.stringify({hist,Vsum:Vsum.map(String)}))

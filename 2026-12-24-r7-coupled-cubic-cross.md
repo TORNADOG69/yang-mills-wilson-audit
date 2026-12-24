@@ -1,0 +1,8 @@
+# Coupled mixed cubic trace inequality for finite PSD covariance groups
+Dec 24, 2026. **Proved algebraic inequality; conditional numerical diagnostic.** No complete finite seed or continuum mass gap.
+
+Given finite positive semidefinite A,B, let T_A=Tr A^3, T_B=Tr B^3, p=Tr A^2 B, q=Tr A B^2. By Hilbert–Schmidt Cauchy–Schwarz on A^{3/2}, A^{1/2} B, p^2 ≤ T_A q. Exchanging A and B gives q^2 ≤ T_B p. Both p,q nonnegative. Thus upper bounds P,Q from the previous binary cube recursion can be simultaneously sharpened by P ← min(P, sqrt(T_A Q)), followed by Q ← min(Q, sqrt(T_B P)), any finite number of iterations. Outward bounds for T_A,T_B may be used. Each step preserves validity by monotonicity; no convergence or optimization assumption. Use Tr(A+B)^3=T_A+T_B+3(p+q). The code uses five iterations, floating arithmetic proposes a split only, and the adopted split is recalculated in outward BigInt fixed-point arithmetic. The two resulting inequalities include Schatten Hölder as a limiting consequence.
+
+With unmodified 13:06 conditional inputs (see expanded-K proof/checker), corrected translation caps including L16 now independently replayed, n8 (K,S10,N10,B4,L12,L14,L16,theta12) conditional T3=.004514648240 and residual HS²≤.0006777006; n9 adds F48, T3=.006132774430 and conditional residual ≤.0000156670; n10 adds F66, T3=.008032423569, which still fails the seed even with zero residual. The actual omitted residual is not bounded by these tolerances. Cross-family and high-label work remains open.
+
+Later candidate checker variants incorporate separately reported but not yet independently checked improved F48/F66 and theta12 inputs; do not cite their conditional numerical outputs as a certified seed without review.
