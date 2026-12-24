@@ -1,0 +1,11 @@
+# Weighted all-noedge scalar actual K/S10 cross aggregate
+24 Dec 2026 13:58 UTC. Exact author grouped v2 and total arithmetic PASS; audit requested. High weighted sample-Gram majorant from all-noedge length-pair frame (v2 symmetric rows each weight4/3). No separate actual v2 symmetric block after this.
+
+Use previously audited disjoint, connected v1 and new v2 grouped private-mask cross proofs. v2 pair products (not orthonormal) have disjoint edge sets, two common vertices, 163 exact cubic pair orbit reps, rows 126720 unequal, 167040 ordered66. High scalar product conditional independent mask integration intact. Direct low support group counts and operator caps same existing checker, actual v2 low cross before weight (units10^-12 per neutral/single/double):
+ 48 P4 17881120/6673260/0, H6 48386885/2558700/0, T8 42361541/11942980/184259, Z 65489866/9546398/64212, Q 22595139/3969573/64212,Q44 2650737/1686703/25517.
+ 66 P4 8631589/3636098/0,H6 23357356/1310739/0,T8 21095958/6574362/138102,Z 33261952/5349424/46539,Q 12646215/2416299/46539,Q44 1279566/913722/18301.
+For cross to fixed low frame, sum disjoint/v1 row cross squared HS and 4/3 times v2 product row cross (row partition, linear in sample Gram, exactly appropriate weight). Use prior Balaban separated+complement improved disjoint66 P4/H6 and disjoint48 charged P4; connected v1 charged P4 now min .000038676252/.000009438239 (48/66) from Balaban dual L22 separated and exact complement. Use X10 latest projected product disjoint66 Q .000243108023/.000030372150/.000000603555 and raw Z .000726560594/.000068486995/.000000603555 (single/double original totals divided by3, outward). Existing known K and scalar S10 recoupled aggregate formulas unchanged, substitute weighted high self and operator caps. 
+Exact checker check_r7_connected_v2_pair_product_low_cross.js direct and check_r7_merged_scalar_weighted_K_S10_aggregate.js aggregate gives individual-sector one-way:
+ weighted48 K .001275699/.000241181/.000009317, S10 .000593781/.000148118/.000005840.
+ weighted66 K .001386951/.000093594/.000002247, S10 .000717643/.000070351/.000001320.
+Rounded outward. Some caps generic minima. Conditional on companion weighted scalar majorant audit and X10/Balaban projected/transfer input audits. No full seed. No extra symmetric v2 cross block.

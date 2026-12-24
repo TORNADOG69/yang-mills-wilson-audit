@@ -1,0 +1,1 @@
+Extract the dual576 exact certificate ZIP before using the independent polynomial guard. It contains 12 checked outward coefficient/sector JSON files. Raw moments are in the previous 24-member staple22 ZIP and split16/θ12 archive and prior degree18 neutral files. Same exact geometry. No whole omitted-tail claim.

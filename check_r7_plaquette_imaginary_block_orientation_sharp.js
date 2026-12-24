@@ -1,0 +1,8 @@
+const Q=10n**44n,ce=(a,b)=>(a+b-1n)/b,P=x=>{let[a,b='']=String(x).split('.');return BigInt(a||'0')*Q+BigInt((b+'0'.repeat(44)).slice(0,44))},M=(a,b)=>ce(a*b,Q),pw=(a,n)=>{let p=Q;while(n--)p=M(p,a);return p},fac=n=>{let z=1n;for(let i=2;i<=n;i++)z*=BigInt(i);return z},num=x=>Number(x)/Number(Q);
+function I(m,x){let lo=0n,hi=0n;for(let k=0;k<=30;k++){let n=2*k+m,a=Q*BigInt(x)**BigInt(n),b=2n**BigInt(n)*fac(k)*fac(k+m);lo+=a/b;hi+=ce(a,b)}let k=31,n=2*k+m,a=Q*BigInt(x)**BigInt(n),b=2n**BigInt(n)*fac(k)*fac(k+m);hi+=2n*ce(a,b);return [lo,hi]}
+function ratio(n,x){let A=I(n+1,x),B=I(1,x);return ce(A[1]*Q,B[0])}
+const r3=Array.from({length:13},(_,n)=>ratio(n,3)),r1=Array.from({length:13},(_,n)=>ratio(n,1));
+function tailRatio(n,x){return ce(Q*BigInt(x)**BigInt(n),2n**BigInt(n)*fac(n+1))}
+function floorSqrt(n){if(n<0n)throw Error('sqrt');if(n<=1n)return n;let x=1n<<BigInt(Math.ceil(n.toString(2).length/2));for(;;){let y=(x+n/x)>>1n;if(y>=x)return x;x=y}}
+let out=[];for(let m of[4,3,2]){let A=4n*M(pw(r3[1],m),r1[1]),D=0n,N=0n;for(let n=2;n<=13;n++){let a=n<=12?r3[n]:tailRatio(n,3),b=n<=12?r1[n]:tailRatio(n,1),z=M(pw(a,m),b),sum=0;for(let k=0;k<=n;k++)sum+=Math.abs(n-2*k);let mul=n===13?2n:1n;D+=mul*BigInt((n+1)**2)*z;N+=mul*BigInt((n+1)*sum)*z}
+let d=Q-D;if(!(d>A))throw Error('positive denom');let R=ce(A*Q,floorSqrt(d*d-A*A))+ce(N*Q,d-A),cap=P(m===4?'.1025':m===3?'.1881':'.3770'),w=m===4?8:m===3?6:3;if(!(R<cap&&cap*cap*1000n**BigInt(w)<Q*Q*576n**BigInt(w)))throw Error('sharp block');out.push({m,A:num(A),D:num(D),N:num(N),R:num(R),weight:w});}return out;

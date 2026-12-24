@@ -137,3 +137,18 @@ Same exact mgf checker and .01 κ interval splitting with exponent24 and26 inste
 ## 10. Own pair relative cap improvement
 
 For an own adjacent fundamental pair block, condition one of its selected variables x on the other y. The mode is fundamental-band in x, its full conditional field ≤4. Apply relative η1<.86, then Cauchy/Jensen over y. Thus the pair's conditional expectation functional relative squared norm on the bilinear subspace ≤.86 (not just ≤1). Tensorize across independent selected singleton/own pair blocks. Improved relative cap is B*.86^(fundamental singles + own fundamental pairs)*.47^adjoint singles. Current capped census uses ηpair=1 conservative, so replay with this refinement can improve sparse-mask/high-overlap classes.
+
+## 11. Own adjacent pair high moments L32/L48/L64
+
+Exact same common aligned3 field mgf and nuclear envelope b(H) as §8, finer rational interval width .01 in H,M,x (1326600 boxes), exact integer upward sqrt. For each H interval, take max rational b_upper over M,x; then for p=16,24,32 compare M3_4(t)*b_upper^(2p)/expLo(t H0²). Rational checker uses t=.55,.77,.97, exp lower first46 terms. Tail mgf same positive 60×60 sum and sum3 Haar moments, bound e^{9t},Z4(12)<=3^12. Author exact PASS:
+- own pair L32 <.498 (p16,t=.55,max upper/.498^32=.929233...)
+- L48 <.500 (p24,t=.77, ratio .883023...)
+- L64 <.502 (p32,t=.97, ratio .787578...).
+This remains uniform actual marginal via opposite-link conditional mixture. Independent reviewer analytic audit §8 already passed; high numeric replay pending. Apply Hölder over total selected singleton+own pair blocks ≤p with their L^{2p} constants. For larger masks choose subset with high-moment constants, deterministic .659/.342/.52 for remaining.
+
+Replay modification §8: replace increments20 by10 for all H0,M0,x0 loops, H1=H0+10,M1=M0+10,x1=x0+10. Store max rational b(Hcell) via exact numerator/denom comparisons, use exact integer sqrtUp. Then for tasks [p,t_num,t_den,target] = [16,55,100,498],[24,77,100,500],[32,97,100,502], compute three-vector mgf(t) as before, assert every cell:
+```js
+let v=D(M(P(b,2*p),mgf),expLo(Q(BigInt(t_num)*H0*H0,BigInt(t_den)*1000000n)));
+if(!L(v,P(Q(target,1000),2*p)))throw Error("pair high moment");
+```
+All 1326600 b boxes exact. Reviewer also independently derived stronger actual-neighbor own pair L22<.493 using M3κ direct dual; see separate note.
