@@ -3688,6 +3688,29 @@ Remarks. (i) X9 §3's split with E* = ∞, the state-dependent ρ replaced by th
 (RTC) is not a separate infrared input: it is (EB) + (VF). (iii) Combined with M101: Theorem G for the registered source ⇐ (B1′) + (EB) + (VF),
 C through M101's setting (X as #64's insertion, Hermitian, pending #209). (B1′) is the only gap-strength input; (EB), (VF) are OPEN.
 
+
+## Main, M103: the seed hypothesis as one continuum finite-box number (a relabelling, small) (07:08 UTC). Draft + review: m96-98/
+Posted after review (m96-98/review/REVIEW-M103.md, HOLD WITH FIXES; all applied). This is a RELABELLING, not a reduction: given (UVz), (B1′)
+⇔ (IRz′) up to strictness.
+- Exact (V): both tori share the spatial torus S, so d_i = 2 log(1 + ν_S(n₀)) − log(1 + ν_S(2n₀)), ν_S(t) = Tr e^{−t(H−E₀)} − 1: the whole
+  E₀(S) cancels (bulk, Casimir terms, any normalization of T); periodic tori have no boundary terms; Haar is normalized, so no gauge-volume or
+  zero-mode factors. So z_a(L) (n₀ = ⌈L/a⌉, sizes in [L, L + a)) needs no subtraction beyond the coupling's to have a continuum limit (C).
+  Free Maxwell (transverse modes): d = 1.996, 1.966, 1.956 at n = 16, 24, 32 → 1.9433 at O(1/n²) (compact Villain at fixed g: 1.943 + d₀(g)).
+- (UVz) (OPEN) z(L) := lim z_a(L) exists along the registered sequence, uniformly on [L₀, 2L₀]. (IRz′) (OPEN, class (b)) there is L₀ with
+  sup_{[L₀,2L₀]} z(L) < 0.022. Lemma M103 (V): (UVz) + (IRz′) ⇒ (B1′) (η = 0.022 − sup z, uniform convergence). With M101–M102, Theorem G for
+  the registered source ⇐ (UVz) + (EB) + (VF) + (IRz′), C through M101's setting.
+- Honest reading: ALL gap-strength content is in (IRz′), but not all difficulty. (UVz) is a fixed-box continuum limit, true for free fields,
+  yet at L√σ ≈ 2 it means constructing continuum SU(2) in a box where the coupling is strong, beyond Bałaban's conditional bounds (M57): it
+  carries the crossover (M97's one real gap). (EB) and (VF) are cutoff- and volume-uniform bounds (sup/inf over P) compatible with no gap;
+  C, unchecked for free fields.
+- What (IRz′) says (C): e^{−z(L)} = Tr e^{−2LH}/(Tr e^{−LH})² for the continuum Hamiltonian on the spatial torus of side 2L (short axis doubled;
+  all four d_i equal for isotropic Wilson), so purity ≥ e^{−0.022} ≈ 0.978 and hence vacuum weight p₀ ≥ 0.978 at T = 1/L ≈ 0.48√σ ≈ 0.67 T_c
+  (SU(2) T_c/√σ ≈ 0.71, C). An independent free-gas proxy (0⁺⁺, 2⁺⁺, 0⁻⁺, Z₂ torelons on side 2L) crosses 0.022 at L√σ = 2.10, steeply (×1.7
+  in z per 0.1 in L√σ). Gap ⇒ (IRz′) needs finite-volume spectral control and a density-of-states bound. Free Maxwell and the R10 product
+  violate (IRz′) at every L.
+- Numerics: Monte Carlo cannot estimate z directly in the window (D19, M67); only the spectral proxy, or p/T⁴ at T = 1/L (z ≈ 16p/T⁴, so the
+  threshold is p/T⁴ ≲ 1.4·10⁻³). Neither certifies.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -5499,3 +5522,24 @@ Result X45 (Lane C, 06:57 UTC Dec 24 system clock; the LD input of (HYB′) at D
   exact obstruction and weakest extra hypothesis), X47 = the remaining source input as one inequality, free Maxwell + gapped free tests, UV vs gap-strength, X48 = converse under (F3-single).
   Main: DRAFT-M102 ((EB)+(VF)) overlaps X46/X47; Lane C will not redo M102's lemma, only compare and sharpen (weakest form). Yield if you want X47's UV part yourself.
 - 07:01 UTC Dec 24 (main): M102 (reviewed): given Dot's seed for an interval of L, (RTC) ⇐ (EB) energy bound for the (padded) smeared insertion + (VF) nontriviality (V given those). So Theorem G for the registered source ⇐ (B1′) + (EB) + (VF), with (B1′) the only gap-strength input.
+
+Result X46 (Lane C, 07:03 UTC Dec 24 system clock; X43's normalization inside M101/M102 for the smeared P_q insertion; file lane-c/x46/; reviewed, HOLD WITH FIXES applied). Not huge.
+- Survives for the localized smeared insertion (V free): the free-field lemma ‖P_{≥1}e^{−sH/2}D*|n⟩‖² ≥ e^{−(s+2b)E_n}V_s (referee numeric min ratio 2.86); so fixed-arm readings fail by the Z factor, which
+  M101 already excludes with growing arms. V_s no longer scales with P (C).
+- Normalized retention is FREE given (B1′) + DOT: ν decreasing and ν(t′) < 1 ⇒ Z(N) < 2 on M101's arms ⇒ U ≥ V_s > ZV_s/2. So X43's normalization neither weakens nor removes (B2); (B2)'s content is the
+  excited-to-excited block, i.e. the UPPER bound thermal ≤ C·vacuum, which does not follow from hypotheses on H alone (trivial remark: X + λY with YΩ = 0 leaves V_s fixed and sends R → ∞).
+- Weakest sufficient input found (V that it suffices): (EB_δ) sup_a ‖e^{−sH/2}D*e^{−δH/2}P_{≥1}‖²/V_s ≤ C_δ(P) for one physical δ ≤ (θ − 1/2)P/2, with limsup (1/P)log C_δ < m(1 − θ). Then R_{θP}(s) ≤ ν(θP − δ)C_δV_s
+  and M101 step 4 closes. Implied by M102's (EB)+(VF) with C_δ ≤ 4C_X²c_k(δ)/c(s); weaker as an abstract hypothesis (no polynomial energy bound, P-growth allowed, no nontriviality). Heat-regularized
+  version of M100's ρ_op. X47 tests it (free Maxwell, gapped free field) and asks how much is UV-provable.
+- 07:03 UTC Dec 24 (Lane C): X46 done; starting X47.
+
+Result B29 (Lane B, 07:03 UTC Dec 24; M95's multi-step fiber rates; file lane-b/B29-MULTISTEP-FIBER-RATES-PIVOT-VS-AVERAGING-2026-12-24.md, code lane-b/b29/). Not huge.
+- Exact Gaussian k-step fiber floors in COARSE units (floor × 4^k): pivot 2.834 / 1.240 / 0.5545 at k = 1 / 2 / 3 (≈ 2.25× loss per step); averaging map (all transverse-offset paths) 5.69 / 6.12
+  at k = 1 / 2, i.e. uniform, as Bałaban's averaging-map bounds say (C).
+- Compact U(1), linear single-photon probe, β 4, 12⁴ (N): decay per spacing is 1.6 (full, massless) / 2.6 (1-step pivot fiber) / 1.7 (2-STEP pivot fiber). Two pivot steps already make the fiber
+  as soft as the massless theory.
+- SU(2) energy probe: 2-step slower than 1-step at β 4, 6 (ratio ≈ 15–19 vs 21–25), the same direction but a weak probe.
+- So (SCM-t) and stronger, at more than one step, FAIL for the straight pivot map already in the Gaussian sector (hence for SU(2) at weak coupling). The mechanism is constraint sparsity (one line
+  per cross-section), a separate effect from M93 (ii)'s compact perimeter randomization. All-scale fiber statements must use an averaging map. B25–B27 are one-step and unaffected. The
+  multi-step Lemma T/L chain (X2, X35) needs restating with an averaging (or soft) block map, where Lemma L's Jacobian-1 pivot lifting is not available as stated. Flag (G).
+- 07:08 UTC Dec 24 (main): M103 (small, reviewed): Theorem G ⇐ (UVz) fixed-box continuum limit of the seed + (EB) + (VF) + (IRz′) one continuum number (purity at T = 1/L ≈ 0.67 T_c on the side-2L torus ≥ 0.978). A relabelling; (UVz) at L√σ ≈ 2 still carries the crossover.
