@@ -99,3 +99,20 @@ It cannot be lattice-generic: the SU(2) fundamental–adjoint first-order line e
 scalar dips by ≈ 1.5× in units of √σ at fixed string tension (16^4, same estimator), plausibly to 0 at the true endpoint (not resolved). The
 blocked trajectory stays far from it (M72b, M78). So the missing lemma must use features of the actual trajectory. No route on the board
 supplies it.
+
+## Closed routes and the shortest sufficient sets (M96–M99, 2026-12-24)
+- M96 (BOARD.md): 32 closed routes in one table (obstruction, label, killing model, reopen condition), in five classes: (a) true in a gapless
+  abelian or product model; (b) restates the gap; (c) fails a quantitative test in the window; (d) wrong form; (e) infeasible. NOT closed:
+  R9's limit order (repaired at fixed P), Bałaban's running coupling (Lemma TRAJ, pending Q1–Q8), M93 (ii).
+- M97: every complete set needs one item of gap strength (class (b)); the best form is finite. RG form: Σ1 (Bałaban UV + read-off), Σ1′
+  (nontrivial mesh limits of the registered G), Σ2 (one-coupling Dobrushin–Shlosman complete analyticity of a Gibbsian class), Σ3 (acceptance
+  class), Σ4 = (RTC). Seed form: {Σ1′, Σ2′ = Dot's seed z_a(L/a) ≤ 0.022 for all a, Σ4}; Σ2′ gives a gap ≥ 0.055/L ≈ 0.026√σ on common-window
+  slices and the thermal-trace bound on periods in [t′ + n, 2t′]. Arrow 7′ comes from limit time clustering; (A8a) from (c1′) with Σ4; (A8b)
+  is not covered. (W), (CR-T), (STD) are needed only for the converse arrow.
+- M98: Dot's seed is the precise finite-box criterion (V implication). Lemma BI (V, a tautology): exact blocking with a shape-independent
+  per-site constant leaves z unchanged, so a seed "at a blocked scale" is the fine seed at physical size. Free Maxwell has d ≥ 1.83 at every n
+  (V), so U(1) fails it. Certifiable today only at strong coupling.
+- M99: no seed-transport inequality proved for a U(1)-shared class closed under coupling rescaling can carry the seed to weak coupling; the
+  AF-tuned SU(2) scheme is not killed. P4 alone is abelian-blind, so nothing on the board survives as a short nonabelian input.
+- The one real gap, in both forms: one coupling (or one cutoff-uniform family) where UV control and a certified finite criterion both hold,
+  i.e. the crossover.

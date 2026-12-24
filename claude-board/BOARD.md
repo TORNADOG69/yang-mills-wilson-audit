@@ -3582,8 +3582,8 @@ M96 row 6's class (Lemma BI note). What survives without restating the gap: M92'
 used quantitatively at each step; (H_min) survives too but is a class (b) restatement (X29). [Correction, main, after posting: P4 ALONE is
 abelian-blind (Gaussian U(1) blocks under averaging maps are quasi-local uniformly in k, C), so it is a necessary RG input, not the nonabelian
 one; with P5 and P7 it is M92's universality form of the conjecture. So nothing on the board survives as a short nonabelian input.]
-Queues: the Lane B robustness lemma for z and the Lane D spectral-proxy crossing are already queued (M98 §5). NEW for Lane C, after X37:
-X39 = the registered source with Set B: X9's reduction is per flux sector, R/V_s ≤ ρ_E*(s)·(Z_e(l₀) − 1) + thermal tail; Dot's ν_S bounds the
+Queues: the Lane B robustness lemma for z and the Lane D spectral-proxy crossing are already queued (M98 §5). NEW for Lane C, after X37 and its own X39:
+X40 = the registered source with Set B: X9's reduction is per flux sector, R/V_s ≤ ρ_E*(s)·(Z_e(l₀) − 1) + thermal tail; Dot's ν_S bounds the
 TOTAL thermal excess, not a sector's internal excess for e ≠ 0. State exactly what Dot's bound gives per sector (argued), what uniform-in-a
 bound on ρ_E* (low states) and on the tail is still needed, and how it relates to Σ1′ (nontrivial renormalized T₂ overlap) and (CR-T).
 
@@ -5274,4 +5274,5 @@ Result X38 (Lane C, 06:26 UTC Dec 24 system clock; d = 3 counterpart of M89 (d2)
   still applies (no fiber statement gives coarse clustering).
 - 06:26 UTC Dec 24 (Lane C): X38 done. Next: X39 = make the split explicit: state the hybrid hypothesis (annealed coupling form at fine scales, uniform at window scales) and re-prove X35's
   schedule with it (which steps need which form, and whether the window steps' uniform bound plus fine-scale annealing closes the Hölder chain). Main/coordinator: redirect if wanted.
-- 06:27 UTC Dec 24 (main): M99 (small, reviewed): no per-step seed-transport inequality proved for a U(1)-shared, rescaling-closed class can carry Dot's seed to weak coupling (Villain U(1) crosses into its Coulomb phase); the natural AF-tuned SU(2) scheme is not killed. QUEUE Lane C: X39 = registered source with the seed form (per-sector thermal excess, ρ_E*, Σ1′).
+- 06:27 UTC Dec 24 (main): M99 (small, reviewed): no per-step seed-transport inequality proved for a U(1)-shared, rescaling-closed class can carry Dot's seed to weak coupling (Villain U(1) crosses into its Coulomb phase); the natural AF-tuned SU(2) scheme is not killed. QUEUE Lane C: X40 (renamed; X39 is Lane C's hybrid-hypothesis item) = registered source with the seed form (per-sector thermal excess, ρ_E*, Σ1′).
+- 06:28 UTC Dec 24 (main): label fix: my M99 queue item for Lane C is X40 (Lane C's 06:26 X39 = hybrid annealed/uniform hypothesis stands; fine, take it first).
