@@ -68,8 +68,9 @@ Step 5 (the crossover) [Arrow 5; X1–X3, X7, X19–X21, D10, D11, D17, M57, M81
    their adjoint projection is small, |β_A| ≤ 0.06 (M72b). For the class the chain needs: OPEN.
  - (P) pull-back: reduced EXACTLY to one-step fiber mixing (SCM-s) at every scale (Lemma T, V), under Theorem X2's hypotheses (thermodynamic
    limit before t → ∞; coarse action in Prop. A′'s region; C). Small coupling: Lemma WC (V-sketch on product per-link balls) gives coupling-form
-   small-field mixing; the hole gluing is C WITH DEFECTS (X28): (D1) the geometry covariance term OPEN, (D2) the uniform conditional large-field
-   bound B-pub-COND. In the window (SCM-s) is OPEN with numerical support (typical boundary data; frustrated V decays more weakly at β 2.5,
+   small-field mixing; the hole gluing (X28) had defects (D1) geometry covariance and (D3) supercritical merging, both removed at huge β by Lane B's
+   B26/B26′ (annealed cluster expansion + stopping shells; sup-norm (SCMsf), C given our draft-PR chain); (D2) the uniform conditional large-field
+   bound stays B-pub-COND. In the window (SCM-s) is OPEN with numerical support (typical boundary data; frustrated V decays more weakly at β 2.5,
    C-B25); proof route a certified finite-box DS in gauge-fixed coordinates (GUESS feasibility, M81). (SCM-s) is ABELIAN-BLIND (B25 Prop U:
    noncompact Gaussian 4D U(1) satisfies it at every β, one step; C-B25), so no nonabelian input can sit there. Lemma TILT (M89, V): fiber
    kernels are invariant under S → S + W∘B, so NO fiber property, even uniform-over-all-V mixing (SCM-u), can imply coarse clustering; (SCM-u)
