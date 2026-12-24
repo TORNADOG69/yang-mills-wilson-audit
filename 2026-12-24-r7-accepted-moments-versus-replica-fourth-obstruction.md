@@ -1,0 +1,18 @@
+# Ordinary normalized moment bounds do not imply endpoint replica M (proved finite transfer counterexample)
+2026-12-24. This is now secondary to the stronger conditional B1 + accepted four-point result in 2026-12-24-r7-B1-accepted-four-point-eliminates-RTC.md; it explains why the earlier replica criterion is needlessly strong.
+
+For symmetric positive normalized transfer matrix P_L in counting basis with ground components Ω_i>0, π_i=Ω_i², conditional mark g_ij=Z_ij/(P_L)_ij when Z is buffered signed source matrix, and p_ij=(P_L)_ij/(Ω_iΩ_j). Then M=∑_{ij}|Z_ij|⁴/(P_L)_ij² / V_s². It is a pointwise inverse-transfer-entry moment, NOT an ordinary cyclic four-point/Schatten-4 trace.
+
+Explicit six-state model, with three pairs of states indexed c,r,t and signs ±. Use even basis e_c,e_r,e_t (pair sums /sqrt2) and odd basis o_c,o_r,o_t (pair differences /sqrt2). Let ε>0 small, H_even =
+ [2ε²,−ε,−ε; −ε,1+ε,−ε; −ε,−ε,1+ε],
+ H_odd=3I.
+Even ground Ω=(1,ε,ε)/sqrt(1+2ε²); even eigenvalues 0,1+2ε,1+2ε², verified by rare difference and common/symmetric rare 2×2. Full gap ≥1 and thermal trace ≤6. In counting basis all off-diagonal H entries negative (within each pair H_even,ii<3, cross pairs −ε/2), so e^(−tH) has strictly positive entries for t>0 by positive shifted exponential. No spectator.
+
+Fixed bounded Hermitian path mark S of time thickness τ>0 depends only on endpoints: for c↔r take sign of the r endpoint; for r↔t take sign of t endpoint; zero elsewhere. This is a fixed real symmetric odd source independent of ε, |S|≤1. Bare transfer insertion is entrywise X_ij=(P_τ)_ij S_ij. Normalize by scalar ε⁻¹, yielding X′. Since P_even(τ) offdiagonal c,r=ε(1−e^(−τ))+O(ε²) and r,t=ετe^(−τ)+O(ε²) (first derivative Duhamel), X′ converges to
+ (1−e^(−τ))(|e_c><o_r|+h.c.)+τe^(−τ)(|e_r><o_t|+h.c.).
+In particular ||X′|| bounded and every ordinary finite transfer trace with finitely many normalized insertions converges in ε→0 at every fixed time period and times. V_s′ tends to (1−e^(−τ))²(1−e^(−3b))²e^(−3s)>0, excited RTC finite due bounded X′ and finite dimension. But for Z′=P_{s/2}[P_b,X′]*P_{l/2}, the r-even ↔ t-odd transition has nonzero limiting amplitude since energies 1,3 differ. Thus at least one r↔t counting-basis entry Z′_ij tends to nonzero, while P_L,ij=Θ(ε) for every fixed L>0 as before. Consequently M≥c/ε²→∞. Here Ω_iΩ_j=Θ(ε²), so p_ij=Θ(ε^-1)→∞: even excluding low-density endpoints cannot salvage the M condition. All genuine separated normalized moments can converge while both full and high-density-only replica fourth moments diverge, even with bounded bare mark and uniform gap/trace. This does NOT refute actual Wilson/accepted-family geometry, only abstract inference from ordinary moment convergence; no continuum claim.
+
+Optional sharpened replica condition (proved algebra): for K>1, set M_{>K} with integration restricted to p>K. Then U_l(s)/V_s ≤ K A + sqrt(ν(2L) M_{>K}), since p²≤Kp on p≤K and p²−Kp≤p(p−1) on p>K, followed by Cauchy. This excludes the weaker four-state example's common↔rare inverse-entry divergence because its p=1−e^-L<1, but six-state rare↔rare example still fails. It motivates using ordinary cyclic four-source trace with Schatten Hölder instead; the latter succeeds conditionally on B1 and accepted arity-four moments, with no replica bound.
+
+Independent algebra check: both even eigenvalues and entrywise positivity pass, Duhamel off-diagonal first derivatives have the stated coefficients, and the rare-to-rare normalized excited insertion survives while the transition entry is O(ε). Uniform finite-dimensional ordinary trace moments do not control inverse-entry M. This counterexample only concerns the stronger endpoint condition, not the new cyclic trace criterion.
+
