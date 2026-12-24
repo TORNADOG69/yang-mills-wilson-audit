@@ -16,14 +16,18 @@ It implies a neutral gap m ≥ Δ/2 = −log q/(2b) only under the standing inpu
 Step 7 (target ⇔ gap) [Arrow 7; M44, M46, X15–X17, X22, X24].
  - Gap uniform over characters ⇒ q (V, M44). The uniformity is an input that a gap theorem must state (M46; "expected free for expansion
    proofs", C).
- - q ⇒ a shear gap ≥ −log q/b at EVERY character (V given #64's continuity of moments, X22). "Selected character gapped ⇒ all characters
-   gapped" (7′) stays OPEN; continuity cannot supply it (X22).
+ - q ⇒ a shear gap ≥ −log q/b at EVERY character (V given #64's continuity of moments, X22). "Selected character gapped ⇒ q" (7′) is
+   FALSE under the stated mixture properties alone (two counterexamples, M85, V; even a gap at every character is not enough). It holds if
+   an automorphism group commuting with time translation and fixing q up to sign has a dense orbit in the character space, or if the gap
+   theorem is uniform over characters. Which case #64's construction is: OPEN (read-off question for Dot).
  - Shear (T₂) gap ⇒ neutral gap m ≥ Δ/2 (C) under standing inputs (STD): (CR-T + W), Lorentz restoration, OS/LSZ, (IR), (ISO)/(FFA), and Arrow 8
    (ν_L → ν) (X16, X17, X24).
  - Registered-target conditions (X27, M82): at period κ = 1 the late thermal term is subdominant only if Δ_sel < 2m strictly (a T₂ level below
    threshold; 2⁺⁺ ≈ 1.4–1.5 m, N). The zero-flux projector or T = κP (κ ≥ 2) change the registered object; same limit only under (A8a_κ), shape
    independence (U) and κ-torus mesh limits (C). D23/X26 (N): on a T = P ring the late q measures X9's thermal term.
-Step 8 (volume = period) [X23, M51]. OPEN. Arrow 8 = (A8a) pointwise P → ∞ convergence (OPEN) + (A8b) period-uniform q on n + b ≤ w(P) (OPEN;
+Step 8 (volume = period) [X23, M51, M87]. OPEN. Arrow 8 = (A8a) pointwise P → ∞ convergence (V along a subsequence by log-convexity and
+diagonal extraction, given a positive transfer matrix and per-period mesh limits; an extraction-free target needs (c1) limsup_p[G_p(n+b) −
+qG_p(n)] ≤ 0 or a uniqueness input (U∞), OPEN; M87) + (A8b) period-uniform q on n + b ≤ w(P) (OPEN;
 at late n it is the gap again, C). Lemma P∞ (V): together they give an infinite-volume shear gap ≥ −log q/b. Separately uniform: source
 normalization, near-Gram lower bound, sector comparison, phase support (M51).
 Step 3 (finite period from infinite period; a FIXED-BOX device) [M40, M46, X9, X12, M64]. Uniform gap + uniform trace bound ⇒ the two limit
@@ -39,7 +43,8 @@ Dot's microscopic source retention (first block L ≤ β^{1/80}, Gram β⁻²L�
 extension fails beyond O(log β) blocks; holds verbatim for free U(1), so no nonabelian input.
 Step 1 (UV) [M36–M38, M43, M57, M62, M63, M73]. While the running coupling is small, block-spin RG gives effective actions (1/g_k²)YM + E_k + R_k
 with strip-analytic polymer bounds. One step V (Lemma S1). Induction, coupling extraction, large fields: B-pub-COND (Bałaban's theorem is
-conditional on small running couplings; checklist B1–B7). Lemma TRAJ (V given (T-a), (T-b)) would remove that hypothesis by shooting;
+conditional on small running couplings; checklist B1–B7). Lemma TRAJ (V given (T-a), (T-b), (T-0); proof written M86, read-off questions
+Q1–Q8 for Dot) removes that hypothesis by shooting;
 (T-a) |r_k| ≤ C g_k² and (T-b) continuity in g₀ are OPEN: open sources checked (M73: Chatterjee 1803.01950, Dybalski–Stottmeister–Tanimoto
 2612.00046, zbMATH review of CMP 109, which says the coupling comes from a forward recursion, so a coupling fixed by later steps looks less
 likely, C); primary text not readable here. Observables via complex sources (Lemma O, V; its slack is item B6, V mod slack). Twist via
