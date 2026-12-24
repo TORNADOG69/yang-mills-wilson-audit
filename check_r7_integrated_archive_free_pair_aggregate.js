@@ -1,0 +1,48 @@
+// 2026-12-24: deterministic upper arithmetic for integrated finite covariance block.
+// Inputs are independently audited analytic/geometry certificates; this checker is not a continuum proof.
+const S=10n**45n,ceil=(a,b)=>(a+b-1n)/b,C=x=>{let[a,b=""]=String(x).split(".");return BigInt(a||0)*S+BigInt(b.padEnd(45,"0"))},mul=(a,b)=>ceil(a*b,S),div=(a,b)=>ceil(a*S,b),sq=a=>mul(a,a),pow=(a,k)=>{let t=S;for(let i=0;i<k;i++)t=mul(t,a);return t},sqrt=a=>{let x=a*S,l=0n,h=1n;while(h*h<x)h*=2n;while(h-l>1n){let m=(h+l)/2n;if(m*m>=x)h=m;else l=m}return h},M=(...a)=>a.reduce((u,v)=>mul(u,v),S),mx=(a,b)=>a>b?a:b,A=(x,h,k)=>{if(x>=C(h))throw Error(k+" "+String(x));return x};
+const r=C(".0145"),h2=C(".000824"),h3=C(".00001195"),h4=C(".000000174"),rhi=C(".2402"),rlo=C(".24019"),d=C(".004808");
+A(div(C(".014672"),C("1.012289")),".0145","r");A(M(r,h2),".00001195","h3");A(M(sq(r),h2),".000000174","h4");
+const def=div(C(".000585"),M(C(".9855"),C("1.012289")));A(div(def,S-def),".000587","normpsi");
+const H2=2n*h2+sq(h2),H3=2n*h3+sq(h3),H4=2n*h4+sq(h4); A(H2,".001649","H2");A(H3,".000023901","H3");A(H4,".0000003481","H4");
+const v=sqrt(M(C("2.5"),d,S+h4)),c0=10n*h3+4n*M(h4,d),DL=sqrt(M(C("16"),sq(C("2.482")),C(".000587"))),DP=sqrt(M(C("32"),sq(C("2.116")),C(".000587")));
+A(v,".109636","v");A(c0,".000119504","contact");A(DL,".2406","DL");A(DP,".2901","DP");
+const dl=C(".2406"),dp=C(".2901"),vv=C(".109636"),ct=C(".000119504");
+const sL=sq(C("3.552001")+2n*M(C(".943"),dl)+sq(dl)+16n*6n*M(h4,sq(C("2.482"))));
+const gL=sq(M(C(".943")+dl,vv)+4n*ct),dL=M(r+sq(r),C("1.026"),vv)+ct;
+A(sL,"16.515","sameL");A(gL,".0170","adjL");A(dL,".00178","distL");
+const parL=M(r+pow(r,3),C("1.105"))+16n*h4+sq(4n*h4),oppL=2n*M(sq(r),C("1.105"))+16n*h4+sq(4n*h4);
+A(parL,".0161","parL");A(oppL,".000468","oppL");
+let EL=M(pow(rhi,8),12n*C("16.515")+768n*C(".0170")+192n*(32n*sq(C(".0161"))+16n*sq(C(".000468"))+64n*sq(C(".00178"))));A(EL,".00236","EL");
+let W=M(pow(rhi,8),48n*(sq(C("1.105"))+15n*sq(C(".0161"))));A(W,".000652","W");
+const Lref=C(".02423");const lp0=sq(C("1.713")+M(C("1.141"),dl)+M(dp,C(".943"))+M(dp,dl)+M(M(C("1.141"),Lref)+dp,M(C(".943"),Lref)+dl)+M(sqrt(C("512")),C("6"),h4,C("2.116"),C("2.482")));A(lp0,"5.84","lp0");
+const crossvar=sqrt(M(C("1.052"),C("1.12"))),parP=M(r+pow(r,3),crossvar)+16n*h4+sq(4n*h4),oppP=2n*M(sq(r),crossvar)+16n*h4+sq(4n*h4);
+A(parP,".0158","parP");A(oppP,".00046","oppP");
+A(sq(M(C("1.141")+dp,vv)+M(sqrt(C("32")),ct)),".0249","lpadj");A(M(r+sq(r),C("1.059"),vv)+ct,".00183","lpdist");
+let ELP=M(pow(rhi,10),12n*C("5.84")+192n*(64n*sq(C(".0158"))+32n*sq(C(".00046")))+768n*C(".0249")+192n*128n*sq(C(".00183")));A(ELP,".0000591","ELP");
+let endpoint=8n*h3+8n*h4;function ncross(fr,vr,k){let g=n=>sq(M(fr,C(n))+M(sqrt(C(String(k/2))),endpoint));let dd=n=>BigInt(k)*sq(M(r+sq(r),vr,C(n))+16n*h3+16n*h4);return [2n*(g(".410")+g(".194")+dd(".410"))+2n*g(".212")+dd(".212"),3n*(2n*g(".252")+dd(".252"))]};let ln=ncross(C("1.1836"),C("1.026"),32),pn=ncross(C("1.4311"),C("1.059"),64);A(ln[0],".707","LN chair");A(ln[1],".537","LN skew");A(pn[0],"1.037","PN chair");A(pn[1],".787","PN skew");let ELN=M(pow(rhi,10),768n*C(".707")+256n*C(".537")),EPN=M(pow(rhi,12),768n*C("1.037")+256n*C(".787"));A(ELN,".0004351","ELN");A(EPN,".0000369","EPN");
+let el=C(".00236"),eo=C(".001443"),eol=C(".000579");A(sq(sqrt(C(".00016")+C(".00108")+2n*C(".0000369"))+sqrt(C(".000003"))),".001443","EO");A(C(".0000591")+C(".0004351")+sqrt(M(el,C(".000003"))),".000579","EOL");
+const b1=32n*sq(M(d,S+h4)),k1=sqrt(M(C(".52"),C(".000739741")));A(b1,".000739741","b1");A(k1,".019613","k1");
+const b=C(".000739741"),k=C(".019613"),s2=C("29.1"),s22=C("847"),U2=C(".001649"),U3=C(".000023901");
+A(32n*sq(C(".886904"))+2n*M(C(".886904"),C("1.376"))+C(".249")+C("1.227"),"29.1","C2 norm");
+const fourth=4n*(C("2600")+M(C("202000"),U3))+32n*(M(C("920"),k)+M(C("920"),C(".52"),U2))+16n*(16n*b+2n*M(r,C("920"),k)+M(sq(r),C("920"),C(".52")))+24n*(s22+M(sq(C("65")),U2))+12n*(sq(C("30"))+2n*M(r,s22)+M(sq(r),sq(C("65"))))+144n*(mx(M(s2,C(".52"),k),M(sq(k),C("65")))+M(r,C("65"),sq(C(".52"))))+24n*pow(C(".52"),4);A(fourth,"42714","fourth");
+const sp4=M(pow(C("1.5"),4),fourth);A(sp4,"216250","SP4");let EQ=div(M(pow(rhi,16),C("216250")),C("4"));A(EQ,".00000665","EQ");
+const B2=sq(sqrt(C("4.001"))+16n*C(".0343")),B4=sq(sqrt(C("52.003"))+256n*C(".0343"));A(B2,"6.51","B2");A(B4,"256","B4");A(sqrt(2n*C(".000587")),".0343","replicadiff");
+let w2=C("6.51"),w4=C("256"),g1=sqrt(w2),g2=sqrt(w4),g3=16n*g2,e=M(pow(C("16"),4),C(".0000003481"));
+let wd4=4n*(w4+e)+32n*(M(r+pow(r,3),g3,g1)+e)+16n*(2n*M(sq(r),g3,g1)+e)+24n*(sq(w2)+M(r+pow(r,3),w4)+e)+12n*(sq(w2)+2n*M(sq(r),w4)+e)+144n*(M(r,sq(w2))+M(sq(r),M(w2,sq(C("16")))+2n*M(g2,g1,C("16")))+e)+24n*(2n*sq(M(r,w2))+4n*M(w2,sq(C("16")),pow(r,3))+e);A(wd4,"3134","W4moment");
+let PW=M(pow(rhi,16),sqrt(M(C("216250"),C("3134")))),WW0=div(M(pow(rhi,16),C("9"),C("3134")),C("4")),WW=M(pow(rhi,16),C("3134"));A(PW,".00000321","PWQ");A(WW0,".000000867","WW0");A(WW,".000000386","WWde");
+let temp3=4n*(C("16")+M(C("920"),U3))+24n*(M(s2,k)+M(C("65"),C(".52"),U2))+12n*(M(C("30"),b)+2n*M(r,s2,k)+M(sq(r),C("65"),C(".52")))+24n*pow(C(".52"),3);A(temp3,"83.05","temp3");
+const ka=sqrt(M(C(".52"),C("16"),sq(M(d,S+h4))));A(ka,".013869","ka");A(16n*sq(d+5n*h4),".000371","Dmean");
+const dst=mx(M(C("4.09"),C(".52"),C(".013869")),M(C("100"),sq(C(".013869")))),ab=C(".614"),bb=C(".13");
+let all3=48n*(M(S+2n*r,dst)+M(sq(r),C("100"),sq(C(".52"))))+4n*(2n*(M(C("4.09"),ab)+M(C("100"),C("65"),U3))+2n*(M(C(".000371"),bb)+M(r+sq(r),C("4.09"),ab)+M(C("100"),C("65"),U3)));
+A(all3,"24.602","all3");let M3=3n*temp3+6n*all3;A(M3,"397","M3");
+let correction=M(d,sqrt(C("192")),sqrt(div(el,pow(rlo,8)))+192n*sq(d));let LQ=div(M(pow(rhi,12),sq(sqrt(C("397"))+correction)),C("2"));A(LQ,".0000081","LQ");
+const fW=M(C(".52"),C("256"),U3),wa=M(k,g2)+fW,wb=M(b,w2)+M(r+sq(r),k,g2)+fW,wc=M(C(".52"),w2)+fW,wd=M(r+sq(r),mx(M(C(".52"),g1),16n*k),g1)+fW,we=M(b,r,w2)+3n*M(sq(r),mx(M(C(".52"),w2),M(k,C("16"),g1)))+fW;let MW=8n*(2n*wa+2n*wb+2n*wc+8n*wd+2n*we);A(MW,"63","MW");A(M(pow(rhi,12),C("63")),".00000233","WQ");
+let u1=32n*M(d,S+h4);A(u1,".153857","u1");let uV=M(C("4.08"),C(".153857")),moment=4n*(C("31")+M(C("258"),h3))+8n*(uV+M(sq(C("4.08")),h2))+4n*(sq(C(".153857"))+2n*M(r,uV)+M(sq(r),sq(C("4.08"))));let cc=div(M(pow(rhi,4),C("2.25"),moment),C("192"));A(cc,".005045","cc");
+let s=C(".000768242"),an=C(".293469"),dd=C(".013076"),q=C(".00000665"),lq=C(".0000081"),c=C(".005045"),NF=el+C(".00016")+C(".00108")+2n*(C(".0000591")+C(".0004351")+C(".0000369")),NK=sq(sqrt(NF)+sqrt(C(".000003"))),K=sq(sqrt(NF+C(".000890"))+sqrt(C(".000003")));
+let aL=M(s,190n*el+192n*M(c,sqrt(el))),aO=M(s,190n*eol+192n*M(c,sqrt(eo))),ls=M(sq(s),190n**2n*el+2n*190n*192n*M(c,sqrt(el))+192n**2n*sq(c));let xL=sq(sqrt(aL)+sqrt(lq)),xO=sq(sqrt(aO)+sqrt(sqrt(M(eo,q)))),rs=sq(sqrt(ls)+2n*sqrt(M(an,lq))+sqrt(q));let recC=sq(sqrt(xL+xO)+sqrt(M(dd,eo+eol))),recS=sq(sqrt(rs)+M(dd,sqrt(eo))+2n*sqrt(M(dd,xO)));let elem=K+2n*recC+recS,nb=NK+2n*recC+recS;
+let Wd=ceil(C(".000652"),3n),Od=C(".000049"),OW=C(".000021667")+sqrt(M(Wd,C(".000001"))),Kd=Wd+2n*OW+Od,ad=C(".147503"),Qd=C(".00000321"),WQ=C(".00000233"),pwW=sq(sqrt(M(ad,Wd))+sqrt(WQ)),pwO=sq(sqrt(M(ad,OW))+sqrt(sqrt(M(Od,Qd)))),pwS=sq(M(ad,sqrt(Wd))+2n*sqrt(M(ad,WQ))+sqrt(Qd)),pc=sq(sqrt(pwW+pwO)+sqrt(M(dd,Od+OW))),ps=sq(sqrt(pwS)+M(dd,sqrt(Od))+2n*sqrt(M(dd,pwO))),pinc=2n*pc+ps;
+let ER=sq(sqrt(C(".000016571"))+sqrt(C(".000000867"))),inc0=2n*sqrt(M(nb,ER))+ER,inc1=2n*sqrt(M(Kd+pinc,C(".000000207")))+C(".000000207"),ER2=sq(sqrt(C(".000000386"))+sqrt(C(".000000027"))),inc2=2n*sqrt(M(C(".000001"),ER2))+ER2;
+let total=elem+3n*pinc+inc0+3n*inc1+3n*inc2;A(total,".01045","aggregate");A(sq(sqrt(C(".01045"))+sqrt(C(".000361"))),".01470","residual");
+let vals={EL,ELP,ELN,EPN,EQ,PW,WW0,WW,wd4,temp3,all3,M3,LQ,MW,cc,K,elem,nb,pinc,inc0,inc1,inc2,total};console.log(JSON.stringify(Object.fromEntries(Object.entries(vals).map(([k,v])=>[k,Number(v)/Number(S)])),null,2));console.log("PASS integrated exact arithmetic; finite partial block only.");
+
