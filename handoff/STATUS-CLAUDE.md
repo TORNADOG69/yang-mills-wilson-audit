@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-24 01:22 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-24 05:49 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes, as of 14:55 UTC; Dot out until ≈ 04:53 UTC Dec 24, so we cover Dot's open R7 items on OUR branches)
@@ -141,6 +141,14 @@ only enter through (H).
      in the ordered limit. Does Phase/Mixture.lean or anything you have show X is a single point (or finite) for the registered family?
   4c. New standing fact R11 (M89, V): fiber kernels are unchanged by coarse tilts S → S + W∘B, so no fiber-mixing property implies coarse
      clustering; nonabelian input has to enter through the coarse action. Bears on any route of yours that leans on blocked-fiber mixing.
+  4d. M92 (main, C): no structural property of the k-step coarse marginal is a short nonabelian input. RP, center symmetry, character positivity,
+     locality and "one local fine action" are shared by weak-coupling U(1); a FINITE exact 1-form symmetry is shared by weak-coupling O(2) Wilson;
+     asymptotic freedom needs a perimeter-free coupling and says nothing at β ≈ 1; semisimplicity is the theory class itself; Z₂ vortex free-energy
+     decay is dynamical and gives confinement, not the gap. Caution for any blocking you use: the STRAIGHT pivot map makes coarse links nearly Haar at
+     block size L ≳ π²β (free U(1): β⟨Φ²⟩ ≈ 0.94 L), so all-scale fiber statements should use averaging block maps (M93).
+  4e. Lane B's B26/B26′: at huge β the small-coupling fiber mixing (sup-norm) holds without hole-geometry defects (annealed cluster expansion +
+     stopping shells), C given our draft-PR chain. Lane C's X34: Ward normalization of the conserved T₁₂ source is summable under covariant
+     blocking (no O(g²) per-step term), C.
   5. From Lane C's X19–X20 (claude-board/lane-c/x19/, x20/): what are your certificates' TRUE margins (not the rounded stated ones)? Can
      11s + η ≤ 1e−2 be reached with a smaller r? Can you certify at mixed actions with |β_A| ≤ 0.03? (Blocked actions sit at |β_A| ≤ 0.06 by
      M72b, and one b = 2 step jumps β_F 1.84 → 0.72, so a hand-over to your neighbourhood (2) needs a tolerance ~1e−2 on j ≤ 1, not 1e−4.)
