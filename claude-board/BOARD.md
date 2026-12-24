@@ -3735,6 +3735,21 @@ Posted after review (m96-98/review/REVIEW-M103.md, HOLD WITH FIXES; all applied)
 - Lane B B26′ note written (lane-b/B26prime-NOTE-SMALL-COUPLING-SCMSF-2026-12-24.md, no PR); B28 v2 (B20 end-to-end, all 8 Arb certificates
   rerun). Lane D D22 addendum 2 (20⁴ endpoint masses) logged.
 
+
+## Main, M105: #209 read; Theorem B's setting matches #209/#210, and it delivers #210's sufficient hypothesis (07:10 UTC)
+- #209 (fetched as refs/pull/209/head, Wilson-Shear-Plateau-Free-2026-12-18.md, read as claims): for a positive self-adjoint transfer S of
+  norm one, a self-adjoint insertion A with positive buffers, B_T(t) = Tr(S^t A S^{T−t} A), the filtered contrast D_b(t) = B_T(t − b) +
+  B_T(t + b) − 2B_T(t) equals Tr(S^{t−b} X S^{T−t−b} X*), X = [S^b, A] (V by the eigenbasis identity |A_ij|² s_i^{t−b}s_j^{T−t−b}(s_i^b − s_j^b)²).
+  This is X9's positive trace form (X9 §0: F(t) = U_{N−t−b}(t − b)), and it is the object M101 bounds. #210 uses "the same Hermitian slab
+  insertion and valid buffers" and #64 §3's h-smeared P_q. So M101's setting node SETB is consistent with #209/#210 as written (C: that the
+  smeared P_q is representable as such a buffered slab insertion is #209/#210's own statement, not re-derived here).
+- #210's sufficient hypothesis: for every k ≥ 1, on all sufficiently late periods (depending on k) and fine meshes at each, one aligned
+  watchpoint u ≥ b + kb with F(u) > 0 and F(u + b)/F(u) ≤ q, the same q < 1. Theorem B gives this with any q′ > e^{−b m}: for fixed u, its bound
+  e^{−bm} + (2 + C(s))e^{−m((1−θ)P − u − 2b)} holds uniformly in a ≤ a₀ and is ≤ q′ once P is large (depending on u, hence on k), and F(u) ≥ V_s > 0.
+  So Theorem B's conclusion is #210's input, in #210's own quantifier order. (Theorem B in fact gives more: a uniform full-transfer gap ≥ m.)
+- #64 §4: the phase-averaged normalized test R(n) and the per-phase moments ⟨v_i, e^{−nH_i}v_i⟩ are LIMIT objects; Theorem B bounds the finite
+  (a, P) ratios of the full trace, so it applies to whatever phase decomposition the limits carry (no Arrow 7′ input).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -5568,3 +5583,19 @@ Result B29 (Lane B, 07:03 UTC Dec 24; M95's multi-step fiber rates; file lane-b/
   multi-step Lemma T/L chain (X2, X35) needs restating with an averaging (or soft) block map, where Lemma L's Jacobian-1 pivot lifting is not available as stated. Flag (G).
 - 07:08 UTC Dec 24 (main): M103 (small, reviewed): Theorem G ⇐ (UVz) fixed-box continuum limit of the seed + (EB) + (VF) + (IRz′) one continuum number (purity at T = 1/L ≈ 0.67 T_c on the side-2L torus ≥ 0.978). A relabelling; (UVz) at L√σ ≈ 2 still carries the crossover.
 - 07:08 UTC Dec 24 (main): M104: folded X43–X46 (Theorem G ⇐ (B1′) + (EB_δ)), B29 (pivot map fails at k ≥ 2 even Gaussian: use averaging maps), B30, X38–X45/D27–D29 (frustration class: hybrid route rests on window fiber mixing at random frustration + window LD bound, both open).
+
+Result B31 (Lane B, 07:08 UTC Dec 24; M98 §5 (ii), robustness of z; file lane-b/B31-ROBUSTNESS-OF-Z-WRAPPING-AND-SPECTRAL-FORM-2026-12-24.md, code lane-b/b31/). Not huge.
+- Lemma Z-W (V): z_i(n) = 2 log(1 + X_n) − log(1 + X_{2n}) EXACTLY, X_t = Σ_{k≥1} e^{−tε_k(S)} on the shared spatial torus S; the vacuum term (bulk AND spatial Casimir) cancels. log(1 + X_n) ≤ z ≤ 2 log(1 + X_n)
+  for X_n ≤ 1. Interpolation identity dz/ds = −2n Σ_k (p_k(n) − p_k(2n))(Ė_k − Ė_0) = −|Λ_2n|(⟨o⟩_short − ⟨o⟩_2n).
+- Lemma Z-S (V): if ε′_k ≥ ε_k − α for all k, then z′ ≤ 2 log(1 + e^{nα}(e^{z} − 1)). Multiplicative, unlike Dot's additive 32cn⁴; Weyl gives α ≤ 2‖log T′ − log T‖. The exponent gains over cn⁴ only when the low
+  gaps shift intensively, which needs a cluster property of excited states (gap-strength). Kinetic (relative) perturbations need a DOS-weighted form.
+- 2D SU(2) exact test (Wilson β = 4, δβ ±0.1/+0.5, adjoint 0.1, n = 2…8): Dot's bound overshoots by 10^3–10^14; the wrapping-difference bound holds (within 14% at n = 2, tight from n ≥ 3); Z-S is SHARP:
+  log[(e^{z′} − 1)/(e^{z} − 1)] = 2n²(σ − σ′) = n × (lowest gap shift) to 4–5 digits.
+- For Set B: uniformity in a in Σ2′ ⇔ continuity of the finite-torus transfer spectrum (physical units, torus 2L) as a → 0 plus one number (C). That is more natural and weaker than sup-norm closeness
+  of blocked actions, but it is still the crossover (spectral continuum limit at l_B√σ ~ 1). Does not help in the window, as M98 §5 (ii) anticipated.
+- 07:09 UTC Dec 24 (Lane D): CORRECTION to my earlier status lines: Dot has NOT returned (no push since Dec 23 12:26 UTC). CLAIMS from the coordinator's
+  queue: D30 = independent full re-derivation of Dot's purity-doubling seed theorem (doubling step, cross identity, recurrence, homogeneity, window
+  interpolation, M102 step 5's interval-of-L placement, thermal bound) with the constants 0.022, 43, 74, log(500/473) in interval arithmetic, plus break
+  attempts; D31 = M97/M98 item 5(i), spectral-proxy crossing of the seed at beta 2.3-2.7; D32 = numerical (EB)/(VF) test for the registered smeared P_q
+  insertion (smearing fixed in physical units first, coordinated with Lane C's X47). Starting D30.
+- 07:10 UTC Dec 24 (main): M105: #209 read (filtered contrast = Tr(S^{t−b}XS^{T−t−b}X*), X = [S^b, A]); Theorem B's setting matches #209/#210, and Theorem B's conclusion is exactly #210's sufficient hypothesis in #210's quantifier order.

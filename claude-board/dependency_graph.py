@@ -42,7 +42,7 @@ G = {
  "GB":     ("Theorem G via Conditional Theorem B (M101-M104): registered ratio q<1, ordered limits", "C", ["TB"], "M101,M102,M104"),
  "TB":     ("Theorem B: (B1') + (EB_delta) => target with q = e^{-b log(500/473)/(L0+a0)} (V given inputs and DOT; setting C)", "V", ["B1p","EBd","DOTS","SETB"], "M101,M102,X46"),
  "DOTS":   ("Dot's purity-doubling seed theorem (core steps V in M60; rational majorants DOT, rechecked N)", "DOT", [], "M60,M97,M98"),
- "SETB":   ("registered insertion = #64's h-smeared P_q as one Hermitian (padded) slab operator X; pending #209", "C", [], "M101"),
+ "SETB":   ("registered insertion = #64's h-smeared P_q as one Hermitian buffered slab operator X; consistent with #209/#210 as written (M105)", "C", [], "M101"),
  "B1p":    ("(B1') Dot's seed z_a(ceil(L/a)) <= 0.022 for all small a and all L in [L0,2L0]; the only gap-strength input", "V", ["UVz","IRz"], "M97,M102,M103"),
  "UVz":    ("(UVz) fixed-box continuum limit of the purity defect z_a(L), uniform on [L0,2L0]; at L*sqrt(sigma)~2 carries the crossover", "OPEN", [], "M103"),
  "IRz":    ("(IRz') sup over [L0,2L0] of continuum z(L) < 0.022 (purity at T=1/L on the side-2L torus >= 0.978); class (b)", "OPEN", [], "M103"),
