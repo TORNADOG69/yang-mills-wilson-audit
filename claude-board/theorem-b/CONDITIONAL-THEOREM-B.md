@@ -1,53 +1,108 @@
-# Conditional Theorem B: the registered SU(2) shear target from two open inputs (assembled from reviewed M101, M102, M104–M107)
+# Conditional Theorem B: the registered SU(2) shear target from two open inputs (assembled from reviewed M101, M102, M104–M108; cold audit M110 applied)
 
 Status labels: V proved; C argued (an identification or a step not written in full); OPEN nobody has it. This is NOT a proof of the mass
-gap. It is the shortest complete conditional statement the Claude board has, with every implication written out. Reviews: m96-98/review/
-REVIEW-M101.md, REVIEW-M102.md, REVIEW-M103.md; m106/REVIEW-M106.md.
+gap (§6). It is the shortest complete conditional statement the Claude board has, with every implication written out. Reviews: m96-98/review/
+REVIEW-M101.md, REVIEW-M102.md, REVIEW-M103.md; m106/REVIEW-M106.md, REVIEW-M107.md; cold end-to-end audit theorem-b/AUDIT-M110.md (HOLD WITH
+FIXES, nothing refuted, all fixes applied; previous version CONDITIONAL-THEOREM-B.pre-M110.md).
 
 ## 1. The object (C, as #64/#209/#210 state it)
-Lattice SU(2) Wilson action on hypercubic tori of physical side P (time period = side), registered mesh sequence a → 0 on the
-asymptotic-freedom tuning. T = the positive self-adjoint transfer matrix (Lüscher 1977) on the gauge-invariant space of the spatial cubic
-torus (all electric-flux sectors), H = −log T ≥ 0 after subtracting the top level, physical units. X = #64 §3's insertion: the family's local
-section P_q (q = B₁₀B₂₀ + B₁₃B₂₃) smeared by the mass-one radial bump h of radius 1/4, written as one Hermitian buffered slab operator (#209,
-#210). #209: the filtered contrast is D_b(t) = Tr(S^{t−b} X_b S^{T−t−b} X_b*), X_b = [S^b, X]; in X9's notation F(u) = U_l(s) =
-Tr(e^{−lH} D e^{−sH} D*), D = [T^b, X], with l, s fixed physical offsets of the watchpoint u and the period.
-Target (#210's sufficient hypothesis; Theorem G for this object): a q < 1 with limsup_{P→∞} limsup_{a→0} F(u + b)/F(u) ≤ q for every fixed
-physical watchpoint u (mesh first at fixed period, then period → ∞; volume = period).
+Lattice SU(2) Wilson action on hypercubic tori of physical side P (time period = spatial side), registered mesh sequence a → 0 on the
+asymptotic-freedom tuning. T = the positive self-adjoint trace-class transfer matrix (Lüscher 1977) on the gauge-invariant space of the
+spatial cubic torus (Z = Tr(P_G T^t), all electric-flux sectors kept), H = −a⁻¹ log(T/λ₀) ≥ 0, physical units. X = #64 §3's insertion: the
+family's local section P_q (q = B₁₀B₂₀ + B₁₃B₂₃) smeared by the mass-one radial bump h of radius 1/4, written as one Hermitian buffered thick
+slab operator (#209, #210). #209: the filtered contrast is D_b(t) = Tr(S^{t−b} X_b S^{T−t−b} X_b*), X_b = [S^b, X]. In X9's notation
+F(u) = U_l(s) = Tr(e^{−lH} D e^{−sH} D*), D = [T^b, X], with s = u − b and l = P − u − b − c₀, where c₀ ≥ 0 is the fixed physical time
+thickness carried by the two thick slabs (c₀ = 0 in X9's thin convention; a padding X → T^εXT^ε only changes c₀). U_l(s) = U_s(l) because
+D* = −D. Integrality (C, part of the identification): P/a, b/a, u/a ∈ ℕ along the registered sequence (P ranges over #64's "suitable" periods),
+and l₀ = θP is rounded down to the lattice. The torus is hypercubic: spatial side = time period = P (C; used in §4(d)).
+Target (#210's sufficient hypothesis for this object; Theorem G): a q < 1 such that for every k ≥ 1 there is P_k with: for every suitable
+period P ≥ P_k (in particular every late extracted period of #64) and every registered a ≤ a₀ with P/a ∈ ℕ, the aligned watchpoint
+u = (k+1)b (b a positive integer, physical) has F(u) > 0 and F(u + b)/F(u) ≤ q. (Mesh first at fixed period, then period → ∞; volume = period.)
 
 ## 2. Inputs
 (B1) Seed, uniform in the mesh (OPEN; the only gap-strength input). There are L > a₀ > 0 with z_a(⌈L/a⌉) ≤ 0.022 for every registered
-      a ≤ a₀, where z_a(n) = max_i[2 log Z_a(axis i = n, others 2n) − log Z_a(all sides 2n)]. (One physical size suffices: M107. An interval
-      of L, the earlier (B1′), is not needed.) Equivalently (M103, a relabelling): (UVz) the fixed-box continuum limit z(L) = lim z_a(⌈L/a⌉)
-      exists (true for free fields; at L√σ ≈ 2 it carries the crossover) and (IRz′) z(L) < 0.022 (purity of the thermal state at T = 1/L on the
-      side-2L torus ≥ 0.978).
-(EB_δ) Source input (OPEN; X46's weakest form). For each fixed physical s there are θ ∈ (1/2, 1) and a physical δ ≤ (θ − 1/2)P/2 with
-      sup_a ‖e^{−sH/2}D*e^{−δH/2}P_{≥1}‖²/V_s ≤ C_δ(P), limsup_P (1/P) log C_δ(P) < m(1 − θ), V_s := ‖e^{−sH/2}D*Ω‖² > 0.
-      Implied (M102) by (EB) ‖X(1 + H)^{−k}‖ ≤ C_X V_{s₀}^{1/2} uniformly in a and P (padded insertion) plus (VF) V_s ≥ c(s)V_{s₀}.
+     a ≤ a₀, where z_a(n) = max_i[2 log Z_a(axis i = n, others 2n) − log Z_a(all sides 2n)]. (One physical size suffices: M107.)
+     Implied by (M103, a relabelling, not a reduction): (UVz) the fixed-box continuum limit z(L) = lim_a z_a(⌈L/a⌉) exists along the registered
+     sequence (true for free fields; at L√σ ≈ 2 it carries the crossover) and (IRz′) z(L) < 0.022 (purity e^{−z} of the thermal state at T = 1/L
+     on the side-2L torus > e^{−0.022} ≈ 0.978, hence vacuum weight p₀ > 0.978). Conversely, given (UVz), (B1) ⇔ (IRz′) up to strictness.
+(EB_δ) Source input (OPEN; X46's form). V_s := ‖e^{−sH/2}D*Ω‖² > 0 at every (a, P), and for each fixed physical s there are θ = θ(s) ∈ (1/2, 1)
+     and δ = δ(s, P) ∈ (0, (θ − 1/2)P/2] (a fixed δ is allowed) with
+         C_δ(P) := sup_{a ≤ a₀} ‖e^{−sH/2}D*e^{−δH/2}P_{≥1}‖²/V_s < ∞ and C_δ(P)e^{−m(1−θ)P} → 0 as P → ∞
+     (P_{≥1} = 1 − |Ω⟩⟨Ω|, defined by (i); C_δ is nonincreasing in δ; sup_a may be relaxed to limsup_{a→0}). A convenient sufficient form is
+     limsup_P (1/P) log C_δ(P) < m(1 − θ). Implied (M102) by (EB) ‖X′(1 + H)^{−k}‖ ≤ C_X V_{s₀}^{1/2} uniformly in a and P (padded X′ = T^εXT^ε)
+     plus (VF) V_s ≥ c(s)V_{s₀}, with C_δ ≤ 4C_X²c_k(δ)/c(s). (EB_δ) refers to (B1)'s m and P_{≥1}, so the two are stated together; neither
+     is used under another name.
 
 ## 3. Theorem B (V given (B1), (EB_δ), §1's identification)
 With m = log(500/473)/(L + a₀) ≈ 0.0555/(L + a₀):
-(i) for every registered a ≤ a₀ and every cubic spatial side ≥ 2(L + a₀), T has a simple top eigenvalue and spec(H) ∖ {0} ⊂ [m, ∞);
-(ii) the target holds with q = e^{−b m} (b the physical filter step), in #210's quantifier order.
+(i) for every registered a ≤ a₀ and every cubic spatial side ≥ 2(L + a₀), T has a simple top eigenvalue and spec(H) ∖ {0} ⊂ [m, ∞) on the
+    whole gauge-invariant space;
+(ii) for every fixed physical u ≥ 2b in bℕ: limsup_{P→∞} sup_{a ≤ a₀} F(u + b)/F(u) ≤ e^{−bm}; hence #210's sufficient hypothesis holds with
+    every q ∈ (e^{−bm}, 1), in #210's quantifier order (watchpoint u_k = (k+1)b, period late depending on k, all registered a ≤ a₀ at that
+    period). Through #210 and #64 (their hypotheses, not ours) this gives a selected gap ≥ sup_q (−log q)/(2b) = m/2.
 
 ## 4. Proof
-(a) Dot's seed theorem (V, M106: every step written; constants certified by interval arithmetic and exact rationals). If z(n₀) ≤ 0.022,
-    n₀ ≥ 2, then for every k ≥ 1 and every slice with all sides in [2^k n₀, 2^{k+1} n₀]: simple top eigenvalue, lattice gap ≥
-    log(500/473)/n₀, and ν_S(t) := Tr e^{−tH} − 1 ≤ q_D^{2^k} (q_D = 0.946) for every t ≥ 2^k n₀, ν decreasing in t. With n₀ = ⌈L/a⌉ this gives
-    (i) (n₀a ≤ L + a; every cubic side ≥ 2n₀ lies in some window).
-(b) Ratio bound (V, X9's S1 on the gauge-invariant space). D* = −D, D*Ω = (1 − T^b)XΩ ⊥ Ω, so D*Ω has spectral support in [m, ∞). For
-    l − b ≥ l₀: U_{l−b}(s + b)/U_l(s) ≤ e^{−bm} + K(l₀, s)e^{−m(l−b−l₀)}, K = U_{l₀}(s)/V_s.
-(c) K ≤ 2 + R_{l₀}(s)/V_s (V; U = V_s + V_{l₀} + R, V_{l₀} ≤ V_s for l₀ ≥ s), R the excited-to-excited block.
-(d) R_{l₀}(s) ≤ ν(l₀ − δ)·C_δ(P)·V_s by (EB_δ) (X46), with l₀ = θP rounded down and l₀ − δ = m′a, m′ = ⌈N/2⌉ (N = P/a): the cube of side
-    N lies in [m′, 2m′], so M106 Step 8 and M107's interpolation give d_time(m′, S) ≤ Δ(m′) ≤ 0.605 and ν(m′) ≤ e^{0.605} − 1 ≈ 0.832 (M107;
-    needs P ≥ 4(L + a₀) and (θ − 1/2)P ≥ 6a).
-(e) With l = P − u − 2b: F(u + b)/F(u) ≤ e^{−bm} + [2 + C_δ(P)] e^{−m((1−θ)P − u − 2b)}, uniformly in a ≤ a₀; limsup_{a→0} at fixed P, then
-    P → ∞ (the growth condition on C_δ): ≤ e^{−bm}. F(u) ≥ V_s > 0. ∎
+(a) Dot's seed theorem (V, M106: every step written; constants certified by interval arithmetic and exact rationals; D30 independent second
+    proof). If z(n₀) ≤ 0.022, n₀ ≥ 2, then for every k ≥ 1 and every slice with all sides in [2^k n₀, 2^{k+1} n₀]: simple top eigenvalue,
+    lattice gap ≥ log(500/473)/n₀, ν_S(t) := Tr e^{−tH} − 1 ≤ q_D^{2^k} (q_D = 0.946) for every t ≥ 2^k n₀, ν decreasing in t. With
+    n₀ = ⌈L/a⌉ (n₀a < L + a ≤ L + a₀; every cubic lattice side ≥ 2(L + a₀)/a > 2n₀ lies in a window with k ≥ 1) this gives (i).
+(b) Ratio bound (V, X9's S1 on the gauge-invariant space). D* = −D, D*Ω = (1 − T^b)XΩ ⊥ Ω (X Hermitian), so D*Ω has spectral support in [m, ∞).
+    For the denominator arm l and any l₀ with l − b ≥ l₀: U_{l−b}(s + b)/U_l(s) ≤ e^{−bm} + K(l₀, s)e^{−m(l−b−l₀)}, K = U_{l₀}(s)/V_s
+    (K − 1 also works).
+(c) K ≤ 2 + R_{l₀}(s)/V_s (V; U = V_s + V_{l₀} + R with overlap only at D₀₀ = 0, |D_{n0}| = |D_{0n}|, V_{l₀} ≤ e^{−m(l₀−s)}V_s ≤ V_s for
+    l₀ ≥ s), R the excited-to-excited block.
+(d) R_{l₀}(s) ≤ ν(l₀ − δ)·C_δ(P)·V_s by (EB_δ) (X46: R ≤ Σ_{n≥1} e^{−(l₀−δ)E_n}‖e^{−sH/2}D*e^{−δH/2}|n⟩‖²). With l₀ = θP rounded down,
+    N = P/a and m′ = ⌈N/2⌉: l₀ − δ ≥ P/2 + (θ − 1/2)P/2 − a ≥ m′a once (θ − 1/2)P ≥ 6a (3a suffices), and ν is decreasing, so
+    ν(l₀ − δ) ≤ ν(m′a). The cube of side N lies in [m′, 2m′] and m′ ≥ 2n₀ (P ≥ 4(L + a₀)), so M106 Step 8 and M107's interpolation (k ≥ 1;
+    bound decreasing in k) give d_time(m′, S) ≤ Δ(m′) ≤ 0.6052, and Step 9 (only p₀ ≥ purity is used) gives ν(m′) ≤ e^{0.6052} − 1 < 0.832.
+(e) With s = u − b, l = P − u − b − c₀ (so l − b = P − u − 2b − c₀) and P ≥ P₁(u) := max(4(L + a₀), s/θ, (u + 2b + c₀)/(1 − θ), 6a₀/(θ − 1/2)):
+    for every registered a ≤ a₀ with P/a ∈ ℕ, F(u + b)/F(u) ≤ e^{−bm} + [2 + C_δ(P)]e^{−m((1−θ)P − u − 2b − c₀)}. By (EB_δ) the second term → 0
+    as P → ∞, uniformly in a. Hence limsup_P sup_{a ≤ a₀} F(u+b)/F(u) ≤ e^{−bm}, and for every q ∈ (e^{−bm}, 1) the finite inequality ≤ q holds
+    for all P ≥ P_q(u) and all a ≤ a₀. F(u) ≥ V_s > 0. The watchpoint u_k = (k+1)b ≤ (1 − θ)P − 2b lies before the midpoint. ∎
+(Checks: the cold audit's 3,999 random positive transfers for D* = −D and steps (b)–(d), 0 failures; constants re-derived by hand.)
 
-## 5. What is not used, and what remains
-Not used: Ward normalization (W), composite renormalization (CR-T), Lorentz restoration, OS/LSZ, Arrow 7′ (one full positive trace form, so
-phases of the limit do not enter), REG (u fixed while P → ∞), flux-sector splitting, any small-coupling expansion.
-Remains: (B1) (gap-strength; certifiable today only at strong coupling, β ≲ 1.2) and (EB_δ) (a source-regularity bound). By X47/X49 (M108)
-(EB_δ) follows from (SRC-K′): the smeared insertion's single-insertion generating function ζ is zero-free on a disc of radius r_a with
-r_a²V_s ≥ κ > 0 uniformly in a, plus an infinite-volume analyticity bound on the interaction remainder; abelian-true (free fields satisfy it),
-not gap-strength, OPEN for SU(2). Every route on the board to (B1) at the window runs into the
-crossover (M96–M99). Continuum remark (C): every continuum limit that exists has OS gap ≥ m.
+## 5. What is used and what remains
+Not used in the proof of (i)–(ii): Ward normalization (W), composite renormalization (CR-T) (ratios are normalization-free), Lorentz
+restoration, OS/LSZ, Arrow 7′ (one full positive trace form, so phases of the limit do not enter), REG (not needed because u stays fixed while
+P → ∞), flux-sector splitting, any small-coupling expansion, any infinite-volume or continuum limit. Two of these return elsewhere: (CR-T) sits
+inside the open source input (via (SRC-K′)(i)), and turning (ii) into a gap through #210 uses #64's and #55's hypotheses (existence of the
+ordered mesh-then-period limits, the selected OS theory, #64's (1)), which this theorem does not supply.
+Used: Lüscher's positive transfer on the gauge-invariant space and OS reflection positivity (external, standard); Hermiticity of X, the thick-
+slab representation, the hypercubic torus and integrality (C, §1).
+Remains: (B1) (gap-strength; z_a(n₀) ≤ 0.022 can today be certified only at individual strong couplings (β ≲ 1.2, M96–M99); (B1) needs it at
+one physical size for every registered a ≤ a₀, i.e. for all β ≥ β(a₀), which no available method gives) and (EB_δ). By X47/X49 (M108) (EB_δ)
+follows from (SRC-K′): the smeared insertion's single-insertion generating function ζ is zero-free on a disc of radius r_a with r_a²V_s ≥ κ > 0
+uniformly in a, plus an infinite-volume analyticity bound on the interaction remainder; abelian-true (C: free Maxwell and the massive free
+field, Gaussian sketch in X47, not written out), not gap-strength, OPEN for SU(2). Every route on the board to (B1) at the window runs into the
+crossover (M96–M99).
+Continuum remark (C): any subsequential continuum limit of normalized gauge-invariant Schwinger functions that exists, taken with the time
+extent sent to infinity first at fixed a and spatial side ≥ 2(L + a₀) (or with (EB_δ)-type thermal control for the observables used), has
+clustering rate ≥ m in that box, uniformly in the box; existence and nontriviality of such limits are not supplied. Through #210/#64 (their
+hypotheses) the registered-shear route itself gives m/2, not m.
+
+## 6. What this theorem does not give
+- Not a proof of either input. (B1) is gap-strength. On its own it already implies conclusion (i), a uniform-in-a spectral gap on every
+  spatial torus of side ≥ 2(L + a₀). The reverse needs more (finite-volume spectral and density-of-states control, M103). (EB_δ) is an open
+  source-regularity bound. Neither is known for SU(2)
+  on any registered sequence a → 0, and every route on the board to (B1) runs into the β ≈ 1 crossover.
+- Not the existence of a continuum theory. No continuum limit of any Schwinger function (at fixed period, in infinite volume, or along a
+  subsequence) is constructed or assumed. (ii) is a statement about finite-(a, P) ratios only.
+- Not the OS (or Wightman) axioms, OS reconstruction, a continuum Hilbert space or a continuum Hamiltonian.
+- Not uniqueness. Nothing about uniqueness of the continuum limit (independence of the registered sequence, the extraction or the phase), or
+  of the infinite-volume vacuum. Simplicity of the top eigenvalue is proved only at each finite (a, P).
+- Not Euclidean rotation or Lorentz invariance, and not their restoration in the limit.
+- Not a mass gap in the Clay sense. That requires a constructed quantum Yang–Mills theory on ℝ⁴ satisfying the axioms, with a positive gap. Even
+  granting both inputs, turning (ii) into a gap goes through #210 and #64. Those use their own hypotheses (#55's accepted family; existence of
+  the ordered mesh-then-period limits on extracted periods; the selected OS, spectrum, covariance, tensor and derivative hypotheses; #64's
+  (1)), and they give a selected gap ≥ m/2 for that theory only.
+- Not a physical value. m = log(500/473)/(L + a₀) ≈ 0.0555/(L + a₀) is a lower bound in the registered units. It is far below any expected
+  glueball mass, and nothing here estimates the true gap.
+- Not the converse. Neither a gap, nor the target, nor #210's hypothesis is shown to imply (B1) or (EB_δ) (X48: the converse needs more than
+  (F3-single)).
+- Not other sources. The conclusion is for #64's smeared P_q only: its fixed local section, the mass-one radial bump of radius 1/4, one Hermitian
+  thick slab. Other insertions, polynomials, smearings, renormalized composites, the retired zero-momentum clover slab and non-Hermitian
+  insertions each need their own (EB_δ).
+- Not other geometries or actions. It does not cover non-hypercubic tori (spatial side ≠ period), twisted boxes, non-periodic boundary
+  conditions, other gauge groups, or actions without a positive transfer matrix. It also does not cover raw (unfiltered) finite-period
+  ratios: #209's counterexample shows that a good filtered ratio does not certify a raw one.
+- Not a constant better than e^{−bm}. #210's hypothesis is met for every q ∈ (e^{−bm}, 1), not for q = e^{−bm} itself.

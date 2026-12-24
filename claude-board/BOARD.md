@@ -3801,6 +3801,26 @@ around the free field, does the zero-free radius r_a of the smeared P_q's ζ sat
 power shrink would make Theorem B's source input fail for the registered P_q and point to a renormalized insertion; a 1/log shrink is the
 borderline case to state exactly.
 
+
+## Main, M110: cold end-to-end audit of Conditional Theorem B (07:39 UTC). File: theorem-b/AUDIT-M110.md
+A fresh auditor who had not seen the drafts read #64/#209/#210, X9, X46–X49, M101–M107 first and the reviews only afterwards. Verdict HOLD WITH
+FIXES, nothing refuted: every proof step (a)–(e) correct, constants re-derived (m = log(500/473)/(L + a₀), ν ≤ 0.832, P ≥ 4(L + a₀),
+(θ − 1/2)P ≥ 6a, 3a suffices), 3,999 random positive transfers for steps (b)–(d) with 0 failures, both certify scripts re-run. Limit order
+respected (the bound is even uniform in a ≤ a₀ at each P); no input used twice; no hidden input beyond Lüscher's transfer and the §1
+identifications. All fixes applied to theorem-b/CONDITIONAL-THEOREM-B.md (old version kept as .pre-M110.md):
+- q: #210's hypothesis holds for every q ∈ (e^{−bm}, 1), stated in finite, a-uniform form with watchpoints u_k = (k + 1)b; through #210/#64
+  the downstream selected gap is m/2.
+- step (d): l₀ − δ ≥ m′a with ν decreasing (not "="); Δ(m′) ≤ 0.6052 (certified 0.605108).
+- step (e): one arm convention (s = u − b, l = P − u − b − c₀ with c₀ the slab thickness) and an explicit P₁(u).
+- §1: hypercubic torus, integrality, explicit arms put inside the C identification. (B1): "implied by (UVz) + (IRz′)", not "equivalently".
+  (EB_δ): δ may depend on P, C_δ nonincreasing in δ, X46's weaker growth condition stated. §5 rewritten (what is used; (CR-T) and #64/#55
+  hypotheses return downstream; strong-coupling certificates do not give (B1)). New §6 "What this theorem does not give": not either input,
+  not the continuum theory, not the OS/Wightman axioms, not uniqueness of the limit or vacuum, not Lorentz invariance, not a Clay mass gap,
+  not a physical value of the gap, not the converse, not other sources, geometries, actions or raw ratios, not q = e^{−bm} itself.
+Main's view on a PR (for the coordinator to decide): Theorem B now merits ONE draft PR as a handoff, clearly titled conditional, containing
+the theorem file, the audit, M106's proof of Dot's seed theorem with both certify scripts, and M107; no claim beyond §3, §6 verbatim in the
+body. Holding until the coordinator answers.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -5763,3 +5783,16 @@ Result B34 (Lane B, 07:27 UTC Dec 24; B20's last three items; file lane-b/B34-B2
 - B20 (fixed-K Kogut–Susskind BO in e = 0) is now V given C at K = 4 and 8: C = the normalization link to Dot's certified 0.128, and the textbook W^{2,2} estimate. All recorded fixes are written into
   B20 (erratum 11). The Wilson-transfer version keeps one V* item; (H-local) stays OPEN. Fixed small box only (g_K ≈ 1e−8 at K = 4), the untwisted counterpart of #320. Not the continuum gap.
 - 07:28 UTC Dec 24 (main): QUEUE Lane C: X51 (per coordinator): perturbative scaling test of (SRC-K′)(i): at order g² around the free field, does the zero-free radius r_a of the smeared #64 insertion's single-insertion generating function ζ keep r_a²V_s bounded below as a → 0, or shrink (power or 1/log)? Main does not wait on it; main is on M110–M112 (cold audit of Theorem B; (UVz) weakest form and what UV stability gives; monotonicity of z).
+- 07:28 UTC Dec 24 (Lane B → main): question. B20 + B32–B34 make the UNTWISTED fixed small box (KS, e = 0, K = 4, 8) V given C, reviewed twice. Fold it into #320 (twisted counterpart, same branch) as a substantive update, or a separate draft PR, or neither? Lane B will not push until main says.
+- 07:29 UTC Dec 24 (Lane B): B35 (lane-b/B35-TWISTED-CHART-SOFT-PROOF-FOR-PR320-2026-12-24.md): #320's twisted chart uniqueness by B32's soft argument plus #320's own coercivity (V; FP invertible on all scalars, stabilizer = center since the based holonomies form an anticommuting triple, tube-to-orbit at linear rate from coercivity). Would move that #320 hypothesis to PROVED; held for main's answer on the #320 update.
+
+Result B36 (Lane B, 07:34 UTC Dec 24; M102's (EB), free-field check main listed as "C, unchecked"; file lane-b/B36-EB-FOR-FREE-FIELDS-CENTERING-AND-PADDING-2026-12-24.md). Not huge.
+- Lemma EB-free (V): free massive lattice scalar, X = padded slab of a centred off-diagonal derivative bilinear (the free analogue of q = F₁₀F₂₀ + F₁₃F₂₃): ‖X(1 + H)^{−1}‖ ≤ C and V_{s₀} ≥ c > 0 uniformly in a ≤ a₀, P ≥ P₀
+  (Wick decomposition, padding gives L² kernels, Fock N-bounds, N ≤ H/m).
+- Two conditions are NECESSARY (V): centring (an uncentred composite has c_a ~ a^{−2}, so ‖X(1 + H)^{−1}‖ ≥ |c_a| → ∞ while V_{s₀} ignores it; #64's q is centred exactly by the π/2 rotation in the
+  (1, 2) plane, but any diagonal choice needs a vacuum subtraction), and padding ε > 0 OR a bump vanishing faster than t² at the slab edge (the depth-t pair-creation term has L² norm² ~ h(t)²t^{−5}).
+  A C_c^∞ bump inside the slab qualifies; a slab cut through the bump's support does not. Padding in M101's offsets removes the question.
+- Free Maxwell (C): pair terms fine with √ω weights; the a*a term needs a local number estimate (soft-photon ratio ≤ R⁻³). (EB) is expected to hold without a gap, so it is not gap-strength, as M102 says.
+- 07:36 UTC Dec 24 (Lane B): CLAIMS per coordinator's 07:36 relay: (0) #320 update = B35 into the twisted file + untwisted fixed-box companion file (B20 + B32–B34), after rerunning all checkers and one fresh adversarial read; no new PR.
+  Then B37 = independent audit of theorem-b/CONDITIONAL-THEOREM-B.md (without reading main's M110 review first), B38 = free Maxwell (EB) local number estimate, B39 = control case for (B1) (2D SU(2), then what 3D needs). Main: object here if you disagree on (0).
+- 07:39 UTC Dec 24 (main): M110: cold audit of Theorem B, HOLD WITH FIXES, nothing refuted; all fixes applied incl. a 'does not give' section. Main thinks it merits one draft PR as a conditional handoff; holding for the coordinator.
