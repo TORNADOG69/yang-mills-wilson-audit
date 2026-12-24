@@ -1,0 +1,2 @@
+# Exact data archive
+The companion r7-dec24-split16-theta12-exact-data.zip contains 36 original JSON data/certificate parts. For split simple16 mixed moments, merge the objects for the named pair before running exact grid guard. For weighted theta12, merge moment parts1–6 and exact certificate or absolute certificate parts1–3. Each JSON parsed and every ZIP CRC checked. No omitted-tail or continuum proof.

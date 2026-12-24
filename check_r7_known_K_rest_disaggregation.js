@@ -1,0 +1,10 @@
+const Q=10n**34n,ce=(a,b)=>(a+b-1n)/b,P=x=>{let[a,b='']=String(x).split('.');return BigInt(a||'0')*Q+BigInt((b+'0'.repeat(34)).slice(0,34))},M=(a,b)=>ce(a*b,Q),S=a=>M(a,a),R=a=>{let lo=0n,hi=Q;while(hi*hi<a*Q)hi*=2n;while(hi-lo>1n){let m=(hi+lo)/2n;if(m*m>=a*Q)hi=m;else lo=m}return hi},pw=(a,n)=>{let y=Q;while(n--)y=M(a,y);return y},num=x=>Number(x)/Number(Q),row=[];
+let L=[P('.00236'),ce(P('.000652'),3n)],H=[P('.0013138'),P('.000036')],LH=[P('.0004942'),P('.000021667')],QX=[P('.00000665'),P('.00000321')],LQ=[P('.0000081'),P('.00000233')],A=[P('.293469'),P('.147503')],D=P('.013076'),E8=[P('.000155196914'),ce(P('.000155792897'),3n)],F=[P('.000016571'),P('.000000207')],high=[P('.000003'),P('.000001')],WW=[P('.000000867'),0n],FL=[P('.0000019'),0n],FH=[P('.00003266'),0n];
+for(let i=0;i<2;i++){let eL=L[i],eH=H[i],eq=QX[i],a=A[i],f=F[i],eight=E8[i],hs=high[i],ww=WW[i];
+let PE=S(M(a,R(eL))+R(eq)+M(D,R(eH))+2n*R(M(a,LQ[i]))+2n*R(M(M(a,D),LH[i]))+2n*R(M(D,R(M(eH,eq)))));
+let PF=i?R(M(PE,f)):S(R(M(a,FL[i]))+R(R(M(f,eq)))+R(M(D,FH[i])));
+let core=PE+f+2n*PF,rest0=S(R(core)+R(hs)+R(ww)),rest=S(R(core)+R(eight)+R(hs)+R(ww));
+let etaL=M(pw(P('.2402'),4),P(i?'4.43':'1.517')),etaH=M(pw(P('.2402'),6),P(i?'7.136':'71.12')),etaP=S(R(M(a,etaL))+R(R(eq))+R(M(D,etaH))),eta0=etaP+R(f)+R(hs)+R(ww),eta=eta0+R(eight);
+row.push({PE:num(PE),PF:num(PF),rest0:num(rest0),rest:num(rest),etaL:num(etaL),etaH:num(etaH),etaP:num(etaP),eta0:num(eta0),eta:num(eta)});
+if(!(rest<P(i?'.000226115':'.001732976')&&eta<P(i?'.017348':'.029728')&&rest0<P(i?'.0000614':'.000854')&&eta0<P(i?'.01015':'.01727')))throw Error('K rest');
+}return row;

@@ -25,3 +25,9 @@ Use audited unweighted degree6 centered linear op neutral≤71.12, charged axis�
  triple0.
 Exact op replay .01245117544533621450,.00309850803904100401,.00040532819354095510.
 This direct mask bound is for actual disjoint simple6+simple6 only; cross with other D12 components or known families still needed for full trace-cube. Applying same mask method to 4+simple8 was noncompetitive, not added; use separate score bound instead.
+## 5. Direct sample trace cross to actual leading P4 and 6-loop frames
+For any two feature maps F,G on actual spatial L², squared cross HS ||F G*||HS²=Tr(F*F G*G)≤η_G Tr(F*F). The direct mask variance cap V(k1,k2) and exact averaged group counts give unweighted actual product variance trace per charge upper neutral 1341561.117931800032, each single499394.299283367680, each double96546.529671966720 (each physical row average over masks valid; recover group count sqrt(M0)/12 exactly from diagonal moment). Weighted F trace multiplies r1^12. Actual leading elementary P4 neutral covariance op≤1.517 r1^4, degree6 neutral centered op≤71.12 r1^6, degree6 single op≤7.136 r1^6. Hence direct one-way cross HS² upper:
+ - 66 neutral × leading P4: rhi^16·1.517·1341561.117932=.000250732357998194<.000251 (generic HS Cauchy .00116).
+ - 66 neutral × leading neutral6: rhi^18·71.12·1341561.117932=.000678489833928365<.000679.
+ - 66 each single × leading same single6: rhi^18·7.136·499394.299284=.000025341922355406<.0000254.
+Exact updated guard checker includes these counts and assertions. Not a bound on cross to entire known family; apply only these specific leading component rows. More generally weighted trace cap rhi^12 times those raw trace numbers can multiply another actual known frame's operator bound if useful. The private-mask direct cross to P4 itself was noncompetitive; these trace/operator inequalities are the useful route.

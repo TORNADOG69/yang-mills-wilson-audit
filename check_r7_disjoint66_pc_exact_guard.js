@@ -9,5 +9,11 @@ const weight=x=>ceil(x*120125n**24n,500000n**24n); // .24025 safe (old LP arithm
 const S=10n**40n,c=x=>{let [a,b=""]=String(x).split(".");return BigInt(a)*S+BigInt((b+"0".repeat(40)).slice(0,40))},mul=(a,b)=>ceil(a*b,S),pow=(x,n)=>{let a=S;while(n--)a=mul(a,x);return a};function isqrt(x){if(x===0n)return 0n;let y=1n<<BigInt((x.toString(2).length+1)>>1);for(;;){let z=(y+x/y)>>1n;if(z>=y)return y;y=z}}const rt=x=>{let y=isqrt(x*S);return y*y===x*S?y:y+1n};
 const r=c("0.24025"),K0=4n*1408n*c("113.73"),K1=4n*384n*c("7.136"),eta0=mul(pow(r,12),ceil(K0+3n*K1,2n)),eta1=mul(pow(r,12),rt(mul(K0,K1))),eta2=mul(pow(r,12),K1);
 if(weight(total)>=710000000n||eta0>=c("0.01246")||eta1>=c("0.00310")||eta2>=c("0.000406"))throw Error('cap');
+
+// Direct cross to leading frames via exact raw variance trace from representation counts.
+let tr={};for(let [key,m] of Object.entries(data)){let [a,b]=key.split('|');if(a!==b)continue;let [ty,q,k1,k2]=a.split(':').map(Number),M0=BigInt(m.M[0]),root=isqrt(M0);if(root*root!==M0||root%12n!==0n)throw Error("group count");let count=root/12n;tr[q]=(tr[q]||0n)+count*V(k1,k2)}
+const trS=q=>ceil(tr[q]*S,U), crossP=mul(mul(pow(r,16),c("1.517")),trS(0)),cross6n=mul(mul(pow(r,18),c("71.12")),trS(0)),cross6s=mul(mul(pow(r,18),c("7.136")),trS(1));
+if(crossP>=c("0.000251")||cross6n>=c("0.000679")||cross6s>=c("0.0000254"))throw Error("cross cap");
+
 const fmt=x=>(x/S).toString()+"."+((x%S).toString().padStart(40,"0").slice(0,20));
-console.log(JSON.stringify({total:String(weight(total)),sector:Object.fromEntries(Object.entries(sec).map(([k,v])=>[k,String(weight(v))])),eta:[fmt(eta0),fmt(eta1),fmt(eta2)]}));
+console.log(JSON.stringify({total:String(weight(total)),sector:Object.fromEntries(Object.entries(sec).map(([k,v])=>[k,String(weight(v))])),eta:[fmt(eta0),fmt(eta1),fmt(eta2)],tr:Object.fromEntries(Object.entries(tr).map(([k,v])=>[k,fmt(ceil(v*S,U))])),crossP:fmt(crossP),cross6n:fmt(cross6n),cross6s:fmt(cross6s)}));

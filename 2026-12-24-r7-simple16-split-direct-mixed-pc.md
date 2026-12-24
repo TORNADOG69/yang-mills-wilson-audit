@@ -1,0 +1,19 @@
+# Simple16 split private overlap and direct mixed actual covariance blocks
+
+Status: exact optimized canonical replay of all degrees8/10/12/14/16 raw first/second incidence; split mixed moment arrays executed. Exact LP grid outcomes below; independent split analytic framework previously reviewed, new data replay requested. All five self/mixed LP outputs complete, exact arithmetic on every grid point.
+
+Use independently audited canonical simple14/16 direction-word orbit and safe prefix pruning, delayed signed-permutation rotation of anchored incidence. Optimized incidence storage counts unordered distinct typed-edge pairs into min(relative index, reverse-transpose index), adding twice if self-reverse; diagonal once, expand symmetric partner before rotation. This matches full directed incidence exactly (D14 byte-match tested). All raw group arrays indexed exact center parity q and MIS k, scale3072 anchored counts. Different degree raw groups use same definitions; mask averaging may differ from earlier rooted12 but pointwise bounds valid for any masks.
+
+Split private variables p=|S_A∩E_B|, q=|S_B∩E_A|, c=selected-selected distinct co-plaquette contacts. Private remaining a=k−p, b=l−q. Joint compatible kept≥max(a,b,a+b−c,0); each whole remaining side is independent, or delete one endpoint per cross conflict. Exact normalized conditional covariance identity given outside union of mutually private compatible selected masks: conditional covariance zero, so unconditional Cov=Cov(conditional means), amplitude≤4ρ^kept and square≤16ρ^{2keep}. One-private caps4V_otherρ^{2a/b}, variance CS Vk Vl. Thus g(p,q,c)=min(Vk Vl,4Vlρ^{2a},4Vkρ^{2b},16ρ^{2keep}), p0..k,q0..l,c0..4min(k,l) (each selected edge meets four plaquettes, other mask ≤1 in each, equal edge removed already). No duplicate factor2.
+
+Typed x_A=(selected,full support), CP_A maps selected→full same edge (p), CP_B transpose (q), CC selected-selected co-plaquette excluding equal edges (c). For mixed degrees A ell/B kell, exact same-charge first moments μ_A^T C_i μ_B; second Tr(M_A C_i M_B C_j^T) via translation-relative sparse convolutions with anchored scale3072 each, trace factor64. Order basis1,p,q,c,p²,pq,pc,q²,qc,c². Equal-charge group pairs generated directly, no simple-loop pair enumeration. Exact integer raw data.
+LP floats only propose coefficient vector; round upward to units10^−12, add exact max grid violation to constant, verify EVERY integer grid point with BigInt, then exact moment evaluation with denominator3072². One-way mixed weighted HS² factor r1^(ell+kell)≤(.2402)^(ell+kell) exact rational. For distinct blocks, if putting in Gram HS sum, count twice; numbers below are one-way. 
+Executed totals units10^−12:
+8×16 216682156, neutral76626656, each single41293406, each double5391762, triple0.
+10×16 243607725, neutral55589513, each single41859100, each double20813638, triple0.
+12×16 275369469, neutral46752905, each single40821136, each double30913367, triple13413058.
+14×16 289849822, neutral40529245, each single38862733, each double35504450, triple26219031.
+All nfail0 (LP optimizer failure would use exact constant fallback still safe).
+Generator check_r7_simple16_split_mixed_moments.js, exact LP check_r7_split_pc_squared_exact_guard_lp.js. Raw moment data split_{8x16,10x16,12x16,14x16,16x16}_moments_partN.json (respectively1,2,3,3,4 parts; merge all objects for each pair). Certificate data saved after complete self16. No cross with arbitrary non-simple or higher supports implied.
+
+Final split self16 total274522350 units10^-12, neutral33266717, each single34451716, each double34866076, triple33302262, nfail0. No previous unsplit self counted twice. Certificate data split_{8x16,10x16,12x16,14x16,16x16}_certificate_partN.json (parts respectively1,2,2,3,3; each has aggregate metadata, merge `cert` objects for pair). All saved. Independent original η16 full replay PASS; new split η16 review ongoing.
