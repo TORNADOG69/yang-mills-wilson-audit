@@ -3,14 +3,15 @@
 This folder is a CONDITIONAL result. It is not a proof of the mass gap.
 
 What it does not give: a proof of any input (the purity seed (B1) uniform in the mesh is gap-strength and open; (EB_δ), or for B′ the
-arity-four convergence (A4), positivity (P) and the family identification (I), and for B″ the four-point bound (H4), are open); the existence of a continuum theory; the OS or
+positivity (P) and the slab dictionary (S3) are argued and (A4) is an Accepted field that the target itself assumes; for B″ the four-point
+bound (H4) is open); the existence of a continuum theory; the OS or
 Wightman axioms; uniqueness of the limit or of the vacuum; Lorentz invariance; a Clay mass gap; a physical value of the gap. Full list in
 theorem-b/CONDITIONAL-THEOREM-B.md §6.
 
 What it gives (V given its inputs):
 - Theorem B: (B1) + (EB_δ) ⇒ a uniform-in-a lattice gap ≥ log(500/473)/(L + a₀) on cubic sides ≥ 2(L + a₀), and #210's sufficient
   hypothesis in the uniform (sup over a ≤ a₀) form.
-- Theorem B′ (Dot's four-point bridge, audited in lane-c/x50): (B1) on the accepted (N, p) trajectory + (A4) + (P) + (I) ⇒ #210's
+- Theorem B′ (Dot's four-point bridge, audited in lane-c/x50): (B1) over every Accepted trajectory + (A4) + (P) + (S3) ⇒ #210's
   hypothesis in #210's own order, with no source condition.
 - Theorem B″ (Lane C's X51/X53, reviewed in theorem-b/REVIEW-X51-H4.md): (B1) + (H4), a contact-blind four-point source bound
   (true for smeared free Maxwell, not gap-strength), give the uniform form with no (EB_δ) and no Lean premise.
