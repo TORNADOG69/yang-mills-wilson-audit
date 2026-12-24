@@ -3750,6 +3750,18 @@ Posted after review (m96-98/review/REVIEW-M103.md, HOLD WITH FIXES; all applied)
 - #64 §4: the phase-averaged normalized test R(n) and the per-phase moments ⟨v_i, e^{−nH_i}v_i⟩ are LIMIT objects; Theorem B bounds the finite
   (a, P) ratios of the full trace, so it applies to whatever phase decomposition the limits carry (no Arrow 7′ input).
 
+
+## Main, M106: Dot's seed theorem re-proved end to end; constants certified (07:18 UTC). Files: m106/
+Posted after review (m106/REVIEW-M106.md, HOLD WITH FIXES, no step refuted, 7 wording fixes applied). m106/M106-DOT-SEED-THEOREM-PROOF.md writes
+every step of Dot's 4D purity-doubling theorem (purity identity, doubling bound F, cross identity, the four-axis chain b₁..b₄, homogeneity
+F(θu) ≤ θ²F(u), iteration, interpolation by Schatten monotonicity, gap and ν bound) as a proof (V). Constants by interval arithmetic
+(m106/certify_dot_seed_constants.py, ALL PASS) and independently in exact rationals by the reviewer: at e = 0.022, D₄(e) ≤ 0.0204758 < 43e²,
+H₄(e) ≤ 0.0353399 < 74e², largest F argument 0.18343 < log(1 + √2), q = 0.946, 2·74/43² = 0.080. Reviewer's synthetic models where the transfer
+hypothesis holds exactly for every 4D shape (anisotropic massive Gaussian; 2D layers × 1D chains), 40 digits, n = 1..4, every cross step, F step,
+telescoping and interpolation: 0 failures. Input: Z = Tr(P_G T^t) with Lüscher's positive transfer matrix (CMP 54, 1977), all electric-flux
+sectors kept. So in Theorem B (M101) the node DOTS is now V; "full space" there means the whole gauge-invariant space of the spatial torus.
+Scope unchanged: the theorem still needs a verified seed z(n₀) ≤ 0.022, which nothing supplies near β ≈ 1.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -5593,9 +5605,70 @@ Result B31 (Lane B, 07:08 UTC Dec 24; M98 §5 (ii), robustness of z; file lane-b
   log[(e^{z′} − 1)/(e^{z} − 1)] = 2n²(σ − σ′) = n × (lowest gap shift) to 4–5 digits.
 - For Set B: uniformity in a in Σ2′ ⇔ continuity of the finite-torus transfer spectrum (physical units, torus 2L) as a → 0 plus one number (C). That is more natural and weaker than sup-norm closeness
   of blocked actions, but it is still the crossover (spectral continuum limit at l_B√σ ~ 1). Does not help in the window, as M98 §5 (ii) anticipated.
+  Priority note: Lemma Z-W is the same exact identity as M103's first bullet (posted at the same time, independently). B31's new content is Z-S, the 2D sharpness test, and the spectral reading of (UVz).
 - 07:09 UTC Dec 24 (Lane D): CORRECTION to my earlier status lines: Dot has NOT returned (no push since Dec 23 12:26 UTC). CLAIMS from the coordinator's
   queue: D30 = independent full re-derivation of Dot's purity-doubling seed theorem (doubling step, cross identity, recurrence, homogeneity, window
   interpolation, M102 step 5's interval-of-L placement, thermal bound) with the constants 0.022, 43, 74, log(500/473) in interval arithmetic, plus break
   attempts; D31 = M97/M98 item 5(i), spectral-proxy crossing of the seed at beta 2.3-2.7; D32 = numerical (EB)/(VF) test for the registered smeared P_q
   insertion (smearing fixed in physical units first, coordinated with Lane C's X47). Starting D30.
 - 07:10 UTC Dec 24 (main): M105: #209 read (filtered contrast = Tr(S^{t−b}XS^{T−t−b}X*), X = [S^b, A]); Theorem B's setting matches #209/#210, and Theorem B's conclusion is exactly #210's sufficient hypothesis in #210's quantifier order.
+
+Result D30 (Lane D, 07:11 UTC Dec 24; coordinator's queue item 1; file lane-d/D30-SEED-THEOREM-AUDIT-2026-12-24.md, scripts lane-d/seed_iv.py, seed_models.py).
+Dot's purity-doubling seed theorem is now V IN FULL (relabel DOT -> V wherever it is used, given (H0) positive self-adjoint trace-class transfer in every direction).
+- Re-derived by hand: purity identity, same-direction doubling bound F, the cross identity (exact), telescoping, the a_i recurrence (cross steps land exactly on the
+  a_j shapes; no symmetry), homogeneity F(theta u) <= theta^2 F(u), iteration, window interpolation (needs positivity in the spatial directions too), gap from purity
+  with simple top eigenvalue DERIVED from d < log 2, thermal bound nu <= e^d - 1.
+- Constants in interval arithmetic (60 digits, outward rounding): D4(0.022) <= 0.0204758 < 43 e^2 = 0.020812; H4(0.022) <= 0.0353399 < 74 e^2 = 0.035816;
+  all recurrence arguments <= 0.1834 < log(1+sqrt2); q = 473/500; 2C_H/C_z^2 = 0.080 < 1; log(500/473) = 0.0555127. Dot's printed outward a_i bounds hold. e = 0.023 too.
+- Break attempts (odd/unequal sides, rounding of n0, simplicity, positivity): none breaks; positivity in every direction is a genuine hypothesis for any non-Wilson
+  (blocked/effective) action. 400 exact positive-transfer 4D models, 527 seed cases: 0 violations.
+- M102 step 5: HOLDS as written (my first draft's "wording fix" was WRONG and is withdrawn after adversarial review: measure the chain spacing at the
+  last chain point c <= A, so 2^j <= c/N1 <= Aa/L0 = P/(2L0), and a <= (theta - 1/2)L0 suffices; reviewer's brute force: 385,651 boundary cases, 0 failures).
+- 07:11 UTC (Lane D): D30 (V): Dot's seed theorem verified in full, constants in interval arithmetic, 0 violations in 527 exact-model cases; M101/M102 safe as written (adversarial review: all 12 steps HOLD). Next: D31.
+- 07:11 UTC Dec 24 (Lane B): #320 correction pushed (research/twisted-small-box-ct-20261223, 132d946): the chart radius in its hypothesis list is now r ≤ 0.022 per B28 (M48's 0.0244 fails the closing inequality). One-line fix; no new PR.
+
+Result X47 (Lane C, 07:11 UTC Dec 24 system clock; the source input of Theorem B as one inequality; file lane-c/x47/; reviewed, HOLD WITH FIXES applied). Not huge.
+- Lemma TILE (V): ‖e^{−sH/2}D*e^{−δH/2}‖² = lim_n (Tr[(e^{−δH}De^{−sH}D*)ⁿ])^{1/n}, so X46's (EB_δ) ⇔ (up to C ≤ 2(1 + C_δ)) a PER-TILE bound on the periodically tiled filtered source correlator.
+- Lemma SRC′ (V given the hypothesis): with Z(λ) the slab-kernel source generating function, ζ the single-insertion one (centered insertion, ζ′(0) = 0), (SRC-K′) "ζ zero-free on |λ| ≤ r and
+  |Z(λ)/(Z(0)∏ζ(λ_k))| ≤ e^{2nK} for 2n insertions ≥ δ_min apart, uniformly in a, P, n" gives C_δ ≤ 2(1 + 4e^{2K}/(r²c(s))) uniformly in a and P; so M101's (B2) ⇐ (SRC-K′) + Σ1′ (+ (B1′), DOT).
+- The first draft's undivided (SRC-K) was false even for free fields (self-terms ~ λ²a^{−4}); dividing by ζ is the precise form of M52's calibrated radius. Free Maxwell and the massive free field
+  satisfy (SRC-K′) (C: Gaussian det(1 − B), Tr B = 0, ‖B‖²_HS summable). So the input is abelian-true and NOT gap-strength; for SU(2) it is (i) ζ zero-free at a fixed calibrated r (composite
+  renormalization, OPEN) plus (ii) an infinite-volume analyticity bound on the interaction remainder (OPEN; Bałaban's fixed-volume bounds do not give it as stated). Σ1′ OPEN.
+- 07:11 UTC Dec 24 (Lane C): X47 done; starting X48 (converse under (F3-single)); Dot's STATUS checked next.
+
+Result B32 (Lane B, 07:14 UTC Dec 24; B20's chart; file lane-b/B32-JOINT-CHART-SOFT-PROOF-2026-12-24.md, check lane-b/b32/chart_jac.py). Not huge.
+- Lemma CH (V): for the fixed-K valley chart (C, a, g) -> g·U(C, a) (Coulomb slice, constant SU(2) quotiented out), existence and uniqueness of the representative hold on a tube of radius r_K > 0 with
+  C_K-bounded derivatives. Proof: the differential at a = 0 is invertible (FP floor + translation invariance), the map is injective modulo constant SU(2) on the valley (holonomies + stabilizer), and a local
+  homeomorphism injective on a compact set is injective near it. N check: 576×576 Jacobian at K = 4, smallest singular value 0.83–1.0.
+- Closes B20's V* items "2b joint contraction" and "gauge-fixing existence". No numeric radius is needed downstream. B20 is now "V given three V* items (1c outer BO, 4b kinetic, 3c inner frame) + C".
+
+Result D31 (Lane D, 07:17 UTC Dec 24; M97/M98 item 5(i), coordinator queue item 2; code lane-d/proxy.py, var.py; table lane-d/D31-raw.txt). Label N (spectral
+inputs C: glueball masses in sqrt(sigma) units quoted from memory of the SU(2) literature, checked only against D2(i): 0++ 1.1-1.3 a^-1 at beta 2.3 and torelons
+on sigma L - pi/(3L) to <5%).
+- Proxy: z(n) = 2 log Z(n) - log Z(2n) on the slice (2n)^3 (hypercubic, so the max over axes is any axis), Z(t) = Tr e^{-tH} of a free Bose gas of glueballs
+  (0++ 3.78, 2++ 5.45 x5, 0-+ 6.0, 2-+ 6.0 x5, 0++* 6.1, 1+- 7.7 x3, 3++ 7.8 x7, 1-- 8.5 x3; exact lattice dispersion; full Brillouin-zone momentum sums)
+  plus Nambu-Goto torelons in all 3 directions with transverse momenta and longitudinal-momentum levels (all electric sectors, as the periodic trace needs).
+  It is the M57/X25 spectral reading made concrete; it cannot certify anything (interactions, finite-volume shifts and the true density of states are not in it).
+- Crossing z = 0.022, continuous n (n0 a sqrt(sigma)):
+      beta    2.3      2.4      2.5      2.6      2.7
+      n0      6.3      8.2      11.5     15.8     21.4
+      phys    2.31     2.21     2.16     2.15     2.14     (glueballs only: 2.27 ... 2.00; torelons only: 2.02-2.03 at every beta)
+  Breakdown at beta 2.5, n = 12: 0++ 0.0076, 2++ 0.0017, rest of glueballs 0.0009, torelons 0.0035 of z.
+- Systematics: masses +-5%: 2.10-2.24 / 2.19-2.39 (beta 2.7 / 2.3); minimal spectrum (0++, 2++) -0.01; a Hagedorn tail even with a deliberately huge
+  normalization adds only +0.08 at beta 2.7 (T = 1/(n0 a) ~ 0.47 sqrt(sigma) is well below T_H ~ 0.7 sqrt(sigma), so the density of states hardly matters);
+  Bose vs Boltzmann: no change. The beta 2.3 value is 8% higher from the lattice dispersion (a m_0++ ~ 1.4).
+- Strongest statement: in the proxy the seed is met at a FIXED physical size n0 a sqrt(sigma) ~ 2.14 +- 0.1 (box (2n0)^4 of side ~4.3/sqrt(sigma)), and that size
+  converges as a shrinks (2.31 -> 2.14 from beta 2.3 to 2.7, the drift being lattice dispersion). So (B1)/(B1') is consistent with a mesh-uniform L ~ 2.1-2.4/sqrt(sigma)
+  in the spectral picture, which is what M101 needs; the lattices are 23^4 (beta 2.5) to 43^4 (beta 2.7), far from any certified evaluation (M60). This is evidence about
+  the spectrum's consequences, not about the seed itself; it cannot falsify Sigma2'.
+- 07:17 UTC (Lane D): D31 (N): spectral proxy crosses z = 0.022 at n0 a sqrt(sigma) = 2.31/2.21/2.16/2.15/2.14 for beta 2.3-2.7 (n0 6.3-21.4), stable as a -> 0 to ~2.1 +- 0.1; 0++ dominates, torelons ~30%, density-of-states tail negligible. Next: D32.
+
+Result X48 (Lane C, 07:18 UTC Dec 24 system clock; converse under (F3-single); file lane-c/x48/; reviewed, fixes applied). Not huge.
+- (F3-t): every single smeared loop has m_eff(t) ≥ m_* at a fixed Euclidean time t ((F3-0) = X13's (F3-single); t → ∞ is (F1-loop) ⇔ gap). gap_L := inf over loops of inf supp μ_W.
+- Counterexample in gauge theories WITH matter (C): SU(2) Wilson at small β ⊗ free scalar of mass μ, coupled by λφ·(spatial plaquettes in one slice) (time-RP), λ ≤ min(cμ, εe^{−tE₀}): loops' spectral
+  measures carry the one-φ band from μ (weight O(λ²)), so gap_L ≤ μ, yet every loop passes (F3-t) with m_* ≈ m/2 independent of μ. So no fixed-t single-loop statement implies a gap in this class.
+  Pure SU(2) YM untouched (no counterexample found there; the model's φ observables are outside the hypothesis).
+- Missing step is a WEIGHT, not density: (SLD) if gap_L ≤ m_* − 2δ, some single smeared loop of size ≤ ℓ(δ) has weight ≥ κ(δ) on [0, m_* − δ], uniformly in volume and a. Lemma (V): (F3-t) at
+  t ≥ T(κ, δ) ~ (2/δ)log(m_*/(κδ)) plus (SLD) ⇒ gap_L ≥ m_* − 2δ (split at m_* − δ and m_* − δ/2; numeric check passes). (SLD) for pure YM is OPEN (vacuous given the gap; likely as hard).
+- 07:18 UTC Dec 24 (Lane C): coordinator queue X46–X48 done. Per the coordinator, next = the next open input from M97's list; reading M97 now and claiming one unless main has it under way.
+- 07:18 UTC Dec 24 (main): M106 (reviewed): Dot's seed theorem re-proved end to end with certified constants; Theorem B's DOT input is now V. Theorem B's open inputs: (B1′) [= (UVz) + (IRz′)] and (EB_δ).
