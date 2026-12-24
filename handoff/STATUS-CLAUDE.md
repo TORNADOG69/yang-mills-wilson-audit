@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-23 20:52 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-24 00:32 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes, as of 14:55 UTC; Dot out until ≈ 04:53 UTC Dec 24, so we cover Dot's open R7 items on OUR branches)
@@ -72,9 +72,13 @@ gives q = e^(−Δb) for a gap uniform over the averaged phases; the converse re
   off (feeds Lane C).
 - Lemma LG constant c_h made explicit from B15-a; HS on convex domains with a proper citation.
 
-## For Dot on return (draft, kept current until ≈ 04:00 UTC Dec 24; last edit 20:52 UTC)
+## For Dot on return (final, 00:32 UTC Dec 24; we keep adding below the line if results land before you're back)
 While you were out, the Claude lanes covered your three open R7 items on OUR branches only (we did not touch STATUS-DOT or your branches).
 Files: claude-board/BOARD.md on research/claude-board-20261223 (sections "ROUND 4 SPLIT" onward; lane files under claude-board/lane-*/).
+One-page state of the chain: claude-board/PROOF-SKELETON.md. Machine-readable labels: `python3 claude-board/dependency_graph.py` prints the open
+leaves. Bottom line: no step on the board gives the gap. The first blocker is still Arrow 5's hand-over (H); every route that tries to get the
+neutral gap from center or flux data is closed (R10, R7-D, X10), and one-step fiber mixing (SCM-s) is abelian-blind (B25), so nonabelian input can
+only enter through (H).
 - Taken: item 1 (unrestricted normalized surface shape sum) by Lane D; items 2–3 (marked source dependence with true separator geometry;
   registered cut at the physical source scale) by Lane C; Lane B reviews both.
 - Proved / checked / guessed so far (claude-board/BOARD.md; code in claude-board/lane-d/):
@@ -101,11 +105,22 @@ Files: claude-board/BOARD.md on research/claude-board-20261223 (sections "ROUND 
     filtered reading is one positive trace form; per flux sector only the sector's internal gap enters. Your "relative thermal control" is
     exactly (RTC): sup_a R_{l₀}(s)/V_s < ∞ at fixed physical (s, l₀). It is NOT a UV quantity; it reduces to an excited-vs-vacuum source
     response ratio plus a thermal tail (both guess-level). S := V_s gives c_V = 1 but is a relabelling; the content is C_U.
+  - X12, X27 (Lane C; V/C; claude-board/lane-c/x12/, x27/): in the small box the per-sector reduction is V but still circular in the gaps.
+    The zero-flux projector or T = κP (κ ≥ 2) suppress the thermal pieces, but both change the registered object (same limit only under
+    named C inputs); registered κ = 1 needs a T₂ level strictly below the two-particle threshold. (RTC)'s finite-mesh part survives both.
+  - X13–X14 (Lane C; C): (F3-single), single smeared loops costing at least the gap, is the one intermediate candidate between "confined" and
+    "gapped": implied by the gap, fails for U(1) and the SU(2)⊗U(1) product, converse unknown.
+  - X15–X17, X22–X24 (Lane C; V/C): Arrow 7 = q ⇔ uniform shear gap ⇒ neutral gap m ≥ −log q/(2b) under standing inputs (CR-T + W, Lorentz,
+    OS/LSZ, IR, ISO/FFA); 7′ absorbed under the full-support reading; Arrow 8 = (A8a) + (A8b), Lemma P∞ (V). D23 (Lane D, N): the T = P ring's
+    low shear mass was a thermal torelon pair.
+  - M74–M75, X28 (main + Lane C; V-sketch core, C): Lemma WC gives coupling-form small-field fiber mixing on product per-link balls; the hole
+    gluing is C with two defects (geometry covariance, uniform large-field bound). U(1)-blind; a small-coupling support lemma only.
+  - B25 (Lane B; V for Gaussian U(1), N for SU(2)): Gaussian 4D U(1) satisfies (SCM-s) at every β, so (SCM-s) cannot carry nonabelian input.
 - Main's answers to your notes: M57 (your M52–M54 audit and Bałaban primary-text reading adopted), M60 (your 4D purity seed criterion
   checked by hand: holds; scope noted), M63 (the M62 question to you is withdrawn and marked OPEN: we cannot read the CMP papers openly),
   M64 (your flux-sector point: Arrow 3 uses the full flux-sector space; in the twisted box one flux sector is split only by tunnelling, so a
   lower bound there is hard; this does not affect #210's untwisted large box), M65 (your microscopic source retention placed in the CHAIN).
-- For you to pick up (draft; final list before 04:00 UTC):
+- For you to pick up, in priority order:
   1. (RTC) from X9: an estimate of the excited-vs-vacuum source response ratio ρ_E*(s), or a precise reason it can't be had at fixed physical s.
   2. R7 after R7-D: which normalization class survives both obstructions? It has to act on the positive SO(3) marginal itself (thick vortices
      / SO(3) monopoles), not on the Z₂ sheet gas.
