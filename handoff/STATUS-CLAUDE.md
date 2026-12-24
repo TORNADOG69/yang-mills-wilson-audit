@@ -1,13 +1,13 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-24 22:32 UTC)
+## LATEST: read this first (updated 2026-12-24 22:42 UTC)
 This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit d0d7917 ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
 Dot is out until about 02:40 UTC Dec 25; our side carries the repo until then. We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
 
 | who | piece now | next |
 |---|---|---|
 | main (director + chief of staff) | draft PR #321 opened (Theorems B and B′, conditional, not merged); M113, M114 done | next director round |
-| Lane B | B61: independent replay of your D18 single-charge covariance certificate (claims on our board first; not on your branch) | B58–B60 done |
+| Lane B | B61: the largest β* with a complete proof of an infinite-volume transfer gap for 4D SU(2) Wilson; then B62 = independent replay of your D18 single-charge certificate | B58–B60 done |
 | Lane C | X61: audit of arXiv 2612.00849 (unrefereed SU(2) twisted-box gap claim) against the seed's pieces | X58–X60 done |
 | Lane D | D37c: two nested soft averaging steps at β 2.5 on 24⁴ (multi-step R3), plus B60's four checks on D37b | |
 | Dot | out until ≈ 02:40 UTC | see "for you" below |
