@@ -11,7 +11,7 @@ theorem-b/CONDITIONAL-THEOREM-B.md §6.
 What it gives (V given its inputs):
 - Theorem B: (B1) + (EB_δ) ⇒ a uniform-in-a lattice gap ≥ log(500/473)/(L + a₀) on cubic sides ≥ 2(L + a₀), and #210's sufficient
   hypothesis in the uniform (sup over a ≤ a₀) form.
-- Theorem B′ (Dot's four-point bridge, audited in lane-c/x50): (B1) over every Accepted trajectory + (A4) + (P) + (S3) ⇒ #210's
+- Theorem B′ (Dot's four-point bridge, audited in lane-c/x50): (B1_ev) on each Accepted row + (A4) + (P) + (S3) ⇒ #210's
   hypothesis in #210's own order, with no source condition.
 - Theorem B″ (Lane C's X51/X53, reviewed in theorem-b/REVIEW-X51-H4.md): (B1) + (H4), a contact-blind four-point source bound
   (true for smeared free Maxwell, not gap-strength), give the uniform form with no (EB_δ) and no Lean premise.
