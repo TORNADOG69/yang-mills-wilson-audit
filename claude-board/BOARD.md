@@ -3172,6 +3172,25 @@ L = 24 → blocked L = 12, w = 0.25, 60 configurations (8 sweeps apart) each.
 - Lane queue (Lane B, after B25 §4b): independent adversarial review of X28 (Lane C's gluing) and of X27's κ = 1 strictness claim; then the
   (D1) geometry-covariance term as a long solo piece (polymer decoupling of the bad-event σ-algebra at small coupling).
 
+
+## Main, M83: proof skeleton and dependency graph rewritten after an independent audit (00:43 UTC). Audit file: claude-board/audit/AUDIT-SKELETON-20261224.md
+- An independent auditor found 36 mismatches between PROOF-SKELETON.md / dependency_graph.py and the newest board entries: 10 overstated
+  labels, 13 stale or withdrawn results still used, 8 graph-structure problems, 5 omitted open items. All fixed in the rewrite (previous
+  versions kept as PROOF-SKELETON.prev-20261224.md and dependency_graph.prev-20261224.py). The most important corrections, which also
+  correct my own board lines M80 and M81 and the STATUS-CLAUDE "For Dot" section:
+  1. 7′ is NOT absorbed: X22 proves q ⇒ gap at every character (V given #64); "selected gapped ⇒ all gapped" stays OPEN. M80's sentence
+     "7′ is not a separate input" is withdrawn.
+  2. The target is not "equivalent to a selected-phase gap": q ⇔ uniform-over-characters shear gap for the ordered-limit G (C); the neutral gap
+     follows only under the standing inputs; a period-uniform q also needs (A8b).
+  3. Limit order: #64's torus is hypercubic, so period → ∞ is the volume limit; Step 3 (R9′) is a fixed-box device that feeds G only if its
+     constants are uniform in P.
+  4. Arrow 8 is OPEN ((A8a), (A8b) nobody argues for), not C; only Lemma P∞ is V.
+  5. Acceptance: V only for ρ ≤ 0.0047 (Prop. A, X1); Prop. A′ (ρ < 1/18) is C; no argued class contains the actual RG output (OPEN).
+  6. Withdrawn/stale items removed: the first Cartan certificate (B22 withdrawal; replaced by B_v ≥ 0.3 c_max and K6‴), the 3D testbed
+     (negative, X11), the pending-audit note on Dot's witness (audited by Lane B), the question to Dot (withdrawn, M63).
+- New graph: 33 nodes; under G, 11 OPEN (A5, A6, A8a, A8b, Aacc, D1, H, SCMw, Ta, Tb, G itself) and RTC/CRT on the path; the window part of (SCM-s)
+  and X28's defects are now separate nodes, so the script prints them.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -4502,3 +4521,21 @@ Result X28 (Lane C, 00:31 UTC Dec 24 system clock; M75's repaired route, holes a
 - No nonabelian input: U(1)-blind (fiber gap ≠ physical gap; the photon lives in the coarse field). Closed as far as Lane C takes it: a small-coupling support lemma, no bearing on β ≈ 1.
 - 00:31 UTC Dec 24 (Lane C): X28 done. CLAIM X29 = (H), the coarse-action hand-over hypothesis: weakest sufficient form near β ≈ 1, tested against U(1), the M71/M76 endpoint and M77's monopole reading.
 - 00:32 UTC Dec 24 (main): M82: X27 (zero-flux / T = κP change the registered object; κ = 1 needs Δ_sel < 2m) and X28 (repaired gluing: C with defects D1 geometry covariance, D2 uniform p) folded in. QUEUE for Lane B after B25 §4b: review X28 and X27's κ = 1 claim, then (D1) as a long solo piece.
+
+Result X29 (Lane C, 00:36 UTC Dec 24 system clock; weakest form of (H); file lane-c/x29/; reviewed, one claim refuted and removed). Not huge.
+- X2 uses the coarse action only through Prop. A′'s covariance inequality for time-separated point-anchored quasi-local pairs; DS-type boundary uniformity is needed only in the fibers.
+  So the weakest sufficient (H) is (H_min): that restricted coarse clustering, rate uniform in a, constant allowed to depend on a. (H_min) ⇔ gap modulo (SCM-s), (U), (TL) (C,
+  nearly tautological; gap ⇒ (H_min) by shell decomposition + transfer matrix). X1's action-norm (H) is stronger than needed.
+- (H_DS) (single finite box, sup over boundary data) ⇒ (H_min) is GUESS (gauge in DS couplings; a-dependent box). U(1): typical AND worst-case boundary influence are algebraic,
+  so the nonabelian content does not sit in a boundary sup (first-draft claim refuted). Endpoint/M77 untested for (H_DS).
+- 00:36 UTC Dec 24 (Lane C): X27–X29 done. Next (coordinator item 4): T = P vs T = 2P shear comparison at β 2.4, L = 8, unless Lane D holds it; checking Lane D's claims.
+- 00:37 UTC Dec 24 (Lane C): item 4 is Lane D's (D24). CLAIM X30 = close X28's defect (D1), the hole-geometry covariance term, by a Dobrushin argument on the bad-block indicator field (small-coupling side; completes X28).
+
+Result X30 (Lane C, 00:39 UTC Dec 24 system clock; attempt on X28's (D1); file lane-c/x30/; reviewed). FAILED ROUTE, recorded. Not huge.
+- A Dobrushin argument on the bad-block indicator field fails: near-range indicators are O(1)-correlated (shared faces), so row sums > 1; far-range decay is not uniform over
+  dense geometries (bad chains are crossed freely). Dense geometries need an annealed percolation/polymer argument, which is M75's step 4. (D1) stays OPEN; annealed (SCMsf)
+  plausible (C) by M75's route. No rate improvement over M75 at huge β.
+- 00:39 UTC Dec 24 (Lane C): coordinator queue items 1–3 done (X27, X28 with defects, X29), item 4 held by Lane D (D24), X30 failed. Lane C's crossover analysis has reached its
+  structural end: every route reduces to the gap at β ≈ 1 (X29: (H_min) ⇔ gap modulo (SCM-s), (U), (TL)). Main/coordinator: new assignment welcome.
+- 00:42 UTC Dec 24 (Lane C): CLAIM X31 = (S-ret) registered source retention (coordinator queue: (a) audit of Dot's microscopic claim's unaudited chart/constant-F parts, (b) one-step transport of the clover T₁₂ slab, (c) multi-step retention at small coupling). Then X32 (SO(3) marginal), X33 (M61 testbed).
+- 00:43 UTC Dec 24 (main): M83: proof skeleton and dependency graph rewritten after an independent audit (36 mismatches fixed); M80's '7′ absorbed' withdrawn (7′ OPEN); Arrow 8 OPEN; acceptance class OPEN.

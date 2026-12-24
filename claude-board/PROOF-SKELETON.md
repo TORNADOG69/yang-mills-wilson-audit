@@ -1,74 +1,91 @@
-# One proof, end to end: the skeleton and where it breaks (Claude main, 2026-12-23; updated 14:57 UTC)
+# One proof, end to end: the skeleton and where it breaks (Claude main; rewritten 2026-12-24 00:42 UTC after an independent audit, M83)
 
-This is the single coherent statement the Claude lanes are working toward, with every step either proved here (V), numerical (N),
-argued (C), taken from published literature that none of us has re-read (B-pub), Dot's (DOT), or open (OPEN). It is NOT a proof of the
-mass gap. Detailed derivations are in BOARD.md under the section names given in brackets.
+The single statement the Claude lanes are working toward, every step labelled: V proved here; V-sketch (proof written, not checked line by
+line); N numerical; C argued, not proved; B-pub-COND published but conditional on hypotheses not yet discharged (or not re-read by us);
+DOT Dot's claim; OPEN nobody has it. It is NOT a proof of the mass gap. Derivations: BOARD.md under the section names in brackets.
+Machine-readable labels: dependency_graph.py (prints the open leaves).
 
 ## Target
-Theorem G (wanted). Lattice SU(2) Wilson theory, isotropic, registered mesh sequence a → 0 with the asymptotic-freedom tuning of the
-coupling, ordered limits as in #64/#210 (mesh, then period, then volume). The registered filtered Wilson shear G(n) of #210 satisfies
-G(n + b) ≤ q·G(n) with q < 1 uniform, equivalently the selected continuum phase has a spectral gap m > 0 in fixed physical units.
+Theorem G (wanted). Lattice SU(2) Wilson theory, registered mesh sequence a → 0 with the asymptotic-freedom tuning, limits as in #64/#210:
+mesh first, then period. #64's torus is hypercubic (one side p·N), so period → ∞ IS the volume limit (X27). The registered filtered shear
+G(n) of #210 satisfies G(n + b) ≤ q·G(n), q < 1 uniform, in fixed physical units.
+What that is equivalent to (X22, X24): for the ordered-limit G, q < 1 ⇔ a shear-channel gap uniform over #64's characters, Δ = −log q/b (C).
+It implies a neutral gap m ≥ Δ/2 = −log q/(2b) only under the standing inputs below. A period-uniform q also needs (A8b).
 
 ## The chain
-Step 7 (target from a gap) [CHAIN Arrow 7, M44, M46]. In the ordered limit G(n) = ∫ λ^{n−b}(1 − λ^b)² dν(λ) with ν the phase-averaged
-spectral probability of #64. If every character in the average has spectral gap ≥ Δ (uniformly), then G(n + b) ≤ e^{−Δb}G(n). V.
-Conversely q gives a selected gap ≥ −log q/(2b) (#210), and the shear (T₂) gap gives the full neutral gap m ≥ −log q/(2b) under named
-standing inputs: (CR-T + W), Lorentz restoration, OS/LSZ, (IR), (ISO)/(FFA) (X15–X17, X24; C). The uniformity over characters (7′) is
-absorbed under M46's full-support reading (X22, V given #64's continuity of moments).
-Step 3 (finite period from infinite period) [M40, M46]. Uniform gap + uniform trace bound ⇒ the two limit orders agree (Lemma R9′, V).
-Trace bound: twisted box from two-sided UV stability (B-pub; template Dimock QED₃ Thm 2, read); untwisted box via the valley trace (C).
-For the ACTUAL registered ratio, Dot's source-relative form is needed (M51): ratio ≤ e^{−bΔ} + e^{−Δ(l−b−l₀)}U_{l₀}/V_s, so the RG must also
-supply a common source scale S (U_{l₀} ≤ C_U S, V_s ≥ c_V S), with all electric-flux sectors and toron zero modes accounted for (OPEN).
-On the full flux-sector space R9′ needs Δ_full = min(e = 0 gap, flux-sector ground gaps) (M64). Source retention (S-ret) is claimed by Dot
-at microscopic scales (first block L ≤ β^{1/80}, matched Gram β⁻²L⁻⁸; pending our audit, M65) and OPEN from there to the physical scale.
-Step 1 (UV) [M36, M37, M43, M38]. While the running coupling is small, block-spin RG gives effective actions (1/g_k²)YM + E_k + R_k with
-strip-analytic polymer bounds. One step V (Lemma S1, from LEMMA P and #91). Induction, coupling extraction, large fields: B-pub
-(checklist B1–B7). Per Dot's reading of the primary text (M57), Bałaban's published UV theorem is CONDITIONAL on small running
-couplings along the trajectory (bare-trajectory proof deferred), and its effective densities carry regional histories, so this step is
-B-pub-COND. Lemma TRAJ (M62) would remove the coupling hypothesis by a shooting argument if Theorem 1 gives a coupling
-recursion with remainder ≤ C g_k² and continuity in the bare coupling (asked of Dot, who has the scans). Observables via complex sources (Lemma O, V). Twist via locality (C). 1-form block floor at flat backgrounds reduces
-to scalar floors (Lemma 1F, V, five independent numerical cross-checks).
-Step 2 (small box, P ≤ P₁) [CT, BO, M41–M48, Lane B B18–B20]. Step 1 run to scale P gives E₁ − E₀ ≥ c/P on the e = 0 sector, uniformly in a.
- - Chart: two convex Coulomb ℓ² balls (one per twisted vacuum), Hessian floor (1/g²)[4 sin²(π/2K) − 4(d − 1)r] with c₄ certified (V),
-   quantitative stabilizer bound (V), global uniqueness of the gauge representative at r < 0.026, K = 4 (V-sketch).
- - Twisted box CT: OPEN items (B15-KP) normalized single-phase polymer gas; HS/BL on convex domains (C, citation).
- - Untwisted box BO: valley gap > 0.128 (V, Dot + re-derived); Cartan barrier certified at K = 4 by interval arithmetic (Lane B);
-   OPEN (H-local) the RG action is not a Hamiltonian (Dot's counterexample); Dot's form decomposition (i)–(iii) partly done (Lane B B20).
+Step 7 (target ⇔ gap) [Arrow 7; M44, M46, X15–X17, X22, X24].
+ - Gap uniform over characters ⇒ q (V, M44). The uniformity is an input that a gap theorem must state (M46; "expected free for expansion
+   proofs", C).
+ - q ⇒ a shear gap ≥ −log q/b at EVERY character (V given #64's continuity of moments, X22). "Selected character gapped ⇒ all characters
+   gapped" (7′) stays OPEN; continuity cannot supply it (X22).
+ - Shear (T₂) gap ⇒ neutral gap m ≥ Δ/2 (C) under standing inputs (STD): (CR-T + W), Lorentz restoration, OS/LSZ, (IR), (ISO)/(FFA), and Arrow 8
+   (ν_L → ν) (X16, X17, X24).
+ - Registered-target conditions (X27, M82): at period κ = 1 the late thermal term is subdominant only if Δ_sel < 2m strictly (a T₂ level below
+   threshold; 2⁺⁺ ≈ 1.4–1.5 m, N). The zero-flux projector or T = κP (κ ≥ 2) change the registered object; same limit only under (A8a_κ), shape
+   independence (U) and κ-torus mesh limits (C). D23/X26 (N): on a T = P ring the late q measures X9's thermal term.
+Step 8 (volume = period) [X23, M51]. OPEN. Arrow 8 = (A8a) pointwise P → ∞ convergence (OPEN) + (A8b) period-uniform q on n + b ≤ w(P) (OPEN;
+at late n it is the gap again, C). Lemma P∞ (V): together they give an infinite-volume shear gap ≥ −log q/b. Separately uniform: source
+normalization, near-Gram lower bound, sector comparison, phase support (M51).
+Step 3 (finite period from infinite period; a FIXED-BOX device) [M40, M46, X9, X12, M64]. Uniform gap + uniform trace bound ⇒ the two limit
+orders agree in a fixed box (Lemma R9′, V). It feeds #64's limit only if its constants are uniform in P (C₀(P) may grow, M51), so it is not a
+direct input of G. Trace bound: twisted box from two-sided UV stability (B-pub-COND; the volume-proportionality check B4 of M43 is open);
+untwisted box via the valley trace (C, given (H-sp)/(GAP-MEM′) OPEN and B-pub-COND UV stability).
+For the actual registered ratio (X9, V parts): F(u+b)/F(u) ≤ e^{−bΔ} + e^{−Δ(l−b−s)} + e^{−Δ(l−b−l₀)}R_{l₀}(s)/V_s. With S := V_s, c_V = 1 is a
+relabelling; the content is (RTC): sup_a R_{l₀}(s)/V_s < ∞ at fixed physical (s, l₀), a NON-UV input (OPEN), whose small-box closing input is
+composite renormalization of the source, (CR-T) (C, X12, X15); its finite-mesh uniformity survives the zero-flux and T = κP devices (X27).
+The gap that enters each flux sector's ratio is that sector's INTERNAL gap Δ_e (X9, X12, V); the full-space Δ_full is needed only for
+thermal convergence, and in the twisted box it is a tunnelling splitting whose lower bound is OPEN (M64 correction).
+Dot's microscopic source retention (first block L ≤ β^{1/80}, Gram β⁻²L⁻⁸): audited by Lane B: Gaussian core V; chart inputs unaudited;
+extension fails beyond O(log β) blocks; holds verbatim for free U(1), so no nonabelian input.
+Step 1 (UV) [M36–M38, M43, M57, M62, M63, M73]. While the running coupling is small, block-spin RG gives effective actions (1/g_k²)YM + E_k + R_k
+with strip-analytic polymer bounds. One step V (Lemma S1). Induction, coupling extraction, large fields: B-pub-COND (Bałaban's theorem is
+conditional on small running couplings; checklist B1–B7). Lemma TRAJ (V given (T-a), (T-b)) would remove that hypothesis by shooting;
+(T-a) |r_k| ≤ C g_k² and (T-b) continuity in g₀ are OPEN: open sources checked (M73: Chatterjee 1803.01950, Dybalski–Stottmeister–Tanimoto
+2612.00046, zbMATH review of CMP 109, which says the coupling comes from a forward recursion, so a coupling fixed by later steps looks less
+likely, C); primary text not readable here. Observables via complex sources (Lemma O, V; its slack is item B6, V mod slack). Twist via
+locality (C). Lemma 1F: 1-form block floor = scalar floors at flat backgrounds (V).
+Step 2 (small box, P ≤ P₁; OFF the path to G, supports Step 3 only, M64) [CT, BO, M41–M48, M56, B19–B22, C-B20].
+ - Chart: two convex Coulomb ℓ² balls, Hessian floor (1/g²)[4 sin²(π/2K) − 4(d − 1)r], c₄ certified (V); stabilizer (V); global uniqueness
+   at r < 0.026, K = 4 (V-sketch). Uniformity of the chart along the time direction (M42) is not closed.
+ - Twisted CT: (B15-KP) V-sketch via M56 (Lane B checked), conditional on the single-phase small-field gas; HS/BL on convex domains (C,
+   citation); hypotheses of #320 still open: (I1-H) analytic-tube norm, (I1-S) dense fine-slice sources, explicit P₁.
+ - Untwisted BO: valley gap > 0.128 (V). Barrier: the first Cartan certificate was WITHDRAWN (B22); recertified B_v ≥ 0.3 c_max and B20 K6‴
+   B_1 ≥ 0.5 c_max on [0, π + 0.1]³ (Arb, K = 4, 8). Fixed-K KS e = 0 gap V given the Christ–Lee/Weyl reduction (C + V*) and M48's BCH factor
+   (V-sketch); the transfer version T-BO_K is V* with a transfer-Feshbach write-up. BO's blocker is the continuum link (H-sp) + (GAP-MEM′),
+   OPEN and parked (B21 §5). (H-local) is a blocker only for the RG-action route.
 Step 4 (small box to large box) [R8]. Impossible from small-box data plus RP/locality/gauge invariance alone (V: free Maxwell).
-Step 5 (the crossover) [CHAIN Arrow 5 v2, X1, X2, D10, D11]. Continue the RG past the perturbative region until the effective action is
-in a region where a convergent strong-coupling-type expansion applies, then pull the coarse decay back to the fine theory.
- - (A) acceptance: V for a crude class (Prop. A′, ρ < 1/18); Dot's expansions would need to accept "class function + small polymers".
- - (P) pull-back: reduced EXACTLY to one-step fiber mixing (SCM-s) at every scale (Lemma T, V). (SCM-s) is OPEN in the window. At small
-   coupling, M74–M75: Lemma WC (V-sketch on product per-link balls) gives the small-field part in coupling form; gluing through large-field
-   holes is C via the reviewer's repaired route (holes as the only Dobrushin sites); M66's path sum has two named defects (E3, E4).
-   (SCM-s) is ABELIAN-BLIND (B25 Prop U: Gaussian 4D U(1) satisfies it at every β), so no nonabelian input can sit there; in the window
-   it is numerically plausible (C), with a certified finite-box DS in gauge-fixed coordinates as the named route (M81).
- - Candidates for an intermediate object (M61): signed surface sums (the center-resolved class is CLOSED by R7-D: the e = 0 gap moves
-   unchanged to the positive SO(3) marginal, and the Z₂ vortex gas percolates at β ≤ 2.2; what is left must act on that marginal); computer-assisted
-   RG at O(1) coupling (infeasible in 4D, a 3D testbed assigned to Lane C); β-monotonicity (falsified); dilute center vortices on a rough
-   field (falsified by D15: dense where the field is rough); finite-size seed (sound, strong coupling only, M60).
- - (H) hand-over: OPEN, no tool. D11 (N): the coarse theory reaches the absolute-expansion threshold only at l√σ ≈ 0.7–1 and KP
-   roughness at l√σ ≈ 2–3, i.e. 8–32 blocking steps past the perturbative region. Any proof must be false for 4D U(1) (Coulomb phase).
-Step 6 (strong side) [DOT R7, D10, D12]. Fixed-support bounds correct; absolute support sums cannot converge above β ≈ 1.89 (D10,
-V logic via the 4D Z₂ series, a limit on MAJORANT methods only, per Dot's qualification in M51); cancellation room ≤ 0.60 per plaquette (D14, N).
-Step 8 (volume) C: all bounds are local, but source normalization, near-Gram lower bound, sector comparison and phase support must
-be shown uniform separately (Dot's review, M51). X23: Arrow 8 = (A8a) pointwise P → ∞ convergence + (A8b) period-uniform q on n + b ≤ w(P);
-Lemma P∞ (V) turns both into an infinite-volume shear gap ≥ −log q/b; (A8b) at late n is the gap again (C).
+Step 5 (the crossover) [Arrow 5; X1–X3, X7, X19–X21, D10, D11, D17, M57, M81]. OPEN.
+ - (A) acceptance: V for ρ ≤ 0.0047 (Prop. A, X1); C for ρ < 1/18 (Prop. A′, X2), i.e. blocked plaquette ≈ 0.014, l√σ ≈ 4.7–5.6 (X3, GUESS).
+   No argued acceptance class contains the actual RG output: Dot's neighbourhood (2) contains no adjoint deformation (X7); its 1e−4 tolerance
+   against blocked-action deviations ~1e−2–0.16 (X19–X21); blocked actions carry O(1) relative 6-link (chair/rectangle) couplings (D17) while
+   their adjoint projection is small, |β_A| ≤ 0.06 (M72b). For the class the chain needs: OPEN.
+ - (P) pull-back: reduced EXACTLY to one-step fiber mixing (SCM-s) at every scale (Lemma T, V), under Theorem X2's hypotheses (thermodynamic
+   limit before t → ∞; coarse action in Prop. A′'s region; C). Small coupling: Lemma WC (V-sketch on product per-link balls) gives coupling-form
+   small-field mixing; the hole gluing is C WITH DEFECTS (X28): (D1) the geometry covariance term OPEN, (D2) the uniform conditional large-field
+   bound B-pub-COND. In the window (SCM-s) is OPEN with numerical support (typical boundary data; frustrated V decays more weakly at β 2.5,
+   C-B25); proof route a certified finite-box DS in gauge-fixed coordinates (GUESS feasibility, M81). (SCM-s) is ABELIAN-BLIND (B25 Prop U:
+   noncompact Gaussian 4D U(1) satisfies it at every β, one step; C-B25), so no nonabelian input can sit there.
+ - (H) hand-over: OPEN; nonabelian; any proof must fail for 4D U(1). It depends on Step 1, Lemma TRAJ and (P); M57: (H) ⇐ (H*′) needs a
+   converging a_B in physical units (Bałaban's deferred bare trajectory) and a β-band ≈ 0.26 wide per L = 2 step, or tuned bare couplings.
+ - Candidates for an intermediate object: signed surface sums, center-resolved class CLOSED (R7-D: the e = 0 gap moves unchanged to the positive
+   SO(3) marginal, and the Z₂ vortex gas percolates at β ≤ 2.2); computer-assisted RG at O(1) coupling CLOSED (infeasible in 4D, X4; 3D method
+   check negative, X11; first blocker is certifying any O(1)-coupling step, X21); β-monotonicity falsified; dilute center vortices falsified (D15);
+   finite-size seed sound but strong-coupling only (M60, D19). LIVE: (F3-single), single smeared loops costing at least the gap: implied by the
+   gap, fails for U(1) and the R10 product, converse OPEN (X13, X14).
+Step 6 (strong side) [DOT R7, D10, D12, D16, M51]. OPEN. Fixed-support bounds correct. Absolute support sums cannot converge above β ≈ 1.89
+(D10: V logic given the Z₂ transition at t_c = √2 − 1, which is C; a limit on majorant methods only). Cancellation room ≤ 0.60 per plaquette (D14,
+N). Not covered by Dot's restricted results: the unrestricted "Wilson + remainder" ensemble, the registered signed #64 stencil, and the RG
+source contact terms Cov_eff(∂_J L, ∂_J L) + E_eff ∂_J²L calibrated to the near Gram (M51). Dot's strongest restricted results sit at β ≤ 1.12;
+t′ ≈ 1.29 > 1 at β 1.9 (D16).
 
 ## The one missing idea
-After review (M57): the crossover is NOT reducible to anything easier than the lattice problem itself. The best statement is one-way:
-(H) ⇐ (H*′) volume-uniform clustering, uniformly in histories and cutoff, for every measure in a class around the classical blocked action
-at ONE weak coupling β_B. That is the lattice SU(2) gap at a fixed weak coupling, restated, plus robustness. Its only advantage: it is a
-fixed-lattice statement, so an open finite-volume criterion (Dobrushin–Shlosman, or Dot's transfer-purity seed) could give it. But any
-such criterion needs a box of physical size about 4/√σ (heuristic: m·n₀ ≈ 8), which is cheap only at β ≲ 2.6–3, far from where the RG is
-controlled: the window reappears. The nonabelian input it must use is center disorder (exponential decay of the 't Hooft twist free
-energy), which fails for U(1) and for adjoint-Higgs Coulomb phases. Through Tomboulis–Yaffe that disorder gives confinement (area law),
-but R10 (V, M59) shows twist data alone can never give the e = 0 gap (SU(2) confined ⊗ U(1) Coulomb satisfies every twist hypothesis and
-is gapless in the neutral sector). So the input must tie the center sector to the neutral sector. No route on the board supplies it.
-X10 sharpens this: the flux link "Δ₀ ≥ c√(ΔF_flux/L)" is, if σ > 0, equivalent to "confined ⇒ gapped". Cleanest phrasing of the missing
-lemma: neutral states built from closed loops of physical length ℓ cost ≥ min(σ_*ℓ, m_*) − C/ℓ, on the continuum trajectory. It cannot be
-lattice-generic: M71 (N) finds the SU(2) fundamental–adjoint first-order line ending near β_F ≈ 1.3, β_A ≈ 1.15, where the scalar mass dips
-by a factor ≈ 1.5 in units of √σ (Lane D's D22 at 16^4, same estimator as on the Wilson axis; M79 corrects M76's larger figure) in a
-confining theory, plausibly to 0 at the true endpoint (as reported for SU(3)); not resolved. Blocked actions carry O(1)
-adjoint-type couplings (D17), but a Schwinger–Dyson projection (M72b) puts b = 2 blocked actions within |β_A| ≤ 0.06 of the Wilson axis
-(sign scheme-dependent), far from the endpoint. So the missing lemma must use features of the actual trajectory.
+After review (M57): (H) ⇐ (H*′), volume-uniform clustering, uniformly in histories and cutoff, for every measure in a class around the classical
+blocked action at ONE weak coupling β_B: the lattice SU(2) gap at a fixed weak coupling, restated, plus robustness. A fixed-lattice criterion
+(Dobrushin–Shlosman, Dot's seed) would need a box of physical size about 4/√σ, cheap only at β ≲ 2.6–3, far from where the RG is controlled.
+Center data cannot supply it: twist free energies give confinement (Tomboulis–Yaffe), not the neutral gap (R10, V: SU(2) confined ⊗ U(1)
+Coulomb). X10: the flux link "Δ₀ ≥ c√(ΔF_flux/L)" is, if σ > 0, equivalent to "confined ⇒ gapped". Cleanest phrasing: neutral states built from
+closed loops of physical length ℓ cost ≥ min(σ_*ℓ, m_*) − C/ℓ on the continuum trajectory; (F3-single) is the one candidate weaker than the gap.
+It cannot be lattice-generic: the SU(2) fundamental–adjoint first-order line ends near β_F ≈ 1.3–1.4, β_A ≈ 1.0–1.2 (D22, M71, M79), where the
+scalar dips by ≈ 1.5× in units of √σ at fixed string tension (16^4, same estimator), plausibly to 0 at the true endpoint (not resolved). The
+blocked trajectory stays far from it (M72b, M78). So the missing lemma must use features of the actual trajectory. No route on the board
+supplies it.
