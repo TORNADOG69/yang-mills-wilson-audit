@@ -1,0 +1,13 @@
+# Actual dyonic temporal-block parity amplification (24 Dec 2026)
+Proved exact positive-kernel identities and sufficient physical scaling criterion. No actual good-block probability or seam mixing estimate. Distinct from thermal ratio squaring; no prior neutral defect bound assumed.
+
+Fix magnetic b and e=bdual nonzero. For block thickness k≥1, M=P0 T_b^k positive neutral block kernel, C=Pe T_b^k signed charge kernel, m=C/M actual seam parity posterior mean, |m|≤1. Semigroups give M_{k1+k2}=M_{k1}M_{k2}, C_{k1+k2}=C_{k1}C_{k2}; divide kernel integrals:
+m_{k1+k2}(x,z)=E_{Y~actual neutral bridge}[m_{k1}(x,Y)m_{k2}(Y,z)],
+bridge density M_{k1}(x,y)M_{k2}(y,z)/M_{k1+k2}(x,z).
+For n≥2 blocks k, actual neutral periodic cycle law Q_n density ∏_{j=1}^n M(x_j,x_{j+1})/TrM^n (x_{n+1}=x_1), product Haar reference. Domination by positive M ensures trace-cycle integrability. Actual thermal ratio
+H_b(nk)/G_b(nk)=Tr C^n/Tr M^n=E_{Q_n}∏ m(x_j,x_{j+1}) ≥0
+by positive projected transfer trace (integrand signed). For n=2 symmetry yields root bias-square identity; longer cycles retain signs.
+
+Call block good if |m|≤1−δ (both actual conditional parity masses ≥δ/2). Then ratio≤E (1−δ)^{N_good}. If actual cycle probability N_good≥cn is ≥1−ε, ratio≤(1−δ)^{cn}+ε. If stronger conditional probability of good given preceding good indicators ≥p at each block under actual cycle, recursively conditioning last indicator gives ratio≤(1−pδ)^n. No independence needed. Mere expectation N_good≥pn insufficient (mixture of all-good and all-bad latent components). Need actual concentration or conditional recurrence. No neutral purity/gap assumption.
+
+At fixed physical block duration ℓ, k≈ℓ/a, a good block need only give finite positive normalized parity-switch fraction δ/2, not final tiny .0001 dyonic bias. Equivalently two actual parity-conditioned path sums each ≥δ/2 of total neutral seam partition. Root paired Hellinger bound certifies |m|≤1−δ if Aff(p_t,p_{t+r})≥1−(1−δ)^2/2 (χ_e(r)=−1). Potential genuine nonabelian mechanism: establish finite recurrent normalized parity-transition/relative coarse-shape reconnection event in magnetic background per physical time block, with probability independent cutoff and spatial period. Then T=L≫ℓ yields suppression exponential in L/ℓ, sufficient theta contamination budget with ordinary neutral control. None of these probabilities are established. Fixed-lattice magnetic twist-eater weak coupling biases →1, so cannot demand uniform pointwise mixing on arbitrary raw endpoints; need actual neutral-cycle annealed good event. Exact bridge normalization preserves this distinction. No continuum claim.
