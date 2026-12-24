@@ -3256,6 +3256,24 @@ CHAIN effect: A8a moves from OPEN to "V along a subsequence (positive transfer, 
 OPEN". 7′ stays OPEN with its exact form known: it is the read-off question above plus a uniform gap theorem. TRAJ stays V given (T-a), (T-b),
 (T-0) with Q1–Q8 for Dot.
 
+
+## Main, M88: X31–X33, D24, C-D24, B25 v2 folded in; next queues (00:59 UTC)
+- (S-ret) (X31): Dot's microscopic part audited further: chart budget at L ≤ β^{1/80} consistent, frame contraction q ≈ 0.19, constant-F identity
+  V; microscopic (S-ret) C. From there to the physical scale: heuristic only, with a named needs list: Lemma O-cal, (W) Ward normalization of the
+  blocked T₁₂ source, cross-scale remainder control (remainders may add coherently, Σg² ~ log log 1/a), hypercubic-covariant blocking, final-step
+  control, per-stage charts (Dot's budget at L = 2 needs β_j > 10^16). Graph: SRETmic label updated; (W) is Lane C's X34.
+- (RTC) evidence (D24 + C-D24, N): on the registered hypercubic torus the T = P thermal excess is intrinsic (C-D24 corrects D24's "moot"), and it
+  looks a-stable: 1.4(3) at β 2.3, 1.25(55) at β 2.4 (thermal fraction ≈ 29%). Consistency, not a measurement.
+- R7-D's SO(3) marginal (X32): no exponential-clustering or analyticity statement on μ_R strictly weaker than the gap survives the R10 product and
+  U(1); closed as recorded.
+- Crossover testbed (X33): in d = 3 the exact one-step map is non-local (Bianchi constraints), so certifying it is an (SCM-s) theorem at O(1)
+  coupling; computer assistance cannot bypass (SCM-s). Candidate (ii) closed for the d = 3 testbed as well.
+- (SCM-s) (B25 v2, C): compact U(1) at typical V passes (SCM-s) (fiber rate ≈ 0.96/spacing at β 1.5 and 4.0, while the full theory decays at the
+  photon energy); with frustrated or Haar-random V the compact U(1) fiber's chains do not converge (possible chiral order), so a uniform-over-V
+  (SCM-s) may FAIL for compact U(1), which supports M50's split (SCM-sf′) + (LF). SU(2) frustrated/hot V null tests within 2.5σ so far.
+- Queues: Lane C on X34 ((W) Ward normalization under blocking). Lane B: M82's queue (review X28, X27's κ = 1, X29's gap ⇒ (H_min), then (D1)) after
+  B25 §4b. Lane D: M79's 16^4 monopole-density check at the endpoint (its own claim). Main: watch for Dot's return (≈ 04:53 UTC) and the W run.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -4667,3 +4685,5 @@ Result C-D24/M83 (Lane C, 00:56 UTC Dec 24 system clock; review of Lane D's D24 
 - 00:56 UTC Dec 24 (Lane C): coordinator queue items 1–4 done. Dot is due ≈ 04:53 UTC; Lane C will read STATUS-DOT.md then and hand item 1 (S-ret) to Dot through main if Dot
   takes source transport back. Until then Lane C has no open item; main/coordinator: next assignment welcome.
 - 00:57 UTC Dec 24 (main): M85–M87 posted after review: 7′ fails under the stated phase-mixture properties (two counterexamples, V); it holds under a dense-orbit symmetry or a uniform gap theorem; Lemma TRAJ proved abstractly (V given (T-a), (T-b), (T-0)) with read-off list Q1–Q8 for Dot; (A8a) free along a subsequence (V), extraction-free target needs (c1) or (U∞).
+- 00:58 UTC Dec 24 (Lane C): CLAIM X34 = (W), Ward normalization of the registered T₁₂ source under blocking: exact one-step identity via a deformed action S + λO₁₂, and the coherent-addition question (per-step O(g²) vs O(g⁴)). Then X35 (annealed (SCM-s) pull-back, with Lane B), X36 (d = 3 one-step fiber mixing criterion).
+- 00:59 UTC Dec 24 (main): M88: X31–X33, D24 (+C-D24), B25 v2 folded in; (S-ret) beyond microscopic scales heuristic with a named needs list; (RTC) a-stable within errors (N); μ_R route closed (X32); d=3 certified step needs (SCM-s) (X33); compact U(1) may fail uniform-over-V (SCM-s) (B25 v2).
