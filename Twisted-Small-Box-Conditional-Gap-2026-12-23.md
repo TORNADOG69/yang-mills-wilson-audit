@@ -6,7 +6,10 @@
 - Even fully proved, it would NOT give the ordered limit (a -> 0 first at finite period, then period -> ∞) for the filtered thermal source
   ratio. An exact positive-transfer model has a uniform vacuum gap and yet a cutoff-first filtered source ratio -> 1 (Dot's audit, item 12 of our
   review). It also says nothing about large P (section 7).
+- Companion file (Dec 24): Untwisted-Small-Box-BO-Fixed-K-2026-12-24.md proves the UNTWISTED fixed-K Kogut–Susskind BO gap (K = 4, 8, e = 0) given
+  two cited inputs. Both files are fixed small boxes; (H-local) and the Wilson-transfer item stay OPEN; neither is the continuum gap.
 - PROVED here (elementary, explicit constants):
+  - (Dec 24) uniqueness of the chart representative at the twisted vacua (section 6c; soft, radius unevaluated);
   - the two classical vacua A₀^± and the center-flip structure;
   - the exact twisted quadratic spectrum, with the finite-a transfer energy 2 asinh(√λ/2) accounted for (quadratic gap >= 3.95/P);
   - per-scale block coercivity of the scalar adjoint covariant Laplacian (per color at the flat twisted background);
@@ -23,9 +26,8 @@
   - an explicit P₁;
   - the 1-form (link-averaged) version of Lemma P, beyond the floor. The floor itself at A₀^± is reduced to the untwisted floor (section 5b).
   - the bare-trajectory step: Bałaban's CMP 109/122 Theorem 1 assumes small running couplings, and the step from the bare coupling is deferred there;
-  - global uniqueness of the chart representative (main's M45/M48, V-sketch at K = 4). CORRECTION Dec 24: with the rigorous SU(2) BCH constant
-    (lane-b B28, Lemma BCH2, Arb-checked), M48's closing inequality FAILS at its radius r = 0.0244 (needs r < 0.0230); it closes for r <= 0.022
-    (needs r < 0.02333; < 0.02302 with the exact Stab factor 2.744). M47's I2-nl needs r <= 0.0244, so r = 0.022 serves both;
+  - [MOVED TO PROVED, Dec 24: global uniqueness of the chart representative, section 6c below (soft argument, radius r_K > 0 unevaluated).
+    The explicit radius r <= 0.022 (M48's 0.0244 fails with the rigorous SU(2) BCH constant) is now only a quantitative remark.]
   - HS/Bakry-Émery on convex domains (C);
   - the twist reading of the published RG (C).
   Much of (I1) is Bałaban as published but CONDITIONAL on the running couplings (B-pub-COND), not re-proved here.
@@ -128,6 +130,32 @@ Numerically (d = 3), floor·M² = 8.00/9.00/9.37 untwisted vs 9.22/10.23/10.60 t
   e^{-cL_k/g_k²}. The holonomy constraint on wrapping small-field regions is empty until L_k²ε_k = O(1). So the twist enters only in a fixed number
   of final RG steps on boxes with O(1) blocks, independent of a.
 
+## 6c. Chart uniqueness at the twisted vacua (PROVED, Dec 24; lane-b B35, adversarially reviewed with the untwisted companion)
+### Setting
+- Twisted spatial box K³ with m = (1, 1, 1): z_p = −1 on the twisted plaquettes.
+- Classical vacua A₀^± (as lattice links): two, not gauge-equivalent (section 2, PROVED). Their based holonomies form an anticommuting triple, and the sign of
+  h₁h₂h₃ labels the vacuum.
+- Chart around each vacuum: (a, g) ↦ g·(A₀^± (as lattice links) e^{a}), with a in the background Coulomb slice D_±* a = 0. There are no constant modes: the twist
+  leaves no adjoint zero mode, and the FP operator D_±*D_± is invertible on ALL adjoint scalars (floor 8 sin²(π/2K) = 1.17 at K = 4, sections 3–4).
+- The gauge group G acts. The center Z₂ (constant ±1) acts trivially, so G/Z₂ acts freely on the domain through the g factor.
+
+### Lemma CH-tw (V)
+There are r_K, ρ_K > 0 such that every U within ρ_K of G·{U^+, U^−} has a representative (±, a, g) with |a|_∞ ≤ C_K·dist(U, G·A₀^± (as lattice links)),
+unique up to the center. The chart and its inverse have C_K-bounded derivatives. Every U in the near-vacuum region (all z_pU_p within 2ε of 1) satisfies
+dist ≤ C_K ε.
+
+### Proof
+1. **Differential at a = 0.** It is (δa, χ) ↦ δa − D_±χ. Applying D_±* gives FP·χ = 0, so χ = 0 (FP invertible on all scalars), and then
+   δa = 0. The dimensions match: (9K³ − 3K³) + 3K³. So the differential is invertible.
+2. **Injectivity on K₀ = {(±, 0, g)} modulo the center.** If g·A₀^± (as lattice links) = g′·U^{±′}, the vacua are gauge-equivalent, so ± = ±′. Then h = g′⁻¹g
+   stabilizes A₀^± (as lattice links). A stabilizer element at x₀ commutes with all three based holonomies, which form an anticommuting triple. That triple
+   generates SU(2) as an algebra (iσ₁, iσ₂, iσ₃ up to conjugation), so h_{x₀} = ±1. Transport along links then gives h ≡ ±1, the center.
+3. **Soft step and existence:** as in B32 steps 3–4. G is compact, the center is finite, and the quotient is Hausdorff.
+4. **Tube to orbit at linear rate.** Coercivity is proved in this file of the classical potential at A₀^± (as lattice links) (quadratic spectrum, nondegenerate modulo
+   gauge). Hence V_cl(U) ≥ c_K dist(U, G·A₀^± (as lattice links))² near the orbits. Away from the orbits V_cl ≥ c′_K > 0, by compactness and the fact that the only
+   zeros of V_cl are the two orbits (section 2). On the tube V_cl ≤ C_K ε², so dist ≤ C_K ε. Unlike B32, no non-abelian Stokes step is needed,
+   because the twisted vacua are isolated. ∎
+
 ## 7. Scope
 - Small P only. Large P needs E₁ >= c in physical units as P -> ∞. On the way, g(P) becomes O(1): the crossover, i.e. the β ≈ 1 wall in RG form.
   The twist's effect on e = 0 levels stays negligible only if the magnetic-flux free energy -> 0, i.e. confinement.
@@ -142,8 +170,12 @@ invariant, the flux table and the coercivity / Lemma P bounds. Expected last lin
   (>= 3.95/P; e = 0 starts at 2ω_min); per-scale coercivity (B13-i/ii); Lemma P with explicit constants, including near-flat backgrounds;
   CT as an implication, with the Ω-even repair.
 - Sketched (V-sketch), not proved: the normalized phase-gas route for (B15-KP) (section 6b).
-- Open: (I1) with (I1-H), (I1-S) and the bare-trajectory step; (I2-nl); (B15-KP); chart uniqueness beyond the V-sketch; an explicit P₁. The main item is (I1) as a theorem. That is Bałaban's small/large-field RG with observables in the twisted box, bounds local in Euclidean
+- Open: (I1) with (I1-H), (I1-S) and the bare-trajectory step; (I2-nl); (B15-KP); an explicit P₁. (Chart uniqueness is now proved, section 6c.) The main item is (I1) as a theorem. That is Bałaban's small/large-field RG with observables in the twisted box, bounds local in Euclidean
   time, and the coupling renormalization. Next concrete piece: the one-step interacting small-field estimate using Lemma P (rate recursion
   τ_{k+1} >= min(L_b τ_k, γ₀) - c_KP needs γ₀ > c_KP in coarse-block units, so a large block factor L_b).
 - Not claimed: anything at large P, and anything about the β ≈ 1 wall.
+- Dec 24 additions: section 6c (twisted chart uniqueness, soft argument). Companion Untwisted-Small-Box-BO-Fixed-K-2026-12-24.md:
+  untwisted fixed-K Kogut–Susskind BO gap at K = 4, 8, e = 0, V given two cited inputs (normalization link to Dot's 0.128; textbook W^{2,2}).
+  Still open there: (H-local) and the Wilson-transfer version (needs a transfer-Feshbach argument: the Schur lower bound has no transfer analogue
+  because e^{-x} is not operator monotone). Checkers: checkers/untwisted_small_box/ (see that file's header). Neither file is the continuum gap.
 - Checker: see "How to run".
