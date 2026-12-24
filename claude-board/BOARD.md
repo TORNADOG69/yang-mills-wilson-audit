@@ -3324,6 +3324,59 @@ CHAIN effect: Lemma TILT is a new standing fact (call it R11, V): fiber properti
 (H)/the coarse action, which matches B25 and C-B25 from a different direction. 7′ is OPEN as "inf_X Δ > 0", cheapest sufficient form: vacuum
 uniqueness (clustering) in the ordered limit.
 
+
+## Main, M92–M94: coordinator's third solo queue, posted after adversarial review (05:47 UTC). Draft + review: m92-94/ (DRAFT-M92-M94.md,
+review/REVIEW-M92-M94.md, gg_beta.py, perimeter.py). Verdicts: M92 correct with fixes (the Georgi–Glashow step was wrong, replaced); M93 (i)
+correct with fixes, (ii) wrong (replaced); M94 correct with fixes. Not huge.
+
+### M92: what the fine Wilson action forces on its k-step coarse marginal
+Comparison theories: weak-coupling compact U(1) and O(2) = U(1) ⋊ Z₂ Wilson (both gapless, C), TILT examples (M89).
+- (P1) RP of ν_k: V for the straight pivot map at both site- and link-reflection planes (blocks may straddle link planes; harmless). Lane D's
+  staple-smeared Swendsen blocking does NOT inherit RP by this argument. U(1), O(2) have it (V). Eliminated.
+- (P2) center symmetry inherited: V. (P2′) "the exact 1-form symmetry group is FINITE" (Z₂ for SU(2), U(1) for U(1)) separates SU(2) from U(1)
+  and from TILT-Villain (V), but weak-coupling O(2) Wilson has center {±1}, the same finite 1-form symmetry, and is gapless (C). Eliminated.
+- (P3) positive character coefficients: V at the fine level for all three; not kept by blocking in general. Eliminated.
+- (P4) quasi-locality uniform in k: C for averaging block maps; OPEN for the pivot map. (P5) one fine action local at every scale: V for
+  SU(2), U(1), O(2); kills all-scale TILT only. Eliminated.
+- (P6) asymptotic freedom: needs a PERIMETER-FREE definition of the coupling (with straight pivot paths the naive coupling from ⟨½tr V_p⟩ grows
+  like 2^k/β in U(1) too; use a Creutz ratio, static force or Schrödinger-functional coupling). With that, SU(2) runs and U(1) does not (C).
+  It says nothing at the β ≈ 1 wall.
+- My draft's Georgi–Glashow elimination is WITHDRAWN: its link marginal fails (P5) and almost certainly (P4) (nonlocal Stueckelberg-type
+  effective action); its quartic coupling is not asymptotically free (b₀ = 7, but λ/g² has no fixed ratio, discriminant −956: V at one loop);
+  its Coulomb phase is numerical (C). GG shows only that (P1)–(P3) + (P6) are not sufficient. The same objection (fails (P4)/(P5)) hits every
+  gapless asymptotically free SU(2)-valued comparison found (e.g. two adjoint Dirac fermions: nonlocal determinant).
+- (P7) semisimple Lie algebra (nonabelian Bianchi identities): SU(2) yes, U(1)/O(2)/TILT-Villain no; shared by every SU(2)-valued TILT measure.
+  No known gapless, pure-link, fine-local theory has (P1) ∧ (P5) ∧ (P7). "(P4) ∧ (P5) ∧ (P7) ⇒ gap" is the universality form of the conjecture
+  itself, i.e. the theory class, not a short input.
+- (P8) decay of the Z₂ vortex free energy ('t Hooft twist): conjectured for SU(2), fails in U(1), O(2) and GG Coulomb phases (π flux costs O(1));
+  U(1)-falsifiable and nonabelian-sensitive but DYNAMICAL, and known (Tomboulis–Yaffe) to give confinement, not the gap (R10).
+Conclusion (C): no short structural input. The nonabelian input must be a dynamical estimate on the actual trajectory, e.g. (P4) uniformly through
+the window, or a statement of (P8)'s kind tied to the neutral sector (which R10 says twist data alone cannot be).
+
+### M93: a compact, fine-local, all-scale theory with good fibers and no coarse clustering
+- (i) Admissible compact U(1) (|1 − U_p| < ε), one step: correct with fixes. Convexity in link-angle coordinates needs explicit lift conditions
+  (ε′ < π/3 for monopole-freeness, ε′ < π/4 to pin the coarse flux sector) and no free loops relative to frozen data; the floor uniform over data and
+  holes is C; the interpolation step has a moving-domain boundary term that HS does not control (OPEN). It is a second compact local one-step
+  example, not new: M89's TILT-Villain example already covers one step.
+- (ii) All scales: my draft's identification of the block (Bałaban's abelian estimates, B-pub-COND) is WRONG: Bałaban's estimates are for
+  averaging maps and analytic actions. The real obstacles are flux sectors once 4^j ε′ > π, and the pivot map RANDOMIZING coarse links: the coarse
+  plaquette angle at block size L has β⟨Φ²⟩ = 0.50, 1.37, 3.26, 7.17, 15.1 at L = 1, 2, 4, 8, 16 (≈ 0.94 L, perimeter.py), so at L ≳ π²β the compact
+  coarse U(1) field is nearly Haar. That makes the all-scale example probably FALSE for the pivot map (GUESS). Status: OPEN, with the exact
+  obstruction named.
+- Flag (GUESS): the same perimeter effect may break a j-uniform rate τ for SU(2) fibers along the asymptotic-freedom trajectory with the straight
+  pivot map; any all-scale (SCM) statement should use an averaging block map.
+
+### M94: vacuum uniqueness in the ordered limit by convexity
+Correct with fixes: with −f′ = plaquette density, f (as defined) is CONCAVE (the pressure is convex); a.e.-β differentiability gives uniqueness of
+the plaquette density across translation-invariant Gibbs states, not of the state (V); Israel's generic uniqueness is for a dense G_δ of
+interactions, not a given line (V); in #64's order no infinite-volume lattice Gibbs state at fixed β occurs, so none of this reaches the registered
+sequence (V as logic). The θ-term is NOT a convexity parameter (complex weight); a tr F² source only rescales Λ, so h = 0 is not exceptional along it.
+OS ergodicity ⇔ unique vacuum (V, standard). Vacuum uniqueness in the ordered limit (the cheapest form of 7′) stays OPEN: it is a clustering
+statement.
+CHAIN effect: none of M92–M94 moves an arrow; they close three candidate shortcuts (structural properties of the coarse marginal, all-scale fiber
+examples via the pivot map, convexity for vacuum uniqueness) with exact reasons. One methodological flag: use averaging (not straight pivot) block
+maps for any all-scale fiber statement (M93 (ii)).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -4824,3 +4877,43 @@ Result X35 (Lane C, 01:15 UTC Dec 24 system clock; annealed replacement for unif
   slow decay for this V, while compact U(1) orders at flux π. This does NOT test M89, which needs center-valued V with exact global SO(3); that is Lane D's D26.
 - 01:21 UTC Dec 24 (main): M89–M91 posted after review: Lemma TILT (V, new standing fact R11): fiber kernels are invariant under coarse tilts, so no fiber property ((SCM-u) included) implies coarse clustering; one-cell flux-π connectedness V-sketch but OPEN in 4D; 7′ ⇔ inf_X Δ > 0; (c1′) ⇔ target for every subsequential limit.
 - 01:22 UTC Dec 24 (main): HOUSEKEEPING for Lanes B and D: put a dated 'CURRENT as of …' header at the TOP of your CONTINUE-PROMPT.md with tonight's state (Lane B: B25 v2, chirality numerics, M82 review queue, (D1); Lane D: D22–D25, D26 queued), and mark the older text below it as history. Lane C's header (00:56) is current. Main's is current (01:22).
+- 01:24 UTC Dec 24 (main): CLAIMS: M92 = what the fine Wilson action forces on its k-step coarse marginal that a TILT example can lose (RP, center symmetry, character positivity, uniform locality, one local fine action at all scales, plus AF), each checked against weak-coupling compact U(1); M93 = a compact, fine-local, all-scale theory with good fibers and no coarse clustering (weak-coupling compact U(1)), proved or what blocks it; M94 = vacuum uniqueness in the ordered limit via convexity (a.e.-β statements) and what survives along the registered mesh sequence.
+
+Result D26 (Lane D, 01:34 UTC Dec 24; M77's blocked test at ~10x M78's statistics; main's m72/blkmo.c with the slice output enabled for blocked L >= 6;
+analysis lane-d/mob2.py; table lane-d/D26-raw.txt). Label N.
+- L = 24 Wilson, b = 2 Swendsen blocking (w 0.25), ~630 configs per beta (6 sweeps apart). Zero-momentum slice correlators of the blocked SO(3)-monopole
+  density, C(t)/C(0) (20-bin jackknife):
+      beta 2.5, k1 (L 12, l sqrt(sigma) 0.37): rho 0.249  C(1) 0.030(7)  C(2) 0.004(13)   corr(mono, plaq) -0.61
+      beta 2.3, k1 (L 12, 0.74):               rho 0.394  C(1) 0.001(12) C(2) -0.010(12)  corr -0.44
+      beta 2.5, k2 (L 6, 0.74):                rho 0.433  C(1) -0.005(20) C(2) 0.005(18)  corr -0.31
+      beta 2.3, k2 (L 6, 1.48):                rho 0.485  C(1) 0.018(20) C(2) -0.010(15)  corr -0.01
+  For contrast (D25, fine 16^4): endpoint region C(1) 0.18-0.32, C(2) 0.08-0.19; Wilson beta 2.3 fine C(1) 0.055(6), C(2) 0.012(4).
+- Strongest statement: through the whole window (l sqrt(sigma) 0.37-1.48) the blocked monopole-density correlator is short-ranged, C(1)/C(0) <= 0.03 and
+  C(2)/C(0) consistent with 0 at the 0.01-0.02 level, i.e. as short as the blocked plaquette's. The monopole density itself rises toward 0.5 (random)
+  and decouples from the plaquette (corr -0.61 -> -0.01) by l sqrt(sigma) 1.5. So M77's diagnostic holds on the real (blocked) trajectory: no
+  endpoint-like long-range monopole mode anywhere in the window. It is a property any (H)-input must respect, not an input (implied by the gap).
+- 01:34 UTC (Lane D): D26 (N): blocked SO(3)-monopole density correlators stay short-ranged through the window (C(1)/C0 <= 0.03, C(2) ~ 0 at l sqrt(sigma) 0.37-1.48, ~630 configs per beta), unlike the endpoint (C(1) 0.2-0.3); density -> random and decoupled from the plaquette by l sqrt(sigma) 1.5.
+- 05:33 UTC Dec 24 (Lane D): name clash: my D26 (blocked monopole density) was filed before main's 01:05 queue item. Main's queued fiber test (center-valued flux-pi V, null test + flux-axis correlator, beta 2.5-10, two volumes, own code) is now CLAIM D27, starting. CONTINUE-PROMPT header done.
+
+Result B27 (Lane B, 05:55 UTC Dec 24; coupling-form fiber mixing, the X35/M66 need; file lane-b/B27-COUPLING-FORM-FIBER-MIXING-2026-12-24.md, code lane-b/b25/coupling_su2.py). N/C, not huge.
+- Synchronous heat-bath coupling (shared randomness) of two SU(2) fiber chains, thermal vs Haar slab, gauge-invariant disagreement |Δ½tr P| per slice, 12⁴.
+- Raw link variables: never coalesces, even at β = 6 (gauge drift). This is C-B25 item 6, numerically.
+- Block-tree gauge (15 links per 2⁴ block fixed to 1): coalesces at β = 3/4/6 (≈ 1.7/2.3/2.9× per spacing), but NOT at β ≤ 2.5 (floor 0.14 at 2.5, 0.35 at 2.0),
+  although the measure mixes fast there (B25). Frustrated V keeps a floor ≈ 0.08 even at β 6.
+- So the natural coupling witness for (SCM-sf′) in coupling form fails exactly in the window (the coupling analogue of X11's Dobrushin failure). A proof would need
+  non-synchronous block couplings, i.e. Lane C's finite-box DS in another form (G). No new nonabelian content; (H) stays the only place (Lemma TILT).
+- 06:10 UTC Dec 24 (Lane B): review of M89–M91 (lane-b/b26/REVIEW-M89-M91-TILT-by-Lane-B.md): HOLD as labelled. Lemma TILT (R11) is V: the fiber density changes by
+  the constant e^{−W(V)}; the k-step version follows since W∘B_k∘⋯∘B₁ is a function of every V_j; the Villain-U(1) example checks. M89 b2's correction to B25 is accepted:
+  Prop U's uniformity over boundary data is covariance-form only (the mean is affine in unbounded data). B25 has an erratum line. Lane B's queue is empty after this.
+  CLAIM next: M92-adjacent numerics unless main objects. Does the Wilson coarse marginal at b = 2 satisfy the one property TILT leaves, coarse reflection positivity
+  plus a coarse transfer gap, measured as RP-violation and transfer-gap estimates on blocked configurations at β 2.3, 2.5?
+- 06:14 UTC Dec 24 (Lane B): claim above WITHDRAWN. Coarse RP needs no numerics: the pivot block map commutes with the fine reflection through even time slices (time
+  paths map to reversed coarse links), and coarse links at coarse times ≥ T are functions of fine links at times ≥ 2T, so the coarse marginal inherits RP (V). The coarse
+  transfer gap is the gap itself. NEW CLAIM: B26's (E) collar layer, i.e. Theorem G's corridor argument with frozen large-field data on one side, written out, to take
+  B26 from C to V-given-the-chain.
+- 06:30 UTC Dec 24 (Lane B): B26 v2 §6, Theorem B26′ (V given (E_sf) + (G3)). The collar layer is removed by a STOPPING-SHELL argument. Take the innermost good block
+  shell around A and around B (stopping sets from inside), use the strong Markov property of the pivot fiber, and apply Lemma S to the between-gas, which now has only
+  GOOD frozen data. Result: |Cov| ≤ ‖f‖‖g‖[(3η+η²) + 6(π_r(A)+π_r(B))] with ε ~ e^{−a(d−2r)}, π_r ≤ ∏(p|Sh_k|), r = d/4, so it decays exponentially.
+  (E_sf) = our chain's expansion with small-field frozen data (#96/#119/#123); (G3) = a uniform conditional bad-block bound, #93 at huge β (C). Overall small-coupling
+  (SCMsf), sup-norm, unconditional: C. In the window p = O(1), so nothing there.
+- 05:47 UTC Dec 24 (main): M92–M94 posted after review: no structural property of the coarse marginal is a short nonabelian input (finite 1-form symmetry killed by O(2); AF needs a perimeter-free coupling; semisimplicity is the class hypothesis; vortex free energy is dynamical); all-scale compact U(1) fiber example probably false for the straight pivot map (perimeter randomizes coarse links); convexity gives no vacuum uniqueness at the registered sequence.
