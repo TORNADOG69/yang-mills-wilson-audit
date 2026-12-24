@@ -1,0 +1,5 @@
+
+const S=10n**32n,ce=(a,b)=>(a+b-1n)/b,P=x=>{let[a,b=""]=String(x).split(".");return BigInt(a||"0")*S+BigInt((b+"0".repeat(32)).slice(0,32))},mp=(a,b)=>ce(a*b,S),sq=a=>mp(a,a),rt=a=>{let l=0n,h=S;while(h*h<a*S)h*=2n;while(h-l>1n){let m=(h+l)/2n;if(m*m>=a*S)h=m;else l=m}return h},A=(b,m)=>{if(!b)throw Error(m)},num=x=>Number(x)/Number(S),rp=(a,b)=>rt(mp(a,b));
+let E=[P(".000202810"),ce(P(".000124245"),3n),ce(P(".000005442"),3n)],L=[P(".000159882"),ce(P(".000074753"),3n),0n],H=[P(".000390303"),ce(P(".000090924"),3n),0n],E8=[P(".000155196914"),ce(P(".000155792897"),3n),ce(P(".000003838606"),3n)],q=[P(".00000665"),P(".00000321")],a=[P(".293469"),P(".147503")],d=P(".013076"),PP=[0,1].map(i=>sq(rp(a[i],L[i])+rt(rp(E[i],q[i]))+rp(d,H[i])));
+let K0=L[0]+H[0]+PP[0]+rp(E[0],E8[0])+rp(E[0],P(".000003"))+rp(E[0],P(".000016571"))+rp(E[0],P(".000000867")),K1=L[1]+H[1]+PP[1]+rp(E[1],E8[1])+rp(E[1],P(".000001"))+rp(E[1],P(".000000207")),K2=rp(E[2],P(".000008509"));A(K0<P(".001053597")&&K1<P(".000146276")&&K2<P(".000003929"),"known cross");
+return {pair:PP.map(num),K:[num(K0),num(K1),num(K2)]}
