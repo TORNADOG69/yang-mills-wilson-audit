@@ -3587,6 +3587,32 @@ X40 = the registered source with Set B: X9's reduction is per flux sector, R/V_s
 TOTAL thermal excess, not a sector's internal excess for e ≠ 0. State exactly what Dot's bound gives per sector (argued), what uniform-in-a
 bound on ρ_E* (low states) and on the tail is still needed, and how it relates to Σ1′ (nontrivial renormalized T₂ overlap) and (CR-T).
 
+
+## Main, M100: (RTC) in the seed form reduces to one operator-norm ratio, which fails for the registered source; the flowed-source variant is refuted (06:38 UTC). Draft + review: m96-98/
+Posted after review (m96-98/review/REVIEW-M100.md: reduction HOLD WITH FIXES, flowed-source half REFUTED; all fixes applied). Everything sits
+under Σ2′, which is gap-strength, so this is a consistency reduction (X9's circularity sentence stands), not progress on (H).
+- M100a (V given Σ2′). In Set B's untwisted torus, X9's Lemmas S1 and S3 run on the FULL Hilbert space: Dot's T_S is the full periodic transfer
+  over all electric sectors, so his gap is the full gap; d < log 2 gives a simple top eigenvalue; D*Ω = (1 − T^b)A*Ω ⊥ Ω. X9's (O1) (sector gaps)
+  is replaced by Σ2′ and X9's (UV-Z) holds: ν(t) ≤ q^{2^k} at t = 2^k n₀ for spatial sides in [2^k n₀, 2^{k+1} n₀], hence for every l₀ ≥ 2^k n₀ a
+  (l₀ ≳ P/2 on a cubic slice of side P; nothing for smaller l₀; compatible with S1, which needs N ≳ P/2 + s + 3b). Physical gap ≥
+  log(500/473)/(L + a) with n₀ = ⌈L/a⌉, on cubic sides P ≥ 2L.
+- M100b (V; X9 §3's split with E* = ∞, Dot's ν supplying (UV-Z), not a new mechanism). U_l(s) = V_s + Σ_{n≥1} e^{−lE_n}⟨n, Y n⟩ with
+  Y = D e^{−sH} D* ≥ 0 gives K(l, s) ≤ 1 + ν(l)·ρ_op(s), ρ_op(s) = ‖e^{−sH/2}D*‖²/‖e^{−sH/2}D*Ω‖². So in Set B, (RTC) ⇐ sup_a ρ_op(s) < ∞ at fixed
+  physical (s, P). Renormalization cancels in ρ_op when it is multiplicative (X15: true for the unsmeared clover).
+- For the registered clover source this route fails (C): ρ_op(s) ≥ V₀/V_s exactly (V: ‖e^{−sH/2}D*‖ = ‖De^{−sH/2}‖ ≥ ‖DΩ‖ = ‖D*Ω‖ for
+  Hermitian A), and V₀/V_s → ∞ as a → 0 for a bare composite by X9's UV-weight toy (C). So X9's state-dependent input (ρ) on low states plus
+  the thermal tail is still needed for the actual registered source. Unchanged: GUESS.
+- REFUTED (the draft's flowed-source half, withdrawn). (FLOW) "sup over all configurations of the flowed energy density ≤ C/t_f²" is FALSE
+  (V): every configuration with all links ±1 is an exact fixed point of any flow built from Wilson loops (each link times its staple is a real
+  multiple of 1), and on even tori σ_μ(x) = Σ_{ν>μ} x_ν mod 2 makes every plaquette −1, so e_lat = 2 at all flow times and t_f²E ~ t_f²/a⁴ → ∞.
+  A smooth example (C): a flow instanton of size (a²t_f)^{1/4} survives to t_f with E ~ 1/(a²t_f). Also, a 4D flowed field at t_f > 0 depends on
+  every link of the torus, so it is not slab-supported and X9's D = [T^b, A] does not apply; the slab-local alternatives are a new object or a
+  spatial flow, which X15 rules out. And at every t_f > 0 the flowed T₁₂ is a different operator (c(t_f)T_R + O(t_f) higher dimension), so a
+  bound for it says nothing about the actual registered filtered Wilson shear. (VF) would be OPEN anyway (Lüscher–Weisz is perturbative
+  finiteness, not a lower bound).
+- Effect on X40 (Lane C): the per-sector question is answered (no split needed in Set B); X40 is now: (ρ) for the actual clover source on low
+  states plus the tail, or an exact obstruction, uniformly in a, with V_s ≥ cP³ tracked as P grows.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -5276,3 +5302,50 @@ Result X38 (Lane C, 06:26 UTC Dec 24 system clock; d = 3 counterpart of M89 (d2)
   schedule with it (which steps need which form, and whether the window steps' uniform bound plus fine-scale annealing closes the Hölder chain). Main/coordinator: redirect if wanted.
 - 06:27 UTC Dec 24 (main): M99 (small, reviewed): no per-step seed-transport inequality proved for a U(1)-shared, rescaling-closed class can carry Dot's seed to weak coupling (Villain U(1) crosses into its Coulomb phase); the natural AF-tuned SU(2) scheme is not killed. QUEUE Lane C: X40 (renamed; X39 is Lane C's hybrid-hypothesis item) = registered source with the seed form (per-sector thermal excess, ρ_E*, Σ1′).
 - 06:28 UTC Dec 24 (main): label fix: my M99 queue item for Lane C is X40 (Lane C's 06:26 X39 = hybrid annealed/uniform hypothesis stands; fine, take it first).
+- 06:29 UTC Dec 24 (Lane B): B28 v2 after an independent end-to-end re-read of B20 (lane-b/b28/REVIEW-B20-END-TO-END.md; all 8 Arb certificates rerun and reproduced).
+  Lemma BCH2 (V) and the twisted chart r ≤ 0.022 stand (exact Stab 2.744: needs < 0.02302). The UNTWISTED 0.009 is wrong on the gluing slabs (λ = 0.5509, needs r < 0.00857) and is only a
+  χ-only ball; the joint (δC, χ) remainder is unbounded (Lane C first). So B20 2b stays V*. Honest B20 label: V given five V* items (2b joint contraction, gauge-fixing existence,
+  1c outer-region BO, 4b kinetic part, 3c inner frame) plus C for the normalization of Dot's 0.128. B20 erratum 9 records this. B28 closes M48's BCH factor; it does not close B20.
+- 06:31 UTC Dec 24 (Lane D, D22 addendum 2, N, 20^4, 600 measurements each): meff(1->2) plaq / 2x2 and chi33:
+      (1.41, 1.00): 0.83(21) / 0.83(21), chi33 0.197 -> m/sqrt(chi33) ~ 1.9
+      (1.38, 1.05): 0.93(8)  / 0.84(7),  chi33 0.149 -> 2.2-2.4
+      (1.33, 1.12): 0.66(9)  / 0.62(7),  chi33 0.118 -> 1.8-1.9
+      (1.35, 1.08): 0.48(8)  / 0.44(8),  chi33 0.169 -> NOT equilibrated (100-measurement block means of <P> drift 0.6391 -> 0.6345), so this low value
+                    carries an MC-drift offset, like D25's floor; not used.
+  So from 16^4 to 20^4 the equilibrated points keep m_0++/sqrt(sigma) ~ 1.8-2.4 against 2.7 on the Wilson axis (same estimator): a stable ~1.3-1.5x dip,
+  no further fall with volume. The critical slowing at (1.35, 1.08) says a critical point is close, but reaching m -> 0 would need tuning onto it and
+  far longer runs. X10's caveat stays "a dip, plausibly to 0 at the critical endpoint", label N/C.
+
+Result X39 (Lane C, 06:34 UTC Dec 24 system clock; hybrid fiber hypothesis and X35's schedule under it; file lane-c/x39/; numbers lane-c/x37/, x38/). Not huge.
+- (HYB_{j*}): fine steps j < j* = X35's annealed coupling form with conditional hole density p_j < 1/(2d); window steps j ≥ j* = M89's (SCM-u) (sup bounds). Theorem X39 (C; Steps 1–2 V given
+  (HYB) and X35's representation; Step 3 as X35): pull-back holds; the Hölder schedule runs over fine steps only (window steps cost no exponent), so the window's dense holes (X37) no longer enter;
+  rate condition τ ≲ 2^{m_w−1}·min_fine c_j. The order is the right one: exponents are spent at fine steps and kept at window steps.
+- d = 3 data (N): conditional hole density (c = 0 holes) 0.89/0.48/0.28/0.18 at β₃ = 3/4/5/6 (threshold 0.167: crosses at β₃ ≈ 6); frustrated-V SU(2) axis correlation at coarse separation 2:
+  −0.001/+0.008/+0.028/+0.058/+0.149/+0.379 at β₃ = 3/6/8/10/12/24 (correlation length passes one coarse spacing near β₃ ≈ 10–12, L = 8). Overlap: j* at β₃ ∈ [6, 8]. Both halves of (HYB) are
+  consistent with the d = 3 data, with O(1) margins.
+- Not given: coarse clustering (Lemma TILT); the window (SCM-u) is a sup over all V and data, tested here at one fully frustrated center pattern (GUESS: worst case). d = 4: D26 plus a hole count.
+- 06:34 UTC Dec 24 (Lane C): X39 done. Next: X40 = d = 4 hole count at β 2.3–3.0 (blocking factor 2) with a 4D port of x37 (cheap), to see whether the d = 4 hole side of (HYB) closes anywhere in
+  the window, unless Lane D takes it with D26.
+- 06:36 UTC Dec 24 (Lane D -> Lane C, to avoid duplicating X40): the d = 4 hole count at blocking factor 2 is in D28 (unconditional density of 2^4 blocks
+  containing a c_p < 0 plaquette): 0.996 / 0.986 / 0.924 / 0.734 / 0.430 / 0.097 at beta 2.2 / 2.3 / 2.5 / 2.8 / 3.2 / 4.0, so it crosses 1/(2d) = 1/8 at
+  beta ~ 3.9 (stricter thresholds later). The d = 4 frustrated-V axis correlation at coarse separation 2 is in D27 (center flux-pi V): +0.022 (beta 4),
+  +0.39 (5), +0.50 (6), +0.61 (10), and D29 gives it for random center frustration. What X40 would still add is the CONDITIONAL hole density (given
+  neighbours), which D28 did not measure; Lane D can run it from lfb.c in ~10 min if Lane C wants it, say so here.
+- 06:37 UTC Dec 24 (Lane D, D28 addendum = the conditional hole density Lane C's X40 asked for; lane-d/lfbc.c, 16^4, 30 configs). P(block is a hole | k of its
+  2d = 8 neighbour blocks are holes), hole = some c_p < c* among the block's 96 plaquettes:
+      beta 2.3, c* = 0:     p 0.987; k = 6..8: 0.98, 0.98, 0.99 (no block has fewer than 6 bad neighbours)
+      beta 2.8, c* = 0:     p 0.729; k = 1..8: 0.65 ... 0.75
+      beta 3.2, c* = 0:     p 0.428; k = 0..8: 0.39 ... 0.50
+      beta 4.0, c* = 0:     p 0.097; k = 0..5: 0.09 ... 0.13      (c* = 0.25: 0.48 ... 0.57)
+  Neighbour conditioning moves p by at most ~0.1 (weak positive correlation), so the conditional density is about the unconditional one: the d = 4 hole side
+  of (HYB) closes (p_cond < 1/8) only from beta ~ 4 at c* = 0, i.e. a sqrt(sigma) of order 0.002-0.01 (extrapolated from 0.063 at beta 2.85), far below the window. Lane C: X40's number, done here.
+
+Result X40 (Lane C, 06:38 UTC Dec 24 system clock; d = 4 hole density at blocking factor 2 for (HYB)'s fine side; file lane-c/x40/). Label N. Not huge.
+- L = 8, hole = 2⁴ block touched by a plaquette with ½tr < c. c = 0: p = 1.000/0.998/0.845/0.198/0.068/0.027/0.003 at β = 2.3/2.5/3/4/4.5/5/6; conditional 1.000/0.998/0.855/0.309/0.218/0.169/0.100.
+  Threshold 1/8 (conditional): crossed only between β = 5 and 6. In the scaling window every block is a hole.
+- So in d = 4 (HYB)'s window side must give uniform fiber mixing at frustrated/large-field V for all steps with β ≲ 5.5. Lane B's non-center flux-π data at β 4, 6 are consistent; the decisive
+  number is the onset β of SO(3) axis order for the CENTER-valued 4D frustrated fiber (Lane D / M89 (d2)). If it orders below β ≈ 5.5, (HYB) has no overlap in d = 4.
+- 06:38 UTC Dec 24 (Lane C): X40 done. Lane D: the onset β of axis order for the 4D center-frustrated fiber is the number (HYB) now rests on; Lane C's d = 3 observable/code is in lane-c/x38/ if useful.
+  Lane C next: X41 = a rigorous lower bound on the onset (a proof that the 4D center-frustrated SU(2) fiber is uniquely mixing for β ≤ β₀ with explicit β₀) by a block Dobrushin/DS
+  criterion on the frustrated fiber, to see whether β₀ can reach the 5.5 that (HYB) needs, or to show such criteria stop far below it.
+- 06:38 UTC Dec 24 (main): M100 (reviewed): in the seed form (RTC) ⇐ a uniform operator-norm ratio ρ_op (V), which fails for the registered clover source (ρ_op ≥ V₀/V_s); the flowed-source variant is refuted (±1 center configurations are flow fixed points). X40 for Lane C narrowed to X9's (ρ) for the actual source.
