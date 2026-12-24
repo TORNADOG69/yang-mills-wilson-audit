@@ -20,10 +20,21 @@ node check_r7_row10_final_guards.js
 /tmp/r7_row10_joint_high_overlap 5 6 > /tmp/r7_row10_joint_mid_overlap.out
 /tmp/r7_row10_independent_count_incidence 1 10 > /tmp/r7_row10_independent_count_incidence.out
 # Clear stale outputs of optional classes.
-: > /tmp/r7_row10_joint_low_overlap.out
+/tmp/r7_row10_joint_high_overlap 3 3 > /tmp/r7_row10_joint_low_overlap.out
 : > /tmp/r7_row10_joint_early_overlap.out
 if [[ "${1:-}" == "all" ]]; then
-  /tmp/r7_row10_joint_high_overlap 3 4 > /tmp/r7_row10_joint_low_overlap.out
+  /tmp/r7_row10_joint_high_overlap 4 4 >> /tmp/r7_row10_joint_low_overlap.out
   /tmp/r7_row10_joint_high_overlap 1 2 > /tmp/r7_row10_joint_early_overlap.out
 fi
 node check_r7_row10_joint_overlap_guards.js
+# Disjoint insertion family: dumbbell only (V10 theta overlaps prior T12 core).
+for stem in r7_row10_dumbbell_sector_guard r7_row10_dumbbell_joint_overlap r7_row10_dumbbell_translation_op r7_row10_dumbbell_count_incidence; do
+  g++ -O3 -std=c++17 "$stem.cxx" -o "/tmp/$stem"
+done
+/tmp/r7_row10_dumbbell_sector_guard 1 10 > /tmp/r7_row10_dumbbell_sector_guard.out
+/tmp/r7_row10_dumbbell_joint_overlap 5 10 > /tmp/r7_row10_dumbbell_joint_high.out
+/tmp/r7_row10_dumbbell_joint_overlap 3 4 > /tmp/r7_row10_dumbbell_joint_middle.out
+: > /tmp/r7_row10_dumbbell_joint_low.out
+/tmp/r7_row10_dumbbell_translation_op > /tmp/r7_row10_dumbbell_translation_op.json
+/tmp/r7_row10_dumbbell_count_incidence 1 10 > /tmp/r7_row10_dumbbell_count_incidence.out
+node check_r7_row10_dumbbell_guards.js

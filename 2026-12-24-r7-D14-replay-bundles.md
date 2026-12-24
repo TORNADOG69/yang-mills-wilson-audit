@@ -1,0 +1,4 @@
+# Reproducible D14 supplemental source bundles
+Extract `r7-dec24-D14-rank3-normalized-replay.zip` alongside the rank3 normalized-frame note. It contains standalone geometry, exact integer variance and auxiliary private-mask projection checkers, C++/JS scripts as appropriate, and the replay shell. The latest trace-aware direct Krest/S10 cap requires the explicit tiny long-spin contribution specified in its note. The geometry/analytic basis audit is independent, some full covariance arithmetic is author-only.
+
+Extract `r7-dec24-D14-grouped-cross-replay.zip` alongside the D14 disconnected and grouped low/S10 proof notes; it contains standalone grouped cross/multiblock generators and guards. Pending self guards must not be treated as results. The older verified values remain valid until replaced by an actual checked estimate. No complete finite seed or continuum claim.

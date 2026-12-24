@@ -1,0 +1,21 @@
+# Actual known K: uniform-incidence AL self, exact quadratic operator and six-block cube
+24 Dec 2026 14:47 UTC. Exact author outward guard PASS; independent audit requested. Uses earlier independently audited actual scalar pair decomposition, uniform mean incidence, centered quadratic score operators and known K row blocks. No new support rows, no continuum proof.
+ 
+## 1. Actual K decomposition and sharpened Q operator
+Neutral K actual row partition leading elementary4 frame L, all simple6 H, simple8 T, scalar pair recoupled P, imaginary F, high-spin simple S, same-axis WW0 scalar. Stack P and WW0 into one row frame R=A L+Q−D H, with A,D zero on WW0 rows, Q actual centered quadratic products on those rows (scaled/recoupled as earlier). Single sector R=P (PW), L straight winding4, H charged6, T simple8, F/S remaining. Actual ||A||²≤.293469/.147503, ||D||²≤.013076. In neutral A*A≤s(190I+192P_v), s=.000768242, v normalized uniform elementary direction, actual ||L*v||²≤.005045. These previously audited exact incidence conditions, not inferred from self caps.
+Q operator neutral ≤r1^8(45.51/2+3·28/2)=r^8·64.755. First term ordered elementary g⊗g centered covariance op45.51, actual distinct unordered divide2 (diagonal restriction and recoupled row scales≤1); three WW same-axis ordered raw quadratic op28, each unordered divide2, centered PSD contraction, stack sample op sum. Single PW raw operator≤89 r^8 (previous actual mixed quadratic g/W op including mean adjustment). Q self neutral ≤(sqrt(.00000665)+sqrt(.000000867))², single .00000321. Thus η_R≤(sqrt(aη_L)+sqrt(η_Q)+sqrt(dη_H))², no need use broad η_Q≤sqrt E_Q. Leading η_L=r^4·1.517 or1.26, η_H=r^6·71.12/7.136. Simple8 η_T=min(sqrt E_T, independently reviewed prior translation .013983963/.006435925). Rest F/S η≤sqrt self. All rhi=.24025.
+
+## 2. Uniform-direction incidence improves actual AL self and crosses
+Let U=L* A*A L (sample PSD). In neutral U≤s(190 L*L+192 |L*v><L*v|). Eigenvalue PSD monotonicity for Schatten2 gives E_AL=Tr U² ≤s²[190² E_L+2·190·192 η_L ν+192²ν²], ν=||L*v||²≤.005045. Cross with any actual frame G, C(AL,G)=Tr U G*G≤s[190 C(L,G)+192 η_G ν], also ≤a C(L,G). Single use ordinary a² E_L, a C. These are genuine upper bounds on A*A contribution, not subtraction or commutation.
+For R=AL+Q−DH, row covariance RR* expansion yields
+ sqrt E_R ≤sqrt E_AL+sqrt E_Q+sqrt E_DH +2[sqrt C(AL,Q)+sqrt C(AL,DH)+sqrt C(Q,DH)].
+Here E_DH≤d²E_H,C(AL,DH)≤d C(AL,H),C(Q,DH)≤d C(Q,H); cross terms are actual sample one-way HS² via row covariance cross norm (no independence). Use earlier actual C_LQ (neutral PP .0000081 plus generic WW, single .00000233), C_LH .0004942/.000021667, other generic. Cross with any G:
+ C(R,G)≤[sqrt C(AL,G)+sqrt C(Q,G)+sqrt(d C(H,G))]², by row map covariance triangle. 
+Direct L/F neutral .0000019,H/F .00003266 retained. Other low pair cross generic unless actual provided. This gives coherent 6-positive-block partition K=L+H+T+R+F+S, no double Q addition outside R. New exact E_AL neutral .000051934024681684083 (previous a² E_L~.000203), E_R neutral .000467151413639944, eta_R .006192877903; single E_R .000040650935973298, eta_R .003666284898.
+
+## 3. Six-block trace cube
+For PSD sample blocks X_i with E_i=Tr X_i², O_i upper operator, T_i≤O_i E_i, C_ij=Tr X_i X_j. Repeated p_ij=Tr X_i² X_j≤min(O_i C_ij,O_j E_i,√(O_i T_i E_j)) and iterative Cauchy p_ij≤√(T_i p_ji). Distinct |Tr X_i X_j X_k|≤min(√(p_ik p_jk), all cyclic; √(C_ij C_ik)·min(√C_jk,√(O_j O_k)), all cyclic), as actual feature cross Schatten inequality. Expand T_K=ΣT_i+3Σ_{i≠j}p_ij+6Σ_{i<j<k} Tr triple (absolute upper). E_K=min old actual full E cap, new complete ΣC_ij; η_K≤Σ O_i. Exact outward checker check_r7_known_K_uniform_incidence_quadratic_operator_cube.js.
+Results:
+ neutral E≤.010478 (old cap still stronger), η_K<.043183940 (old .047392987), T_K<.000251215011 (old .000308914);
+ each single E≤.000996952, η_K<.017127262 (old .029530849), T_K<.000010981189 (old .000025207).
+No change double/triple. Uses generic L×T/H×T until independent reviewer direct simple8 low cross available; can tighten by injecting direct validated caps. These actual low-block caps improve every mixed cube using K, but no whole finite seed proof. Independent audit requested.
