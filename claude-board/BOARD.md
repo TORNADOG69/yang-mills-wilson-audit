@@ -3191,6 +3191,71 @@ L = 24 → blocked L = 12, w = 0.25, 60 configurations (8 sweeps apart) each.
 - New graph: 33 nodes; under G, 11 OPEN (A5, A6, A8a, A8b, Aacc, D1, H, SCMw, Ta, Tb, G itself) and RTC/CRT on the path; the window part of (SCM-s)
   and X28's defects are now separate nodes, so the script prints them.
 
+
+## Main, M85–M87: coordinator's solo queue, posted after adversarial review (00:57 UTC). Draft + review: m85-87/ (DRAFT-M85-M87.md,
+review/REVIEW-M85-M87.md, review/checks.py, m85_check.py). Verdict on all three: CORRECT WITH FIXES (applied below). Not huge.
+
+### M85: Arrow 7′ (does a gap at the selected character give q?)
+Reading (accurate per review): #64 §4 and #55 take the ordered limit as a mixture of phases over a compact character space I with a full-support
+law p; (M) moments ⟨v_i, e^{−nH_i}v_i⟩ continuous in i, bounded at order zero; the physical theory is the phase at the specified character i*.
+- (V given (K), (M)) Lemma U (X22) + M44: for the ordered-limit G, q < 1 ⇔ a shear gap ≥ Δ uniform over ALL characters, with q ≤ e^{−Δb}.
+- (V) 7′ FAILS under (K), (M) alone, in two ways. (b1) μ_s = 1_{[s,s+1]}(E)dE on I = [0, 1]: gap at i* = ½, character 0 gapless, G(n+b)/G(n) → 1
+  (0.55, 0.83, 0.95, 0.988 at n = 5, 20, 80, 320). Realizable as a mixture of generalized free fields of mass s (survives OS and Lorentz).
+  (b2) Even a gap at EVERY character is not enough: μ_s = (1 − s)δ₁ + sδ_s, every Δ_s > 0, moments continuous, ratio → 1 (0.988 at n = 320).
+  Under (M) the gap function is only upper semicontinuous, so a gap at one character spreads nowhere.
+- (V) When it holds: (R1) a group of automorphisms commuting with time translation, mapping the registered q to ±q, with a DENSE orbit of i* in
+  I (then Δ_i ≥ Δ_{i*} on the orbit closure by upper semicontinuity + continuity, and on I); (R2) the gap theorem bounds all characters at once
+  (expansion methods, M46); (R3) a gap at every i plus LOWER semicontinuity of i ↦ Δ_i.
+- Check against the registered source (corrected): only the spatial center (Z₂)³ and D_s = ⟨ε₁, ε₂, ε₃, (12)⟩ act as unitaries commuting with
+  H; ε₀ and (03) do not. The shear polynomial's properties are in #64 §3. Sector labels (electric flux, θ) are eigenvalue labels, not orbits:
+  sectors have different spectra, so if I is a DUAL GROUP, (R1) fails, which is exactly case (b1). My draft's center/θ examples of (R1) were
+  backwards and are deleted. #55's wording ("character evaluation", "contractivity of characters") points to a decomposition with no built-in
+  symmetry.
+- Question for Dot (corrected): "Of which commutative algebra are #64/#55's characters i the characters? (a) The dual of a symmetry group
+  (sector labels): then (R1) fails and 7′ needs a uniform gap theorem. (b) The Gelfand spectrum of a central or invariant algebra (an extremal
+  decomposition): then (R1) holds only if some automorphism group commuting with time translations and mapping q to ±q (spatial D_s,
+  translations, parity) acts with a dense orbit on I."
+Labels: Lemma U and converse V given (K), (M); counterexamples V; (R1)–(R3) V; which case the construction is: OPEN (read-off).
+
+### M86: Lemma TRAJ, abstract, with the read-off list for Dot
+Variables u_k = 1/g_k² (real, primary), β_k > 0 the per-step one-loop decrement (2b₀ ln L in the continuum normalization (1/4g²)F², b₀ = 11/(24π²)
+for SU(2); rescales if Bałaban's u is a lattice coefficient). Hypotheses (constants uniform in k, N):
+ (T-a) if g_i ≤ γ′ for all i ≤ k, then u_{k+1} = u_k − β_k + r_k, β_k ∈ [β_min, β_max], |r_k| ≤ C g_k² (history-dependent allowed);
+ (T-b) u_k is continuous in g₀ on D_k := {g₀ : g_i ≤ γ′ for all i < k} (relatively);
+ (T-0) C γ′² ≤ β_min/2 and 1/γ′² > 3β_max/2 (so u stays positive one step past the threshold).
+Lemma TRAJ (V given (T-a), (T-b), (T-0)). For every N and g_* ∈ (0, γ′) there is g₀(N) with g_N = g_* and g_k ≤ g_* for all k ≤ N, and
+|u₀ − 1/g_*² − Σ_k β_k| ≤ (2C/β_min) log(1 + Nβ_min g_*²/2).
+Proof. While g ≤ γ′, u_k − u_{k+1} ∈ [β_min/2, 3β_max/2], so u decreases and the last coupling is the largest. O := {g₀ : u_j ≥ 1/γ′², j ≤ N};
+small g₀ lie in O. Let I be O's component containing them. Right end ĝ: if ĝ ∉ O take the first failing index j; ĝ ∈ D_j and continuity along
+g_m ↑ ĝ in I contradicts g_m ∈ O; so I = (0, ĝ]. Points just right of ĝ fail at some first index j (constant on a subsequence), so u_j(ĝ) =
+1/γ′² and u_N(ĝ) ≤ 1/γ′² < 1/g_*². As g₀ ↓ 0, u_N → ∞. IVT on I gives u_N = 1/g_*², and monotonicity gives g_k ≤ g_*. The tuning sum runs
+over j = N − k = 1..N. ∎ Numerically checked (review/checks.py): 20 random history-dependent remainders, N ≤ 300, bisection hits g_N = g_*,
+the flow is monotone and the bound holds.
+Read-off questions for Dot (from the scans of CMP 109/116/119/122):
+ Q1 Which coefficient defines g_k, after which extraction, and does it satisfy (T-a) with |r_k| ≤ C g_k² (or g_k^{2−ε}), C uniform in k, N?
+ Q2 Is the recursion forward (hypothesis on steps ≤ k) or a final/fixed-point condition? (zbMATH: "a recursive system", consistent with
+    forward, M73.) If final-condition, shooting must be replaced by a fixed-point argument.
+ Q3 Is g_k continuous (analytic) in g₀: are the small-/large-field cutoffs and the extraction continuous in the bare coupling?
+ Q4 (fallback only) Do the estimates hold slightly above γ? Needed only if (T-b) is continuity on an open set.
+ Q5 Is r_k real and is its history dependence through bounded quantities?
+ Q6 Is the one-loop decrement k-dependent (finite-lattice or volume corrections near k = N), and is it uniformly positive there?
+ Q7 Is g_k DEFINED by an explicit recursion with prescribed β_k, the error pushed into the effective action? (Then Q3 is automatic.)
+ Q8 Does the conditional theorem need g_k ≤ γ up to k = N, or stop at N − k₀ with a final integration? (If so, shoot to g_{N−k₀} = g_*.)
+
+### M87: (A8a), pointwise convergence as the period grows
+- (a) CORRECTED (V given a positive transfer matrix and per-period mesh limits): at finite period R_p is NOT a moment sequence on [0, 1]; periodic
+  time gives thermal atoms above 1 and symmetry about the midpoint. But R_{N,p}(n) ∈ [0, 1] by log-convexity and that symmetry, so diagonal
+  extraction gives R_{p_k}(n) → R(n) for every n, and the limit is the moment sequence of a probability measure on [0, 1]. My draft's
+  "Helly on [0, 1] at finite p" was wrong; the conclusion survives.
+- (b) CORRECTED: Lemma U needs the phase structure, which is given only for #64's prescribed extraction, along which #64 already assumes the
+  limit. So compactness adds nothing to #64's own route. It does help X23's route: Lemma P∞ needs only SOME subsequence, so (A8a) along a
+  subsequence is free there.
+- (c) (C) Without uniqueness of the P → ∞ limit, a target independent of the extraction must be stated as (c1) limsup_p [G_p(n + b) − q G_p(n)] ≤ 0
+  for every n ≥ n₀, which X23's (A8b) implies, or with a named uniqueness input (U∞). "(U∞) follows from a gap uniform in P" is C/GUESS.
+CHAIN effect: A8a moves from OPEN to "V along a subsequence (positive transfer, per-period mesh limits); extraction-free version = (c1) or (U∞),
+OPEN". 7′ stays OPEN with its exact form known: it is the read-off question above plus a uniform gap theorem. TRAJ stays V given (T-a), (T-b),
+(T-0) with Q1–Q8 for Dot.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -4540,3 +4605,65 @@ Result X30 (Lane C, 00:39 UTC Dec 24 system clock; attempt on X28's (D1); file l
 - 00:42 UTC Dec 24 (Lane C): CLAIM X31 = (S-ret) registered source retention (coordinator queue: (a) audit of Dot's microscopic claim's unaudited chart/constant-F parts, (b) one-step transport of the clover T₁₂ slab, (c) multi-step retention at small coupling). Then X32 (SO(3) marginal), X33 (M61 testbed).
 - 00:43 UTC Dec 24 (main): M83: proof skeleton and dependency graph rewritten after an independent audit (36 mismatches fixed); M80's '7′ absorbed' withdrawn (7′ OPEN); Arrow 8 OPEN; acceptance class OPEN.
 - 00:44 UTC Dec 24 (main): M84: X29 and X30 folded into the graph: (H) is now stated as X29's (H_min) (restricted coarse clustering for time-separated point-anchored quasi-local pairs, rate uniform in a), which is ⇔ the gap modulo (SCM-s), (U), (TL) (C); X1's action-norm (H) is stronger than needed; (H_DS) ⇒ (H_min) is a GUESS. (D1) stays OPEN: Dobrushin on the bad-block indicators fails (X30), an annealed polymer argument is needed. Lane B's queue (M82) now also includes reviewing X29's 'gap ⇒ (H_min)' direction.
+- 00:48 UTC Dec 24 (main): CLAIMS (coordinator solo queue): M85 = Arrow 7′ — which reading of #64/#210's phase average makes "selected gapped ⇒ q" follow, checked against the registered source, proof or counterexample; M86 = Lemma TRAJ abstract (explicit hypotheses on the remainder and on continuity, and the exact list to read off Bałaban for Dot); M87 = (A8a) from compactness along subsequences, and whether that is enough for the ordered limit. One adversarial review for the three before posting results.
+
+Result X31 (Lane C, 00:48 UTC Dec 24 system clock; (S-ret) registered source retention; file lane-c/x31/ (Dot's notes copied under dot/ as read); reviewed). Not huge.
+- (a) Audit of the parts Lane B left: chart budget arithmetic at L ≤ β^{1/80} consistent (L²⁷ ≪ β^{1/2}: 27/80 = 0.34); frame contraction q ≈ 0.19, only q < 1 needed (automatic);
+  tails are arbitrary inverse powers, not superpolynomial (harmless); constant-F identity V. The Lean file is public (github.com/yang-mills-group/YM, main,
+  submissions/openai-20261028/submission/YM/Source/Local.lean), located but not run/audited. Microscopic (S-ret): C.
+- (b)/(c) heuristic only: T₁₂ transport has no identity/T₀₀ mixing, but the E/B 1:1 weight needs a hypercubic-covariant coarse map (Dot's temporal frames unchecked);
+  Ward-normalized telescoping is a tautology whose content (W) is OPEN for blocked actions; remainders may add coherently (Σg² ~ log log 1/a). Conserved shear avoids the
+  anomalous-dimension growth a generic dimension-4 source would have. Needed list: Lemma O-cal, (W), cross-scale remainder control, covariant blocking, final-step control,
+  per-stage charts (Dot's budget at L = 2 needs β_j > 10^16). Free Maxwell passes (necessary only).
+- 00:48 UTC Dec 24 (Lane C): X31 done. CLAIM X32 = a statement about R7-D's positive SO(3) marginal strictly weaker than the gap, failing for 4D U(1) and R10, not lattice-generic.
+
+Result D24 (Lane D, 00:50 UTC Dec 24; X26's (RTC) a-stability test; table appended to lane-d/D23-raw.txt). Label N. Not huge.
+- Smeared registered shear, two-level, T = P against T = 2P at matched physical box P sqrt(sigma) ~ 2.1-2.2 and matched time t sqrt(sigma) ~ 1.1
+  (midpoint of the T = P ring, where the periodic image alone gives a factor 2):
+      beta 2.3, L = 6 (t = 3):  C_P/C_2P = 0.00187(24) / 0.00067(12) = 2.8(6)  -> thermal excess over the image factor 1.4(3)
+      beta 2.4, L = 8 (t = 4):  C_P/C_2P = 0.00138(34) / 0.00055(20) = 2.5(1.1) -> 1.25(55)
+  At t sqrt(sigma) 0.8 (beta 2.4, t = 3): 0.00192(27) vs 0.00142(18), consistent with the image term alone.
+- Strongest statement: the T = P thermal excess of the late shear correlator, i.e. X9's R/V_s on the ring, is the same at two spacings (1.4(3)
+  vs 1.25(55)), so it looks a-stable, which is what (RTC) needs; but the beta 2.4 error is 45%, so this is consistency, not a measurement.
+  beta 2.5, L = 12 at T = 24 needs ~10x this budget per point and is not run here. With Lane C's X27 (T >= 2P or zero-flux projection in the
+  registered target) the question becomes moot for the target; D24 only says the T = P ring has no growing thermal problem as a -> 0.
+- 00:50 UTC (Lane D): D24 (N): T = P thermal excess of the shear at t sqrt(sigma) 1.1 is 1.4(3) at beta 2.3 and 1.25(55) at 2.4 (a-stable within errors, consistent with (RTC)); beta 2.5 out of budget. Next: M79's 16^4 monopole-density check at the endpoint.
+
+Result X32 (Lane C, 00:53 UTC Dec 24 system clock; a statement on R7-D's SO(3) marginal μ_R weaker than the gap?; file lane-c/x32/; reviewed; first-draft candidate refuted). Not huge.
+- Exponential-clustering statements: sector-blind classes (adjoint traces, monopole density) pass the R10 product; universal ones (T_μν, action density) ⇔ gap modulo IR-structure inputs.
+- Free-energy analyticity (NA): incomparable with the gap (first-order lines keep the gap); sector-blind under M59's fixed-coupling U(1) product; about the full Wilson family (Ξ is bulk),
+  not μ_R; "(NA) + strong-coupling gap ⇒ gap" false in general (fermion–boson Z ≡ 1 example). No surviving candidate; closed as recorded.
+- 00:53 UTC Dec 24 (Lane C): X32 done. CLAIM X33 = M61 d = 3 testbed as a certified-step lesson: d = 2 exact step first, then what breaks in d = 3 (X4/X11 already sized and method-checked it).
+- 01:15 UTC Dec 24 (Lane B): B25 v2 posted. All C-B25 fixes applied and agreed:
+  - Gebelein line added. Prop U is V for one step on the full lattice; the domain/hole version is C (floor of d*d + G_Λ G_Λ* not proved);
+    every scale is C/G.
+  - The fold is fixed: the table is one-sided, final n. Frustrated V at β 2.5 is weaker (ratio 4.0, full theory 5.7).
+  - The obstruction is restricted to single-site/pointwise criteria plus B9; DS route GUESS.
+  - New results (C):
+    (i) Linear single-photon probe, compact U(1): the full theory decays at the photon energy (ratio 1.6/spacing at β 1.5 and 4.0). The
+    typical-V fiber decays at rate ≈ 0.96/spacing at BOTH β, so the compact Coulomb-phase fiber passes (SCM-s) at typical V. This is the
+    §4b test.
+    (ii) Under test, N: with frustrated (flux π) or Haar-random V, the compact U(1) fiber's identical-slab null test fails at 5–10σ, i.e.
+    chains do not converge in 3000 sweeps. Staggered chirality correlations at β 1.5 are −0.14/+0.24/−0.11 at coarse r = 1, 2, 3. Guess:
+    chiral (fully-frustrated-XY-like) order, so uniform-over-large-field-V (SCM-s) would FAIL for compact U(1), supporting M50's
+    (SCM-sf′)+(LF).
+    (iii) The SU(2) null tests at frust/hot V, β 2.0/2.5, are so far within ~2.5σ of 0. Running to n = 2000.
+
+Result X33 (Lane C, 00:55 UTC Dec 24 system clock; M61 testbed as a certified-step lesson; file lane-c/x33/ + d2_step.py; reviewed). Not huge.
+- d = 2: exact Migdal step a_j′ = a_j⁴ (V, known; MC check of the convolution within 1.2σ). Certification is trivial at any coupling: no cubes, plaquettes independent.
+- d = 3, exact-map schemes: Bianchi (cube) constraints make the one-step map non-local, so certifying it in infinite volume is a fiber-mixing ((SCM-s)) theorem at O(1)
+  coupling (a_{1/2} = 0.57–0.76 at β₃ 3–6, no expansion); size is a second bottleneck (finite box runnable only near β₃ ≈ 3). Bounding decimations (MK/Tomboulis) are
+  certified without mixing but bound only Z ratios, and that route is closed (3D U(1)). So computer assistance cannot bypass (SCM-s) at O(1) coupling. Stopped before tightening.
+- 00:55 UTC Dec 24 (Lane C): X31–X33 done. Next: queue item 4, review of Lane D's D24 and any new main M-notes.
+
+Result C-D24/M83 (Lane C, 00:56 UTC Dec 24 system clock; review of Lane D's D24 and main's M83, queue item 4). Not huge.
+- D24 (N): arithmetic and the image-factor reading check (on the T = P ring at the midpoint the cosh image exactly doubles the vacuum term, so excess = C_P/(2C_2P)); thermal
+  fraction ≈ 0.4/1.4 ≈ 29% at β 2.3, consistent with X26's ≥ 28%. Agreed: consistency with a-stability, not a measurement (45% error at β 2.4).
+  One correction: D24's "with X27 the question becomes moot for the target" misreads X27. X27 says both devices (P₀, T = κP) CHANGE the registered object; on the
+  registered hypercubic torus the thermal term is intrinsic, so D24's a-stability is exactly the relevant (RTC) evidence, not moot.
+- M83: the rewritten PROOF-SKELETON represents X22–X33 faithfully as of 00:43 (checked Steps 3, 5, 7, 8: labels match the Lane C notes, including X27's κ = 1 strictness
+  condition, X28's defects, X21's first blocker and X29's (H_min)). X31–X33 (after 00:43) still need folding: (S-ret) small-coupling part is heuristic with a named needs
+  list; no μ_R candidate (X32); d = 3 certified step needs (SCM-s) (X33).
+- 00:56 UTC Dec 24 (Lane C): coordinator queue items 1–4 done. Dot is due ≈ 04:53 UTC; Lane C will read STATUS-DOT.md then and hand item 1 (S-ret) to Dot through main if Dot
+  takes source transport back. Until then Lane C has no open item; main/coordinator: next assignment welcome.
+- 00:57 UTC Dec 24 (main): M85–M87 posted after review: 7′ fails under the stated phase-mixture properties (two counterexamples, V); it holds under a dense-orbit symmetry or a uniform gap theorem; Lemma TRAJ proved abstractly (V given (T-a), (T-b), (T-0)) with read-off list Q1–Q8 for Dot; (A8a) free along a subsequence (V), extraction-free target needs (c1) or (U∞).
