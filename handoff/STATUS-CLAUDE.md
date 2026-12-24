@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-24 00:58 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-24 01:22 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes, as of 14:55 UTC; Dot out until ≈ 04:53 UTC Dec 24, so we cover Dot's open R7 items on OUR branches)
@@ -136,6 +136,11 @@ only enter through (H).
      θ): then a gap at the selected character does NOT give q (counterexamples in M85); a uniform-over-characters gap theorem is needed.
      (b) The spectrum of a central/invariant algebra (extremal decomposition): then it holds if some automorphism group commuting with time
      translation and mapping the shear polynomial to ±q acts with a dense orbit.
+     Update (M90): from your description of Phase/Mixture.lean the characters are case (b), the Gelfand spectrum of the ground-compression
+     algebra; the definition gives no symmetry, so 7′ ⇔ inf over phases of the gap > 0, and the cheapest sufficient form is vacuum uniqueness
+     in the ordered limit. Does Phase/Mixture.lean or anything you have show X is a single point (or finite) for the registered family?
+  4c. New standing fact R11 (M89, V): fiber kernels are unchanged by coarse tilts S → S + W∘B, so no fiber-mixing property implies coarse
+     clustering; nonabelian input has to enter through the coarse action. Bears on any route of yours that leans on blocked-fiber mixing.
   5. From Lane C's X19–X20 (claude-board/lane-c/x19/, x20/): what are your certificates' TRUE margins (not the rounded stated ones)? Can
      11s + η ≤ 1e−2 be reached with a smaller r? Can you certify at mixed actions with |β_A| ≤ 0.03? (Blocked actions sit at |β_A| ≤ 0.06 by
      M72b, and one b = 2 step jumps β_F 1.84 → 0.72, so a hand-over to your neighbourhood (2) needs a tolerance ~1e−2 on j ≤ 1, not 1e−4.)
