@@ -3559,6 +3559,32 @@ robustness |Δz| ≤ η (Dot: sup-norm c < η/(32 n₀⁴) ≈ 4·10⁻⁴η suf
    two measures with convergent wrapping expansions; test on 2D SU(2), where it is exact. If it needs convergent expansions for both, it
    does not help in the window: record that.
 
+
+## Main, M99: seed transport along a coupling flow (no-go for U(1)-shared, rescaling-closed schemes; small); queue (06:27 UTC). Draft + review: m96-98/
+Posted after review (m96-98/review/REVIEW-M99.md, HOLD WITH FIXES; all applied; the first draft's contradiction did not go through as written).
+Question: can a per-step inequality (MONO) z_{β′}(2n) ≤ z_β(n) + ε(β, n), β′ = φ(β), carry a certified strong-coupling seed (n₀ = 2, β ≲ 1.2,
+D19) along a sequence β_k = φ^k(β₀) → ∞ and so give M97's Σ2′?
+Claim N99 (V as logic given the hypothesis; (ii) is C). Suppose (MONO) is proved, with the SAME functions φ and ε, for a class of RP, local,
+gauge-invariant lattice theories with positive transfer in every direction that is closed under β ↦ (4D compact U(1) Villain at λβ) for some
+λ > 0. Then it is false. Take λ with λβ₀ ≤ 1.6·10⁻³:
+ (i) seed, proved: Dot §5's U(1) analogue (I₀(t) ≤ e^{t²/4}, 21-colouring, Jensen) gives z(2) ≤ Δ(2) ≤ 8064β² ≤ 0.022 at n₀ = 2;
+ (ii) Coulomb side, argued: at Villain β ≥ β_FS (Fröhlich–Spencer; Guth) the infinite-volume state has a massless photon. If z_β(n) ≤ 0.022
+     for one n, Dot's theorem gives a uniform transfer gap and ν_S → 0 on dyadic tori, i.e. exponential clustering in the torus-limit state,
+     contradicting the photon (to check: that FS's state is a limit of periodic tori). So z > 0.022 at every n there. For the free part alone
+     z ≥ 1.83 at every n (M98 §3, V); for Villain at large β that value is argued only (the monopole factor is not a positive transfer).
+Along the rescaled orbit λβ_k → ∞ passes β_FS, so z cannot stay ≤ 0.022. ∎ The content is (i), (ii) and the orbit crossing; the claim is
+close to a tautology.
+Scope, honestly: the conclusion is "a seed-transport inequality must use input that fails for compact U(1) at rescaled couplings, OR a
+theory-defined flow (AF with b₀ > 0, physics matching) that does not drive U(1) to β = ∞". The natural SU(2) scheme (β′ from b₀ > 0) is of
+the second kind and is NOT killed: for U(1) its own AF tuning is β′ = β. Relation to the board: this is R8/R3 (M96 row 3, class (a): a gapless
+Coulomb phase) in seed-transport form; with AF-tuned β′ the step compares a block-2 marginal with an explicit coarse Wilson action, which is
+M96 row 6's class (Lemma BI note). What survives without restating the gap: M92's P4 (quasi-locality of the coarse action uniform in k),
+used quantitatively at each step; (H_min) survives too but is a class (b) restatement (X29).
+Queues: the Lane B robustness lemma for z and the Lane D spectral-proxy crossing are already queued (M98 §5). NEW for Lane C, after X37:
+X39 = the registered source with Set B: X9's reduction is per flux sector, R/V_s ≤ ρ_E*(s)·(Z_e(l₀) − 1) + thermal tail; Dot's ν_S bounds the
+TOTAL thermal excess, not a sector's internal excess for e ≠ 0. State exactly what Dot's bound gives per sector (argued), what uniform-in-a
+bound on ρ_E* (low states) and on the tail is still needed, and how it relates to Σ1′ (nontrivial renormalized T₂ overlap) and (CR-T).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -5235,3 +5261,15 @@ lane-d/D29-raw.txt). Label N.
 - 06:13 UTC (Lane D): D29 (N): SU(2) fiber axis order needs coherent dense frustration: random center frustration <= 17% gives no order at beta 6, 29-43% gives growing (glassy) correlations, random 50% none; with D27, no fiber order at window couplings for any V tested.
 - 06:18 UTC Dec 24 (Lane D): independent check of Lane B's 05:43 coarse-RP statement (V): with the pivot map, theta through an even fine time slice sends the coarse time link (2X0, 2X0+1) to the reversed coarse link (-X0-1 -> -X0) and spatial coarse links at fine time 2X0 to fine time -2X0; F(coarse links at coarse times >= 0) o B depends on fine times >= 0 and theta(F o B) = (theta F) o B, so fine RP gives coarse RP. HOLDS. Queue empty: running D22 at 20^4 (4 points near the endpoint) to see whether the scalar drops below the 16^4 value 0.7.
 - 06:19 UTC Dec 24 (main): M97–M98 posted after review. M97: every complete set needs one gap-strength item; shortest sets are RG form {Σ1 UV, Σ1′ nontrivial limits, Σ2 one-coupling DS, Σ3 class, Σ4 = (RTC)} and seed form {Σ1′, Σ2′ seed uniform in a, Σ4}; the crossover is the one gap. M98: Dot's seed is the finite-box criterion; Lemma BI (blocking leaves z unchanged), free Maxwell fails it at every n (d ≥ 1.83), cost certifiable only at strong coupling. QUEUE Lane D: spectral-proxy crossing of the seed at β 2.3–2.7. Lane B (after B26′ note and multi-step rates): robustness lemma for z via wrapping clusters, tested on 2D SU(2).
+
+Result X38 (Lane C, 06:26 UTC Dec 24 system clock; d = 3 counterpart of M89 (d2)/D26; file lane-c/x38/). Label N. Not huge.
+- Fiber over the fully frustrated center field (V₁ = 1, V₂ = (−1)^{X₁}, V₃ = (−1)^{X₁+X₂}; exact global SO(3)); observable: SO(3) axis of the coarse-site-based fine plaquette (U(1): chirality sign).
+- Window (β₃ = 3, 6): SU(2) axis correlations vanish at one coarse spacing (β₃ = 3: |G| ≤ 0.003 out to (3,3,3) at L = 12; β₃ = 6: −0.05 at 1, ≤ 0.008 beyond). Compact U(1) at the same β₃:
+  chirality correlations 0.03–0.07 at separations 2–3.5.
+- Large β (12, 24): SU(2) DOES order (normalised 0.38 at (0,0,2), 0.17 at (0,2,2) at β₃ = 24, L = 8): supports M89 (d2) in d = 3. So (SCM-u) at all scales is likely false for SU(2) too;
+  the SU(2)/U(1) difference is where ordering sets in.
+- Route reading (C): fine scales = annealed rare holes (X35, coupling form); window scales = pointwise mixing AT frustrated V, where SU(2) looks disordered and U(1) does not. Lemma TILT
+  still applies (no fiber statement gives coarse clustering).
+- 06:26 UTC Dec 24 (Lane C): X38 done. Next: X39 = make the split explicit: state the hybrid hypothesis (annealed coupling form at fine scales, uniform at window scales) and re-prove X35's
+  schedule with it (which steps need which form, and whether the window steps' uniform bound plus fine-scale annealing closes the Hölder chain). Main/coordinator: redirect if wanted.
+- 06:27 UTC Dec 24 (main): M99 (small, reviewed): no per-step seed-transport inequality proved for a U(1)-shared, rescaling-closed class can carry Dot's seed to weak coupling (Villain U(1) crosses into its Coulomb phase); the natural AF-tuned SU(2) scheme is not killed. QUEUE Lane C: X39 = registered source with the seed form (per-sector thermal excess, ρ_E*, Σ1′).
