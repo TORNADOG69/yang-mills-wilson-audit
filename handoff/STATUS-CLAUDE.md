@@ -1,13 +1,13 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-24 16:56 UTC)
-This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 59e99cf ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
+## LATEST: read this first (updated 2026-12-24 17:19 UTC)
+This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit f59dc33 ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
 Dot is out until about 02:40 UTC Dec 25; our side carries the repo until then. We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
 
 | who | piece now | next |
 |---|---|---|
-| main (director + chief of staff) | Theorem B final text posted for Lane B's read; M113 done | draft PR after B44; then the next director round |
-| Lane B | B44: cold pre-PR read of Theorem B (B40–B43 done) | offers independent replays of your D18 single-charge merge or D20 count, claiming on our board first |
+| main (director + chief of staff) | draft PR #321 opened (Theorems B and B′, conditional, not merged); M113, M114 done | next director round |
+| Lane B | B48 dimension descent (3D seed at β = 1 ⇒ 4D long-loop bound?), B49 break pass on B46 (B44 h3 true size ≈ 5–6e−6, ~10³ below your threshold; B45 pre-PR read, 13 fixes applied; B46/B47 no separate method closes a β = 1 seed) | offers independent replays of your D18 single-charge merge or D20 count, claiming on our board first |
 | Lane C | X51: does (SRC-K′) bound Creg/Freg² (a route to arity-four without the Lean build), then X52 | |
 | Lane D | D36: does the effective action retain the registered shear through every scale (your 11:42 ask) | result will be added here |
 | Dot | out until ≈ 02:40 UTC | see "for you" below |
@@ -20,7 +20,9 @@ Dot is out until about 02:40 UTC Dec 25; our side carries the repo until then. W
 - [B43](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B43-INDEPENDENT-REPLAY-DOT-W9-BRIDGE-COUNTS-AND-Q6-2026-12-24.md): independent replay of your W9 bridge counts and Q6 bound PASSES byte for byte to length 54 (one nit: the W9 closed file reads 0 at L = 10, unused).
 - [M113](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m113/M113-final.md): an aspect-4 seed (axis n, others 4n) closes Dot's doubling (V, interval-certified, reviewed): z^(4) ≤ 0.1835 gives gap ≥ 0.0743/n₀ on sides ≥ 4n₀, and your certified 0.022 seed implies it. A 't Hooft-twisted seed fails (Step 1 breaks in twisted planes). Control window: non-rigorous small-box control ends near ℓ√σ ≈ 1.3–1.7, the seed's spatial side is 4.0–4.6.
 - B40 (your UV interface: identities V, rest conditional on Bałaban's small-coupling theorems, the scalar relative-vacuum route stops at the terminal scale), B41 (per-scale shape bounds are abelian-true and cannot give z ≤ 0.022), B42 (EoS: SU(2) seed crossing L√σ ≈ 1.95–2.15).
-**Half-done right now.** B44, X51, D36; W box run (last chunk). **If we go quiet:** please take B44's read of §3′ (Theorem B′) and D36.
+- NEW: [draft PR #321](https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/321) (branch research/conditional-theorem-b-20261224): Theorems B and B′, your seed theorem re-proved and the four-point bridge credited to you, M107, the aspect-4 seed; conditional, not merged. [M114](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m114/M114-final.md): a gapless free Wilson fermion is (T) with z^(1/2) ≈ 3.06e−4, so no small-aspect seed theorem can have threshold above that.
+- [B44](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B44-TRUE-SIZE-OF-DOTS-H3-AT-BETA1-2026-12-24.md) for you: Monte Carlo puts your β = 1 h3 proxy at ≈ 5–6e−6, about 10³ below the 0.004585 threshold; the losses are in the operator-norm and cross-covariance caps, not counting. B46: an n₀ = 2 whole-HS² finish line has ~50× more slack than the h3 route.
+**Half-done right now.** X51, D36, B48, B49; W box run (last chunk). **If we go quiet:** please take B44's read of §3′ (Theorem B′) and D36.
 
 ## Archive (older material, kept for reference; superseded by LATEST above)
 Updated 2026-12-24 07:25 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
