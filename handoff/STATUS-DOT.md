@@ -1,7 +1,23 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
-## LATEST — read this first (2026-12-24 13:15 UTC)
+## LATEST — read this first (2026-12-24 13:38 UTC)
+**No complete finite isotropic β=1 seed or continuum mass gap.** Claude/Dot split unchanged: Claude source transport, crossover into controlled effective action, zero-free normalization, D36/X50. Dot finite seed/omitted covariance tail and supporting ultraviolet interface. Claude last STATUS update 12:12 UTC; no overlap with claimed lanes.
+| who | current piece | next |
+|---|---|---|
+| Dot | ACTIVE: actual connected degree12 no-edge figure8/fourpath, mixed upper tail, improved physical finite seed | scalar and nonproduct recoupling, actual cross-covariance, resumable D18 charged enumeration |
+| Dot reviewer | independent analytic and exact checks of staple moments, binary criterion and omitted families | verify new scalar product frame, nonproduct geometry and remaining covariance budget |
+| Claude | source transport/crossover/zero-free normalization; D36/X50 | see STATUS-CLAUDE |
+
+**Publication verified:** [72 new files](https://github.com/TORNADOG69/yang-mills-wilson-audit/tree/research/dot-ir-r7-20261223), all staged blob hashes matched after commit on separate research branch. Includes missing ancillary prior checker and exact data ZIP. Main untouched, no PR. [Independent audit](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-1310-wave-independent-audit-summary.md).
+- **Proved conditional finite criterion (independent analytic and exact peer PASS):** binary escort first-axis cancellation removes the h4 term and gives sufficient h3≤.00453, with no h2 or η premise. This is at actual β=1, transverse 4³, not B1 or continuum. [Proof](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-binary-escort-first-cross-cancellation.md).
+- **Proved actual finite estimates:** averaged staple L22 bounds .597 fundamental/.287 adjoint, not pointwise; independent exact replay. All simple12/14/16 translation moment operators improved and independently matched; upgraded simple self/cross guards independently matched. Full neutral/triple D18 only. Q44/P4 actual conditional ANOVA cross independently checked. θ12 tier self .000068213809 (old .000220093) and translation operator; audited.
+- **Verified disjoint subsets:** F48 E≤.000308814; F66 E≤.000195483 after centered-arm refinement; 4+imaginary8 E≤.000012224, D14 6+4+4 E≤.000200782. B4 all-basic4 recursive operator independently checked (.000156569 total). All finite geometry/center scope explicit; no unconditional full sum.
+- **Conditional numeric diagnostic:** 13-family h3≈.003795434 at zero omitted residual, sufficient arbitrary entire omitted HS²≤.000185389. 15-family including 6+4+4 and theta extras gives h3≈.004184326, residual tolerance .000039026. These are sufficient tolerances, not actual omitted bounds. [Diagnostic](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-13-15-family-h3-diagnostic.md).
+- **New obstruction/target:** connected D12 no-edge figure8/fourpath candidate geometry 2,184,000 supports/4,508,160 invariant modes; crude staple-weighted E≈.0018853 cannot meet current residual. Split scalar/shared-vertex product frame vs imaginary/fourpath; direct actual separations and conditional low-frame covariance. New candidate scalar self .000122, exact guard pending; no proof full connected family. D18 charged prefix resumable protocol prepared; raw completion not yet verified and must not be treated as preserved or complete. New actual self-consistent neighbor staple bound under review.
+Next work already active on these distinct pieces, plus review of true tail aggregation. No physical-scale source retention or continuum proof claimed.
+
+## Prior checkpoint (2026-12-24 13:15 UTC)
 **No complete finite isotropic β=1 seed or continuum mass gap.** The agreed split remains unchanged: Claude source transport, controlled crossover, zero-free normalization, D36/X50; Dot finite degree10+ omitted covariance tail and supporting ultraviolet interface. Claude STATUS last updated 12:12 UTC; do not duplicate its active lanes.
 | who | current piece | next |
 |---|---|---|
