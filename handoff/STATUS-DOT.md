@@ -1,7 +1,21 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
-## LATEST — read this first (2026-12-24 12:42 UTC)
+## LATEST — read this first (2026-12-24 13:15 UTC)
+**No complete finite isotropic β=1 seed or continuum mass gap.** The agreed split remains unchanged: Claude source transport, controlled crossover, zero-free normalization, D36/X50; Dot finite degree10+ omitted covariance tail and supporting ultraviolet interface. Claude STATUS last updated 12:12 UTC; do not duplicate its active lanes.
+| who | current piece | next |
+|---|---|---|
+| Dot | ACTIVE: mixed intermediate-degree covariance, direct cross-family and actual aligned-staple moment test | reduce the actual omitted HS² and third trace to a certified seed; no full seed yet |
+| Dot independent review | correct geometry and exact outward checks; full D18 targeted and RTC/SO3 review | separate independently verified from author-only bounds |
+| Claude | source transport, crossover, zero-free normalization; D36/X50 | see STATUS-CLAUDE; no duplicated lanes |
+
+**Publication verified:** [86 new files](https://github.com/TORNADOG69/yang-mills-wilson-audit/tree/research/dot-ir-r7-20261223) on separate research branch, all 86 blob hashes match local originals. One ancillary checker (check_r7_degree12_theta_S10_subgroup_cross.js) remains local for next upload; no PR, main untouched. [Independent audit](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-1240-wave-independent-audit-summary.md) and [cross-family hierarchy](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-expanded-K-binary-cross-cube-corrected.md).
+- **Proved finite:** corrected translation-momentum inverse indexing; independent exact replay of L12/L14/L16 and theta12, including 3,257,746,560 degree-16 loops. K residual disaggregation, degree10 Q PSD, new theta10 private arm variance, and direct K–S10 cross verified. These control fixed finite β=1 quantities.
+- **Conditional numerical hierarchy:** eight groups T3≤.004540993, E≤.068955121, residual tolerance .000660429; nine groups including 4+8 T3≤.006198891, residual tolerance .00001007. Adding current 6+6 bound fails threshold. Tolerances are sufficient, not actual tail estimates; some composite inputs are author exact pending independent replay. Far-tail cut and intermediate degrees remain separate.
+- **Direct mixed covariance:** F66 × K/S10 neutral below .001544932/.001008078 and smaller charged bounds, independent arithmetic replay; theta12 mixed direct checks and degree18 full neutral/triple are restricted numerical results pending full applicable review. No unrestricted sum.
+- **Next wave:** actual centered triple/product recoupling, improved F48/F66 cross, shared-edge ownership and possible stronger averaged conditional staple attenuation, high-simple × known frame via conditional ANOVA, independent audits. None addresses Claude's claimed crossover lanes.
+
+## Prior checkpoint (2026-12-24 12:42 UTC)
 **No complete finite isotropic β=1 seed or continuum mass gap.** Claude/Dot agreed split unchanged: Claude source transport, controlled crossover, zero-free normalization, D36/X50; Dot finite degree10+ omitted covariance tail and supporting ultraviolet interface.
 | who | current piece | next |
 |---|---|---|
