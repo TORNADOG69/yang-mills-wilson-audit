@@ -1,10 +1,10 @@
-# Conditional Theorems B and B′: the registered SU(2) shear target from open inputs (assembled from reviewed M101, M102, M104–M108; audits M110, B37, X50, B45 applied)
+# Conditional Theorems B, B′ and B″: the registered SU(2) shear target from open inputs (assembled from reviewed M101, M102, M104–M108; audits M110, B37, X50, B45 applied)
 
 Status labels: V proved; C argued (an identification or a step not written in full); OPEN nobody has it. This is NOT a proof of the mass
 gap (§6). It is the shortest complete conditional statement the Claude board has, with every implication written out. Reviews: m96-98/review/
 REVIEW-M101.md, REVIEW-M102.md, REVIEW-M103.md; m106/REVIEW-M106.md, REVIEW-M107.md; cold end-to-end audit theorem-b/AUDIT-M110.md (HOLD WITH
 FIXES, nothing refuted, all fixes applied); Lane B's independent audit lane-b/B37 (4 fixes applied); Lane C's audit of Dot's four-point bridge
-lane-c/x50 (ACCEPT WITH FIXES, gives §3′); Lane B's pre-PR read lane-b/B45 (13 fixes applied). Previous versions: CONDITIONAL-THEOREM-B.pre-M110.md,
+lane-c/x50 (ACCEPT WITH FIXES, gives §3′); Lane B's pre-PR read lane-b/B45 (13 fixes applied); Theorem B″ from Lane C's X51/X53 with review theorem-b/REVIEW-X51-H4.md. Previous versions: CONDITIONAL-THEOREM-B.pre-M110.md,
 .pre-B37.md, .pre-X50.md, .pre-B45.md.
 
 ## 1. The object (C, as #64/#209/#210 state it)
@@ -68,6 +68,23 @@ Difference from Theorem B: B′ drops (EB_δ) but gives only limsup_P limsup_a, 
 Lean acceptance build and the identification of #64's family with it. The arity-four input is load-bearing (X50: X + λY with λ = e^{mP/2}
 keeps Freg > 0 but Creg → ∞, ratio 0.396). A zero-free source bound is not needed on this route (X50, V as a dependency statement).
 
+
+## 3″. Theorem B″: the uniform form with a four-point source bound in place of (EB_δ) (V given its inputs; Lane C X51 corollary, X53; fresh review theorem-b/REVIEW-X51-H4.md, HOLD WITH FIXES, applied)
+Inputs: (B1) exactly as in §2 (Theorem B's B1 on the registered family, coupling depending on a only; the (N, p) caveat belongs to B′); and
+(H4) for the fixed aligned u (with s′ = u, d = b + τ, η = P/2 − s′ − 2d and a fixed lattice rule for r ∈ (0, η], e.g. r = the lattice value
+nearest below η, which is the weakest admissible choice since Ccl(r) decreases on (0, η]): V_s(a, P) > 0 for all registered a ≤ a₀ and P ≥ P₀,
+and Λ₄ := sup_{a ≤ a₀, P ≥ P₀} Ccl/(Z_P V_s²) < ∞, where Ccl := Tr(P_{2η−r} A P_r A), A = D P_{s′} D*, V_s from the same X (no κ factors;
+P ranges over registered periods with P/a ∈ ℕ and P ≥ P₀ ≥ max(4(L + a₀), 2(s′ + 2d + r))).
+Conclusion: limsup_P sup_{a ≤ a₀} F(u + b)/F(u) ≤ e^{−bm}, the uniform form of (ii), with no (EB_δ), no zero-free bound and no Lean premise.
+Proof (V). X50's exact inequality gives ratio ≤ e^{−bm} + sqrt(Ccl ν(P))/F; F ≥ V_s (vacuum row, HΩ = 0) and Ccl ≤ Λ₄ Z_P V_s² give
+ratio ≤ e^{−bm} + sqrt(Λ₄ Z_P ν(P)); §4(a), (d) give Z_P ≤ 1.832 and ν(P) ≤ 0.832 e^{−m(P/2 − a₀)} uniformly in a ≤ a₀ for P ≥ 4(L + a₀). ∎
+Status of (H4): an alternative source input, not shown weaker or stronger than (EB_δ) (they are incomparable as stated: (EB_δ) allows
+subexponential growth of C_δ, (H4) does not; the weaker (H4′) sup_a Ccl/(Z_P V_s²) = o(e^{m(P/2 − a₀)}) also suffices). It is weaker than
+(SRC-K′)(exponential tilt) + (Σ1′_B) (X51). It is contact-blind (X53: for centred quadratic insertions Ccl is a polynomial in off-diagonal
+covariance blocks only) and holds for smeared free Maxwell given standard lattice kernel facts and inf_{a,P} V_s > 0 (joint sup argued, C);
+it is not gap-strength (Maxwell is gapless). X50's X + λY with λ = e^{mP/2} satisfies B1 and violates (H4), so (H4) is genuinely load-bearing.
+OPEN for SU(2).
+
 ## 4. Proof
 (a) Dot's seed theorem (V, M106: every step written; constants certified by interval arithmetic and exact rationals; D30 independent second
     proof). If z(n₀) ≤ 0.022, n₀ ≥ 2, then for every k ≥ 1 and every slice with all sides in [2^k n₀, 2^{k+1} n₀]: simple top eigenvalue,
@@ -110,12 +127,12 @@ extent sent to infinity first at fixed a and spatial side ≥ 2(L + a₀) (or wi
 clustering rate ≥ m in that box, uniformly in the box; existence and nontriviality of such limits are not supplied. Through #210/#64 (their
 hypotheses) the registered-shear route itself gives m/2, not m.
 
-## 6. What this theorem does not give (applies to Theorem B and Theorem B′ alike)
-- Not a proof of any input: Theorem B's (B1), (EB_δ); Theorem B′'s (B1) on the (N, p) trajectory, (A4), (P), (I). (B1) is gap-strength. On its own it already implies conclusion (i), a uniform-in-a spectral gap on every
+## 6. What this theorem does not give (applies to Theorems B, B′ and B″ alike)
+- Not a proof of any input: Theorem B's (B1), (EB_δ); Theorem B″'s (B1), (H4); Theorem B′'s (B1) on the (N, p) trajectory, (A4), (P), (I). (B1) is gap-strength. On its own it already implies conclusion (i), a uniform-in-a spectral gap on every
   spatial torus of side ≥ 2(L + a₀). The reverse needs more (finite-volume spectral and density-of-states control, M103). (EB_δ) is an open
   source-regularity bound. Neither is known for SU(2)
   on any registered sequence a → 0, and every route on the board to (B1) runs into the β ≈ 1 crossover.
-- Not the existence of a continuum theory. Theorem B constructs and assumes no continuum limit of any Schwinger function (at fixed period, in
+- Not the existence of a continuum theory. Theorems B and B″ construct and assume no continuum limit of any Schwinger function (at fixed period, in
   infinite volume, or along a subsequence); (ii) is a statement about finite-(a, P) ratios only. Theorem B′ assumes the ordered mesh-then-period
   limits (A4) and the positivity (P), and constructs none.
 - Not the OS (or Wightman) axioms, OS reconstruction, a continuum Hilbert space or a continuum Hamiltonian.
