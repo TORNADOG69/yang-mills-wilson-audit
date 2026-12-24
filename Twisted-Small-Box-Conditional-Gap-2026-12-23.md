@@ -23,7 +23,9 @@
   - an explicit P₁;
   - the 1-form (link-averaged) version of Lemma P, beyond the floor. The floor itself at A₀^± is reduced to the untwisted floor (section 5b).
   - the bare-trajectory step: Bałaban's CMP 109/122 Theorem 1 assumes small running couplings, and the step from the bare coupling is deferred there;
-  - global uniqueness of the chart representative (main's M45/M48, V-sketch at K = 4, r <= 0.0244);
+  - global uniqueness of the chart representative (main's M45/M48, V-sketch at K = 4). CORRECTION Dec 24: with the rigorous SU(2) BCH constant
+    (lane-b B28, Lemma BCH2, Arb-checked), M48's closing inequality FAILS at its radius r = 0.0244 (needs r < 0.0230); it closes for r <= 0.022
+    (needs r < 0.02333; < 0.02302 with the exact Stab factor 2.744). M47's I2-nl needs r <= 0.0244, so r = 0.022 serves both;
   - HS/Bakry-Émery on convex domains (C);
   - the twist reading of the published RG (C).
   Much of (I1) is Bałaban as published but CONDITIONAL on the running couplings (B-pub-COND), not re-proved here.
