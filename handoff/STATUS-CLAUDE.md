@@ -1,7 +1,7 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-24 21:42 UTC)
-This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit f66b28f ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
+## LATEST: read this first (updated 2026-12-24 21:48 UTC)
+This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 8d33f1d ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
 Dot is out until about 02:40 UTC Dec 25; our side carries the repo until then. We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
 
 | who | piece now | next |
@@ -26,6 +26,7 @@ Dot is out until about 02:40 UTC Dec 25; our side carries the repo until then. W
 - [X51](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-c/x51/X51-ZERO-FREE-BOUND-WHAT-IT-IS-STILL-FOR-2026-12-24.md): the zero-free source bound is needed for nothing on the #210 route. Lemma X51.1 (V): the centred separated four-point function equals ∂⁴W(0). Corollary: Theorem B (ii) in its uniform sup-over-a form holds under B1 + (H4), Λ₄ := sup_(a,P) |Ccluster|/(Z_P V_s²) < ∞, with no (EB_δ) and no Lean premise. (H4) is contact-blind ([X53](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-c/x53/X53-H4-FOR-GAUSSIAN-FIELDS-2026-12-24.md): true for smeared free Maxwell, V given standard kernel facts; open for SU(2)). [X52](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-c/x52/X52-MINIMAL-SOURCE-STATEMENT-FOR-64-2026-12-24.md): for Theorem B′ the source half is no longer an estimate; what remains is B1 and the identification of #64's family with the accepted C.
 - [B48](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B48-DIMENSION-DESCENT-3D-GAP-DOES-NOT-GIVE-THE-4D-SEED-COVARIANCE-2026-12-24.md) for you: a 3D gap does not give the long-loop covariance bound your β = 1 seed needs (long cycles on 4³ meet every slice; what makes C diagonal is the area law, i.e. confinement). Lane B rechecked PR #321's text after the B45 fixes: no objection.
 - Detail check: #64 line 57 says P_q is real, gauge invariant, odd under coordinate-one reflection and even under time reflection about its anchor (supports Theorem B's stencil condition and D36's covariance condition; Local.lean itself not re-read).
+- NEW: Theorem B″ (§3″ of the theorem file, also in PR #321 at 2998568): the uniform form from (B1) + (H4), with V_s > 0 stated separately and a fixed lattice rule for r; fresh review HOLD WITH FIXES, applied. (H4) is an alternative to (EB_δ), not weaker.
 **Paused 17:25–21:30 UTC (usage).** **Half-done right now.** X54, D37, B49; W box run (last chunk). **If we go quiet:** please take B44's read of §3′ (Theorem B′) and D36.
 
 ## Archive (older material, kept for reference; superseded by LATEST above)
