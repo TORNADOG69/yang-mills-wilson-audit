@@ -1,0 +1,25 @@
+# R7 purity: certified modest normalization improvement, tail still open
+
+Status: proved local conditional estimate and exact operator inequalities; NOT a full isotropic seed.
+
+At β_s=1 on a periodic 4³ slice, condition all edges exterior to a selected plaquette P. Every other spatial plaquette contains at most one of the four P edges; each P edge belongs to three other plaquettes. Thus the conditional P product law starts as four independent shifted SU(2) von Mises–Fisher factors with concentration t_i≤3, then tilted by exp(χ₁(P)/2). Edge inverses can be absorbed into centers. The distribution of the product before tilt is a shifted central convolution with Fourier scalar coefficients R_n=∏_i r_n(t_i), where r_n(t)=I_{n+1}(t)/I_1(t), n≥0. Its group density is Σ_n (n+1)R_n χ_n(G^{-1}U), for some G∈SU(2). The conditional expected χ₁(P) is strictly >.26 uniformly in exterior: let c=.26 and K(U)=exp(χ₁(U)/2)/∫exp(χ₁/2)dU. By character product χ₁χ_n=χ_{n+1}+χ_{n-1} (χ_{-1}=0) and scalar Schur integration,
+ E_prior[(χ₁-c)K] ≥ 2r₁(1)-c - Σ_{n≥1}(n+1)r_n(3)^4 |(n+2)r_{n+1}(1)+n r_{n-1}(1)-c(n+1)r_n(1)|.
+The bounds R_n≤r_n(3)^4 follow from monotonicity of each adjacent I ratio q_ν=I_{ν+1}/I_ν: q'_ν=1-q_ν²-(2ν+1)q_ν/t. Starts with q'_ν>0, and at any critical point q''_ν=(2ν+1)q_ν/t²>0, contradiction to first loss of positivity. 
+
+Numerical certificate is rational interval arithmetic, not extrapolation. For I_m(x), x∈{1,3}, take sum k=0..20 of (x/2)^(m+2k)/(k!(m+k)!), then upper tail ≤2 times term k=21. Ratios by positive interval division. Independently replayed using scaled BigInt floors at 10^30; interval outputs (rounded outward):
+r₁(1)∈(.24019372,.24019373); r₂(1)∈(.03922510,.03922511); r₃(1)∈(.00484309,.00484310); r₄(1)∈(.00048033,.00048034).
+r₁(3)∈(.56792364,.56792365); r₂(3)∈(.24276846,.24276847); r₃(3)∈(.08238671,.08238672).
+n=1,2,3 terms respectively <.2066, .0049, .000022. For n≥4 use r_n(3)≤(3/2)^n/(n+1)! directly termwise from the series and |∫K(χ₁-c)χ_n|≤2.26(n+1). Thus the n≥4 sum is bounded by Σ_n 2.26(n+1)^2[(3/2)^n/(n+1)!]^4 < .00019 (n=4 first term and ratio ≤ 5.0625/900=.005625). The margin is ≥ .48038-.26-.2066-.0049-.000022-.00019=.008668>0. Divide by the strictly positive E_prior K to conclude. No numerical sampling; no dependence on exterior.
+ 
+Now K_G gauge-projected normalized temporal kernel, μ=M/Z_s spatial measure, φ_i Haar orthonormal gauge basis with φ_0=1, weights λ_i. The top eigenvalue of T=M^{1/2}K_G M^{1/2} obeys λ₀(T)/Z_s≥E_{μ×μ}K_G = 1+Σ_{i>0}λ_i|Eμφ_i|² by constant trial in L²μ. The 192 distinct plaquette characters χ₁ are Haar orthonormal (private edge when distinct), each kinetic weight r₁(1)^4. Consequently λ₀(T)/Z_s>1+192(.24)^4(.26)^2>1.043. Thus previously sufficient E<exp(.011)-1≈.01106 for E=Σ_{i,j>0}λ_iλ_j|Covμφ_i,φ_j|² can be replaced by E<.01202, since compression on orthogonal complement of √M bounds Σ_{j≥1} λ_j(T)^2≤Z_s² E and .01202/(1.043)^2< exp(.011)-1. This modestly increases margin. 
+
+Also split positive weighted covariance C into H (leading length-4 modes) and R (rest). For PSD block matrix cross factors C_HR=C_HH^(1/2) U C_RR^(1/2) for contraction U (by Cauchy-Schwarz or regularization). Therefore ||C_HR||_HS²≤||C_HH||_HS ||C_RR||_HS by trace CS and Schatten ideal norm. Hence E≤(√E_H+√E_R)^2 exactly, no assumptions. If the independent candidate refined leading-frame bound E_H≤.0032 is verified, adequate tail-only goal is E_R<.00280, since (√.0032+√.00280)^2<.01202. Center parity further block-diagonalizes C into 8 winding parity sectors (μ and kinetic invariant under each Z2 hyperplane flip). Can apply the cross inequality sectorwise and sum, but without quantitative tail sector estimates this is not a complete seed.
+
+Remaining actual obstacle: rigorous E_R bound (and verify refined leading framing). Do not present .01202 threshold as an estimate on E. No external writes.
+
+## Actual high-label subset: higher-spin length-4 loops
+
+The high tail includes all four-edge loops carrying uniform spin label n≥2. There are 240 elementary/winding simple four-edge loops; their Haar-normalized characters χ_n are gauge basis vectors, eigenvalue r_n(1)^4. Distinct (loop,n) are Haar orthogonal by a private edge or character orthogonality. Let S denote exactly this high-label subspace, L the length-4 fundamental leading subspace, and R all remaining basis vectors. Since |χ_n|≤n+1,
+Tr C_SS ≤240 Σ_{n≥2}(n+1)^2 r_n(1)^4 <.005116,
+using the certified intervals for n=2,3,4 above and r_n(1)≤(.5)^n/(n+1)! for n≥5. The additional tail from n≥5 is <3e-16 per loop (bound first term times geometric ratio), comfortably within the margin. Therefore E_S=||C_SS||_HS²≤(Tr C_SS)^2<.0000262, for the actual normalized spatial measure with no archived certificate assumptions and no extrapolation. This is a quantitative actual tail subset rather than merely a criterion. The PSD cross estimate applies to three blocks too: E≤(√E_L+√E_S+√E_R)^2. If refined E_L≤.0032 passes, it suffices to prove E_R<.00229. Higher labels on four-edge loops alone are not the hard remaining tail; the larger support networks/cross blocks are.
+

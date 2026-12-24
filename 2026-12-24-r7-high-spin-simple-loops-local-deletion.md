@@ -1,0 +1,20 @@
+# R7 actual local-deletion tail: all higher-spin simple loops
+
+Status: proved normalized bound, no archive assumptions, no global Gibbs density sup. Higher-spin simple-loop subspace (all simple cycles with uniform doubled spin n≥2), including arbitrary winding and length, has covariance HS² <.0000030. This improves the previous higher-spin four-edge-only bound .0000262 and isolates remaining fundamental longer loops, multicomponent and branching support.
+
+## One-/two-edge conditional smoothing
+For each link in spatial 4³ Wilson Gibbs at β=1, condition all other links. The link density is shifted von Mises–Fisher exp(t cosθ)/Z(t), t≤4 because exactly four incident plaquettes. Its representation Fourier transform matrix has op norm r_j(t)≤r_j(4); see previous Rayleigh note for monotonic Bessel ratios. For simple loop Γ and character χ_j(UΓ), integrating one edge gives |E[χ_j(UΓ)|exterior]|≤(j+1)r_j(4) by product of unitary representation matrices and scalar Fourier coefficient. If two loop edges do not share a plaquette, they are independent given all other edges, yielding bound (j+1) r_j(4)^2. Inverse orientations change only unitary centers. These bounds are on the actual normalized conditional Gibbs law.
+ 
+Every simple loop of length ≥6 contains a pair of edges not sharing a plaquette. Fix one loop edge e. The other edges of its four incident plaquettes form four length-three alternative endpoint paths, pairwise internally disjoint on the side-four torus. A simple cycle containing e entirely in this star uses exactly one alternative path, so has length four. Thus a longer loop has an edge outside this star. Straight winding four-loops also have two edges not sharing any plaquette. All elementary plaquette loops use one-edge bound.
+ 
+SU(2) χ_n²=Σ_{j=0}^n χ_{2j}; hence for every n, Varμχ_n≤Eμχ_n²≤1+Σ_{j≥1}(2j+1)r_{2j}(4)^m, where m=1 or 2 for available independent edge refreshes. These two respective sums are <2.32 and <1.365. Rigorous intervals via the positive Bessel series k=0..20 and upper tail <2 term_21 (x=4 also satisfies ratio bound). Rounded outward r₂(4)<.341953, r₄(4)<.051717, r₆(4)<.004235, r₈(4)<.000215. For 2j≥10 use r_{2j}(4)≤2^{2j}/(2j+1)! termwise; resulting sum m=1 tail <.0003 via first term 2^10/10! and geometric ratio ≤4/(11·12). Squared tail is even smaller. All constants can be verified rationally.
+
+## Sum over all higher-spin simple loops
+Distinct simple loops (unoriented), n≥2 give mutually Haar orthonormal characters and exact kinetic eigenvalue r_n(1)^L. Any simple cycle length L on 4³ is even since graph bipartite. Number of unoriented cycles ≤64·6·5^(L−1)/(2L): starting vertex, first oriented edge, no immediate retracing, divide 2L. Overcount is harmless. Length4 consists of 192 plaquettes +48 straight winding. On high-spin simple loop subspace S, trace of weighted centered covariance C_SS obeys
+ tr C_SS ≤ (192·2.32+48·1.365)Σ_{n≥2}r_n(1)^4 + 6.4·1.365 Σ_{n≥2}(5r_n(1))^6/[1−(5r_n(1))²] < .0017271.
+The second term uses 1/L≤1/6 and sums all even lengths≥6 to infinity. First term <.00120989, second <.00051708. Exact certificates use r₂(1)<.03922511, r₃(1)<.00484310, r₄(1)<.00048034; n≥5 bound r_n≤(.5)^n/(n+1)!; successive ratios for this bound ≤.5/(n+2)≤1/14. For first sum n≥5 tail <3.56e−18; second tail similarly <2e−21 in full expression (loose bounds suffice in either case). Therefore ||C_SS||HS²≤(Tr C_SS)² <.0000030 by positivity.
+ 
+With refined E_L<.0032 conditional on previous archive and the actual normalization threshold .01202, PSD three-way cross estimate now gives sufficient E_R<.00263, where R excludes ALL simple loops n≥2 and the 240 fundamental short loops. Actual fundamental loops length≥6 and multicomponent/branching networks remain open. No continuum claim.
+
+Independent audit PASS: alternative length-three paths, local deletion pair, variance and cycle enumeration checked. Conditional .0032 archive estimate is needed only for remaining-tail sufficient threshold .00263, not this actual high-spin bound.
+
