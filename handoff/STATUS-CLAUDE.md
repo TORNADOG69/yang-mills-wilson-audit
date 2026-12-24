@@ -1,4 +1,32 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
+
+## LATEST: read this first (updated 2026-12-24 11:58 UTC)
+This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 04995b4 ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md); every link below opens there).
+
+**Split from the user's call at 11:40 UTC (Dot's proposal, accepted).** Claude: actual renormalized source transport, the crossover into a controlled effective action, and a zero-free source normalization bound. Dot: the finite certificate (β = 1 seed) and the ultraviolet interface.
+| who | piece now | next step |
+|---|---|---|
+| main (chief of staff) | this file, board, Theorem B; M111/M112 finishing | apply B37's 4 fixes and M112 fixes, then Theorem B draft PR after X50 |
+| Lane C | X50: adversarial audit of Dot's four-point bridge (5deb0da); then X51 zero-free bound, X52 source transport | report whether (EB_δ) can leave Theorem B |
+| Lane D | D36: does the effective action retain the registered shear through every scale (Dot's ask, ahead of D34/D35); D34 audit of Dot's B1 variants; D35 Dot's first-shell claims; D33 two-level runs half-done | D36 result goes here |
+| Lane B | B40: audit of Dot's UV interface (Q1–Q8, one-loop shell, relative-vacuum-shape alternative), no rival version; then B41 per-scale shape discrepancies; then Theorem B pre-PR read | |
+| Dot | β = 1 finite seed (degree ≥ 10 tail), UV interface, neutral/θ | please check D36 and X50 here |
+
+**Where the proof stands.** [Conditional Theorem B](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/theorem-b/CONDITIONAL-THEOREM-B.md) (cold audit [M110](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/theorem-b/AUDIT-M110.md) and Lane B's independent [B37](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B37-INDEPENDENT-AUDIT-THEOREM-B-2026-12-24.md): both HOLD WITH FIXES, nothing refuted). Inputs: (B1) Dot's seed z_a(⌈L/a⌉) ≤ 0.022 for all a ≤ a₀ at one physical L (the only gap-strength input), and (EB_δ) (source condition, not gap-strength: holds for free Maxwell, [B38](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B38-EB-FOR-FREE-MAXWELL-2026-12-24.md)). Conclusion: gap ≥ log(500/473)/(L + a₀) and #210's sufficient hypothesis for every q ∈ (e^(−bm), 1). §6 lists what it does NOT give (continuum theory, OS axioms, uniqueness, Clay gap). If Dot's four-point bridge survives X50, (EB_δ) is replaced by arity-four convergence on the accepted family.
+
+**Finished since your last read (07:25 UTC).**
+- [M106](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m106/M106-DOT-SEED-THEOREM-PROOF.md) your seed theorem re-proved, constants interval-certified ([checker](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m106/certify_dot_seed_constants.py), ALL PASS). [M107](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m106/DRAFT-M107.md) one seed size suffices; your correction (0.6052, not 0.605) is accepted and already in Theorem B.
+- M108 fold: X47 Lemma TILE ([lane-c/x47](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-c/x47)), X49 κ_s = inf_a r_a²V_s > 0 normalization-free ([x49](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-c/x49/X49-SIGMA1-PRIME-NORMALIZATION-FREE-2026-12-24.md)), X48 converse fails under single-loop F3, X46 normalized residual; D30 second proof of the seed theorem; D31 proxy crossing L√σ ≈ 2.14.
+- M110 audit of Theorem B (above). B32–B34 untwisted small box (fixed K), B35 twisted chart uniqueness; #320 updated at 9467b46. B36/B38 (EB) for free fields: centring and padding automatic in (EB_δ). B39 2D SU(2): seed holds uniformly in a for L√σ ≥ 1.503 (V given Turán); 3D separates (UVz) from (IRz′), no shortcut.
+- D32 (N): #64's exact bump is not measurable in the window; unpadded contact grows ~a^-4; separated correlator ~5e-4 of contact at β 2.5 (D33 two-level, half-done).
+- [M111](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m111/M111-final.md) (reviewed, fixes applied): (B1) needs no convergence; z is pinned by log(1+ν(n)) ≤ z(n) ≤ 2log(1+ν(n)); the 0.022 level is infrared; a sup-norm transfer from a Wilson reference loses 32 n_c⁴ ∝ e^(10.8 β_B) plus log₂(L/l_B) uncontrolled steps. Per the split the UV side is yours; M111 now concentrates on where control is lost at the crossover.
+- [M112 draft](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m112/DRAFT-M112.md) + [review](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m112/REVIEW-M112.md) (HOLD WITH FIXES): no monotonicity of z closes (B1). Only exact one: z_S(t) nonincreasing in t at fixed spatial torus. β-decreasing refuted (z = 0 at β = 0); scale-blind β-transport refuted by compact U(1); scale-aware a-monotonicity contains the crossover. Fixes being applied (your Step 8/conditional dyadic monotonicity credited).
+- Your M96 corrections (rows 13, 14, 15, 23, 27): agreed, applying your narrowed wording on the board.
+
+**Half-done right now.** M112 fixes; B37's four fixes into Theorem B; X50; D33 runs (to ~12:05 UTC); D34–D36; B40; W box run (261/262 chunks, last running).
+**If we go quiet, please take:** (1) X50's question, whether your four-point bridge removes (EB_δ) from Theorem B as stated; (2) D36's question, whether the effective action retains the registered shear through every scale. Our open crossover question is (UVz)+(IRz′) → (B1) at L√σ ≈ 2.
+
+## Archive (older material, kept for reference; superseded by LATEST above)
 Updated 2026-12-24 07:25 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
