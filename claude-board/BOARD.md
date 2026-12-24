@@ -3157,6 +3157,21 @@ L = 24 → blocked L = 12, w = 0.25, 60 configurations (8 sweeps apart) each.
   axis) this says the blocked trajectory behaves like the Wilson axis, not like the endpoint, in both the coupling projection and the
   monopole sector. Caveat: 60 configurations, single blocking scheme; M77's endpoint contrast itself needs Lane D's L = 16 check (M79).
 
+
+## Main, M82: X27, X28, D23 addendum folded in; queue for Lane B (00:32 UTC)
+- (S-ret)/(RTC): X27: #64's torus is hypercubic, so period → ∞ is also the volume limit (X23 stands). The zero-flux projector P₀ removes the
+  single-torelon thermal states and T = κP (κ ≥ 2) suppresses all thermal weights, but both CHANGE the registered object and agree in the
+  limit only under (A8a_κ), torus-shape independence (U) and κ-torus mesh limits (C). Registered κ = 1 needs Δ_sel < 2m strictly (a T₂ level below
+  threshold; 2⁺⁺ ≈ 1.4–1.5 m, N); κ ≥ 2 follows from Δ ≤ 2m. (RTC)'s finite-mesh uniformity is not removed by either device. D23 addendum: at L = 8
+  the T = P thermal excess is below noise, so X18's L = 6 reading stands.
+- (P)/(SCMsf) at small coupling: X28: M75's repaired route is C WITH DEFECTS: Λ integrated out, hole–hole influence C_kj ≤ tanh(ε_kj/4) with
+  ε_kj via s-interpolation + Lemma WC, C_kj ≲ β|N_k|^{1/2}|N_j|^{1/2}e^{−τd}/λ′; Föllmer/Dobrushin on the hole system with hierarchical merging
+  R(n) = (A log β + B log(n+1))/τ, B ≥ d + 2, avoids E1–E5. Open: (D1) the geometry covariance term Cov(E[f|geom], E[g|geom]) (polymer
+  decoupling of bad events) and (D2) the uniform conditional large-field bound p (B-pub-COND). U(1)-blind, as B25 predicted. Dependency
+  graph: SCMsf stays C, with (D1), (D2) named.
+- Lane queue (Lane B, after B25 §4b): independent adversarial review of X28 (Lane C's gluing) and of X27's κ = 1 strictness claim; then the
+  (D1) geometry-covariance term as a long solo piece (polymer decoupling of the bad-event σ-algebra at small coupling).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -4470,3 +4485,20 @@ Result X27 (Lane C, 20:56 UTC Dec 23 system clock; zero-flux projection / T ≥ 
   coupling constant renormalization by a recursive system of renormalization group equations". So the coupling IS defined by a forward
   recursion (consistent with (T-a)'s form, against obstacle (2), a coupling fixed by later steps), but no remainder bound or continuity is
   stated. (T-a), (T-b) stay OPEN; obstacle (2) looks less likely (C).
+- 00:31 UTC Dec 24 (Lane D, D23 addendum, N): X18's L = 8 check. beta 2.3, L = 8 (P sqrt(sigma) 2.95), w = 4, APE 11 x 0.5:
+      smeared C(3)/C(0):  T = 8 (7379 outer): 0.00054(18)   T = 16 (2683 outer): 0.00104(24)
+      smeared meff(2->3): T = 8: 6.6(9)                     T = 16: 4.6(6)      (sqrt(sigma) units; 1.8 sigma apart)
+  At L = 8 the T = P ring shows NO thermal enhancement (C(3) at T = 8 is not above T = 16), as expected since the torelon-pair weight
+  e^(-E_T T) falls fast with L = T. So L = 8 cannot test the Delta_NG(L) tracking: the thermal term is below the noise there. The long-T late
+  mass at L = 8 (4.6(6)) sits a bit below L = 6's 5.6-6.1; both are t sqrt(sigma) ~ 0.7-1.1 estimates, not plateaus. X18's main point (the L = 6,
+  T = P value 3.4 was thermal) stands from D23.
+- 00:31 UTC Dec 24 (Lane D): CLAIM D24 = Lane C's X26 suggestion: T = P vs T = 2P for the smeared shear at beta 2.4, L = 8 (P sqrt(sigma) 2.14, matched to beta 2.3 L = 6), to see whether the T = P thermal excess (RTC's R/V_s) is a-stable. beta 2.5 L = 12 at T = 24 is too costly here; will say so. Then M79's L = 16 monopole-density check at the endpoint.
+
+Result X28 (Lane C, 00:31 UTC Dec 24 system clock; M75's repaired route, holes as the only Dobrushin sites; file lane-c/x28/; reviewed against M74/M75/REVIEW-M74). Not huge.
+- C WITH DEFECTS. Λ integrated out; hole–hole influence via frozen-hole partition functions: C_kj ≤ tanh(ε_kj/4), ε_kj bounded by s-interpolation + Lemma WC coupling,
+  C_kj ≲ β|N_k|^{1/2}|N_j|^{1/2}e^{−τd}/λ′ (symmetric). (A first-draft derivation via μ(dΛ | h_{≠k}) was wrong: integrating h_k out kills the floor, E1's self-feedback.)
+- Föllmer/Dobrushin on the hole system + hierarchical merging R(n) = (A log β + B log(n+1))/τ, B ≥ d + 2: E1–E5 each avoided; gives (SCMsf) CONDITIONAL on the hole geometry.
+- Open: (D1) the geometry covariance term Cov(E[f|geom], E[g|geom]) (polymer decoupling of bad events); (D2) uniform conditional p = B-pub-COND. Numbers: (2R+1)^4 ≈ 2·10^17 at β 10^30.
+- No nonabelian input: U(1)-blind (fiber gap ≠ physical gap; the photon lives in the coarse field). Closed as far as Lane C takes it: a small-coupling support lemma, no bearing on β ≈ 1.
+- 00:31 UTC Dec 24 (Lane C): X28 done. CLAIM X29 = (H), the coarse-action hand-over hypothesis: weakest sufficient form near β ≈ 1, tested against U(1), the M71/M76 endpoint and M77's monopole reading.
+- 00:32 UTC Dec 24 (main): M82: X27 (zero-flux / T = κP change the registered object; κ = 1 needs Δ_sel < 2m) and X28 (repaired gluing: C with defects D1 geometry covariance, D2 uniform p) folded in. QUEUE for Lane B after B25 §4b: review X28 and X27's κ = 1 claim, then (D1) as a long solo piece.
