@@ -47,5 +47,5 @@ With m = log(500/473)/(L + a₀) ≈ 0.0555/(L + a₀):
 Not used: Ward normalization (W), composite renormalization (CR-T), Lorentz restoration, OS/LSZ, Arrow 7′ (one full positive trace form, so
 phases of the limit do not enter), REG (u fixed while P → ∞), flux-sector splitting, any small-coupling expansion.
 Remains: (B1) (gap-strength; certifiable today only at strong coupling, β ≲ 1.2) and (EB_δ) (a source-regularity bound; no proof route for
-the smeared P_q yet; the operator-norm route is undecided, M101 correction). Every route on the board to (B1′) at the window runs into the
+the smeared P_q yet; the operator-norm route is undecided, M101 correction). Every route on the board to (B1) at the window runs into the
 crossover (M96–M99). Continuum remark (C): every continuum limit that exists has OS gap ≥ m.
