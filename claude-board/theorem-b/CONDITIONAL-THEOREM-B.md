@@ -14,7 +14,8 @@ slab operator (#209, #210). #209: the filtered contrast is D_b(t) = Tr(S^{t−b}
 F(u) = U_l(s) = Tr(e^{−lH} D e^{−sH} D*), D = [T^b, X], with s = u − b and l = P − u − b − c₀, where c₀ ≥ 0 is the fixed physical time
 thickness carried by the two thick slabs (c₀ = 0 in X9's thin convention; a padding X → T^εXT^ε only changes c₀). U_l(s) = U_s(l) because
 D* = −D. Integrality (C, part of the identification): P/a, b/a, u/a ∈ ℕ along the registered sequence (P ranges over #64's "suitable" periods),
-and l₀ = θP is rounded down to the lattice. The torus is hypercubic: spatial side = time period = P (C; used in §4(d)).
+and l₀ = θP is rounded down to the lattice; the lattice stencil of h·P_q is time-reflection covariant about the slab centre,
+with the bump centre aligned to it (this is what makes X Hermitian and gives D* = −D, U_l(s) = U_s(l), |D_{n0}| = |D_{0n}|) [B37 fix 3]. The torus is hypercubic: spatial side = time period = P (C; used in §4(d)).
 Target (#210's sufficient hypothesis for this object; Theorem G): a q < 1 such that for every k ≥ 1 there is P_k with: for every suitable
 period P ≥ P_k (in particular every late extracted period of #64) and every registered a ≤ a₀ with P/a ∈ ℕ, the aligned watchpoint
 u = (k+1)b (b a positive integer, physical) has F(u) > 0 and F(u + b)/F(u) ≤ q. (Mesh first at fixed period, then period → ∞; volume = period.)
@@ -28,8 +29,11 @@ u = (k+1)b (b a positive integer, physical) has F(u) > 0 and F(u + b)/F(u) ≤ q
 (EB_δ) Source input (OPEN; X46's form). V_s := ‖e^{−sH/2}D*Ω‖² > 0 at every (a, P), and for each fixed physical s there are θ = θ(s) ∈ (1/2, 1)
      and δ = δ(s, P) ∈ (0, (θ − 1/2)P/2] (a fixed δ is allowed) with
          C_δ(P) := sup_{a ≤ a₀} ‖e^{−sH/2}D*e^{−δH/2}P_{≥1}‖²/V_s < ∞ and C_δ(P)e^{−m(1−θ)P} → 0 as P → ∞
-     (P_{≥1} = 1 − |Ω⟩⟨Ω|, defined by (i); C_δ is nonincreasing in δ; sup_a may be relaxed to limsup_{a→0}). A convenient sufficient form is
-     limsup_P (1/P) log C_δ(P) < m(1 − θ). Implied (M102) by (EB) ‖X′(1 + H)^{−k}‖ ≤ C_X V_{s₀}^{1/2} uniformly in a and P (padded X′ = T^εXT^ε)
+     (P_{≥1} = 1 − |Ω⟩⟨Ω|, defined by (i); C_δ is nonincreasing in δ; the sup over a ≤ a₀ is needed as stated, since (ii) and §1 take the sup over a ≤ a₀ independent of P and a
+     limsup in a would not control the finitely many coarser meshes as P grows [B37 fix 2]). A convenient sufficient form is
+     limsup_P (1/P) log C_δ(P) < m(1 − θ). Implied (M102) by (EB), stated modulo the commutant [B37 fix 1]: C_X := sup_{a,P} inf_f ‖(X′ − f(H))(1 + H)^{−k}‖/V_{s₀}^{1/2} < ∞
+     (padded X′ = T^εXT^ε; f ranges over bounded functions of H). D = [T^b, X] is blind to X → X − f(H), so centring and padding are automatic
+     in (EB_δ); without the inf over f, (EB) fails for an unsubtracted composite (‖X′(1 + H)^{−k}‖ ≥ |c_a| ~ a^{−2})
      plus (VF) V_s ≥ c(s)V_{s₀}, with C_δ ≤ 4C_X²c_k(δ)/c(s). (EB_δ) refers to (B1)'s m and P_{≥1}, so the two are stated together; neither
      is used under another name.
 
@@ -72,9 +76,10 @@ slab representation, the hypercubic torus and integrality (C, §1).
 Remains: (B1) (gap-strength; z_a(n₀) ≤ 0.022 can today be certified only at individual strong couplings (β ≲ 1.2, M96–M99); (B1) needs it at
 one physical size for every registered a ≤ a₀, i.e. for all β ≥ β(a₀), which no available method gives) and (EB_δ). By X47/X49 (M108) (EB_δ)
 follows from (SRC-K′): the smeared insertion's single-insertion generating function ζ is zero-free on a disc of radius r_a with r_a²V_s ≥ κ > 0
-uniformly in a, plus an infinite-volume analyticity bound on the interaction remainder; abelian-true (C: free Maxwell and the massive free
-field, Gaussian sketch in X47, not written out), not gap-strength, OPEN for SU(2). Every route on the board to (B1) at the window runs into the
-crossover (M96–M99).
+uniformly in a, plus an infinite-volume analyticity bound on the interaction remainder; abelian-true (the massive free field's (EB) is V, B36; free Maxwell's
+is V, B38, also at the g = 0 point of SU(2) on the colour-singlet space; the (SRC-K′) Gaussian sketch is X47) [B37 fix 4], not gap-strength, OPEN for SU(2). Every route on the board to (B1) at the window runs into the
+crossover (M96–M99, M111, M112). Under audit (Lane C, X50): Dot's four-point trace bridge (research/dot-ir-r7-20261223, 5deb0da) would
+replace (EB_δ) by B1 on the accepted trajectory plus separated arity-four convergence of the accepted family, with #210's per-period quantifier.
 Continuum remark (C): any subsequential continuum limit of normalized gauge-invariant Schwinger functions that exists, taken with the time
 extent sent to infinity first at fixed a and spatial side ≥ 2(L + a₀) (or with (EB_δ)-type thermal control for the observables used), has
 clustering rate ≥ m in that box, uniformly in the box; existence and nontriviality of such limits are not supplied. Through #210/#64 (their

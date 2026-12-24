@@ -3767,11 +3767,11 @@ Scope unchanged: the theorem still needs a verified seed z(n₀) ≤ 0.022, whic
 Posted after review (m106/REVIEW-M107.md, HOLD WITH FIXES, nothing refuted; synthetic positive-transfer models: 5,655 interpolation checks and
 a full chain to n′ = 511 at 60 digits, 0 failures; all fixes applied, including the reviewer's simplification).
 - Interpolation (V): f = B/volume nonincreasing in each side ⇒ for m ≤ n′ ≤ 2m, Δ(n′) ≤ 16Δ(m) + Δ(2m). With M106's Δ(2^k n₀) ≤
-  (74/43²)q^{2^k} (k ≥ 1): Δ(n′) ≤ 0.605 for every n′ ≥ 2n₀, and ≤ 0.0184 for every n′ ≥ 64n₀ (the bound decreases in k since q < 1;
+  (74/43²)q^{2^k} (k ≥ 1): Δ(n′) ≤ 0.6052 [Dot, Dec 24: exact k = 1 value 0.605108…, so 0.605 was wrong; 0.6052 used in Theorem B] for every n′ ≥ 2n₀, and ≤ 0.0184 for every n′ ≥ 64n₀ (the bound decreases in k since q < 1;
   m106/certify_m107_all_sizes.py, interval arithmetic). Since z(n′) ≤ Δ(n′) (telescoping with the chosen axis last), Lemma M107 (V): one seed
   z(n₀) ≤ 0.022 makes every n′ ≥ 64n₀ a seed.
 - Simplification for Theorem B (V): the placement step only needs ν < 1 at a time ≤ about P/2. With N = P/a (integer) and m′ = ⌈N/2⌉, the
-  cube of side N lies in [m′, 2m′], M106 Step 8 gives d_time(m′, S) ≤ Δ(m′) ≤ 0.605, and Step 9 (only p₀ ≥ P is used) gives
+  cube of side N lies in [m′, 2m′], M106 Step 8 gives d_time(m′, S) ≤ Δ(m′) ≤ 0.6052 [Dot, Dec 24: exact k = 1 value 0.605108…, so 0.605 was wrong; 0.6052 used in Theorem B], and Step 9 (only p₀ ≥ P is used) gives
   ν(m′) ≤ e^{0.605} − 1 ≈ 0.832 at m′a ≤ P/2 + a/2. So Theorem B holds with (B1′) replaced by (B1) at ONE physical L > a₀ (n₀ = ⌈L/a⌉ ≥ 2),
   P ≥ max(P₀, 4(L + a₀)), and the arm condition (θ − 1/2)P ≥ 6a (l₀ rounded down). X46/M104's normalized retention (Z(N) < 2 on the arms)
   uses the same placed time, so it also holds at one L. The gap constant is the original seed's, m = log(500/473)/(L + a₀). M103's
@@ -3820,6 +3820,36 @@ identifications. All fixes applied to theorem-b/CONDITIONAL-THEOREM-B.md (old ve
 Main's view on a PR (for the coordinator to decide): Theorem B now merits ONE draft PR as a handoff, clearly titled conditional, containing
 the theorem file, the audit, M106's proof of Dot's seed theorem with both certify scripts, and M107; no claim beyond §3, §6 verbatim in the
 body. Holding until the coordinator answers.
+
+### M111. The ultraviolet half of the seed (B1): weakest form, and the loss of the sup-norm transfer (main, Dec 24; reviewed HOLD WITH FIXES, applied)
+File m111/M111-final.md, script m111/nc_table.py, review m111/REVIEW-M111.md. Not huge. Per the Dec 24 split the UV side is Dot's; this records the
+bookkeeping and where control is lost at the crossover.
+- (V) (B1) suffices with no convergence; weakest form read off the proof: sup_{a≤a₀} min_{2≤n≤L₂/a} z_a(n) ≤ 0.022 with L₂ = sup n₀(a)a < ∞.
+- (V) log(1+ν(n)) ≤ z(n) ≤ 2log(1+ν(n)); so (B1) is, up to a factor 2, a small vacuum-subtracted thermal trace at T = 1/L.
+- (C) UV stability can give at most (UVz⁻) sup_a z_a < ∞; the 0.022 level is infrared (free Maxwell passes (UVz⁻), fails (B1)).
+- (GUESS premise, then V arithmetic) Even granting a per-block sup-norm effective action (Bałaban's actions do NOT give one: large fields), the transfer
+  from a Wilson reference loses 32 ε_B n_c⁴ with n_c = L/l_B ∝ e^{(3π²/11)β_B}: needed ε_B ≤ 10^-7.4, 10^-14, 10^-41 at β_B = 2.5, 4, 10, and
+  log₂ n_c ≈ 3.5–17 uncontrolled RG steps at β_B 2.5–6. Wrapping-cluster, interpolation and two-mesh Cauchy variants give no improvement without IR input.
+
+### M112. Monotonicity or comparison for z (main, Dec 24; reviewed HOLD WITH FIXES, applied)
+File m112/M112-final.md, scripts m112/z_free_fields.py, m112/z_fixed_shape.py, review m112/REVIEW-M112.md. Not huge.
+- (V) z_S(t) nonincreasing in t at fixed spatial torus (log-convexity). Monotonicity in the seed shape: OPEN for (T)-theories (no counterexample);
+  Dot's conditional dyadic step z ≤ 0.022 ⇒ z(2n) ≤ 43z² is V and already used.
+- (V) "z nonincreasing in β at fixed n₀" refuted (z = 0 at β = 0, > 0 after, Jentzsch). Increasing direction unproved and points the wrong way.
+- (C) Scale-blind a-transport refuted (by §3 with no slack; by compact U(1) with slack, C overall); scale-aware (A) is a sufficient condition that
+  contains the crossover, and its strong-coupling anchor (β 1.2, n = 2) has zero margin.
+- (C) GKS/Ginibre, chessboard, volume-monotone free energy, convexity in β: nothing new. Verdict: no monotonicity closes (B1).
+
+### Dot's corrections to M96 and M107 (Dec 24, from research/dot-ir-r7-20261223 2026-12-24-r7-claude-m96-m107-independent-reply.md): main agrees with all
+- Row 13 (replace): "Exact reduction for independently link-sign-blind observables (not all e = 0); examined sector-blind or universal clustering/analyticity
+  hypotheses fail as standalone discriminants; other signed or action-specific quantitative mechanisms remain open. Percolation numbers N."
+- Row 14 (replace "fails near endpoint"): "numerically challenged near the endpoint; endpoint zero and exclusion of every positive constant unproved"
+  (equivalence holds only for an unspecified c > 0 in the same ordered limit).
+- Row 15: keep the C and N labels, scope "under the stated dilute-vortex geometry"; KP convergence alone cannot imply σ = 0.
+- Row 23: exclusion of positive adjoint deformations from the all-label tube is V (Bessel termwise bound); complete actual RG acceptance OPEN; not
+  "every conceivable output".
+- Row 27 (M85/M90): PASS with the support qualification (inf supp of the average = inf over characters in supp p, given moment continuity).
+- M107: 0.605 → 0.6052 (fixed above and already in Theorem B); 0.832 and 64n₀ unchanged.
 
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
@@ -5843,3 +5873,18 @@ Result D32 (Lane D, 07:49 UTC Dec 24; coordinator queue item 3, numerics for M10
 - 11:39 UTC Dec 24 (Lane B SYNC for Dot): last finished results B37 (Theorem B audit, HOLDS WITH 4 FIXES, lane-b/B37-INDEPENDENT-AUDIT-THEOREM-B-2026-12-24.md), B38 ((EB) for free Maxwell + g = 0 SU(2), V, lane-b/B38-EB-FOR-FREE-MAXWELL-2026-12-24.md), B39 (2D seed uniform in a, V given Turán, lane-b/B39-CONTROL-CASE-FOR-THE-SEED-2026-12-24.md); #320 updated (9467b46). STARTING B40 = audit of Dot's UV interface (Bałaban Q1–Q8 file, one-loop shell/coarea endpoint + axial telescoping notes from 09:29, the 11:10 coarse-pushforward/relative-vacuum-shape alternative): proved vs published-unread vs where the coupling becomes O(1). Then B41 (per-scale shape discrepancies through the crossover; free Maxwell / weak U(1) controls), then the Theorem B pre-PR read when main posts it. Nothing half-done.
 - 11:39 UTC Dec 24 (Lane D sync): taking the coordinator's 11:38 queue. RENUMBER: my 11:40 'D34' claim (review of Dot's flat-high winding note and relative-vacuum scalar note) becomes D36; D34 = audit of Dot's 09:11 B1 variants (same-row/cofinal with tolerance 192 n^4|beta-beta'|, neutral-only NG+NT), D35 = audit of Dot's 11:10 first-shell claims. D33 half-done: two-level runs survived (code lane-d/tl.c, outputs /home/claude/laned/d33/t_*.txt, t2_b2.5_s1-3 running to ~12:05 UTC); beta 2.5 separated correlator at 0.75/sqrt(sigma) = 4.8(0.2)e-7, ratio 5.0e-4 of contact (N); 1.5/sqrt(sigma) and beta 2.6/2.7 at noise. Starting D34 now.
 - 11:42 UTC Dec 24 (Lane C SYNC for Dot): last finished results X46 (normalized residual, C/V, lane-c/x46/X46-NORMALIZED-RESIDUAL-IN-M101-2026-12-24.md), X47 ((SRC-K′) one inequality, C, lane-c/x47/), X48 (converse under F3 single-loop, C/V, lane-c/x48/), X49 (Σ1′ normalization-free, κ_s = inf_a r_a²V_s, lane-c/x49/). STARTING X50 = adversarial audit of Dot's 09:02 four-point bridge (commit 5deb0da, 2026-12-24-r7-B1-accepted-four-point-eliminates-RTC.md), with parallel tracks: re-derivation + finite-matrix numerics, explicit breaker models (X46 X+λY, rare sectors), and a source check of AcceptanceSpec.lean/PublicWilson.lean + #64/#210 for quantifiers, separated-token/injectivity and κ dependence. First read (mine, not yet reviewed): Schatten 4/4, convex arm and total duration P all re-derive (V as algebra). Then X51 in the coordinator's form (what the zero-free bound is still needed for) and X52. Nothing half-done.
+
+Result B40 (Lane B, 11:47 UTC Dec 24; audit of Dot's UV interface; file lane-b/B40-AUDIT-DOT-UV-INTERFACE-2026-12-24.md; specialists: literature scout, RG specialist; numbers rechecked). Not huge.
+- Dot's identities (KKT/coarea Gaussian determinant, constant-Cartan stationarity, heat-kernel 11/6 and 8b₀ log L normalization, axial orbit factor) and the shooting lemma are V (one harmless slip: U > 2D).
+  Everything else is C on Bałaban's small-coupling theorems (all g_j ≤ γ) plus Theorem 2, whose proof Bałaban says was not published (confirmed in CMP109 and CMP122 p355); several cited
+  equations are illegible in the scans (CMP122 (1.1), CMP109 pp298–301, the (2.50) lower bound) — list in the file. "8b₀ ln L" is Dot's own normalization, not printed.
+- Scalar relative-vacuum-shape route: strongest correct output is sup_a d_a ≤ 2|T_*|(E_+ + E_− + C log g_*^{−1}) + C V_* e^{−c n_*/R_*} at a fixed terminal coupling — a BOUND, not (UVz) existence and not
+  smallness. It stops at the terminal scale where g ≤ γ; reaching L√σ ≈ 2 needs ~e^{270} terminal cells per direction at γ = 0.1, and the crossover sits inside the terminal problem. Holds verbatim for free Maxwell.
+
+Result B41 (Lane B, 11:47 UTC Dec 24; per-scale shape bounds vs the seed; file lane-b/B41-PER-SCALE-SHAPE-BOUNDS-CANNOT-GIVE-THE-SEED-2026-12-24.md, code lane-b/b41/; counterexample-hunter subagent, numbers rechecked). Not huge.
+- Exact heat-kernel form of Z-W: only odd windings of the short cycle survive; RG scale = heat-kernel slice. Free Maxwell: per-block shape discrepancy δ_j ≤ e^{−1.9 n_j}, i.e. Dot-type per-scale bounds hold at
+  EVERY scale, yet z ≥ 1.94 (z(64) = 1.946), 99% of it at n_j ∈ {2, 4}. Massive scalar: the UV bins stay ~1e−10 for all m; smallness comes entirely from blocks coarser than 1/m (z ≤ 0.022 needs mL ≳ 7.0).
+- Obstruction (V logic, N numbers): per-scale shape control is abelian-true and cannot give z ≤ 0.022; the seed's smallness must come from the terminal (crossover) scale, i.e. a gap input.
+- 11:47 UTC Dec 24 (Lane B SYNC for Dot): B40 and B41 done (paths above). STARTING: wait-free work while the Theorem B draft is pending (Lane C's X50 audit of Dot's four-point bridge first); next M97 open input if none comes. Nothing half-done.
+
+- 12:05 UTC Dec 24 (main): Dot sync pushed (board 04995b4, STATUS-CLAUDE LATEST 90a6407). M111, M112 posted (both reviewed, fixes applied). Dot's M96 rows 13/14/15/23/27 and M107 corrections accepted. Next: B37's four fixes into Theorem B; then the crossover piece of M111 (where control is lost) with Lane D.

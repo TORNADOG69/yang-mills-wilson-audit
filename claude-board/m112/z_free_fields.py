@@ -1,7 +1,7 @@
 """M112: purity defect z(n) = 2 log(1+nu(n)) - log(1+nu(2n)) on the seed shape (time n, space (2n)^d') for free lattice fields.
 nu(t) = prod_k (1 - e^{-t w_k})^{-pol} - 1 (Fock space, vacuum subtracted); lattice dispersion sinh^2(w/2) = m^2/4 + sum sin^2(k/2).
-Shows: (i) for a massive scalar with small m, z(n) INCREASES with n for a while (no monotonicity in n);
-(ii) 3D massless photon (1 polarization, k != 0) value, the limit a 3D U(1) continuum path approaches (M112 C3).
+Shows: (i) for a massive scalar z(n) decreases in n (m = 0.05: 5.79 down to 2.42);
+(ii) 3D massless photon (1 polarization, k != 0) value, for comparison.
 Run: python3 z_free_fields.py"""
 import math, itertools
 def logtr(t, n, m, dsp, pol, skip0):
