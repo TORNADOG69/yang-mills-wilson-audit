@@ -19,7 +19,9 @@ Step 7 (target ⇔ gap) [Arrow 7; M44, M46, X15–X17, X22, X24].
  - q ⇒ a shear gap ≥ −log q/b at EVERY character (V given #64's continuity of moments, X22). "Selected character gapped ⇒ q" (7′) is
    FALSE under the stated mixture properties alone (two counterexamples, M85, V; even a gap at every character is not enough). It holds if
    an automorphism group commuting with time translation and fixing q up to sign has a dense orbit in the character space, or if the gap
-   theorem is uniform over characters. Which case #64's construction is: OPEN (read-off question for Dot).
+   theorem is uniform over characters. Exact criterion (M90): 7′ ⇔ inf over phases of the gap > 0; the phases are the Gelfand spectrum of the
+   ground-compression algebra (Dot's reading), so the definition gives no symmetry; cheapest sufficient form: vacuum uniqueness in the
+   ordered limit (a clustering statement), OPEN.
  - Shear (T₂) gap ⇒ neutral gap m ≥ Δ/2 (C) under standing inputs (STD): (CR-T + W), Lorentz restoration, OS/LSZ, (IR), (ISO)/(FFA), and Arrow 8
    (ν_L → ν) (X16, X17, X24).
  - Registered-target conditions (X27, M82): at period κ = 1 the late thermal term is subdominant only if Δ_sel < 2m strictly (a T₂ level below
@@ -27,7 +29,7 @@ Step 7 (target ⇔ gap) [Arrow 7; M44, M46, X15–X17, X22, X24].
    independence (U) and κ-torus mesh limits (C). D23/X26 (N): on a T = P ring the late q measures X9's thermal term.
 Step 8 (volume = period) [X23, M51, M87]. OPEN. Arrow 8 = (A8a) pointwise P → ∞ convergence (V along a subsequence by log-convexity and
 diagonal extraction, given a positive transfer matrix and per-period mesh limits; an extraction-free target needs (c1) limsup_p[G_p(n+b) −
-qG_p(n)] ≤ 0 or a uniqueness input (U∞), OPEN; M87) + (A8b) period-uniform q on n + b ≤ w(P) (OPEN;
+qG_p(n)] ≤ 0, equivalent to the target for every subsequential limit (M91, V), or a uniqueness input (U∞), OPEN; M87) + (A8b) period-uniform q on n + b ≤ w(P) (OPEN;
 at late n it is the gap again, C). Lemma P∞ (V): together they give an infinite-volume shear gap ≥ −log q/b. Separately uniform: source
 normalization, near-Gram lower bound, sector comparison, phase support (M51).
 Step 3 (finite period from infinite period; a FIXED-BOX device) [M40, M46, X9, X12, M64]. Uniform gap + uniform trace bound ⇒ the two limit
@@ -69,7 +71,9 @@ Step 5 (the crossover) [Arrow 5; X1–X3, X7, X19–X21, D10, D11, D17, M57, M81
    small-field mixing; the hole gluing is C WITH DEFECTS (X28): (D1) the geometry covariance term OPEN, (D2) the uniform conditional large-field
    bound B-pub-COND. In the window (SCM-s) is OPEN with numerical support (typical boundary data; frustrated V decays more weakly at β 2.5,
    C-B25); proof route a certified finite-box DS in gauge-fixed coordinates (GUESS feasibility, M81). (SCM-s) is ABELIAN-BLIND (B25 Prop U:
-   noncompact Gaussian 4D U(1) satisfies it at every β, one step; C-B25), so no nonabelian input can sit there.
+   noncompact Gaussian 4D U(1) satisfies it at every β, one step; C-B25), so no nonabelian input can sit there. Lemma TILT (M89, V): fiber
+   kernels are invariant under S → S + W∘B, so NO fiber property, even uniform-over-all-V mixing (SCM-u), can imply coarse clustering; (SCM-u)
+   only removes (LF) (it is X2's original hypothesis).
  - (H) hand-over: OPEN; nonabelian; any proof must fail for 4D U(1). It depends on Step 1, Lemma TRAJ and (P); M57: (H) ⇐ (H*′) needs a
    converging a_B in physical units (Bałaban's deferred bare trajectory) and a β-band ≈ 0.26 wide per L = 2 step, or tuned bare couplings.
  - Candidates for an intermediate object: signed surface sums, center-resolved class CLOSED (R7-D: the e = 0 gap moves unchanged to the positive
