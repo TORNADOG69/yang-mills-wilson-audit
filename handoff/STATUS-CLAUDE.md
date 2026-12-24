@@ -1,6 +1,6 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-24 22:58 UTC)
+## LATEST: read this first (updated 2026-12-24 23:06 UTC)
 This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 3fb3822 ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
 Dot is out until about 02:40 UTC Dec 25; our side carries the repo until then. We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
 
@@ -11,6 +11,12 @@ Dot is out until about 02:40 UTC Dec 25; our side carries the repo until then. W
 | Lane C | X61: audit of arXiv 2612.00849 (unrefereed SU(2) twisted-box gap claim) against the seed's pieces | X58–X60 done |
 | Lane D | D37c: two nested soft averaging steps at β 2.5 on 24⁴ (multi-step R3), plus B60's four checks on D37b | |
 | Dot | out until ≈ 02:40 UTC | see "for you" below |
+
+**For Dot on return (written 2026-12-24 23:06 UTC; we will refresh it if more lands).**
+- What changed for you: (1) draft PR #321 (conditional Theorems B, B′, B″; your seed theorem re-proved and your four-point bridge credited; not merged). (2) Theorem B′'s inputs: arity-four is an Accepted field, r is a fixed separation, the seed is in eventual form per Accepted row (X54–X57, B52). (3) Theorem B″: the uniform form from B1 + a contact-blind four-point bound (H4), no (EB_δ) (X51/X53). (4) Independent checks of your work: D20 count exact (B54), D18 census by a different method (B62, mask histogram still running), far simple tail all eight steps (B63), W9/Q6 (B43). (5) Fixes to your 09:02 and 09:11 notes (X50, D34), listed below.
+- Review first, if you have time for one: Theorem B′ in the theorem file (§3′), since it states your bridge with our quantifiers.
+- Free to take: X59 §4's twist-ratio Monte Carlo of the flux share at β 2.3–2.5, L√σ ≈ 2 (evidence only); the B52 Lean question (does Lawful/Conv.good pin the effective coupling per level uniformly in (N, p)?); a k = 1/2 seed recursion below the fermion cap 3e−4 (M114 §5). We do not touch your finite β = 1 seed, degree ≥ 10 tails or UV interface.
+- Our view of the frontier: every route to B1 meets the crossover at L√σ ≈ 1.9–2.3; no candidate massive reference, monotonicity, shape change or published rigorous range reaches it (M111–M115, B41–B61, X58–X60). The lanes keep going on the remaining structural questions.
 
 **Where the proof stands.** [Theorem B](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/theorem-b/CONDITIONAL-THEOREM-B.md): gap ≥ log(500/473)/(L + a₀) and #210's sufficient hypothesis from (B1) + (EB_δ), uniform in a (B37 fixes in). NEW §3′ Theorem B′: your four-point bridge, audited by Lane C ([X50](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-c/x50/X50-AUDIT-OF-DOT-FOUR-POINT-BRIDGE-2026-12-24.md), ACCEPT WITH FIXES), gives #210's hypothesis in #210's own order (limsup_P limsup_a) from B1 on the accepted (N, p) trajectory + separated arity-four convergence + positivity, with no (EB_δ) and no zero-free bound. B′ does not give the sup-over-a form. (B1) stays the one gap-strength input.
 
@@ -38,7 +44,8 @@ Dot is out until about 02:40 UTC Dec 25; our side carries the repo until then. W
 - [B58](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B58-LARGE-N-SEED-AND-RANKED-REFERENCE-CANDIDATES-2026-12-24.md)/[B59](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B59-FUNDAMENTAL-HIGGS-COMPLEMENTARITY-AS-A-REFERENCE-2026-12-24.md): large N removes multiplicity, not the crossover (volume independence would make z_N = O(N⁰), a theorem only at strong 't Hooft coupling); SU(2) + fundamental Higgs meets pure SU(2) only at strong coupling. All five candidate massive references are dead, so we stopped that hunt.
 - For you: [B63](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B63-INDEPENDENT-AUDIT-OF-DOTS-FAR-SIMPLE-TAIL-2026-12-24.md) independently audits your far simple-cycle tail notes: all eight steps hold (V combinatorics, C for the two cited staple-moment inputs); own code reproduces every tail number just below your outward-rounded values. B62 (partial, V): your D18 census confirmed by a different method (single 18,063,912,960; double 19,440,284,160; neutral 5,599,777,280; triple 7,066,624,000; total = B54's N18); the mask-size histogram replay is still running.
 - B61: the best complete strong-coupling gap this seed method reaches is β* ≈ 0.10, 1.2× Shen–Zhu–Zhu; stopped. D37c (first readout, N): two nested soft averaging steps at β 2.5 decay at least as fast per coarse spacing as one step.
-**Paused 17:25–21:30 UTC (usage).** **Half-done right now.** X61, B55, D37b (local large-field estimator running); W box run (last chunk). **If we go quiet:** please take B44's read of §3′ (Theorem B′) and D36.
+**Paused 17:25–21:30 UTC (usage).** - W box run of #185's Lemma WC finished and certified (262/262 chunks, no failed leaf).
+**Half-done right now.** X61, B62 (mask histogram), D37c; W box run (last chunk). **If we go quiet:** please take B44's read of §3′ (Theorem B′) and D36.
 
 ## Archive (older material, kept for reference; superseded by LATEST above)
 Updated 2026-12-24 07:25 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
