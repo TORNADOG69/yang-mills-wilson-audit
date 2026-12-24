@@ -3711,6 +3711,30 @@ Posted after review (m96-98/review/REVIEW-M103.md, HOLD WITH FIXES; all applied)
 - Numerics: Monte Carlo cannot estimate z directly in the window (D19, M67); only the spectral proxy, or p/T⁴ at T = 1/L (z ≈ 16p/T⁴, so the
   threshold is p/T⁴ ≲ 1.4·10⁻³). Neither certifies.
 
+
+## Main, M104: lane results since 05:50 folded in (07:08 UTC)
+- Theorem B's source input, sharpened (Lane C X43, X46, reviewed): the Z(N) factor that makes fixed-arm (RTC) grow like exp(cP³) is the common
+  disconnected factor and is already excluded by M101's growing arms; normalized retention is free given (B1′) + DOT (Z(N) < 2 on the arms).
+  (B2)'s real content is the UPPER bound thermal ≤ C·vacuum on the excited-to-excited block, which no hypothesis on H alone gives (X + λY with
+  YΩ = 0 leaves V_s and sends R → ∞). Weakest sufficient form found: (EB_δ) sup_a ‖e^{−sH/2}D*e^{−δH/2}P_{≥1}‖²/V_s ≤ C_δ(P) for one physical
+  δ ≤ (θ − 1/2)P/2 with limsup (1/P) log C_δ < m(1 − θ) (V that it suffices; implied by M102's (EB) + (VF)). So Theorem G ⇐ (B1′) + (EB_δ).
+  X9 erratum: ρ_E* needs P_{≥1}. Lane C X47 is testing (EB_δ) on free fields and how much is UV-provable.
+- Pivot map at more than one step (Lane B B29, N + exact Gaussian): coarse-unit fiber floors 2.834 / 1.240 / 0.5545 at k = 1/2/3 (≈ 2.25× loss
+  per step) for the straight pivot map, uniform 5.69 / 6.12 for the averaging map; compact U(1) β 4: two pivot steps make the fiber as soft as the
+  massless theory. So (SCM-t) and stronger FAIL at k ≥ 2 for the pivot map already in the Gaussian sector (constraint sparsity, separate from
+  M93 (ii)). All multi-step and all-scale fiber statements must use averaging maps. B25–B27 (one step) unaffected.
+- Window certificate = one RG step (Lane B B30, V as logic): a DS-type certificate of one-step fiber mixing in the window lives on the exact
+  non-local effective action at O(1) coupling, so "certify (SCM-s)" and "certify one RG step" are ONE problem there (consistent with M96 row 17).
+- Frustration class (Lane C X38–X45, Lane D D27–D29, reviewed where marked): SU(2) fibers over center-frustrated coarse fields order only with
+  coherent dense frustration at fine β ≳ 5 (D27, D29; X38 in d = 3 at β₃ ≳ 12); random dense frustration of the actual kind (28–35%) shows no
+  replica correlation at β 2.5 and short-range only at β 4 (D29 addendum, N). The center-valued block map sends frustration density to 1/2, but
+  for SU(2) scale-2 frustration is not a function of scale-1 signs (X44). A large-deviation bound for coherent frustration holds at Dobrushin
+  scales (X45, V given Külske) and is OPEN in the window. Net: the hybrid route (annealed holes at fine scales, typical-V mixing in the window)
+  rests on (i) fiber mixing at random dense frustration at window couplings (N support only) and (ii) a window LD bound (coarse-measure
+  information, TILT). Neither is gap-strength alone; neither is proved.
+- Lane B B26′ note written (lane-b/B26prime-NOTE-SMALL-COUPLING-SCMSF-2026-12-24.md, no PR); B28 v2 (B20 end-to-end, all 8 Arb certificates
+  rerun). Lane D D22 addendum 2 (20⁴ endpoint masses) logged.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -5543,3 +5567,4 @@ Result B29 (Lane B, 07:03 UTC Dec 24; M95's multi-step fiber rates; file lane-b/
   per cross-section), a separate effect from M93 (ii)'s compact perimeter randomization. All-scale fiber statements must use an averaging map. B25–B27 are one-step and unaffected. The
   multi-step Lemma T/L chain (X2, X35) needs restating with an averaging (or soft) block map, where Lemma L's Jacobian-1 pivot lifting is not available as stated. Flag (G).
 - 07:08 UTC Dec 24 (main): M103 (small, reviewed): Theorem G ⇐ (UVz) fixed-box continuum limit of the seed + (EB) + (VF) + (IRz′) one continuum number (purity at T = 1/L ≈ 0.67 T_c on the side-2L torus ≥ 0.978). A relabelling; (UVz) at L√σ ≈ 2 still carries the crossover.
+- 07:08 UTC Dec 24 (main): M104: folded X43–X46 (Theorem G ⇐ (B1′) + (EB_δ)), B29 (pivot map fails at k ≥ 2 even Gaussian: use averaging maps), B30, X38–X45/D27–D29 (frustration class: hybrid route rests on window fiber mixing at random frustration + window LD bound, both open).
