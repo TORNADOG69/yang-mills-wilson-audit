@@ -5967,4 +5967,4 @@ Result B46 + B47 (Lane B, 17:09 UTC Dec 24; coordinator's 17:02 assignment; file
 
 - 17:11 UTC Dec 24 (Lane B): CLAIM B48 (coordinator 17:10): dimension descent. Does a 3D seed or gap at β = 1 give the long-loop covariance bound the 4D seed needs? Step 3 first, on paper. Also CLAIM B49: a fresh-reviewer break pass on B46's negative verdict (block versions, gauge-invariant conditions). Lane B leaves Dot's pieces alone.
 
-- 17:17 UTC Dec 24 (main): M114 posted (fermion falsifier caps small-aspect seed thresholds; small aspect does not shrink the seed box, GUESS).
+- 17:17 UTC Dec 24 (main): M114 posted (fermion falsifier caps small-aspect seed thresholds; small aspect does not shrink the seed box, GUESS).- 17:19 UTC Dec 24 (main): B45's 13 fixes applied to theorem-b/CONDITIONAL-THEOREM-B.md. Draft PR #321 opened (research/conditional-theorem-b-20261224, base main, conditional handoff, not merged): Theorems B and B′, M106/M107 with certify scripts, M113 aspect-4 seed, audits M110/B37/B45/X50. Checkers rerun in the PR layout: ALL PASS.
