@@ -1,0 +1,5 @@
+
+const Q=10n**32n,ce=(a,b)=>(a+b-1n)/b,P=x=>{let[a,b=""]=String(x).split(".");return BigInt(a||"0")*Q+BigInt((b+"0".repeat(32)).slice(0,32))},mp=(a,b)=>ce(a*b,Q),sq=a=>mp(a,a),pw=(a,n)=>{let c=Q;while(n--)c=mp(c,a);return c},lo=(a,n)=>{let c=Q;while(n--)c=c*a/Q;return c},div=(a,b)=>ce(a*Q,b),root=a=>{let l=0n,h=Q;while(h*h<a*Q)h*=2n;while(h-l>1n){let m=(h+l)/2n;if(m*m>=a*Q)h=m;else l=m}return h},A=(b,m)=>{if(!b)throw Error(m)},num=x=>Number(x)/Number(Q);
+let w=pw(P(".2402"),20),rl=P(".24019"),N=1408n,M=384n,HN=P("3.3"),HC=P("2.124"),L=div(P(".00236"),lo(rl,8)),H0=div(P(".0013138"),lo(rl,12)),H1=div(P(".000036"),lo(rl,12));
+let pp0=mp(w,sq(root(51n*N*N*HN)+root(mp(L,H0)))),pp1=mp(w,sq(root(51n*M*M*HC)+root(mp(L,H1)))),ww0=mp(w,9n*28n*M*M*HC),ww1=mp(w,28n*N*N*HN),ww2=mp(w,4n*28n*M*M*HC),pw1=mp(w,87n*N*M*root(mp(HN,HC))),pw0=3n*pw1;
+let q0=pp0+ww0+2n*pw0,q1=pp1+ww1+2n*pw1,q2=ww2;A(q0<P(".000518309")&&q1<P(".000184787")&&q2<P(".000014339"),"sector caps");return {pp0:num(pp0),pp1:num(pp1),ww0:num(ww0),ww1:num(ww1),ww2:num(ww2),pw0:num(pw0),pw1:num(pw1),q0:num(q0),q1:num(q1),q2:num(q2)};

@@ -1,0 +1,26 @@
+# Actual vertex-disjoint basic4 multi-product tail: restricted inclusion incidence
+24 December 2026 12:06 UTC. New exact geometry + outward arithmetic replay PASS; use X10 new overlap sixth caps (independent review pending at writing), or fallback fully audited moments. Actual vertex-disjoint scalar fundamental component family only. No whole omitted tail or continuum claim.
+
+## 1. Exact elementary blockage geometry on 4³
+There are 192 elementary plaquette vertex supports and 48 straight axial winding supports (16 per axis), all distinct four-vertex masks among lattice 64 vertices. Each vertex belongs exactly12 elementary plaquettes. Enumerate all single, unordered vertex-disjoint pair, and unordered vertex-disjoint triple supports of the 240 loops; count elementary plaquettes intersecting their vertex union. Exact 64-bit vertex and 192-bit elementary blockage masks yield minima:
+ s=1:32; s=2:52 (23880 disjoint pairs); s=3:71 (1292880 disjoint triples).
+For any s disjoint basic4 components, occupied vertices exactly4s, so elementary plaque incidence sum48s; each blocked elementary plaquette counted at most4 times, hence at least12s blocked. Blockage monotone in occupied union. Define b(0)=0,b(1)=32,b(2)=52,b(3)=71 and for s≥4 b(s)=max(71,12s) (also dominates12s for earlier s). All vertex-disjoint basic4 component products have m≤16. These are actual support geometry, no weighting or probabilistic premise.
+
+## 2. Restricted inclusion map avoids huge impossible overlaps
+Use species P elementary/W_i winding and residual score U(k,a,b,d) as in prior all-basic4 product note, but restrict U rows to vertex-disjoint supports, q=a+b+d. Residual covariance/sample Gram bounds remain valid by PSD subset. For raw full disjoint histogram F(p,a,b,d) with m=p+q≥3, expand every elementary χ=g+c0 exactly, center products. Inclusion from residual k elementary subset to p elementary full list has row degree choose(p,k) (every retained subset still disjoint). Fixed residual column occupies k+q disjoint loops; every additional elementary loop must avoid these and all subsequent occupied vertices. For t=p−k, number of possible unordered extensions ≤
+   [Π_{j=0}^{t−1}(192−b(k+q+j))]/t!,
+because ordered choices bounded sequentially by available elementary plaquettes; every valid extension has t! orderings. W labels fixed. Schur row/column norm gives squared incidence weighted cap
+   d_{p,k;q}=choose(p,k)·[Π_{j=0}^{p−k−1}(192−b(k+q+j))]/(p−k)! · (r^4 c0²)^{p−k}.
+Stable recurrence d_{k,k;q}=1, d_{p+1,k;q}/d_{p,k;q}=(p+1)(192−b(p+q))·(r^4 c0²)/(p−k+1)².
+This is the key refinement over unrestricted choose(192−k,p−k). Does not assume actual nested subsets uniformly distributed; simply a maximum degree bound. No high order trace tail needed because disjoint products occupy 4m distinct vertices and m≤16.
+
+## 3. Exact conditional result with X10 direct sixth moments
+Use all existing residual low degree HS/op bounds, center sector split, mixed Hölder/factorials, sample Gram stacking proof of prior all-basic4 note. Replace M6P by X10 direct exact score sixth cap 1,134,600,887 (note 2026-12-24-r7-temporal-score-sixth-moment.md) and each W-axis sixth cap874000 (note 2026-12-24-r7-winding-sixth-moment.md); both self replays exact, independent audit pending at time of writing. No actual-mean shift needed (we specifically use g=χ−c0). Apply restricted inclusion d above. Exact outward replay geometry+arith checker check_r7_vertex_disjoint_basic4_multi_product_tail.js (5.2 seconds in V8, integer assertions) gives:
+ neutral HS .01162026096816262466; op .00624906472586265568;
+ each single HS .00467699434966389223; op .00380283433392897120;
+ each double HS .00154475435984749826; op .00144049775320170454;
+ triple HS .00046216302807854922; op .00046216302807854922.
+Total E=.00020802568616989399<.000209; triple-only E=.00004808889933191163<.000049. This is for all actual vertex-disjoint basic4 scalar mode supports m≥3, including all cross orders and each charge. Safe separate self caps E by squaring outward HS rounded upward (neutral .011620261, single .004676995, double .001544755, triple .000462164). Use once, supersedes raw-product bounds on this actual subset. If X10 W6 pending but P6 verified, using old W sup moment12,836,864 gives total E=.00032179917447483104, sector HS neutral .013322674, each single .006348931, each double .002724203, triple .001055911; op neutral .007896366, each single .005387142, each double .002583205, triple .001055911.
+
+## 4. Fully prior-audited moment fallback
+If neither new moment audit finished, change checker constants M6P=7520000000n, M6W=12836864n (previous actual conditional adjacent-score sixth and W fourth×sup), replace final assertion threshold by .000862 / triple .000094 / op .0153. Exact outward replay E=.00086090754671156155, sector HS neutral .02181235347211878386, each single .01044278519994639759, each double .00430885792637726338, triple .00150821902691157842; op neutral .01528210391230077867, each single .00930603339434478725, each double .00414787287617911367, triple .00150821902691157842. Triple-only E=.00009315591729611406. Geometry refinement already saves over 2× relative earlier raw all-product .001793. No claim other D≥12 components are covered, no double count D10, no continuum proof. Independent geometry/arith review requested.

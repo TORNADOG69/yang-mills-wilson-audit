@@ -1,0 +1,11 @@
+# D12 simple loop overlap moment bound, scalable exact partial
+
+Exact rooted0 simple12 cycle enumeration: 12,226,560 total; neutral 1,994,240; each single 1,784,192; each double1,396,992; triple688,768. Parity from winding displacement/4 mod2. Reviewer independent private mask proof: for two cycles A,B, v shared vertices,e shared edges. Start mutual private edges (L+K−2e), remove only B's private edges incident shared vertices ≤2v−2e; retained at least L+K−2v. Use global parallel parity selection by orientation to eliminate opposite coplaquette conflicts, leaving only consecutive perpendicular bends within each cycle. On selected runs of even length2m use one 2-arm + alternating singles (skip next), odd length2m+1 alternating singles; log damping≥a runLength/2+(b−a) per noncircular run, a=−log .658048,b=−log .567, b−a<a/2. Random orientation parity gives expected selected count K'/2 and run starts≥K'/4, so exists compatible mask with total log damping≥b K'/4. Hence joint private covariance²≤16·.567^((L+K)/2−v) by conditional mean factorization. For L=K=12 use f(v)=min(1.121²,16·.567^(12−v)), v0..12.
+
+For exact parity q family, translation invariant incidence N_q(T)=#loops containing vertex subset T. Identity M_j=Σ_{A,B∈q} C(|V_A∩V_B|,j)=Σ_{|T|=j} N_q(T)^2 =64/j Σ_{T∋0,|T|=j}N_q(T)^2. Compute incidence arrays by rooted0 unoriented DFS (each loop through0 exactly once), j≤4. Exact checker check_r7_d12_vertex_overlap_moments.js. Moments M0..M4:
+neutral 3976993177600,8948234649600,11408473514496,9716868720640,6026271234432.
+each single 3183341092864,7162517458944,9202895599104,7879417996800,4872742180864.
+each double1951586648064,4391069958144,5616670247424,4740017879040,2875656046336.
+triple474401357824,1067403055104,1150733260800,787551533056,397801655808.
+Independent reviewer exact replay through3 matches. Construct degree4 polynomial interpolating upward rational f(v) at v=0,1,3,4,7 (integer units10^12), verify polynomial ≥f at each v=0..12, express coefficients by finite differences in binomial basis, use exact moments. Final weighted E12≤.002976880742 with r1^24 exact (.2402 upper) (per q neutral .000597619877, single .000480925416 each, double .000292035893 each, triple .000060376941). This analytic partial is too loose vs latest residual .0004016; no tail closure. Adaptive singleton mask conflict moments candidate next.
+

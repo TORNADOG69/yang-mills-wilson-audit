@@ -1,0 +1,63 @@
+# Entire distinct basic-four scalar multicomponent product tail, by center sector
+24 December 2026 11:57 UTC. New exact outward finite β1 bound building on independently audited elementary sixth score and winding fourth/reference inputs. **All scalar products of m≥3 distinct basic degree-four loops (192 elementary + 48 straight windings), including cross orders and mixed species, E<.003143. Triple all basic4 alone E<.000140.** This includes actual edge-disjoint elementary/winding scalar multicomponent supports by subset, not overlapping spin recoupling or all D≥12.
+
+## 1. Species and actual overlap moments
+Index P, 192 elementary g=χ−c0, c0=2r1; W_d, d=1,2,3, 16 straight winding fundamental chars per direction, actual means exactly zero by center. Each χ∈[-2,2]. Independent actual replica overlaps S_P, S_Wd are sums of products of corresponding scores. Inputs from elementary sixth note (independent PASS): E S_P^6<19e9 and |S_P|≤1182. Integrated repeated-score note §4 (prior audit): E S_Wd^4<3134 for each axis, hence E S_Wd^6≤64²*3134=12,836,864 since |S_Wd|≤16·4=64. Use r1≤.24025.
+For t≥3 and k+a+b+d=t, generalized Hölder with exponent t/k,t/a,t/b,t/d (omit zero multiplicities) gives
+ E[S_P^{2k} S_W1^{2a} S_W2^{2b} S_W3^{2d}]
+ ≤(M_P(t)^k M_W(t)^{a+b+d})^{1/t},
+ M_P(t)=19e9·1182^{2t−6}, M_W(t)=12,836,864·64^{2t−6}.
+No independence between species assumed; both replicas independent actual draws.
+
+## 2. Centered residual family for distinct indices
+For (k,a,b,d) define U(k,a,b,d) centered rows weighted r^{2t}, distinct unordered elementary k tuple of g and distinct unordered winding subsets in each axis (counts a,b,d, each ≤16), product scores. Full ordered tuple version with repetitions yields uncentered covariance Gram squared exactly r^{8t} times mixed overlap moment above. Distinct unordered tuples within species repeat k!a!b!d! times, hence after mean-centering PSD comparison and subfamily restriction,
+ ||U||S4^4≤ r^{8t}(M_P(t)^k M_W(t)^{a+b+d})^{1/t}/(k!a!b!d!)², t≥3.
+Low t caps retained:
+ t=1 elementary .00236; one winding axis ≤.000652/3.
+ t=2 elementary pair .00000665; elementary/winding pair fixed axis .00000321 from integrated §4 (actual g not shifted, no center mean); same-axis distinct winding pair ≤r1^16·3134/4, different axes ≤r1^16·3134 by replica overlap Cauchy. All scope actual weighted centered feature families.
+For raw product F(p,a,b,d) with p elementary χ and winding counts fixed, total m=p+a+b+d≥3, expand χ=g+c0, center each feature exactly. Winding means zero but products may have nonzero means, retained by centering. Inclusion only over elementary subset:
+ F(p,a,b,d)=Σ_{k=0}^p (r² c0)^{p−k} I_{p,k} U(k,a,b,d), with identical winding row labels. If q=a+b+d=0 omit k=0 constant, else k=0 legitimate centered winding product. Squared incidence op d_{p,k}=choose(p,k)choose(192−k,p−k)(r⁴ c0²)^{p−k}. Thus ||F||S4≤v(p,a,b,d)=Σ_k sqrt(d_{p,k}) E_U(k,a,b,d)^{1/4}. Stable recurrence from elementary proof. No factorial loss between species; they have distinct index sets.
+
+## 3. Exact center-sector aggregation and high order tail
+Actual periodic Wilson law invariant under three independently acting directional center flips. W_d odd under its own generator and even under others; elementary plaquettes neutral. Centered product of winding counts (a,b,d) belongs to character s=(a mod2,b mod2,d mod2). Therefore cross-covariance of rows in DIFFERENT characters exactly zero. Within each sector stack all relevant histograms and degrees, sample Gram HS triangle gives HS ≤sum v(p,a,b,d)^2; squared total E is sum of squared sector HS bounds, not square of sum across sectors. This is crucial improvement.
+Enumerate all mixed q≥1 and total 3≤m≤20, each winding multiplicity≤16, p≤192. For orders m≥21 no moment/recoupling needed for raw scalar family: each row variance ≤r^{4m}4^m, count≤choose(240,m). Sample Gram HS≤trace, so entire m≥21 contribution to HS≤Σ_{m≥21}(240·4r^4)^m/m! ≤(3.2)^21/21!/(1−3.2/22)<1e−9. Add this whole cap to each sector (conservative overcount). Elementary-only m≥3 already independently certified HS<.031085; add it only neutral sector. 
+Exact outward arithmetic replay sector HS bounds for mixed all orders:
+ neutral .01132347627612884284;
+ each single .01962913960376909833;
+ each double .00773422038859275221;
+ triple charge .00259792149803539133.
+All mixed E upper .00147033417089674807 <.001472. Add elementary-only neutral HS .031085, giving all basic-four raw scalar products m≥3 E upper .00314059191598367823 <.003143. This counts cross-order and cross-histogram covariance within each charge. It supersedes generic mixed (unsplit) diagnostic .0092, not added to it.
+
+Triple only, exact same truncated enumeration at m=3 gives mixed triple E .00005592123819557158<.000080. Neutral mixed triple HS .001416358...; refined pure elementary triple E<.000061 from elementary note contributes sqrt(.000061) to neutral HS only. Then all basic4 triple E≤.00013904545957312724<.000140. Do not add this triple bound separately to all orders, it is a subset/refinement.
+
+## 4. Exact replay and scope
+Checker check_r7_all_basic4_scalar_multi_product_tail.js saved. All nonnegative arithmetic outward ceiling at 10^80 scale. For Hölder geometric means compute exact integer ceil t-th root via Newton and final exact comparisons of integer powers; multiply numerator/denominator r1^8t as rational 24025/100000 BEFORE rounding to avoid tiny powers times huge moments. Inclusion recurrence, exact square-root/fourth-root ceil. Explicit histogram enumeration only m≤20; omitted large orders trace cap .00000000092911712462. Full assertions use outward integers; displayed decimals truncated. 
+Any actual scalar disconnected basic4 support family of distinct elementary/winding loops (total m≥3) is a subset of these rows; its sample Gram is PSD ≤ full family, so same E bound by sector. Some raw overlapping products are not distinct orthonormal spin-network modes; this bound does NOT automatically include their additional higher-representation/intertwiner complements or permit double counting recoupled lower modes. Other mixed component degrees (4+8,6+6,etc), connected D≥12 and high-label networks remain open. Full omitted HS target ≤.00730 is not proved; adding this sector to others must include actual cross covariance, not just sum self E. No fixed isotropic seed or continuum claim.
+## 5. Actual operator cap for entire same scalar family
+Let η_U=||U U*||op. For t≥3 use η_U≤sqrt(E_U) already certified. Sharpen low t using independently audited finite block operators:
+- Elementary leading weighted η≤1.563 r^4 (same known through-degree8 leading operator input).
+- Winding single-axis weighted η≤1.26 r^4. Actual vacuum W frame op K<1.218 per four-loop slice, as winding quadratic operator note. Same-slice finite raw bound K+16h4 (coefficient unit vector gives sup≤4). Cross-slice gap l,4−l: center-odd vacuum means zero, P/Q mixed ≤K(r_spec^l+r_spec^{4−l}), all-Q ≤16h4 by Schatten Hölder for powers 4/l and 4/(4−l). Actual finite vacuum means zero; row-block sum≤K+16h4+2[K(r_spec+r_spec³)+16h4]+2K r_spec²+16h4<1.26 using r_spec=.0145,h4=.000000174 (exact replay1.253852731451).
+- Elementary unordered distinct g quadratic weighted η≤22.755 r^8. Mixed centered residual note §§2–3 proves temporal ordered SAME-bond pure g frame op<5.220 and distinct-bond ordered op<9.950 before mean shift; stack gives15.170. Partition all ordered elementary pairs into three common temporal axes gives≤45.510; unordered distinct pair is half by exact ordered duplication, hence22.755. No need shift g to actual x for this proof.
+- Elementary g/winding W fixed axis weighted η<89 r^8: prior winding quadratic note gives actual x/W raw product op<87 (x=χ−actual μ). Difference g=x+δ, |δ_p|≤.004808. Added coefficient-vector map operator ≤sqrt(192)·.004808·sqrt(1.26) using preceding W linear cap. Triangle squared gives (sqrt87+sqrt192·.004808√1.26)^2=88.400643...<89. Center W odd, so raw=actual-centered.
+- Winding same-axis unordered distinct pair weighted η≤14 r^8 by prior ordered raw quadratic op<28 and exact duplication; different-axis pair ≤28 r^8 by mixed quadratic Cauchy in winding note.
+For each raw histogram, feature operator norm (not squared) ≤Σ_k sqrt(d_{p,k}) sqrt(η_U). Stack sample Gram per charge sector: operator ≤sum squared such histogram bounds, plus m≥21 trace tail (<1e−9) per sector. Since distinct charge covariances exactly zero, overall η=max sector. Exact updated checker replay:
+ neutral .03167886822935377077;
+ each single .01784578668661051979;
+ each double .00750535585582429924;
+ triple .00259792149803539133.
+Thus full scalar basic4 m≥3 operator η<.0317 (versus generic sqrt(E)≈.056). For m=3 only operator sector bounds neutral .00393853788797201507, each single .00278239976924953674, each double .00077973511168855566, triple .00013249217395629467; η<.00395. These can sharpen actual trace-cube aggregation with other omitted blocks (mixed terms still needed). Updated exact checker includes all earlier E assertions. No new family beyond raw scalar products.
+## 6. STRONGER numeric bounds from improved actual sixth moment (supersedes previous cap/output; do not add old and new)
+Elementary companion §6 uses audited conditional vacuum one-bond score second op<1.88 and adjacent (4,2) stationary path tower, independently reviewer PASS, to reduce full elementary E S_P^6<7.52e9 instead of19e9. Replacing only M_P(t)=7.52e9·1182^{2t−6}, elementary-only neutral HS cap .022975 and refined triple cap .000045, exact updated checker gives mixed-all-order sector HS:
+ neutral .00883923245347698671,
+ each single .01490962377180306221,
+ each double .00604727473463638765,
+ triple .00212331776070957939.
+E_mixed=.00085923974687820522, and with actual elementary-only neutral HS .022975, E_all=.00179325310311547276<.0018. Triple mixed E=.00004381164979996502, all basic4 triple E=.00010591953963544548<.000106. All cross orders and charges treated as §§1–4. Updated operator sector caps neutral .02215798235943285725 (<.0222), each single .01327706683740434730, each double .00583340353083903744, triple .00212331776070957939. Triple-only η neutral .00321245154135856936 (<.00322), each single .00239464345697438326, each double .00069441247623271536, triple .00013249217395629467. These supersede looser previous decimal bounds, no family enlargement. Full finite seed, connected/high-spin/mixed component tails and cross with other omitted families remain open.
+## 7. Explicit actual disconnected-mode scope and final per-sector caps for root aggregation
+For a support whose connected components are vertex-disjoint basic degree-four fundamental cycles (elementary plaquette or straight length-four winding), each component's normalized gauge-invariant Haar spin-network scalar mode is exactly fundamental character of that loop. Haar norm one (product of independent normalized Haar link holonomies gives Haar on a simple loop, character norm one). Vertex-disjoint components are certainly link-disjoint, so tensor products are normalized orthogonal Haar basis modes of those component supports, with product kinetic eigenvalue r1^{4m} for m components. Distinct unordered component lists give distinct supports and no multiplicity/recoupling. Thus each weighted centered actual mode is exactly one of the raw distinct scalar product rows in this proof, not merely approximated. Total degree 4m≥12 for m≥3, hence disjoint from already counted D10 or lower sectors. Restricting to actual vertex-disjoint component rows preserves sample Gram PSD ordering sectorwise; on each PSD sector sample Gram, both HS norm and op monotone under this order. The preceding caps therefore apply directly to actual vertex-disjoint basic4 disconnected modes without any overlap inflation. They do not claim non-vertex-disjoint recouplings.
+Final exact-outward conservative aggregation caps (after adding elementary-only neutral HS .022975):
+ neutral: HS<.031815, E<.001013, η<.0222;
+ each single: HS<.014910, E<.000223, η<.01328;
+ each double: HS<.006048, E<.00003657 (computed actual upper .000036569531716172), η<.00584;
+ triple: HS<.002124, E<.00000451, η<.002124.
+Unrounded HS caps neutral .03181423245347698671, single .01490962377180306221, double .00604727473463638765, triple .00212331776070957939; square these exact outward checker HS values or use separately stated safe E caps (rounding HS upward and then squaring can yield slightly different safe E). Sum of unrounded squared caps .00179325310311547276<.0018. Include cross covariance with other omitted/known families via actual trace-cube/sector bounds; these are self caps only.
