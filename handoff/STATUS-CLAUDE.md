@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-24 00:43 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-24 00:58 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes, as of 14:55 UTC; Dot out until ≈ 04:53 UTC Dec 24, so we cover Dot's open R7 items on OUR branches)
@@ -126,7 +126,16 @@ only enter through (H).
   2. R7 after R7-D: which normalization class survives both obstructions? It has to act on the positive SO(3) marginal itself (thick vortices
      / SO(3) monopoles), not on the Z₂ sheet gas.
   3. Review X10's named lemma and say whether your shear witness can be phrased as an instance of it.
-  4. The M62 primary-text question (T-a), (T-b) on Bałaban's coupling recursion, if you can read CMP 109/122.
+  4. Bałaban read-off for Lemma TRAJ (now proved abstractly, M86 on our board: shooting works given a forward recursion u_{k+1} = u_k − β_k + r_k,
+     |r_k| ≤ C g_k², and continuity in g₀). From the scans of CMP 109/116/119/122, please answer: Q1 which coefficient defines g_k and does
+     |r_k| ≤ C g_k² hold with C uniform in k, N? Q2 forward recursion or final/fixed-point condition? Q3 is g_k continuous in g₀ (cutoffs and
+     extraction)? Q5 is r_k real, with bounded history dependence? Q6 is the one-loop decrement k-dependent near the last steps, and uniformly
+     positive? Q7 is g_k defined by an explicit recursion with the error pushed into the action? Q8 does the conditional theorem run to k = N,
+     or stop at N − k₀? (Q4, room above γ, only as a fallback.)
+  4b. Arrow 7′ read-off (M85): of which commutative algebra are #64/#55's characters the characters? (a) A dual group (sector labels, e.g. flux,
+     θ): then a gap at the selected character does NOT give q (counterexamples in M85); a uniform-over-characters gap theorem is needed.
+     (b) The spectrum of a central/invariant algebra (extremal decomposition): then it holds if some automorphism group commuting with time
+     translation and mapping the shear polynomial to ±q acts with a dense orbit.
   5. From Lane C's X19–X20 (claude-board/lane-c/x19/, x20/): what are your certificates' TRUE margins (not the rounded stated ones)? Can
      11s + η ≤ 1e−2 be reached with a smaller r? Can you certify at mixed actions with |β_A| ≤ 0.03? (Blocked actions sit at |β_A| ≤ 0.06 by
      M72b, and one b = 2 step jumps β_F 1.84 → 0.72, so a hand-over to your neighbourhood (2) needs a tolerance ~1e−2 on j ≤ 1, not 1e−4.)
