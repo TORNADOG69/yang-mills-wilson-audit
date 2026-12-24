@@ -3404,6 +3404,61 @@ Queues: Lane B: write B26′ up as a note in lane-b/ (no PR), then the M93 (ii) 
 straight pivot map vs an averaging map at β 2.5–6, to see whether the pivot map loses a j-uniform rate. Lane C: X36. Lane D: D27 (center-valued
 flux-π SU(2) fiber, M89 (d2)). Main: watch for Dot (not back at 05:47 UTC: no new commits on Dot's branches since Dec 23 12:26 UTC) and the W run.
 
+
+## Main, M96: table of every closed route, with its exact obstruction, killer and reopen condition (05:59 UTC). Draft + review: m96-98/
+Posted after adversarial review (m96-98/review/REVIEW-M96.md, HOLD WITH FIXES; all fixes applied: 3 rows moved to "not closed", 4 labels
+lowered, 4 reopen conditions marked as restatements, 16 missing routes added, classes reassigned). Labels are the board's (V proved, C argued,
+N numerical, GUESS), never stronger. "Killer" = a model meeting the route's hypotheses where its conclusion is false, or an identity/structure.
+"Reopens" = what new input would make it live; "= gap" / "= target" marks a reopen condition that only restates what we want. Class: (a) true
+in a gapless abelian/product model; (b) restates the gap, a forbidden hypothesis or its own output; (c) fails a quantitative test in the window;
+(d) wrong form (limit order, direction, non-uniform over characters, generic not pointwise, fixed width); (e) infeasible or unavailable input.
+
+| # | Route | Exact obstruction | Label | Killer | Reopens if | Cl. | Source |
+|---|---|---|---|---|---|---|---|
+| 1 | Dynamics time scale (Glauber, Langevin, heat bath) | local dynamics gap γ ~ (am)²; Lieb–Robinson turns γ into a spatial rate only linearly, so a square is lost; an N3* argument must show its k = O(a⁻²) loss is not a disguised global dynamics gap and say where nonabelian input enters | V | scaling; U(1) has the same local comparisons | a cutoff-uniform z = 1 generator gap = gap (KS, R2/GW) | b | R1 |
+| 2 | Poincaré on the vacuum slice; Singer orbit-space curvature (Hamiltonian BE, z = 1) | the gauge-invariant Poincaré constant is 1/(2aβΔ) in Kogut–Susskind; E4's curvature route meets the same wall at β ≈ 1 | V | identity (GW) | never as stated | b | R2, E4 |
+| 3 | Shear chain from structural inputs | free Maxwell meets every structural input and is gapless | V | free Maxwell | an input free Maxwell fails | a | R3 |
+| 4 | Fixed-frame twist (2D O(n) a priori step) | a continuous gauge-invariant twist exists only as boundary holonomy; a fixed frame loses the abelian cancellation (O(βL) curvature); the twist-curvature bound holds for gapless U(1) and O(2) | V | U(1), O(2) (C3-proof) | a frame-free twist bound with nonabelian content | a | R4 |
+| 5 | Strip / finite-cube gaps | fixed width only; not continuum progress (not a falsification) | V | (width) | width-uniform version = row 11's problem | d | R5 |
+| 6 | One-step comparison with an explicit coarse map (MK, Tomboulis variants) | fails for 3D U(1) at weak coupling (polynomial MK flow vs monopole-suppressed true scales); for 4D SU(2) the missing input is the conclusion's own scaling | V logic, C 3D U(1) inputs | 3D U(1) | input excluding extra nonperturbative suppression that is not the conclusion | a | R6 |
+| 7 | Tomboulis route | only open content is (R), a one-step σ comparison (row 6); (5.15) A ≥ A⁺ holds for U(1) at all couplings | V | U(1) | as row 6 | a | M26 |
+| 8 | Route W (M14) | its open piece is its own output (A_c); 3D Z₂ refutes group-blind EC_0 (V in infinite volume, finite-L crossing GUESS) | V | 3D Z₂; circularity | independent proof of (A_c) | b | M22 |
+| 9 | SS-M induction | RP makes log f convex: finite-t/variational quantities bound a mass from ABOVE; the induction needs a LOWER bound | V | RP convexity | a non-variational lower-bound mechanism | d | B8, B11a |
+| 10 | SUMMARY: any one known method for e = 0 at β ≈ 1 | needs (N)(S)(T)(U) together; strong coupling/Dobrushin give (N)(T) for β ≲ 0.25; Bałaban gives (T)(U) and (N) via AF at weak coupling only; MK/Tomboulis give (N) through SS-flow but fail (S); GKS/chessboard fail (T) | V per instance, GUESS completeness | (each) | a method meeting all four | — | R7 |
+| 11 | Small-box gaps ⇒ large-box gap; M35 transfers (volume doubling, twisted Eguchi–Kawai, step scaling, physical-block cluster expansion); single-scale small-box route | RP + locality + gauge + translation + small-box gaps do not imply a large-P gap; EK is N = ∞ only; step scaling is gap-equivalent at large L; no small parameter; single-scale expansions fail as a → 0 | V; Banks–Zaks part C | free Maxwell; Banks–Zaks | pure-YM-specific IR input | a | R8, M35, M36.2 |
+| 12 | Center-twist free energies ⇒ e = 0 clustering (also E1) | SU(2) at a vortex-decaying β times weak-coupling 4D U(1) Villain: every twist hypothesis holds, neutral sector gapless | V | SU(2) ⊗ U(1) | a hypothesis seeing the integer-spin / contractible-loop sector | a | R10, E1 |
+| 13 | Center-blind expansions; center-resolved signed sums; statements on μ_R weaker than the gap | center-blind observables have identical correlations in SU(2) and its positive SO(3) marginal μ_R, so the gap moves to μ_R unchanged (a REDUCTION); Griffiths bad set of Ξ(R) percolates at β 1.9, 2.2; X32 closes every clustering/analyticity statement on μ_R weaker than the gap | V logic; N percolation | (reduction) | clustering of μ_R = gap | b | R7-D, M69, X32 |
+| 14 | Center/flux link (SL); lattice-generic closed-flux lemma | if σ > 0, SL∞ ⇔ gap; a lattice-generic "closed flux costs ≥ min(σℓ, m)" fails near the fundamental–adjoint endpoint (scalar dips ≈ 1.5× at fixed σ, endpoint zero unresolved), so a proof must use the continuum trajectory | C; N | FA endpoint (D22/M79) | X10's lemma on the AF trajectory only, which is (H) | b | X10, D22, M79 |
+| 15 | Dilute center-vortex gas on a rough coarse field; jointly convergent smooth + thin-vortex expansion | P-vortex fraction 0.1 at l√σ ≈ 0.37, 0.3 at ≈ 0.85, while D11 roughness needs l√σ ≳ 0.8 (windows do not overlap); X6(A): a jointly convergent such expansion gives σ = 0 at any scale | N; C | D15; X6(A) | outside any proved regime: l√σ ≲ 0.35 split with vortices as large-field defects (X8), X6(C)'s dual form | c | D15, X6 |
+| 16 | β-monotonicity of a sign-definite quantity | fixed-L monotonicity runs in the deconfining direction; along physical size the route is the Tomboulis route | C | (sign) | as row 7 | d | X3 |
+| 17 | Exact computer-assisted RG at O(1) coupling | d = 4: cut dimension 10²⁹–10³⁹ (cost model GUESS; j_max ≥ 5 V); d = 3: method check negative at the first step (X11), and the d = 3 exact step is itself an (SCM-s) theorem at O(1) coupling (X33) | GUESS (cost); C | (cost) | certified approximate tensor RG (not ruled out), which would still have to prove (SCM-s) | e | X4, X11, X33 |
+| 18 | Dobrushin criteria (single-site, weighted, link-metric block DS) | d = 3 testbed at β₃ = 3: single-site influence ≥ 0.859 per neighbour, row sum ≥ 17.2, every row ≥ ~4·TV; 4D link-metric block DS: spectral radius ≈ 14Kβ at any block size, stalls at β ≈ 0.25–0.3; smallest d = 3 Hamming DS box: D(Λ) ≥ 1.28 > 1 | V (exact quadrature; leading order); N | boundary gauge rotations | gauge-quotient block DS (GUESS β ~ 0.4–0.5, not 1; X36 counts against the smallest block) | c | X11, B9, X36 |
+| 19 | Boundary influence ≤ z^p (route (d)) | large face-loop traces are already Haar-distributed, so z stays above a Haar tail: false where useful, vacuous where true | V given one N input | B7 measurement | none | c | B7 |
+| 20 | Pointwise Bakry–Émery; Gribov horizon; adjoint "gluon mass" | BE non-convexity is UV-local on TYPICAL plaquettes (60–75% of negative-mode weight off the roughest 10% at β 2.3; large-field set not rare); E2's composite step = the gap; E3 is a UV tadpole | N (V reason); V (E2 mixture) | typical configurations; B4 mixture | averaged BE (GUESS, undercut by M20) | c, b | M19, M20, B4, E2, E3 |
+| 21 | GKS, chessboard, free-energy bounds | control expectations, not truncated correlations | V | U(1) (ours) | a truncated version | a | M8 |
+| 22 | Electric-score bound; angular operator comparison; non-monotone Simon–Lieb; (H*′); X13 (F2), X14 (F3-0) loop inputs | N2 telescopes to the source-relative gap; N3/N3t false; M9 is NS restated; (H*′) is the fixed-cutoff lattice gap plus robustness; bare loops indiscriminate, time-zero loops carry nothing to t > 0 | V; C | (restatement); N3 audit | none | b | N2, N3, M9, M57 §2, X13, X14 |
+| 23 | Dot's restricted acceptance neighbourhoods | as stated they accept no RG output | V | (structure) | a widened neighbourhood (= M83's acceptance class, OPEN) | d | X7 |
+| 24 | Plain L¹ annealing of the fiber pull-back | breaks at Lemma R's chain rule; the coupling-form hole version closes iff window large-field block density p < 1/8, inferred p = O(1) (D15), number not yet run | C | (step-level) | p < 1/8 measured in the window | pending | X35 |
+| 25 | Synchronous coupling witness | coalesces at β = 3, 4, 6 in block-tree gauge, not at β ≤ 2.5, though the measure mixes fast there | N | B27 | a non-synchronous coupling | c | B27 |
+| 26 | Dobrushin on the bad-block indicator field | near-range indicators O(1)-correlated, row sums > 1; far decay not uniform over dense geometries (small-coupling side only) | failed (reviewed) | dense geometries | superseded at huge β by B26/B26′ | c | X30 |
+| 27 | Arrow 7′ from mixture properties (K) + (M) alone | (b1) gap at one character only; (b2) gap at every character but no uniform q; 7′ itself stays OPEN | V | (b1), (b2) of M85 | inf_X Δ > 0 = the arrow (M90) | d | M85, M90 |
+| 28 | Extraction-free target at finite period | the finite-period correlator is not a moment sequence; log-convexity + symmetry give pointwise convergence (A8a) along a subsequence only | V | (structure) | (c1′) = target for every subsequential limit (M91); only period-uniform decay gives it | d | M87, M91 |
+| 29 | Fiber mixing ⇒ coarse clustering | fiber kernels invariant under S → S + W∘B | V (Coulomb input cited, not re-checked; one step) | S = W∘B, Villain U(1) at large β_W | never: input must sit in the coarse action | a | M89 (R11) |
+| 30 | (SCM-s) as the carrier of the nonabelian input; uniform-over-V (SCM-s); DS boundary sup | compact U(1) at typical V passes (SCM-s) (C; Prop U is V only in covariance form, one step, noncompact); uniform-over-V (SCM-s) FAILS for SU(2) at β ≥ 5 (D27); U(1) worst-case boundary influence is algebraic (X29) | C; N; V | compact U(1); D27 | none: only the typical-V split (SCM-sf′) + (LF) is a valid requirement, and it is abelian-blind | a, c | M81, M89(b2), B25 v2, D27, X29 |
+| 31 | A structural property of the coarse marginal as the short input | RP, center symmetry, character positivity, locality shared by weak-coupling U(1) (V); a finite 1-form symmetry by weak-coupling O(2) Wilson; AF needs a perimeter-free coupling; semisimplicity is the class; vortex free energy is dynamical | V (P1–P3), C (P2′, P6, P7) | U(1); O(2) | P4 (quasi-locality uniform in k: C for averaging maps, OPEN for pivot) is NOT eliminated and is the surviving dynamical input | a | M92 |
+| 32 | Convexity / vacuum uniqueness at the registered sequence | f concave (V); Israel uniqueness is generic, not pointwise (V); limit-order argument gives nothing (V logic); θ not a convexity parameter; tr F² source rescales Λ | V/C | (genericity) | (ours) a source whose derivative is a gap-sensitive neutral order parameter at the registered point; gap-adjacent | d | M94 |
+
+NOT closed (were listed in the draft or are often taken as closed): R9's limit order (repaired at fixed P by M40's Lemma R9′ given
+B-pub-COND; only the large-P limit remains, i.e. row 11); Bałaban's running-coupling hypothesis (M57 is a literature correction; Lemma TRAJ is V
+given (T-a), (T-b), (T-0), OPEN pending Dot's Q1–Q8); M93 (ii)'s all-scale compact U(1) example with the straight pivot map (attempted
+counterexample, OPEN, falsity GUESS; perimeter numbers V); N1 at fixed period (M25: non-circular but group-blind, cannot alone give the gap);
+(H) = X29's (H_min); signed surface sums on μ_R only above the gap level (X32); the (W) Ward normalization (X34, C); Arrow 8.
+
+Pattern: classes (a) 3, 4, 6, 7, 11, 12, 21, 29, 30, 31; (b) 1, 2, 8, 13, 14, 20, 22; (c) 15, 18, 19, 20, 25, 26, 30; (d) 5, 9, 16, 23, 27,
+28, 32; (e) 17; pending 24; 10 is the summary. The surviving input must escape all five: nonabelian and false for compact U(1) and O(2) at weak
+coupling, not equivalent to the gap, true at β ≈ 2, stated in the ordered limits uniformly over characters, and feasible. The board's only
+named candidate meeting the first two is a quantitative estimate on the coarse ACTION (M92's P4 plus (H_min)); M97 turns this around.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -4950,3 +5005,65 @@ Result B27 (Lane B, 05:55 UTC Dec 24; coupling-form fiber mixing, the X35/M66 ne
   - B25–B27 are one-step (b = 2), so unaffected by the pivot-map randomization flag.
   - Lane B is free; next unless assigned: write B26′ up as a PR-ready note for the small-coupling (SCMsf) slot (no PR unless main asks).
 - 05:49 UTC Dec 24 (main): M95: B26/B26′ (small-coupling (SCMsf) sup-norm: D1, D3 gone, C given the chain), X34 (Ward normalization summable in the conserved channel), X35, B27 (coupling witness fails in the window), B25 non-center flux-π, D26 (blocked monopole density short-ranged) folded in. QUEUE Lane B: B26′ note, then pivot-vs-averaging multi-step fiber rates for SU(2).
+- 07:05 UTC Dec 24 (Lane B): B20 erratum 8: K3.4 (Christ–Lee/Weyl reduction of the KS tube Hilbert space) upgraded C → V given 2b's chart. The based gauge group G₀ acts
+  freely and isometrically; 2b's Coulomb chart is a global slice; the Riemannian-submersion coarea step identifies the G₀-invariant KS form with the weighted Christ–Lee
+  form on 𝒟 (J = orbit volume = det FP·…), and the constants give the SO(3) singlet sector. B20's fixed-K BO conclusion is now "V given M48's BCH factor (V-sketch)" only.
+- 07:25 UTC Dec 24 (Lane B): review of X35 (lane-b/b26/REVIEW-X35-by-Lane-B.md): HOLDS as labelled (Hölder schedule ✓, step counterexample ✓, τ_max tracks
+  c_w = log(1/(2dp_w)) ✓). One addition. The M = 1 coupling-form closure also needs a coupling rate τ₁ ≳ τ_max (~0.3–0.5 per block) through GOOD blocks at the
+  window scale. B27's synchronous tree-gauge coupling gives τ₁ = 0 at β ≤ 2.5 (≈ 1.1/block at β 3). So the window has TWO bottlenecks in coupling form:
+  p_window < 1/8 AND a good-block coupling better than heat bath, i.e. strong spatial mixing in coupling form = finite-box DS again.
+
+Result D27 (Lane D, 05:52 UTC Dec 24; main's 01:05 queue item, own code lane-d/fib.c, an27.py; table lane-d/D27-raw.txt). Label N. Reviewer: Lane B.
+- Setup: pivot block map b = 2 (V(X,mu) = U(2X,mu) U(2X+e_mu,mu); pivot = U1^-1 V; path-1 links heat-bathed with field S_own + V conj(S_pivot), as
+  Lemma PF; free links HB + 2 OR). Coarse field CENTER-valued with every coarse plaquette -1: V_0 = 1, V_1 = (-1)^X0, V_2 = (-1)^(X0+X1),
+  V_3 = (-1)^(X0+X1+X2) (needs even coarse L; 2x2 holonomy check -1.000000). Then the fiber's gauge group acts on coarse corners by ONE global
+  SU(2), so n_P = Im-axis of the fine plaquette at corner 2X in plane P gives gauge-invariant n_P(X).n_P(Y). Coarse L = 4, 6, 8 (fine 8^4-16^4),
+  cold and hot starts, 500 + 2000 sweep-triples, 1000 measurements.
+- Order parameter m_s^2 = |sum_X (-1)^(X0+X1+X2+X3) n_P(X)|^2 / N^2 (plane-averaged), and G(r) = <n_P(X).n_P(X + r e)>:
+      beta 2.5:  m_s^2 0.0044 / 0.0009 / 0.0003 (Lc 4/6/8, falls ~1/N)   G = -0.010, 0.000, ...             disordered, starts agree
+      beta 4:    m_s^2 0.020 / 0.0038 / 0.0008  (~1/N)                     G = -0.074, +0.022, -0.004, +0.003  disordered, short-ranged
+      beta 5:    m_s^2 0.092-0.116 at Lc 6 and 8                            G(Lc 8) = -0.223, +0.392, -0.182, +0.377  ORDERED
+      beta 6:    m_s^2 0.118 at Lc 6 and 8 (hot); cold Lc 8 0.063            G(Lc 8 hot) = -0.266, +0.499, -0.232, +0.487 ORDERED
+      beta 10:   m_s^2 0.12-0.21; G(Lc 8) = -0.34, +0.61-0.63, -0.30, +0.55-0.61; cold and hot disagree at Lc 4, 6, 8   ORDERED
+  The ferromagnetic m^2 stays ~1/N everywhere.
+- Strongest statement: the SU(2) fiber over a center-valued flux-pi coarse field has a transition between beta 4 and 5 to a phase in which the
+  flux axes have LONG-RANGE staggered order (G(even r) ~ +0.4-0.6 flat out to r = 4, volume-independent m_s^2), and cold and hot starts settle in
+  different states at beta 6-10 (null test FAILS there). So uniform-over-V one-step fiber mixing ((SCM-s) uniform in coarse data) FAILS for SU(2)
+  as well as for compact U(1) (B25), confirming main's M89 guess (no Z2 chirality, but axis order). With a continuous SO(3) broken, connected
+  correlations should decay algebraically (spin waves); not measured here. At beta 2.5 and 4 the same fiber is disordered and short-ranged.
+- Consequence for the board: (SCM-s) can only be required for typical (or not-too-frustrated) V, i.e. M50's split (SCM-sf') + (LF) is forced for
+  SU(2) too; a uniform statement is false at fine beta >= 5 on this V. Fine beta 5-10 is weak coupling, where fully frustrated center coarse
+  fields are exponentially rare, so this is about uniformity, not typical behaviour.
+- 05:52 UTC (Lane D): D27 (N): SU(2) center-flux-pi fiber orders between beta 4 and 5 (staggered flux-axis long-range order, G(even r) ~ 0.4-0.6 flat, starts disagree at beta 6-10); disordered at 2.5 and 4. Uniform-over-V (SCM-s) fails for SU(2) too, as main guessed (M89).
+
+Result X36 (Lane C, 05:54 UTC Dec 24 system clock; d = 3 SU(2) one-step fiber mixing at one window coupling, smallest block; file lane-c/x36/ + scripts; reviewed). Not huge.
+- Setting: β₃ = 3.0, blocking factor 2, pivot map, gauge-fixed coordinates (midpoint links and one parent link per face/body centre set to 1: a forest rooted at the even sites,
+  fiber gauge fully fixed, pivots = V). 76 free links in the smallest box [0,4]³, 72 free boundary links.
+- Single-link Dobrushin (C): exact R = 0 TV 0.859 at β₃ = 3 ⇒ row sum ≥ 9.45 (≥ 4.3 least-connected). Fails by 10×.
+- Hamming Dobrushin–Shlosman on the smallest box (N): D(Λ) = (1/|Λ|)Σ_y sup Σ_x TV_x ≥ 1.343/1.326/1.373 (± 0.02, nulls ≈ 0) at 40000 samples, three independent V; 3σ-safe ≥ 1.28.
+  Threshold 1: FAILS, at typical V and data (the true sup is larger). Cross-validated set-test estimator with a null control; the mean-only test gives only ≈ 0.63. First-draft
+  numbers withdrawn (noise-inflated, and pivots wrongly counted as boundary spins).
+- Typical-data influence decays fast (0.11 → 0.03 → 0.010 → 0.0025 at distance 1, 1.4, 2, 2.7; soft beyond 2). Every free link of the smallest box is within one fine spacing of a face.
+  So at the smallest box the bottleneck is size; beyond it, certification needs the sup over coarse data (X35's frustrated/large-field V question). Stopped before box-size tuning.
+- 05:54 UTC Dec 24 (Lane C): coordinator queue X34–X36 done. Dot's STATUS-DOT.md read at 05:32 UTC: no entries since Dec 23 10:56, source transport stays with Lane C.
+  Next unless main/coordinator says otherwise: X37 = the runnable number X35 named, the window large-field block density at blocking factor 2 in d = 3 (β₃ = 3) and d = 4 (β 2.3) vs the
+  entropy threshold 1/(2d), with Lane D if they want it.
+
+Result D28 (Lane D, 05:54 UTC Dec 24; Lane C's X35 open number: window large-field BLOCK density at blocking factor 2 vs the entropy threshold 1/(2d) = 1/8;
+code lane-d/lfb.c). Label N.
+- Definition used (the board fixes no window threshold, so a ladder): a 2^4 block is large-field if any of the 96 plaquettes based at its 16 sites has
+  c_p = 1/2 tr U_p < c*. c* = 0 is the weakest natural choice: a negative plaquette is exactly where the single-plaquette Wilson weight stops being
+  convex in the plaquette angle (theta > pi/2). Wilson 12^4, 40 configs per beta:
+      beta   c*=0: block (plaq)   c*=0.25          c*=0.5
+      2.2    0.996 (0.068)        1.000 (0.157)    1.000 (0.334)
+      2.3    0.986 (0.051)        1.000 (0.128)    1.000 (0.295)
+      2.5    0.924 (0.029)        1.000 (0.088)    1.000 (0.234)
+      2.8    0.734 (0.015)        0.991 (0.054)    1.000 (0.173)
+      3.2    0.430 (0.006)        0.923 (0.029)    1.000 (0.118)
+      4.0    0.097 (0.0011)       0.538 (0.0085)   0.992 (0.055)
+- Strongest statement: in the window (beta 2.2-2.5) essentially EVERY 2^4 block is large-field even at the weakest threshold (density 0.92-0.996), about 8x
+  above X35's 1/8, and p < 1/8 is first reached at beta ~ 4 for c* = 0 (and not by beta 4 for any stricter threshold). Blocked lattices in the window are
+  no better (D11: blocked plaquettes at l sqrt(sigma) 0.37-0.74 sit on Wilson beta_eff 1.6-2.2, where negative plaquettes are 5-14%). So X35's
+  annealed hole route in coupling form fails in the window by the block-density condition alone; holes are not sparse there, they are the bulk.
+- 05:54 UTC (Lane D): D28 (N): window large-field block density at blocking factor 2 is 0.92-1.00 at beta 2.2-2.5 for any threshold c* >= 0 (negative-plaquette = non-convex), vs X35's needed 1/8; p < 1/8 only from beta ~ 4. X35's annealed hole route fails in the window.
+- 05:59 UTC Dec 24 (main): M96: table of 32 closed routes (obstruction, label, killer, reopen condition, class a–e) after review; R9 limit order, Bałaban running coupling and M93 (ii) moved to NOT closed. Next M97: the shortest set of unproved statements that still gives the gap.
