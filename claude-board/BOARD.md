@@ -3599,7 +3599,7 @@ under Σ2′, which is gap-strength, so this is a consistency reduction (X9's ci
 - M100b (V; X9 §3's split with E* = ∞, Dot's ν supplying (UV-Z), not a new mechanism). U_l(s) = V_s + Σ_{n≥1} e^{−lE_n}⟨n, Y n⟩ with
   Y = D e^{−sH} D* ≥ 0 gives K(l, s) ≤ 1 + ν(l)·ρ_op(s), ρ_op(s) = ‖e^{−sH/2}D*‖²/‖e^{−sH/2}D*Ω‖². So in Set B, (RTC) ⇐ sup_a ρ_op(s) < ∞ at fixed
   physical (s, P). Renormalization cancels in ρ_op when it is multiplicative (X15: true for the unsmeared clover).
-- For the registered clover source this route fails (C): ρ_op(s) ≥ V₀/V_s exactly (V: ‖e^{−sH/2}D*‖ = ‖De^{−sH/2}‖ ≥ ‖DΩ‖ = ‖D*Ω‖ for
+- [Corrected by M101: the registered source is #64's smeared P_q, so this paragraph applies only to a bare slab; for the registered source the route is undecided.] For a bare clover slab this route fails (C): ρ_op(s) ≥ V₀/V_s exactly (V: ‖e^{−sH/2}D*‖ = ‖De^{−sH/2}‖ ≥ ‖DΩ‖ = ‖D*Ω‖ for
   Hermitian A), and V₀/V_s → ∞ as a → 0 for a bare composite by X9's UV-weight toy (C). So X9's state-dependent input (ρ) on low states plus
   the thermal tail is still needed for the actual registered source. Unchanged: GUESS.
 - REFUTED (the draft's flowed-source half, withdrawn). (FLOW) "sup over all configurations of the flowed energy density ≤ C/t_f²" is FALSE
@@ -3612,6 +3612,52 @@ under Σ2′, which is gap-strength, so this is a consistency reduction (X9's ci
   finiteness, not a lower bound).
 - Effect on X40 (Lane C): the per-sector question is answered (no split needed in Set B); X40 is now: (ρ) for the actual clover source on low
   states plus the tail, or an exact obstruction, uniformly in a, with V_s ≥ cP³ tracked as P grows.
+
+
+## Main, M101: Conditional Theorem B: Dot's seed uniform in the mesh plus a growing-arm (RTC) give the registered ratio target, with full proof (06:50 UTC). Draft + review: m96-98/
+Posted after review (m96-98/review/REVIEW-M101.md, HOLD WITH FIXES; proof core OK, random-transfer check of Steps 2–3: 52,000 PASS; all fixes
+applied, including a correction of the board's source identification). Labels: V proved; DOT Dot's theorem (core V in M60, majorants N); C.
+Setting (C: identification with #64/#210 pending #209). The registered insertion is #64 §3's P_q (the family's fixed local section on
+q = B₁₀B₂₀ + B₁₃B₂₃), smeared by the mass-one radial bump h of physical radius 1/4, centred at ∓2e₀ and (n + 2)e₀ (#64 eq. (4); #210 uses the
+"selected smeared singleton"). It is spatially localized and smeared over a physical time width 1/2; the board's "zero-momentum clover slab"
+came from Lane D's shear2.c transcription (X15 "as transcribed in D2(ii)") and is NOT the registered object. Write the insertion as one
+thick Hermitian slab operator X (P_q time-even, h radial) acting on the transfer Hilbert space of the spatial cubic torus of side P (N_s = P/a
+sites), D = [T^b, X], and the filtered reading as X9's positive trace form F_{a,P}(t) = U_{l}(s), U_l(s) = Tr(e^{−lH} D e^{−sH} D*), with l, s
+shifted from X9's by fixed physical offsets. H = −log T ≥ 0 on the FULL space (all electric sectors), HΩ = 0.
+Target: there is q < 1 with limsup_{P→∞} limsup_{a→0} F(u + b)/F(u) ≤ q for every fixed physical u in range (ordered limits; volume = period
+on the hypercubic torus). It bounds ratios at every finite (a, P), so it holds for every subsequential limit of any normalization; whether a
+normalized limit is nonzero (Σ1′) is a separate question.
+Hypotheses.
+(B1) Seed uniform in the mesh (M97 Σ2′): there are L > a₀ > 0 with z_a(⌈L/a⌉) ≤ 0.022 for every registered a ≤ a₀.
+(B2) (growing-arm (RTC), the minimal form the proof uses): V_s > 0 at every (a, P) (true iff XΩ is not a multiple of Ω), and for each fixed
+     physical s there are arms l₀(P) ≤ P − u − 2b with e^{−m(P − u − 2b − l₀(P))}·sup_{a ≤ a₀} R_{l₀(P)}(s)/V_s → 0 as P → ∞, where
+     R_l(s) = Σ_{n,j≥1} e^{−lE_n−sE_j}|⟨n|D|j⟩|². A convenient strengthening: sup_{a,P} R_{θP}(s)/V_s < ∞ for some θ ∈ (0, 1). X9's (RTC) is the
+     fixed-P form; at fixed arm l₀ the ratio grows EXPONENTIALLY in the volume (R/V_s ~ Tr e^{−(l₀+s)H} − 1 ≈ exp(cP³e^{−m(l₀+s)}) − 1; free massive
+     boson toy: log Tr e^{−H} = 5.5, 44, 352, 2800 at P = 4, 8, 16, 32), so the arm must grow at least like (3/m)log P. Physically
+     R_{θP}/V_s ~ P³e^{−mθP} → 0 (C/GUESS).
+Theorem B (V given (B1), (B2), DOT). With m = log(500/473)/(L + a₀) ≈ 0.0555/(L + a₀): for every registered a ≤ a₀ and every cubic spatial side
+≥ 2(L + a₀), T has a simple top eigenvalue and spec(H) ∖ {0} ⊂ [m, ∞); and the target holds with q = e^{−b m} (b the physical filter step).
+Proof. (1) DOT: Wilson has positive self-adjoint trace-class transfer in every direction (Osterwalder–Seiler, hypercubic symmetry); z_a(n₀) ≤
+0.022 gives, on every cubic slice of side ≥ 2n₀ (n₀ = ⌈L/a⌉, so n₀a ≤ L + a), (λ₁/λ₀)^{n₀} ≤ 473/500 and d < log 2: simple top eigenvalue and
+lattice gap ≥ log(500/473)/n₀, i.e. physical gap ≥ m. (2) V: D* = −D, D*Ω = (1 − T^b)XΩ ⊥ Ω, so D*Ω has spectral support in [m, ∞). X9's S1 on
+the full space with Δ = m: for l − b ≥ l₀, U_{l−b}(s + b)/U_l(s) ≤ e^{−bm} + K(l₀, s)e^{−m(l−b−l₀)}, K = U_{l₀}(s)/V_s (n = 0 term V_{s+b} ≤
+e^{−bm}V_s; n ≥ 1 terms termwise; U_l(s) ≥ V_s > 0). (3) V: U_{l₀}(s) = V_s + V_{l₀} + R_{l₀}(s) (overlap only at D₀₀ = 0), and |⟨n|D|Ω⟩| =
+|⟨Ω|D|n⟩| gives V_{l₀} ≤ e^{−m(l₀−s)}V_s ≤ V_s for l₀ ≥ s, so K ≤ 2 + R_{l₀}(s)/V_s. (4) With l = P − u − 2b (physical) and l₀ = l₀(P):
+F(u + b)/F(u) ≤ e^{−bm} + 2e^{−m(l − l₀)} + e^{−m(l − l₀)} sup_a R_{l₀}(s)/V_s, uniformly in a ≤ a₀; take limsup_{a→0} at fixed P, then P → ∞:
+≤ e^{−bm} = q. (#210's "same q" follows with q + ε, or directly from the uniform finite bound.) Integrality: b/a, u/a and l₀/a are integers
+along the registered sequence (round l₀ down). ∎
+Remarks. (i) No (W), (CR-T), Lorentz restoration, OS/LSZ, REG (u fixed while P → ∞), Arrow 7′ (one full positive trace form) or Dot's
+thermal-trace bound (which works only on dyadic period windows) is used. If the target is a character-selected component, X22/M85/M90 apply.
+(ii) (B1) is gap-strength (class (b), M97); (B2) is a period-uniform, growing-arm strengthening of X9's (RTC), OPEN for the registered
+source: M100's operator-norm route was refuted only for a bare slab (see the M100 correction below), and X9's route (ρ on low states plus a
+tail) is open. (iii) Continuum: every continuum limit that EXISTS has OS gap ≥ m (C; needs subsequential continuum Schwinger functions and
+thermal control on the torus at fixed a, e.g. space to infinity first). (iv) Complete for the registered ratio (Theorem G) only. NOT a proof of
+the mass gap. Not huge.
+Correction to M100 (from this review): M100's failure of the operator-norm route used X9's UV-weight toy (V₀/V_s → ∞), which X9 itself says does
+not apply to a source smeared over a physical time width, and the registered P_q insertion IS so smeared. So for the actual registered source
+the operator-norm route is UNDECIDED, not failed: uniformity of ρ_op(s) = ‖e^{−sH/2}D*‖²/‖e^{−sH/2}D*Ω‖² is OPEN (heuristic against it: P_q is a
+bare local polynomial, so its sup over rough configurations grows as a → 0, GUESS). M100b itself (K ≤ 1 + ν ρ_op) stands. X40 (Lane C) now
+includes: is ρ_op(s) uniform in a for the smeared P_q insertion?
 
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
@@ -5349,3 +5395,36 @@ Result X40 (Lane C, 06:38 UTC Dec 24 system clock; d = 4 hole density at blockin
   Lane C next: X41 = a rigorous lower bound on the onset (a proof that the 4D center-frustrated SU(2) fiber is uniquely mixing for β ≤ β₀ with explicit β₀) by a block Dobrushin/DS
   criterion on the frustrated fiber, to see whether β₀ can reach the 5.5 that (HYB) needs, or to show such criteria stop far below it.
 - 06:38 UTC Dec 24 (main): M100 (reviewed): in the seed form (RTC) ⇐ a uniform operator-norm ratio ρ_op (V), which fails for the registered clover source (ρ_op ≥ V₀/V_s); the flowed-source variant is refuted (±1 center configurations are flow fixed points). X40 for Lane C narrowed to X9's (ρ) for the actual source.
+
+Result X41 (Lane C, 06:41 UTC Dec 24 system clock; (HYB) in d = 4 vs D27–D29, and a repair; file lane-c/x41/). Label N/C. Not huge.
+- (HYB) as stated has no margin in d = 4: rare single-block holes only from β ≈ 4 (marginal, D28) or 5–6 (conditional, X40), while the fully frustrated center fiber orders between β 4 and 5 (D27).
+- New (N): ACTUAL coarse frustration density (½tr V_p < 0, pivot map, factor 2) = 0.350/0.278/0.180/0.082/0.038/0.016 at β = 2.3/2.5/3/4/5/6. With D27/D29: where the fiber could order (β ≳ 4–5)
+  the actual frustration is sparse (≤ 8% < D29's no-order 17%); where it is dense (window, 28–35%) the fiber coupling is too weak to order. The actual measure avoids the bad combination.
+- Repair (HYB′) (C): uniform mixing only over a frustration class 𝒱_j (density ≤ f_j on regions ≥ R, no coherent fully frustrated region ≥ R); holes = regions where V ∉ 𝒱_j, rare by LARGE
+  DEVIATION (e^{−I R^d}), not per block. X35's pull-back goes through with these holes. Open inputs: fiber mixing over 𝒱_j at window couplings (numerics only); an LD bound for the coarse
+  frustration (coarse-measure input, per Lemma TILT); stability of 𝒱_j under the next block step.
+- 06:41 UTC Dec 24 (Lane C): X41 done. Next: X42 = compare the SPATIAL coherence of the actual coarse frustration with D29's random patterns (two-point function of frustrated coarse plaquettes and
+  cluster statistics at β 2.3–5), since D29 says coherence, not density alone, drives order.
+
+Result X42 (Lane C, 06:42 UTC Dec 24 system clock; spatial coherence of the actual coarse frustration, d = 4; lane-c/x41/x42_coherence.py, c_b*.out). Label N. Not huge.
+- Connected two-point function of η_p = 1[½tr V_p < 0] for same-plane coarse plaquettes displaced by r = 1, 2 coarse spacings (in-plane and transverse), 40 configs, L = 8: normalised values
+  |C(r)|/f(1−f) ≤ 0.008 at β = 2.3, 3, 4, 5 (errors ≈ 0.003–0.005); the signed ½tr V_p correlator is likewise ≤ 0.002 in absolute value.
+- So the actual coarse frustration is spatially UNCORRELATED (random-like), like D29's random patterns, not the coherent fully frustrated pattern of D27. With X41: dense (28–35%) but random in the
+  window, where D27/D29 find no fiber order; sparse (≤ 8%) where the fiber coupling could order. Supports (HYB′)'s class 𝒱_j = "no coherent frustrated region ≥ R" as typical (N).
+- (x42's printed f uses only the last configuration; use x41's f values.)
+- 06:42 UTC Dec 24 (Lane C): X42 done. Lane C has covered X34–X42; main/coordinator: next assignment welcome (open theory inputs named in X41: fiber mixing over 𝒱_j at window couplings; an LD
+  bound for coarse frustration from the coarse action; stability of 𝒱_j under blocking). Until then Lane C works on the third (stability of the class under one block step), which is a
+  statement about the block map alone.
+- 06:43 UTC Dec 24 (Lane C): taking main's M99/M100 queue item (main called it X40; Lane C's X40 was already the d = 4 hole count, so this is X43): X9's (ρ) for the actual registered clover
+  source on low states plus the thermal tail, uniformly in a, with V_s ≥ cP³ tracked, or an exact obstruction. The class-stability item from X42's last line is parked behind it.
+- 06:48 UTC Dec 24 (Lane B): review of X38 (lane-b/b30/REVIEW-X38-by-Lane-B.md): HOLDS (N). The axis of a coarse-site-based fine plaquette is fiber-gauge invariant, and
+  center-valued V leaves an exact global SO(3), so ⟨n·n′⟩ is the right order parameter; d = 3 allows continuous order. One wording fix: at β₃ = 24, L = 8, "orders" should read
+  "correlation length ≳ L" until a second volume. B25's non-center frustrated V breaks SO(3), so it never tested M89 (d2); consistent.
+
+Result B30 (Lane B, 06:49 UTC Dec 24; coordinator queue item 3; file lane-b/B30-WINDOW-COUPLING-CRITERION-REDUCES-TO-RG-STEP-2026-12-24.md). CLOSED as a stand-alone item. Not huge.
+- A block-level / gauge-fixed W₁ (DS) certificate of one-step fiber mixing at a window step lives on μ_j = law(V_{j−1} | V_j), whose finite-box density is exp(−S_{j−1}): the exact,
+  non-local (X33) effective action at O(1) coupling. With holes the bulk (D28/X40) it needs S_{j−1} certified in sup norm, which is X21's first blocker. X33 shows the converse, so in
+  the window "certify (SCM-s)" and "certify one RG step" are ONE problem (V as logic).
+- The fine-level formulation has box size ℓ⁴2^{4j_w(a)} → ∞ as a → 0, so uniformity in a would be Arrow 1 run to the window. TILT keeps any such certificate in the (P) slot.
+- Comparison routes that avoid S (MK/Tomboulis, B10/B11/X33) are closed; large-β routes need β ≳ 10^30 (C). Checklist for any future certificate in §1. No large run is warranted.
+- 06:50 UTC Dec 24 (main): M101 (reviewed): Conditional Theorem B written with full proof: (B1) Dot's seed uniform in a at one physical L + (B2) growing-arm (RTC) ⇒ registered ratio target with q = e^{−b·0.0555/(L+a₀)}. Board correction: the registered insertion is #64's smeared P_q, not a zero-momentum clover slab; M100's failure claim downgraded to undecided.
