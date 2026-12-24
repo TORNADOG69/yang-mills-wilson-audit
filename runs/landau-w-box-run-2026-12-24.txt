@@ -1,0 +1,9 @@
+Lemma WC: the W box run of certify_fiber_landau_w_20261218.py (Phi_c = W - T W - |g| >= 0 on |k| >= R0, c = 0, 1, B), finished Dec 24 2026.
+Code: certify_fiber_landau_w_20261218.py and ivjet2_20261218.py. The run used a local copy whose 'phi' path is identical to this
+branch's file (only the docstring, the LW_WHAT branches defaulting to 'phi' and the aux/aggregate helpers differ); ivjet2 identical
+(sha256 1d2d6bf2...). 262 chunks of 200 initial cells (52,359 cells outside the small ball). Chunk 261 (159 cells) was run in
+resumable pieces of 5 cells x 3 configurations with the same bb() and merged by min / sum (same leaves).
+Output of `python3 certify_fiber_landau_w_20261218.py aggregate <dir>` with this branch's file:
+{'chunks': 262, 'of': 262, 'cells': 52359, 'cpu_secs': 159826.4, '0': (5.343339860255924e-06, 153168, 0), '1': (5.048780635137638e-05, 149681, 0), 'B': (1.1859042557960107e-06, 1739631, 0)}
+Phi_c >= 0 on |k| >= R0 for c = 0, 1, B: CERTIFIED
+(min lower bound, interval evaluations, failed leaves per configuration; no failed leaf.)
