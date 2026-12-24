@@ -1,0 +1,14 @@
+# All planar fundamental simple-ten loops: actual self covariance
+
+Status: exact geometry/interval replay, proof candidate pending independent review. Scope only planar simple-ten self block, not mixed larger networks or cross with known E.
+
+Undirected simple-ten DFS on actual 4³ spatial torus counts 698112 loops. Neutral nonplanar148992/planar4992; single winding nonplanar350208/planar11136; double nonplanar173568/planar9216. Planar loops occupy unique coordinate plane. Per 4×4 plane, 2112 simple-ten loops: neutral416, single winding464 each axis, double768. Exact 23 dihedral/translation orbit classes. Singleton non-coplaquette MIS histogram on plane: k4=448,k5=1344,k6=320 (so old k≥3 variance cap safe).
+Compute 2D reference mean bound min(2r1(2)^k,2f(p)) and pair covariance bound min of private independent mask caps and 4f(p_A⊕p_B)+|m_Am_B|, with improved audited axial parity convolution f. Means exactly zero for charged. All r and moment constants from audited simple8 reference note, no new probability assumptions. Orbit row replay yields reference sector maximum absolute row sums neutral22.223866959926, single23.844696754013, double35.191710984301; HS² upper sums neutral2308.708826068928,single2733.775909469056,double5844.238552526144. Outward integer scale10^12 (sqrt via ceil); mask product common10^96 for length≤16; final kinetic (1201/5000)^20 exact.
+Actual finite slice centered frame: B reference frame, D perturbation columns (ψ−u)(χ−m_ref), ||D||HS²≤m sup²·.000587, sup2.164 neutral,2 charged. Actual finite slice max covariance op ≤(sqrt(op_ref)+||D||HS)^2 + m·6h4 sup²; actual same-plane HS² ≤(sqrt(HS²_ref)+2sqrt(op_ref)||D||HS+||D||HS²+m·6h4 sup²)^2. Exact op upper neutral33.451800013244,single35.129855377469,double52.930532326267. Same plane HS² neutral3513.757783957435,single4041.231554878929,double8871.085669658525.
+For parallel distinct planes actual covariance magnitude<.0164 adjacent,.00048 opposite, by prior audited r<.0145,h3/h4 and actual variance≤1.121 (all k≥4). For perpendicular compatible planes, no transfer geometry needed: for any G with Var≤1.121, squared covariance row over the plane frame ≤Var(G)||Γ_plane||op by Hilbert map Cauchy. There are 8 such groups for each neutral G, 4 single, 0 double. Add full same-plane HS² (12 neutral,24 single,12 double), parallel row sums and perpendicular frame cap. All labels/center sectors count exactly.
+Weighted actual self HS² upper in units10^−12: neutral629831, total single757802, total double45070. Total .000001432703. No cross E with other blocks claimed. This is a small additional family; the 672768 nonplanar simple-ten loops and general branching supports remain open. Full standalone checker check_r7_planar10_reference_frame.js reproduces counts, frame rows, final bounds.
+
+
+## Checkpoint audit 11:07 UTC
+Author full exact replay only; independent frame/geometry audit pending. No degree10 aggregate or cross bound.
+

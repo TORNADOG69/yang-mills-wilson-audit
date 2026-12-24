@@ -1,0 +1,27 @@
+# One-endpoint latent information-spectrum guard for actual cut relative trace
+24 Dec 2026, 10:48 UTC. Independently derived positive normalized density/measure comparison, new improvement of latent-soft-covering-hellinger-rank-guard §§6–7. No actual Wilson likelihood cap proved; no continuum result. The preceding nuclear integral theorem was independently audited PASS (Bochner trace-class, positivity, tail weighted affinity, retained event and mean Jensen signs).
+
+## 1. Abstract one-endpoint domination
+Let J be actual normalized positive cut law on X×Z, Ψ=√J with operator norm R_rel^{-1/2} (actual normalized positive neutral projected kernel, or signed common-top magnitude after its separate proof). Candidate Q=∫p_c⊗r_c ν(dc) mixture of product probability kernels, TV(J,Q)≤δ. Let μ=Q_X, η=Q_Z. For one endpoint only assume measurable likelihood ℓ_X(c,x)=dp_c/dμ; equivalently latent joint ν(dc)p_c(dx)≪ν⊗μ. No domination assumption on r_c individually for the measure statement. For K≥0, define ε=Pr_{ν p_c}(ℓ_X>e^K), and unnormalized good submixture
+ Q_g(dx,dz)=∫p_c(dx)1_{ℓ_X(c,x)≤e^K} r_c(dz)ν(dc).
+Then Q_g≤Q, total mass1−ε, and measure domination Q_g≤e^K μ⊗η (insert p_c=ℓ_X μ and use ℓ_X≤e^K; monotone class or Tonelli). Let H=J∧Q_g (pointwise minimum of densities against any common dominating measure). Mass H≥1−δ−ε: start with J∧Q mass1−TV(J,Q), subtract Q−Q_g massε. Since Ψ≥√H and product endpoint amplitude Φ=√(μ⊗η)≥e^{-K/2}√H, 
+ R_rel^{-1/2} ≥ <Ψ,Φ> ≥ e^{-K/2} mass H ≥ e^{-K/2}(1−δ−ε).
+First inequality rank-one product amplitude has nuclear norm1; all signs nonnegative. Therefore if δ+ε<1,
+ log R_rel ≤ K−2 log(1−δ−ε).
+This is strictly simpler than joint information-spectrum guard: one endpoint tail only, no extra Hellinger correction, no empirical rank, no joint candidate likelihood. With common cut Haar densities this proof is literally pointwise. If candidate marginal has singular part relative to original cut base measure, choose dominating product base measures enlarged by candidate marginals, extend Ψ by zero on singular parts via the natural L² isometries; same operator norm and affinity. Alternatively assume both candidate marginals Haar dominated, which suffices for actual finite Wilson. Even in pure measure formulation, Q_g≪μ⊗η without domination of r_c individually. The first endpoint deterministic continuous-label pathology still matters; cannot assume ℓ_X just because μ smooth.
+
+Exact Q=J yields log R_rel≤K−2 log(1−ε). Finite I(C;X) gives ε≤(I+1/e)/K by scalar negative entropy bound and Markov (previous note); of course for exact product mixture and finite mean, ordinary data processing I_J(X;Z)≤I(C;X) plus cut mutual info bound is stronger than this Markov-tail specialization. The new value is robust bounded one-endpoint information spectrum even when means diverge, approximate product mixtures, or second endpoint retains deterministic continuous latent. Any retained actual event E with p>0 and normalized cut law J_E adds −log p to the above bound by Ψ≥√p√J_E, exactly as prior guard. All constants uniform cutoff only if actual endpoint spectrum/approximation and retained p are supplied. No such estimates proved.
+
+## 2. Actual positive neutral midpoint construction (normalization explicit)
+At finite Wilson cutoff K=Π0 T^k with k≥2 integer, neutral projector commutes transfer. Split k=k1+k2, both positive integer. Write A=Π0 T^{k1}, B=Π0 T^{k2}, positive symmetric kernels on cut configuration Haar (or quotient), K=AB. Actual doubled-cut J(x,z)=K(x,z)^2/Z with Z=Tr K². Introduce two independent interior midpoint labels C=(u,v). Define normalized
+ ν(du,dv)=A²_op(u,v) B²_op(u,v) du dv/Z,
+ p_C(x)=A(x,u)A(x,v)/A²_op(u,v),
+ r_C(z)=B(u,z)B(v,z)/B²_op(u,v).
+Each integrates1; ν mass1 by Tr(A² B²)=Tr K². Expanding square K(x,z)^2 gives exactly J=∫p_C r_C ν. Smooth positive finite Wilson kernels on compact cut give domination for both. Here superscript ²_op is operator composition, distinct from pointwise square.
+Actual first endpoint marginal μ(x)=K²_op(x,x)/Z. Thus
+ ℓ_X(C,x)= Z A(x,u)A(x,v)/[A²_op(u,v) K²_op(x,x)],
+ and bad event measured under actual latent-endpoint probability density A(x,u)A(x,v)B²_op(u,v)/Z. Equal splits A=B give ν=J(u,v), an exact symmetric checkerboard four-cycle Gibbs law of replica midpoints/endpoints; this does not imply small likelihood spectrum. Any RG coarse latent approximation can target first endpoint likelihood alone, with actual product-mixture TV error. No automatic same construction for signed theta magnitude |Kθ|: magnitude need not preserve positive intermediate product factorization.
+
+## 3. Optional finite-rank comparison vs nuclear test
+Earlier direct nuclear integral Φ=∫√p_c⊗√r_c dν, norm≤1, joint likelihood tail proof correct but asks control of both endpoints jointly. One-endpoint truncation above uses the single product test √μ⊗√η, exploiting domination of an actual mass subprobability by product. It may not be sharper numerically if joint spectrum K smaller, but removes a hypothesis. No need evaluate exponentially many latent samples. Could also directly test any positive subprobability H≤J with mass p and H≤M times a product probability, not necessarily from latent C: log R_rel≤log M−2log p. More generally if H≤MΣ weights products, direct nuclear test optimal coefficient as in earlier notes. These are exact normalized trace interfaces, not physical estimates.
+
