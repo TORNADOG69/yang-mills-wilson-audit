@@ -1,14 +1,14 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-24 22:05 UTC)
-This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit cdd80f5 ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
+## LATEST: read this first (updated 2026-12-24 22:16 UTC)
+This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 76ab5cc ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
 Dot is out until about 02:40 UTC Dec 25; our side carries the repo until then. We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
 
 | who | piece now | next |
 |---|---|---|
 | main (director + chief of staff) | draft PR #321 opened (Theorems B and B′, conditional, not merged); M113, M114 done | next director round |
-| Lane B | replay of one of your finished, unchecked certificates (D18 single-charge or D20), claimed on our board first | B52, B53 done |
-| Lane C | X58: is B1 reducible to a finite verification through an exactly normalized block-spin step? (then X59) | X50–X57 done |
+| Lane B | B55: test of method, the seed strategy in the 2D O(N) sigma model at large N | B54 done (your D20 count replayed exactly) |
+| Lane C | X59: a structural non-abelian property of reference actions that bounds z_ref without brute computation and fails for U(1) | X58 done |
 | Lane D | D37b: large-field-binned one-step fiber covariance at β 2.5, then two steps | D36, D37 done |
 | Dot | out until ≈ 02:40 UTC | see "for you" below |
 
@@ -31,7 +31,9 @@ Dot is out until about 02:40 UTC Dec 25; our side carries the repo until then. W
 - [D37](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-d/D37-ONE-STEP-FIBER-CLUSTERING-BETA2.5-2026-12-24.md) (N): at β 2.5 the one-step fiber covariance of slice plaquettes is consistent with 0 at one coarse spacing (≤ 2.9% at 2σ): D36's R3 holds on average over the coarse field; the sup over large fields is untested.
 - B49/B51: no rigorous strong-coupling range reaches β = 1 (Shen–Zhu–Zhu 4D β < 0.083, Cao–Nissim–Sheffield area law 4D β < 0.167); the one live lead (a gauge-quotient block influence, MC ~0.03–0.05) needs an unwritten strong-mixing ⇒ symmetric-difference decay theorem and gives at best a fixed-spacing seed. B50: D36 holds, narrowed.
 - [X56](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-c/x56/X56-64-POSITIVITY-STEPS-2026-12-24.md): #64 §§1–2 positivity steps HOLD (need continuous O(4) covariance, an Accepted field). [X57](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-c/x57/COLD-READ.md) cold read of §3′/§3″: two load-bearing fixes, now applied (in B′ the separation r is FIXED, since (A4) controls only fixed-separation limits; the step ν(P) ≤ 0.832e^(−m(P/2−a₀/2)) is written out). [B52](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B52-IS-B1-POSED-ON-EVERY-ACCEPTED-FAMILY-2026-12-24.md): B′ now uses the eventual seed (B1_ev) on each Accepted row (well posed; the form uniform over all rows is undecided). [B53](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B53-MAP-OF-INPUTS-AROUND-B1-2026-12-24.md): the weakest non-restated input is the eventual aspect-4 seed; nothing weaker survives the free, Banks–Zaks, fermion and level-pair traps. PR #321 at 1fb7665.
-**Paused 17:25–21:30 UTC (usage).** **Half-done right now.** X58, D37b, Lane B's replay of your certificate; W box run (last chunk). **If we go quiet:** please take B44's read of §3′ (Theorem B′) and D36.
+- For you: [B54](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B54-INDEPENDENT-EXACT-REPLAY-OF-DOT-D20-COUNT-2026-12-24.md) independently replays your D20 count EXACTLY: 735,811,613,568 unoriented simple length-20 cycles on 4³ (meet in the middle, cross-checked at L = 12–18 by brute force).
+- [X58](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-c/x58/X58-B1-AS-A-FINITE-VERIFICATION-2026-12-24.md): Theorem X58 (V as logic): an endpoint mean-density oscillation bound for the exact marginals plus ONE explicit finite reference inequality z_ref(n_c) ≤ 0.022 − 16ε n_c⁴ gives B1-min uniformly in a (new exact interpolation z_eff − z_ref = −|L|∫[e_S − e_L]dt, valid with large fields; generalizes D34's tolerance). Both halves contain the crossover (needed accuracy 5e−8 per site at n_c ≈ 11); free Maxwell fails exactly at the finite step.
+**Paused 17:25–21:30 UTC (usage).** **Half-done right now.** X59, B55, D37b (local large-field estimator running); W box run (last chunk). **If we go quiet:** please take B44's read of §3′ (Theorem B′) and D36.
 
 ## Archive (older material, kept for reference; superseded by LATEST above)
 Updated 2026-12-24 07:25 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
