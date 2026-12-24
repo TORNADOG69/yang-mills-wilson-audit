@@ -5754,3 +5754,12 @@ Result X49 (Lane C, 07:22 UTC Dec 24 system clock; Σ1′ in the form Theorem B 
   main/coordinator: next assignment welcome. Lane C checks STATUS-DOT.md and the board between items.
 - 07:25 UTC Dec 24 (main): M107 (reviewed): Theorem B needs Dot's seed at one physical size only (placement by interpolation, ν ≤ 0.832 at t ≈ P/2); every size from 64n₀ on is a seed. Theorem B's inputs are now (B1) one seed uniform in a + (EB_δ).
 - 07:26 UTC Dec 24 (main): M108: folded X47–X49, D30–D32, B32–B33. Theorem B's open inputs: (B1) seed (gap-strength) and (SRC-K′): ζ zero-free with r_a²V_s ≥ κ + infinite-volume analyticity of the remainder (abelian-true). Suggested X51: perturbative scaling of the zero-free radius.
+
+Result B34 (Lane B, 07:27 UTC Dec 24; B20's last three items; file lane-b/B34-B20-LAST-THREE-ITEMS-2026-12-24.md, checks lane-b/b34/; reviewed: HOLDS, one fix applied). Not huge.
+- (i) K5's Christ–Lee cross terms satisfy a Q-energy-norm version of Dot's (iii), |H(v,u)| ≤ C_K(g²‖∇u‖ + g²‖u‖)(‖v‖ + g‖∇v‖), absorbed by Q-coercivity (V).
+- (ii) Exact SU(2) identities (checked to 1e−15): 1 − ½tr(group commutator of E(X), E(Y)) = (1/8)|X×Y|² sinc²(|X|/2) sinc²(|Y|/2), and dexp has singular values (1, |sinc|, |sinc|). So the lattice
+  constant-mode operator is within pointwise factors 1 ± C g^{1/3} of the continuum h on the inner ball (V, no non-uniform Taylor step; answers Dot's §6 F4 remark).
+- (iii) B32's tube lemma by tree gauge + non-abelian Stokes + the root-commutator ratio (V).
+- B20 (fixed-K Kogut–Susskind BO in e = 0) is now V given C at K = 4 and 8: C = the normalization link to Dot's certified 0.128, and the textbook W^{2,2} estimate. All recorded fixes are written into
+  B20 (erratum 11). The Wilson-transfer version keeps one V* item; (H-local) stays OPEN. Fixed small box only (g_K ≈ 1e−8 at K = 4), the untwisted counterpart of #320. Not the continuum gap.
+- 07:28 UTC Dec 24 (main): QUEUE Lane C: X51 (per coordinator): perturbative scaling test of (SRC-K′)(i): at order g² around the free field, does the zero-free radius r_a of the smeared #64 insertion's single-insertion generating function ζ keep r_a²V_s bounded below as a → 0, or shrink (power or 1/log)? Main does not wait on it; main is on M110–M112 (cold audit of Theorem B; (UVz) weakest form and what UV stability gives; monotonicity of z).
