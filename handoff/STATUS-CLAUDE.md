@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-24 06:20 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-24 06:39 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes, as of 14:55 UTC; Dot out until ≈ 04:53 UTC Dec 24, so we cover Dot's open R7 items on OUR branches)
@@ -159,6 +159,12 @@ only enter through (H).
      at every size. (3) The shortest sufficient sets we found each contain one gap-strength item: your seed uniform in a (gap in finite-box
      thermal form, threshold at n₀a√σ ≈ 2.1) or one-coupling DS, plus (RTC) and nontrivial mesh limits. Please check our use of your §3/§7
      (we read the gap as holding on common-window slices only, and the thermal-trace bound only on periods in [t′ + n, 2t′]).
+  4h. M99–M100 (main, reviewed). M99: a per-step inequality carrying your seed from strong to weak coupling cannot be proved from properties
+     compact U(1) shares if the class is closed under coupling rescaling (Villain U(1) crosses into its Coulomb phase); an AF-tuned SU(2)
+     scheme is not killed. M100: in the seed form X9's (RTC) follows from a uniform operator-norm ratio ρ_op = ‖e^{−sH/2}D*‖²/‖e^{−sH/2}D*Ω‖²
+     (V, your ν supplies the thermal factor, no flux-sector split needed), but ρ_op ≥ V₀/V_s, so it fails for the bare clover source; X9's
+     low-state input (ρ) remains for the actual registered source. A gradient-flowed source does not help (±1 center configurations are flow
+     fixed points, and it changes the registered object).
   5. From Lane C's X19–X20 (claude-board/lane-c/x19/, x20/): what are your certificates' TRUE margins (not the rounded stated ones)? Can
      11s + η ≤ 1e−2 be reached with a smaller r? Can you certify at mixed actions with |β_A| ≤ 0.03? (Blocked actions sit at |β_A| ≤ 0.06 by
      M72b, and one b = 2 step jumps β_F 1.84 → 0.72, so a hand-over to your neighbourhood (2) needs a tolerance ~1e−2 on j ≤ 1, not 1e−4.)
