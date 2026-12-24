@@ -103,5 +103,17 @@ for(let d=0;d<=18;d+=2){if(d===2)continue;let mx=[0n,0n,0n,0n];function chk(ns){
 console.log("Bessel intervals, exact low moments, ground maxima PASS");
 ```
 
+## 9. Uniform incidence eigenmode improvement (supersedes aggregate of §8)
+Let U1=Σ_{32 temporal e} B_e on single-replica transfer, U2=Σ_{e,f}B_ef. From bounds used for C_m: by Cauchy Schwarz on number of tuples, ||U1||HS≤sqrt(32·.52)<4.08, ||U2||HS≤32 sqrt65<258. U1 PSD; ground mean ≤32(.0075)(1+h4)<.241, hence ||U1ψ||²≤4.08·.241<.984.
+Ground U2 expectation in latent label distribution is ≤Σπ_n Σ_{ordered e,f}|t_{ef}(n)|. At zero labels baseline32(.886904). At D4 or6 all fundamental cycle, bound (32−D)(.886904)+D(.035749)+D(D−1)(1.846225)^2. At D8..18, bound 32(.886904)+D·max_{1≤n≤floor(D/3)} |b_n|/n+4D², where b_n=second score ratio upper table, because first ratio≤2n (adjacent Bessel ratios decreasing). Weight each degree by min(.01336,52(.2402)^D), high D≥20 bound as before 52(.2402)^20·32²(40/3+3)^2. Rational substitution total <30.713<31.
+Single replica temporal score sum over four bonds has second moment: same bond4[31+258 h3], adjacent different8[.984+4.08² h2], opposite4[.241²+2r(.984)+r²4.08²], total <132.6 (trace denominator ≥1). Centering can only reduce. All plaquette sum equals half sum of three temporal-axis sums, Minkowski L² yields variance ≤2.25·132.6. For weighted 192 leading plaquette features, uniform normalized vector v=(1,…,1)/√192 thus has variance c=v*C_LL v<(.2402)^4·2.25·132.6/192<.00518.
 
-Independent review: §§1–6 and §8 algebra PASS conditional on exact forest/Bessel and archived Gram inputs. Independent arithmetic gives E_LQ<.000024545, enlarged total <.01049 and sufficient residual tail <.000354. No complete finite seed.
+Strict vertex-disjoint pair graph degree159, complement offdiagonal conflict adjacency B is 32-regular; linear incidence A satisfies A*A=s(159 I+J−I−B), s=c0²r₁⁴<.000768242. On uniform vector eigenvalue318s, on orthogonal complement ≤190s (||B||≤32). Hence A*A≤s(190I+128P_v). For any known feature block H, frame Cauchy Schwarz yields ||P_v C_LH||HS²≤c||C_HH||op≤c√E_H. Thus linear cross squared with L bounded a_L=s(190 E_L+128 c√E_L)<.00039537; with other neutral O bounded a_O=s(190 E_OL+128 c√E_O)<.00010886 (use §8 E_OL<.000613,E_O<.001447).
+Linear self squared tr(C_LL A*A C_LL A*A) monotone in PSD factor and ≤s²[190² E_L+2·190·128 c√E_L+128² c²]<.00006172. 
+Full pair cross with L ≤[√a_L+√.000025]², with O ≤[√a_O+(.001447·.0000136)^(1/4)]². Pair self ≤[√.00006172+2√.24431√.000025+√.0000136]². Adding known .00710 and double cross gives <.00961 (numeric upper ≈.009603). Repaired .01470 threshold leaves sufficient remaining arbitrary-sector tail HS² <.000539 by PSD (exact cap about .000539). This reduces earlier linear-copy penalty but connected degree8+, other disconnected families and their cross remain unproved. All constants use the same archive-conditional spectral assumptions as preceding.
+
+Numerical rounding correction: with rounded combined bound .00961 and threshold .01470, exact residual cap (√.01470−√.00961)^2 = .0005388410042757908; use strict sufficient E_R<.000538 (not literal .000539).
+
+
+**Independent review:** Independent §§1–9 audit PASS. Exact low-moment checker independently replayed. Enlarged known total <.00961 and sufficient residual <.000538 conditional on input assumptions. Later connected and high loops not included.
+
