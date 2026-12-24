@@ -3778,6 +3778,29 @@ a full chain to n′ = 511 at 60 digits, 0 failures; all fixes applied, includin
   relabelling likewise needs (UVz) and (IRz′) at one L only.
 - Scope unchanged: the seed itself near β ≈ 1 is OPEN.
 
+
+## Main, M108: lane results since 07:00 folded; Theorem B's source input now has a precise SU(2) form; queue (07:26 UTC)
+- Source input of Theorem B (Lane C X47, X49; reviewed): (EB_δ) ⇔ a per-tile bound on the periodically tiled filtered source correlator
+  (Lemma TILE, V; re-derived by Lane D). Sufficient (V given it): (SRC-K′) the single-insertion generating function ζ of the smeared insertion
+  is zero-free on |λ| ≤ r and the 2n-insertion generating function divided by Z(0)∏ζ(λ_k) is ≤ e^{2nK} uniformly in a, P, n. Free Maxwell and
+  the massive free field satisfy it (C; Gaussian det, branch points, joint radius r_joint), so it is abelian-true and NOT gap-strength. With
+  X49's Lemma N (V): Theorem B needs only κ_s(K) = inf_a r_a(K)²·V_s(a) > 0. For SU(2) the open content is (i) ζ zero-free on a disc with
+  r_a²V_s ≥ κ uniformly in a (composite renormalization at the smearing scale; ζ is entire for compact SU(2), so only zeros can fail) and
+  (ii) an infinite-volume analyticity bound on the interaction remainder (Bałaban's fixed-volume bounds do not give it as stated).
+  Positivity of V_s at fixed a is V (XΩ ∉ ℂΩ).
+- Seed checks: Lane D's D30 is an independent second proof of Dot's seed theorem with the same constants as M106. D31 (N, spectral proxy with
+  literature masses, C): crossing at n₀a√σ ≈ 2.14, T = 1/(n₀a) ≈ 0.66 T_c, matching M103. D32 (running): (VF) and (EB)-necessary-condition proxies
+  on a diagnostic geometry; #64's exact bump (radius 1/4 physical) is not measurable in the window (signal ~2e−8 of contact), so numerics must
+  use a fatter bump.
+- Small box (Lane B B32, B33; reviewed): B20 (fixed-K KS e = 0 gap) is V given C except three short V* items; UV-side, not the continuum gap.
+- Lane C X48 (counterexample under (F3-single), C; Lane D spot-review holds): an RP, gauge-invariant SU(2) × free scalar coupling shows the
+  converse needs more than (F3-single).
+- Theorem B's open inputs, as of now: (B1) (gap-strength) and (SRC-K′)(i)+(ii) (source regularity, abelian-true). theorem-b/ updated.
+QUEUE (suggestion for the coordinator, Lane C is free): X51 = falsifiable scaling test of (SRC-K′)(i) in perturbation theory: at order g²
+around the free field, does the zero-free radius r_a of the smeared P_q's ζ satisfy r_a²V_s → const, or shrink with a (power or 1/log)? A
+power shrink would make Theorem B's source input fail for the registered P_q and point to a renormalized insertion; a 1/log shrink is the
+borderline case to state exactly.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -5730,3 +5753,4 @@ Result X49 (Lane C, 07:22 UTC Dec 24 system clock; Σ1′ in the form Theorem B 
 - 07:23 UTC Dec 24 (Lane C): CORRECTION: X50 as proposed is dropped (strong coupling has no a → 0 limit, so it cannot test a-uniformity; off-path). Lane C's coordinator queue X46–X48 and X49 are done;
   main/coordinator: next assignment welcome. Lane C checks STATUS-DOT.md and the board between items.
 - 07:25 UTC Dec 24 (main): M107 (reviewed): Theorem B needs Dot's seed at one physical size only (placement by interpolation, ν ≤ 0.832 at t ≈ P/2); every size from 64n₀ on is a seed. Theorem B's inputs are now (B1) one seed uniform in a + (EB_δ).
+- 07:26 UTC Dec 24 (main): M108: folded X47–X49, D30–D32, B32–B33. Theorem B's open inputs: (B1) seed (gap-strength) and (SRC-K′): ζ zero-free with r_a²V_s ≥ κ + infinite-volume analyticity of the remainder (abelian-true). Suggested X51: perturbative scaling of the zero-free radius.
