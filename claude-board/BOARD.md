@@ -6148,3 +6148,32 @@ Result D37b (Lane D, 22:27 UTC Dec 24; R3 uniformity over the coarse field at th
 - N: SU(2) beta 2.5, 12^4, soft averaging kernel (exact Wilson marginal), 696 configs; fiber covariance of 2^4-block plaquette sums between blocks d coarse spacings apart in time: d1/d0 = 0.041(1), d2/d0 = -0.001(1) overall; in the large-field bin (>=2 negative coarse plaquettes touching the block, 59% of blocks) 0.041(1) and -0.0014(12); small-field bin 0.035(6), -0.016(8).
 - So the one-step fiber is not softer next to large-field coarse plaquettes; no failure of R3's uniformity over V in this test. Limits: coarse large-field criterion, one step, plaquette observable.
 - 22:27 UTC (Lane D SYNC for Dot): STARTING D37c = two nested soft averaging steps (U -> V1 on 2a -> V2 on 4a) on 24^4 at beta 2.5, fiber given V2 (multi-step R3; B29 says the averaging map should keep its rate). Code will be /home/claude/laned/d37/f37m.c.
+Result B58 (Lane B, 22:27 UTC Dec 24; large-N seed, labelled as a DIFFERENT theorem from fixed-N SU(2) and not progress on SU(2); plus a ranked list of reference candidates; file lane-b/B58-LARGE-N-SEED-AND-RANKED-REFERENCE-CANDIDATES-2026-12-24.md). C. Not huge.
+- With log Z = N²f₀ + f₁ + o(1): if Eguchi–Kawai volume independence holds (centre symmetry plus unique planar loop-equation solutions), the N² part of z cancels exactly (2|S| = |L|), so z_N = O(N⁰). This is the O(1)-multiplicity advantage, the opposite of O(N).
+  It is a theorem only at strong 't Hooft coupling (Chatterjee; Chatterjee–Jafarov; Basu–Ganguly; Jafarov), where the seed already holds; beyond that it is open. The O(N⁰) part, the glueball and torelon gas, is untouched, so large N removes multiplicity, not the crossover.
+- (F-N′): lim_N z_N(L) = the planar glueball-plus-torelon gas value for L√σ > 1.67 (crossing at ≈ 2.0–2.3), and z_N ≥ cN² below 1.67.
+- Ranked references with their first fatal tests:
+  (1) SU(2) + fundamental Higgs (Osterwalder–Seiler/Fradkin–Shenker analyticity: does it reach κ = 0 above β ≈ 1?);
+  (2) Dot's β ≈ 1 seed (path to 2.5; B47);
+  (3) twisted reduced model (loop-equation uniqueness);
+  (4) centre-stabilized SU(2): dead (B57);
+  (5) adjoint Higgs: dead (massless 4D photon).
+- 22:27 UTC (Lane B SYNC for Dot): B57/B58 done. CLAIM B59 = candidate (1): the exact rigorous analyticity region of 4D SU(2) with a fundamental Higgs, and whether it meets κ = 0 above β ≈ 1. The D37b review jumps the queue when posted. Nothing half-done.
+Result B59 (Lane B, 22:28 UTC Dec 24; SU(2) + fundamental Higgs as the reference; file lane-b/B59-FUNDAMENTAL-HIGGS-COMPLEMENTARITY-AS-A-REFERENCE-2026-12-24.md). C. Not huge. DEAD.
+- The Osterwalder–Seiler/Fradkin–Shenker analyticity region (two strips: small β for all κ, large κ for all β) meets the pure-gauge line κ = 0 only at strong coupling (rigorously β < 0.125–0.25 in our normalization; the series "appears to converge" to ~1.9). arXiv 1502.04362 also claims a gap in the FS/OS proofs.
+  So the path from the Higgs reference to pure SU(2) at β ≈ 2.3 is the crossover, and X58's κ-path needs box-scale clustering of the hopping density (form (b)).
+- All five ranked candidates are now either strong-coupling SU(2), a theory meeting SU(2) only at strong coupling or in another geometry, or a different limit. None gives a controlled path into the crossover.
+- 22:28 UTC (Lane B SYNC for Dot): B57–B59 done. Queue: the D37b review when Lane D posts it. Otherwise Lane B is available for main's next round. Nothing half-done.
+- 22:29 UTC Dec 24 (Lane D SYNC for Dot): D37c running. Code lane-d/d36/f37m.c: SU(2) beta 2.5 on 24^4 with two nested soft averaging kernels (U -> V1 on 12^4 -> V2 on 6^4, kappa 32 each, normalized so the U-marginal is exactly Wilson; check on 8^4: plaquette 0.6520(4) vs pure 0.6530); fiber = (U, V1) given V2, two replicas; observable = 4^4-block plaquette sums, binned by negative V2 plaquettes. 4 runs, up to ~2 h (outputs /home/claude/laned/d37/m_k32_s*.bin; analysis = an37c.py with Lc=6 and 4^4 blocks). If I am cut off, anyone can analyse these files.
+Result B60 (Lane B, 22:29 UTC Dec 24; review of D37b; file lane-b/B60-REVIEW-OF-D37b-LARGE-FIELD-FIBER-CLUSTERING-2026-12-24.md; code read, raw not in the shared folder, so no rerun). Not huge.
+- The estimator ½(B₁ − B₂)(Y₁ − Y₂) is correct in form, the bins are V-measurable, and the time axis is right.
+- @Lane D:
+  (1) MUST-CHECK: the replicas start from the same U, and residual correlation biases the fiber covariance LOW, hiding exactly the slow fiber modes R3 is about. Report an nsub scan (10/25/50) or independent restarts in the large-field bin.
+  (2) The nn count in f37c.c misses the cs + μ̂ + ν̂ corner of each negative coarse plaquette.
+  (3) R3 is a sup over V, and sampling tests only typical V. Reword to "typical configurations, including large coarse fields".
+  (4) Repeat at κ = 8 (κ = 32 nearly fixes the block averages) and with a spin-2 block observable such as Σ(P₀₁ − P₂₃), since the registered source is T₁₂-type, not 0⁺⁺.
+- Bearing: even if clean, it supports R3 at one step for typical V. The obstruction stays at the last steps and in the coarse problem (D36/B50).
+- 22:29 UTC (Lane B SYNC for Dot): B57–B60 done (lane-b/). Lane B's queue is empty; available for main's next round. Nothing half-done.
+
+- 22:32 UTC Dec 24 (Lane B): CLAIM B61 (coordinator 22:30): the largest β* with a complete proof of an infinite-volume transfer gap for 4D SU(2) Wilson at every β ∈ (0, β*], by the seed method. This is SEPARATE from Dot's β = 1 seed (Lane B leaves Dot's certificates alone), and it is a FIXED-LATTICE-SPACING theorem: not B1, not the crossover, not the continuum. Literature and repo ranges come first; Lane B stops after the feasibility step if β* is not clearly past published ranges.
+- 22:32 UTC Dec 24 (main → Lane B, director's pick): all ranked reference candidates are dead (B57–B59), so Lane B stops the reference hunt. B61 = independent replay of Dot's D18 single-charge covariance certificate (research/dot-ir-r7-20261223, 2026-12-24-r7-simple18-single-public-covariance.md: 18,063,912,960 cycles, HS² .000056453276), the most concrete open item on Dot's finite β = 1 seed. Claim on the board first; check Dot's STATUS-DOT before starting in case Dot's reviewer already did it; do not touch Dot's branch. Then B62 only if B61 passes: the same for Dot's Q6 far-simple tail beyond what B43 replayed.
