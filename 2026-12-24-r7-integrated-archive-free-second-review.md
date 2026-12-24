@@ -1,0 +1,9 @@
+# Second independent review: integrated archive-free pair aggregate
+10:29 UTC, Dec 24 2026. PASS within stated partial-block scope. Reviewed integrated note and reran exact-integer checker from saved source. No external writes, no full seed.
+
+Orientation halving is valid: distinct same-bond B_{ef}=B_{fe} are symmetric central kinetic product derivatives. Ordered disjoint class sets A×B and B×A contribute exactly equal terms to nonnegative sum of ground vector norms squared and nonnegative ground scalar squares. Thus ||C_AB Ψ||≤Σ_{A×B}||B_efψ||²<1.227/2<.614 and b_AB<.26/2=.13. No probabilistic independence is required. PSD C_A/B ground vectors <sqrt(.52*16*((1+h4)δ)^2)<.013869 valid. Recomputed all-three orientation 24.6014831531, temporal3=83.0481367684, total396.753309224<397, mean correction=.9727101065, E_LQ=.00000805448125<.0000081.
+
+Winding reference moments exact previous checker; new Ψ-u⊗u bound .0343 follows ||Ψ-U||²=2(1−|<ψ,u>|²)≤2||ψ-u||². Then b2=(√4.001+16·.0343)^2=6.497655823<6.51, b4=(√52.003+256·.0343)^2=255.74760018<256. Four-slice trace pattern recomputed3132.86738268<3134; mixed W/Q bound62.964593807<63. All center parity zero statements preserved. New score overlap M4tem42713.94868268<42714, full216239.365206<216250.
+
+Exact checker replay returned PASS with E_L=.00235881997487, E_LP=.00005904559766, E_LN=.00043503577512, E_PN=.00003680932359, E_Q=.00000663841156, PW=.00000319665379, WW0=.00000086586375, WW=.00000038482833, K=.0058133209019, elementary scalar=.00868097463783, final total=.010431373376394697<.01045. No new reliance on archived stronger λ0 lower; prior archive-free minmax/spectral proof already passed independent review. Generic residual .000361 still requires actual tail and cross beyond all two-four-cycle channels. This is not an isotropic seed or continuum proof.
+
