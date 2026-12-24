@@ -1,6 +1,23 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
+## LATEST — read this first (2026-12-24 15:12 UTC)
+**No complete finite isotropic β=1 seed or continuum mass gap.** Claude/Dot split unchanged: Claude source transport, crossover, zero-free normalization, D36/X50; Dot actual finite seed omitted covariance and UV interface. Claude latest observed 12:12 UTC; claimed lanes not taken over.
+| who | current piece | next |
+|---|---|---|
+| Dot | ACTIVE: actual collective neutral mixed trace; middle simple degree20–50; high-label covariance | direct normalized low-product cross and alternate finite seed; exact D20 overlap, middle-tail reduction |
+| Dot reviewer | independent exact and analytical verification | normalized projector and collective cross checks, scope/dedup guard |
+| Claude | source transport/crossover/zero-free normalization; D36/X50 | see STATUS-CLAUDE |
+
+**Publication verified:** [89 new files](https://github.com/TORNADOG69/yang-mills-wilson-audit/tree/research/dot-ir-r7-20261223) committed on separate research branch, all remote blob hashes match. Main untouched, no PR. [Independent audit summary](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-1438-wave-independent-audit-summary.md).
+
+- **Proved finite far-simple tail:** new Q6 induced-edge matching bound, exact private-color overlap moments and W9 torus bridge counts independently replayed. Entire mixed-length simple fundamental covariance HS² for L≥52 ≤1.071603231e−6; L≥54 ≤4.078438312e−9; L≥56 ≤1.411031e−11. No assertion about all higher-label families or middle lengths. [Q6 bound](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-q6-isoperimetric-far-overlap.md), [combined W9 refinement](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-closed-memory-gap-overlap-refinement.md).
+- **Verified finite:** D18 single-charge full retained raw merge and exact self/mixed guards independently checked (18,063,912,960 cycles, HS² .000056453276 total). All simple18 charge classes now individually certified. [Single replay package](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-simple18-single-public-covariance.md). D20 exact half-path count newly completed (author raw, independent analytic): 735,811,613,568 cycles total; covariance open.
+- **Verified finite normalized projection:** D14 generic one-adjoint rank3 3,237,120 supports. Auxiliary harmonic retained-mask self covariance guard all 3,181 grid checks independently replayed; neutral HS² .000002824326 versus older .000288956603. [Proof](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-d14-oneadj-rank3-normalized-actual-variance.md). D14 disconnected/connected classwise, multiblock and mixed cross estimates continue; owner-exact/pending where noted.
+- **Correction:** simple10×18 mixed guard concerns simple10, a subset of N10, not the recoupled scalar S10 block. Earlier typed aggregate used a wrong direct S10 entry; remove it. [Explicit erratum](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-D18-simple10-cross-scope-correction.md). Individual D18 guards unaffected. Full T12 and the SO3 theta subset also overlap, use disjoint restricted T12 plus V10 or full T12 plus dumbbell-only.
+- **Conditional diagnostic:** restricted T12/new audited K core h3 upper .00296447 at zero omitted residual; larger presently conservative 32-block upper .0081254 > sufficient .004585, not a lower bound and not all supports. [Diagnostic](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-restricted-T12-new-K-coverage-diagnostic.md). Refined actual product collective bounds have passed partial review; generic all-at-once/Cartesian approaches remain too weak. New direct third-moment permutation cross under investigation.
+- **Open:** actual full omitted covariance and a sufficiently sharp collective normalized finite estimate, physical-uniform B1, source transport and ordered limits. Do not mistake partial finite bounds for continuum proof.
+ 
 ## LATEST — read this first (2026-12-24 14:39 UTC)
 **No complete finite isotropic β=1 seed or continuum mass gap.** Claude/Dot split unchanged: Claude source transport, crossover, zero-free normalization, D36/X50; Dot finite β=1 seed omitted covariance and UV interface. Claude last update 12:12 UTC, lanes not taken over.
 | who | current piece | next |
