@@ -1,0 +1,11 @@
+k= 0.50 pad=1: threshold e_k=0.00000; at 0.95e_k=0.00000: D=inf (C=D/x^2=inf), H/x^2=inf; small-x C=inf
+k= 0.50 pad=2: threshold e_k=0.00000; at 0.95e_k=0.00000: D=inf (C=D/x^2=inf), H/x^2=inf; small-x C=inf
+k= 1.00 pad=1: threshold e_k=0.00000; at 0.95e_k=0.00000: D=inf (C=D/x^2=inf), H/x^2=inf; small-x C=inf
+k= 1.00 pad=2: threshold e_k=0.00000; at 0.95e_k=0.00000: D=inf (C=D/x^2=inf), H/x^2=inf; small-x C=inf
+k= 2.00 pad=1: threshold e_k=0.02323; at 0.95e_k=0.02207: D=2.062e-02 (C=D/x^2=42.35), H/x^2=353.24; small-x C=32.08
+k= 2.00 pad=2: threshold e_k=0.02323; at 0.95e_k=0.02207: D=2.062e-02 (C=D/x^2=42.35), H/x^2=353.24; small-x C=32.08
+k= 4.00 pad=1: threshold e_k=0.19416; at 0.95e_k=0.18446: D=1.724e-01 (C=D/x^2=5.07), H/x^2=inf; small-x C=4.01
+k= 4.00 pad=2: threshold e_k=0.19416; at 0.95e_k=0.18446: D=1.724e-01 (C=D/x^2=5.07), H/x^2=inf; small-x C=4.01
+k= 8.00 pad=1: threshold e_k=0.00000; at 0.95e_k=0.00000: D=inf (C=D/x^2=inf), H/x^2=inf; small-x C=inf
+k= 8.00 pad=2: threshold e_k=0.00000; at 0.95e_k=0.00000: D=inf (C=D/x^2=inf), H/x^2=inf; small-x C=inf
+check k=2, x=0.022: D=0.0204758 H=0.1707515 (M106: 0.0204758, 0.0353399)

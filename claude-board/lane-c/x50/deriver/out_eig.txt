@@ -1,0 +1,24 @@
+D*=-D                                0.000e+00
+Im U                                 8.269e-17
+(a) identity                         7.387e-16
+(a) i>=1 all j                       1.872e-16
+(a) V= i=0 row                       8.966e-16
+(b) <Om,D*Om>                        0.000e+00
+(b) V_{s+b}-e^{-bm}V_s              -3.967e-03
+(b) V_s-U_l(s)                       3.003e-16
+(c) ZW=M                             2.831e-15
+(c) l'-delta-P/2                     5.329e-15
+(c) Tr(W*W)^2-nu                     2.016e-14
+A herm                               1.368e-15
+A psd (-min eig/max)                 2.949e-15
+(c) Tr(Z*Z)^2-Cbal                   8.744e-16
+(c) hs-holder                       -8.947e-02
+(d) f(delta)-f(r)                    0.000e+00
+(d) convexity                       -1.596e-12
+(d) symmetry                         2.515e-15
+(e) total time - P                   3.553e-15
+(f) 16-term sum - Ccluster (rel sum|terms|)  7.988e-16
+(f) sum|terms|/Ccluster              1.589e+11
+(g) ratio-bound                     -1.538e-02
+(g) bound(ZP) - bound(ZP->1)         0.000e+00
+(g) 1-ZP                             0.000e+00

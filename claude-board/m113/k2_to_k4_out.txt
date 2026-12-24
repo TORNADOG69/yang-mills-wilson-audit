@@ -1,0 +1,4 @@
+k=2 seed x=0.01: k=4 seed z4(n) <= 0.08146  (k=4 threshold 0.194; 8x = 0.0800)
+k=2 seed x=0.02: k=4 seed z4(n) <= 0.16609  (k=4 threshold 0.194; 8x = 0.1600)
+k=2 seed x=0.022: k=4 seed z4(n) <= 0.18343  (k=4 threshold 0.194; 8x = 0.1760)
+k=2 seed x=0.0232: k=4 seed z4(n) <= 0.19391  (k=4 threshold 0.194; 8x = 0.1856)

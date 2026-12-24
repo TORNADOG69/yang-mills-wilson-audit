@@ -1,0 +1,8 @@
+k=2 threshold 0.022: L*sqrt(sigma) = 2.098 with torelons, 1.947 glueballs only; spatial side kL = 4.20/sqrt(sigma)
+k=2 threshold 0.0232: L*sqrt(sigma) = 2.088 with torelons, 1.932 glueballs only; spatial side kL = 4.18/sqrt(sigma)
+k=4 threshold 0.18: L*sqrt(sigma) = 1.941 with torelons, 1.941 glueballs only; spatial side kL = 7.76/sqrt(sigma)
+k=4 threshold 0.194: L*sqrt(sigma) = 1.920 with torelons, 1.920 glueballs only; spatial side kL = 7.68/sqrt(sigma)
+L=1.6: z2=0.2988 z4=0.6298 ratio=2.11
+L=1.8: z2=0.1075 z4=0.2993 ratio=2.78
+L=2.0: z2=0.0368 z4=0.1457 ratio=3.96
+L=2.2: z2=0.0131 z4=0.0720 ratio=5.47

@@ -45,6 +45,22 @@ With m = log(500/473)/(L + a₀) ≈ 0.0555/(L + a₀):
     every q ∈ (e^{−bm}, 1), in #210's quantifier order (watchpoint u_k = (k+1)b, period late depending on k, all registered a ≤ a₀ at that
     period). Through #210 and #64 (their hypotheses, not ours) this gives a selected gap ≥ sup_q (−log q)/(2b) = m/2.
 
+
+## 3′. Theorem B′: #210's order, without (EB_δ) (V given its inputs; the bridge is Dot's, research/dot-ir-r7-20261223 commit 5deb0da; audited by Lane C X50, lane-c/x50/, ACCEPT WITH FIXES)
+Inputs: (B1) on the accepted family's own (N, p) trajectory (in the Lean family β = C.path.β N p N depends on the period as well as the
+mesh, so B1 must hold uniformly over every (N, p) with mesh ≤ a₀; Dot's same-row/cofinal B1, audited as D34); (A4) separated arity-four
+convergence of the accepted family in the stated order (#210's tokens ⟨4, q⟩; proved in the submission's unrefereed Lean build for its own
+existential family, a premise for #64's family through the identification); (P) #64/#210 positivity: liminf_P liminf_a Freg > 0 (A(0) > 0
+on #55's hypotheses; G(u) > 0 by #210's argument, C).
+Conclusion: for every fixed aligned u, limsup_P limsup_a F(u + b)/F(u) ≤ e^{−bm}, m as in (i); hence #210's sufficient hypothesis holds
+in #210's own quantifier order (late extracted periods, then sufficiently fine meshes at each) for every q ∈ (e^{−bm}, 1).
+Proof (V, X50 §1–2). At each (P, a): ratio ≤ e^{−bm} + sqrt(Creg ν(P))/(sqrt(Z_P) Freg) (Schatten 4/4 with l′ − δ = P/2, convex symmetric
+arm, total time P, positive transfer; 16 separated arity-four terms). ν(P) ≤ 0.832 e^{−m(P/2 − a)} uniformly in a ≤ a₀ for P ≥ 4(L + a₀)
+(§4(a), (d), from (B1); a mesh-uniform gap alone does NOT give this, X50 counterexample S1); Creg bounded by (A4); Freg bounded below by (P).
+Difference from Theorem B: B′ drops (EB_δ) but gives only limsup_P limsup_a, not (ii)'s limsup_P sup_{a ≤ a₀} (X50 §4); and it rests on the
+Lean acceptance build and the identification of #64's family with it. The arity-four input is load-bearing (X50: X + λY with λ = e^{mP/2}
+keeps Freg > 0 but Creg → ∞, ratio 0.396). A zero-free source bound is not needed on this route (X50, V as a dependency statement).
+
 ## 4. Proof
 (a) Dot's seed theorem (V, M106: every step written; constants certified by interval arithmetic and exact rationals; D30 independent second
     proof). If z(n₀) ≤ 0.022, n₀ ≥ 2, then for every k ≥ 1 and every slice with all sides in [2^k n₀, 2^{k+1} n₀]: simple top eigenvalue,
@@ -66,6 +82,8 @@ With m = log(500/473)/(L + a₀) ≈ 0.0555/(L + a₀):
 (Checks: the cold audit's 3,999 random positive transfers for D* = −D and steps (b)–(d), 0 failures; constants re-derived by hand.)
 
 ## 5. What is used and what remains
+A weaker form of (B1) (M113 §3, V, reviewed): the aspect-4 seed z^(4)_a(⌈L/a⌉) ≤ 0.1835 (axis n, others 4n) also closes, gives gap ≥ 0.0743/n₀
+on cubic sides ≥ 4n₀, and is implied by Dot's 0.022 seed; writing it into (i) (sides ≥ 4(L + a₀), P ≥ 8(L + a₀)) is C plumbing, not done here.
 Not used in the proof of (i)–(ii): Ward normalization (W), composite renormalization (CR-T) (ratios are normalization-free), Lorentz
 restoration, OS/LSZ, Arrow 7′ (one full positive trace form, so phases of the limit do not enter), REG (not needed because u stays fixed while
 P → ∞), flux-sector splitting, any small-coupling expansion, any infinite-volume or continuum limit. Two of these return elsewhere: (CR-T) sits
@@ -85,7 +103,7 @@ extent sent to infinity first at fixed a and spatial side ≥ 2(L + a₀) (or wi
 clustering rate ≥ m in that box, uniformly in the box; existence and nontriviality of such limits are not supplied. Through #210/#64 (their
 hypotheses) the registered-shear route itself gives m/2, not m.
 
-## 6. What this theorem does not give
+## 6. What this theorem does not give (applies to Theorem B and Theorem B′ alike)
 - Not a proof of either input. (B1) is gap-strength. On its own it already implies conclusion (i), a uniform-in-a spectral gap on every
   spatial torus of side ≥ 2(L + a₀). The reverse needs more (finite-volume spectral and density-of-states control, M103). (EB_δ) is an open
   source-regularity bound. Neither is known for SU(2)

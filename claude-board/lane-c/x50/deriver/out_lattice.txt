@@ -1,0 +1,2 @@
+lattice Hermitian X max (ratio-bound)/bound -0.03820332562383241
+lattice non-Hermitian X max (ratio-bound)/bound -0.05947928867917481

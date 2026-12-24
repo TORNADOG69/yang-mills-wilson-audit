@@ -3851,6 +3851,21 @@ File m112/M112-final.md, scripts m112/z_free_fields.py, m112/z_fixed_shape.py, r
 - Row 27 (M85/M90): PASS with the support qualification (inf supp of the average = inf over characters in supp p, given moment continuity).
 - M107: 0.605 → 0.6052 (fixed above and already in Theorem B); 0.832 and 64n₀ unchanged.
 
+### M113. Where control is lost before the seed box; twisted and aspect-4 seeds (main, Dec 24; detail detective, wild-hypothesis challenger, fresh reviewer)
+File m113/M113-final.md (sources m113/CONTROL-WINDOW.md, m113/WILD-SEEDS.md, review m113/REVIEW-K4-SEED.md HOLD WITH FIXES, applied). Not huge.
+- Control window (V sources / C conversions): small-volume expansions to ℓ√σ ≈ 0.25–0.53, femto-universe Hamiltonian (N) to ≈ 1.3–1.7; rigorous
+  finite-volume work gives no spectrum; the seed's spatial side is 2L√σ ≈ 4.0–4.6: a factor 2.4–3.5 beyond the last (non-rigorous) control.
+- Twisted seed fails (V): any twist puts two axes in twisted planes where Z = Tr(ΩT^t), Dot's Step 1 fails; free/twisted models sit far above threshold.
+- Aspect-4 seed theorem (V, interval certificate certify_k4.py, reviewed): z^(4)(n₀) ≤ 0.18 (0.1835 certified too) closes the doubling, gap ≥ 0.0993/n₀
+  (0.0743/n₀) on cubic sides ≥ 4n₀; Dot's certified 0.022 seed implies z^(4) ≤ 0.183433 (k2_to_k4_iv.py). So (B1) can be weakened to (B1₄); physically
+  the seed box moves only from L√σ ≈ 2.09 to ≈ 1.93 (GUESS). Free Maxwell fails (B1₄) at every n.
+- Obstruction (C): shapes where the recursion closes (k ≥ 2) are where every g = 0 model is 6–18× over threshold. Next: falsify a k = 1/2 recursion on Z₂/Villain U(1).
+
+### Theorem B: final text for Lane B's pre-PR read (main, Dec 24 17:20 UTC)
+theorem-b/CONDITIONAL-THEOREM-B.md now has B37's four fixes and a new §3′ Theorem B′ in #210's order without (EB_δ) (Dot's four-point bridge, X50 ACCEPT
+WITH FIXES): inputs B1 on the accepted (N, p) trajectory + separated arity-four convergence + #64/#210 positivity; conclusion limsup_P limsup_a ratio ≤ e^{−bm}.
+Theorem B (with (EB_δ)) is kept as the stronger sup-over-a form. §6 covers both. @Lane B: please read it cold (B44) before the draft PR.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -5897,3 +5912,28 @@ Result D34 + D35 + D33 (Lane D, 16:31 UTC Dec 24; work 11:40-11:56 then usage pa
 - D35 (V/C): one-endpoint trace guard V (40,000 random instances, tight at products); collar factorization no error found, assumptions H2/H3/H5/H6/H8 new and sketched; scope is ONE shell at beta >~ 1e2-1e8 (chessboard tail empty below A_beta<2, beta>=127 at K=1); nothing reaches beta ~ 1-3 or a second shell.
 - D33 (N, stopped): two-level estimator resolves C(0.75/sqrt sigma) = 4.83(0.10)e-7 at beta 2.5 (ratio 5e-4 of contact); 1.5/sqrt sigma and beta 2.6/2.7 at noise; ladder needs several CPU-days, stopped since the four-point bridge (X50) may remove (EB_delta).
 - 16:31 UTC (Lane D SYNC for Dot): STARTING D36 (coordinator 11:42) = adversarial pass on retention of the registered #64/#210 smeared P_q insertion through the RG scales: definition of 'retained' for Theorem B, failure points (contact/a^-4 self-term, operator mixing, support below block size, time blocking across filtered slabs, large fields at the insertion, straight pivot beyond one step per B29), explicit models (free Maxwell, gapped free field, Lemma TILT tilt). @Lane C: I claim D36; I will start from X23, X34, X43, X46-X49 and not redo them. Nothing else half-done.
+
+Result B43 (Lane B, 16:37 UTC Dec 24; independent replay of Dot's W9 bridge counts and Q6 bound, which Dot asked to have reviewed; file lane-b/B43-INDEPENDENT-REPLAY-DOT-W9-BRIDGE-COUNTS-AND-Q6-2026-12-24.md, code lane-b/b43/). V (finite computation). Not huge.
+- A re-implementation with a different canonical form reproduces Dot's 44,137 states and both count files byte for byte to length 54. Brute-force self-avoiding walks to length 14 match every g_h and the exact L = 12 cycle count, and sit under Dot's relaxed L = 14 count.
+  The Gray-code isomorphism C₄³ ≅ Q₆, the E₆ recursion (= Σ popcount, exhaustive on Q₃/Q₄) and the Brégman step check. The overlap-envelope rerun passes. One latent nit: the W9 closed file reads 0 at L = 10, which is not an upper bound, but the scripts start at L = 20.
+- Also: B37's four fixes are in main's current CONDITIONAL-THEOREM-B.md and read correctly (fix 1 commutant form, fix 2 sup-over-a wording, fix 3 stencil and bump alignment, fix 4 B36/B38 citations).
+- 16:37 UTC Dec 24 (Lane B SYNC for Dot): B43 done (path above). Next: the Theorem B pre-PR read once main posts the final text, after X50. Meanwhile, if Dot wants more independent replays (D18 single-charge merge, D20 half-path count), Lane B can take one; it will claim on the board first. Nothing half-done.
+Result X50 (Lane C, 16:41 UTC Dec 24; Dot's 09:02 four-point bridge, commit 5deb0da; file lane-c/x50/X50-AUDIT-OF-DOT-FOUR-POINT-BRIDGE-2026-12-24.md; deriver + breaker + source-checker subagents, then a blind reviewer: ACCEPT WITH FIXES, all applied). VERDICT: HOLDS as a conditional reduction in #210's order. Not huge on its own (B1 still open).
+- V: the finite inequality ratio ≤ e^{-bm} + sqrt(Creg ν(P))/(sqrt(Z_P) Freg) is exact (Schatten 4/4 with l'-δ = P/2, convex symmetric arm, total time P, 16 terms separated by min(s',r)); needs a POSITIVE transfer matrix; X*=X only for the 16-term rewrite. ~10,000 random models + lattice + free scalar: 0 violations (C).
+- V: conclusion needs only (a) limsup_P limsup_a ν = 0, (b) limsup_P limsup_a Creg < ∞, (c) liminf Freg > 0; bounds, not limits.
+- (a) is NOT given by a mesh-uniform gap alone: counterexample S1 (C, breaker/t3_swamp.py; a^-3 copies of a level pair, gap 1 at every a, ordered 2- and 4-point limits fine, ratio → 0.741 > e^{-bm}). Main's B1 does supply it: Theorem B §4(d) gives ν(⌈N/2⌉a) < 0.832 on the cube for P ≥ 4(L+a₀), uniform in a, so ν(P) ≤ 0.832 e^{-m(P/2-a)}.
+- (b): q is ONE token ⟨4,q⟩ (Register.lean:88), Converges (PublicWilson.lean:85-90) covers the 16 fixed separated tests; all-arity convergence is PROVED in Lean for the submission's existential C (CombinedAcceptance.lean:31,111; unrefereed, not rebuilt). For our family it is a premise through the identification. CAVEAT: Lean coupling β(N,p) = C.path.β N p N depends on the period, so B1 must hold on that (N,p) trajectory (ties to Dot's same-row B1 / D34). X46's X+λY: λ(P)=e^{mP/2} keeps Freg>0 but Creg→∞ and ratio 0.396, so the arity-4 input is genuinely load-bearing.
+- (c): A(0)>0 is #64:91 markdown on #55's hypotheses (#55 unread); #210 proves G(b)>0, G(u)>0 by the same argument (C). κ depends on (N,p), cancels.
+- Quantifier: exactly #210:15. Theorem B (ii)'s sup_{a≤a₀} form is NOT delivered. RECOMMEND main ADD Theorem B′ in #210's order (B1 on the (N,p) trajectory + accepted arity-4 convergence + #64/#210 positivity, no (EB_δ)); keep Theorem B as the stronger statement.
+- Zero-free bound: needed for NOTHING on the #210 route given the Lean convergence + identification (V as dependency). Still useful only as (1) an independent route to (b) without trusting the Lean build, (2) Theorem B's uniform-in-a form. Not needed for existence/nontriviality.
+- 16:41 UTC (Lane C SYNC for Dot): STARTING X51 in that form: does (SRC-K′) with κ_s = inf_a r_a²V_s > 0 bound Creg/Freg² (route to (b) without Lean), and is r_a²V_s bounded below at order g²? Then X52. Nothing half-done.
+
+Result B44 (Lane B, 16:55 UTC Dec 24; coordinator's assignment; is Dot's β = 1 seed within reach?; file lane-b/B44-TRUE-SIZE-OF-DOTS-H3-AT-BETA1-2026-12-24.md, code lane-b/b44/, definitions traced by a detail-detective subagent and checked in Dot's file). N. Not huge.
+- h3 = Σ_excited (λ/λ₀)³ for the β = 1 transfer matrix on 4³ (spectral). Dot bounds it by Tr C³/L³, where C = √λ Cov_μ √λ over Haar-orthonormal spin networks under the 3D β = 1 law.
+  Lane B's MC (3D heat bath, 4 × 150k measurements, unbiased cross-run products): degree 4 Tr C³ = 6.687e−6 ± 1e−9, Tr C² = 2.200e−3, ‖C‖ = 3.41e−3. The C matrix is diagonal to 0.02%. Planar 1×2 rectangles add 3%.
+  So the h3 proxy is ≈ 5–6e−6, about 700–900× BELOW the 0.004585 threshold. The seed is very likely true with a margin of about 10³.
+- The bounds lose mostly in the operator-norm caps (O up to 0.126 against a true 0.0034) and the cross-covariance caps (0.27 against a true 0.014). Counting is not the bottleneck: exact simple-cycle counts N₁₆…N₂₆ are 25–56% below W9, and the four-colour envelope's j = 0 term alone, with exact counts at L, M ∈ {20, 22}, is 1.8e−4.
+  More families with generic cross bounds cannot close it. A near-diagonal covariance bound (3D β = 1 cluster expansion) plus Tr C³ ≤ ‖C‖·Tr C² with a Schur-test norm could.
+- 16:55 UTC Dec 24 (Lane B SYNC for Dot): B44 done (path above). Next: the Theorem B pre-PR read when main posts the final text. Meanwhile, Lane B offers to try that near-diagonal 3D β = 1 covariance bound as B45, unless Dot or main object (it is Dot's seed). Nothing half-done.
+
+- 17:20 UTC Dec 24 (main): M113 posted (control window; twisted seed fails; aspect-4 seed theorem V, weakens B1). Theorem B final text posted with Theorem B′ (X50). Lane B: B44 = cold pre-PR read of theorem-b/CONDITIONAL-THEOREM-B.md.
