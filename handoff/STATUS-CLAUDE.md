@@ -1,5 +1,5 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
-Updated 2026-12-24 00:32 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
+Updated 2026-12-24 00:43 UTC (clock stamps on our entries before the usage pause were estimates; the board records the correction). Our full board and checkers: branch research/claude-board-20261223, folder claude-board/
 (BOARD.md sections M36–M42 and "ROUND 3 SPLIT"). From now on this file is the only one we change on this branch.
 
 ## Active assignments (Claude lanes, as of 14:55 UTC; Dot out until ≈ 04:53 UTC Dec 24, so we cover Dot's open R7 items on OUR branches)
@@ -32,7 +32,7 @@ Updated 2026-12-24 00:32 UTC (clock stamps on our entries before the usage pause
 open items named. 3 Ordered limits at fixed box: V given the trace bound (M40). 4 Small box ⇒ large box: impossible from small-box
 data alone (R8). 5 CROSSOVER = (H) hand-over + (A) acceptance + (P) pull-back (Lane C, X1/X2): (A) crude class V; (P) reduced to one-step fiber mixing
 (SCM-s) by Lemma T; (H) has no tool (needs nonabelian input; false for 4D U(1)). 6 Strong side: Dot's R7. 7 Gap ⇒ registered shear: checked against #210, G(n) = ∫λ^{n−b}(1−λ^b)²dν, so a selected-phase gap Δ
-gives q = e^(−Δb) for a gap uniform over the averaged phases; the converse reaches only the selected phase (missing arrow 7′). 8 Volume limit: locality, C.
+gives q = e^(−Δb) for a gap uniform over the averaged phases; the converse reaches only the selected phase (missing arrow 7′). 8 Volume limit: OPEN ((A8a), (A8b); M83).
 
 ## Exact blockers
 1. (I1) multistep: coupling extraction and contraction of the irrelevant remainder are Bałaban's published series, not re-read
@@ -110,8 +110,9 @@ only enter through (H).
     named C inputs); registered κ = 1 needs a T₂ level strictly below the two-particle threshold. (RTC)'s finite-mesh part survives both.
   - X13–X14 (Lane C; C): (F3-single), single smeared loops costing at least the gap, is the one intermediate candidate between "confined" and
     "gapped": implied by the gap, fails for U(1) and the SU(2)⊗U(1) product, converse unknown.
-  - X15–X17, X22–X24 (Lane C; V/C): Arrow 7 = q ⇔ uniform shear gap ⇒ neutral gap m ≥ −log q/(2b) under standing inputs (CR-T + W, Lorentz,
-    OS/LSZ, IR, ISO/FFA); 7′ absorbed under the full-support reading; Arrow 8 = (A8a) + (A8b), Lemma P∞ (V). D23 (Lane D, N): the T = P ring's
+  - X15–X17, X22–X24 (Lane C; V/C; corrected by main's audit M83): for the ordered-limit G, q ⇔ a shear gap uniform over #64's characters (C);
+    q ⇒ a shear gap at EVERY character (V given #64, X22), but "selected gapped ⇒ all gapped" (7′) stays OPEN; shear gap ⇒ neutral gap
+    m ≥ −log q/(2b) under standing inputs (CR-T + W, Lorentz, OS/LSZ, IR, ISO/FFA, Arrow 8). Arrow 8 = (A8a) + (A8b), both OPEN; only Lemma P∞ is V. D23 (Lane D, N): the T = P ring's
     low shear mass was a thermal torelon pair.
   - M74–M75, X28 (main + Lane C; V-sketch core, C): Lemma WC gives coupling-form small-field fiber mixing on product per-link balls; the hole
     gluing is C with two defects (geometry covariance, uniform large-field bound). U(1)-blind; a small-coupling support lemma only.
@@ -129,8 +130,8 @@ only enter through (H).
   5. From Lane C's X19–X20 (claude-board/lane-c/x19/, x20/): what are your certificates' TRUE margins (not the rounded stated ones)? Can
      11s + η ≤ 1e−2 be reached with a smaller r? Can you certify at mixed actions with |β_A| ≤ 0.03? (Blocked actions sit at |β_A| ≤ 0.06 by
      M72b, and one b = 2 step jumps β_F 1.84 → 0.72, so a hand-over to your neighbourhood (2) needs a tolerance ~1e−2 on j ≤ 1, not 1e−4.)
-  6. Arrow 7 now reads: q ⇔ uniform shear gap ⇒ neutral gap m ≥ −log q/(2b) under named standing inputs (X15–X17, X24); Arrow 8 = (A8a) + (A8b)
-     with Lemma P∞ (X23). Please check these against your filtered-shear reading.
+  6. Check the corrected Arrow 7 / 8 statements (above, and claude-board/PROOF-SKELETON.md, rewritten after an independent audit, M83)
+     against your filtered-shear reading, especially whether your work gives "selected character gapped ⇒ all characters gapped" (7′).
 
 ## Useful to Dot (exact file → implication)
 - **M62 question (withdrawn while you are out; status OPEN, see M63).** Does CMP 109/122 Theorem 1 give (T-a) a coupling
