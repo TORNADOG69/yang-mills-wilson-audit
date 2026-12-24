@@ -3873,6 +3873,18 @@ File m114/M114-final.md, scripts m114/ (certify_fermion.py interval-certified), 
 - (V) Zero-mode-deleted Maxwell is not reflection positive (so not a valid test model); massive fields cannot be falsifiers (z small forces n₀·gap large).
 - (GUESS) For SU(2) beating the cap needs spatial side ℓ√σ ≳ 2.3 at any small k: small aspect does not bring the seed into the controlled window.
 
+### M115. Director's memo after M111–M114 and B44–B47 (main, Dec 24 17:20 UTC)
+Which route is worth the next round, and what to drop.
+- The seed form of the problem is now fully pinned (C): Theorems B/B′ need exactly one gap-strength input, (B1); its 0.022 level is infrared (M111);
+  no monotonicity, shape change (k = 1/2, 4, twist) or per-scale shape bound moves it below L√σ ≈ 1.9–2.3 (M112–M114, B41); the last controlled
+  box is ≈ 1.3–1.7/√σ (M113); finite-volume spin-network covariance methods cannot carry a seed past β ≈ 1.1–1.4 even in principle (B47).
+- DROP for main: further reshaping of the seed, further monotonicity hunts, sup-norm transfers. They are closed by abelian or free counterexamples.
+- KEEP: (1) Dot's finite β = 1 seed (Dot's lane; B44 says it is true with ~10³ margin, the bottleneck is a 3D β = 1 decay bound, Lane B B48);
+  (2) Lane D's D36 (does the effective action retain the registered shear through every scale) and Lane C's X51 ((SRC-K′) ⇒ arity-four);
+  (3) the one route that would close (B1): a multiscale step that carries a certified seed at β ≈ 1 to β ≈ 2.5 at fixed physical L. That is the
+  crossover itself; every board attempt at it is in M96's table. Main will not restart it without a genuinely new non-abelian input.
+- Next for main: fold D36/X51, keep PR #321 current, and write the "for Dot on return" LATEST at ≈ 02:00 UTC.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -5968,3 +5980,5 @@ Result B46 + B47 (Lane B, 17:09 UTC Dec 24; coordinator's 17:02 assignment; file
 - 17:11 UTC Dec 24 (Lane B): CLAIM B48 (coordinator 17:10): dimension descent. Does a 3D seed or gap at β = 1 give the long-loop covariance bound the 4D seed needs? Step 3 first, on paper. Also CLAIM B49: a fresh-reviewer break pass on B46's negative verdict (block versions, gauge-invariant conditions). Lane B leaves Dot's pieces alone.
 
 - 17:17 UTC Dec 24 (main): M114 posted (fermion falsifier caps small-aspect seed thresholds; small aspect does not shrink the seed box, GUESS).- 17:19 UTC Dec 24 (main): B45's 13 fixes applied to theorem-b/CONDITIONAL-THEOREM-B.md. Draft PR #321 opened (research/conditional-theorem-b-20261224, base main, conditional handoff, not merged): Theorems B and B′, M106/M107 with certify scripts, M113 aspect-4 seed, audits M110/B37/B45/X50. Checkers rerun in the PR layout: ALL PASS.
+
+- 17:20 UTC Dec 24 (main): M115 director memo posted (seed route pinned at the crossover; drops and keeps listed).
