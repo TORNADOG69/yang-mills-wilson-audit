@@ -36,3 +36,7 @@ convergence of ∂∂G off the diagonal is textbook, not re-proved here).
 ## Review
 Adversarial reviewer (REVIEW.md; brute-force Wick at n = 5, 2M-sample Monte Carlo, finite transfer sign check): ACCEPT WITH FIXES;
 fixes A–D applied (V_s sign, torus argument replaced by Fourier, labels split, overclaim softened).
+
+## Edit per main's review (REVIEW-X51-H4.md fix f)
+The joint sup also needs inf_{a ≤ a₀, P ≥ P₀} V_s(a, P) > 0 on the P³ spatial torus (the numerics are on a 4 × 1³ box, so this is
+not yet checked numerically); the joint sup over (a, P) stays C. Free Maxwell tests (H4) only, not the corollary (B1 fails there).

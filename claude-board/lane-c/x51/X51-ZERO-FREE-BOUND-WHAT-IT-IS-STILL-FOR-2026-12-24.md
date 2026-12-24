@@ -8,8 +8,9 @@ no report). Labels: V proved, C computed and re-checked, N numerics/toy only, GU
    STRONGER form, sup over all a ≤ a₀ at each late period, without (EB_δ) and without the accepted-family convergence premise.
 2. (V) Lemma X51.1: for four centred separated insertions, ⟨X₁X₂X₃X₄⟩_P = ∂₁∂₂∂₃∂₄W(0) exactly, so |·| ≤ e^{4K}/r⁴
    (two-point: e^{2K}/r²). Leibniz: ζ_k depends only on λ_k, each variable is hit once, ζ_k′(0) = ⟨X_k⟩_P = 0, so only the term with
-   all four derivatives on W survives. Cauchy on the polydisc. W is exactly invariant under centring (X → X − c multiplies Z by
-   e^{−cΣλ} and each ζ by e^{−cλ}). The exponential tilt is not needed: any analytic slab family with K(0) = untilted slab and
+   all four derivatives on W survives. Cauchy on the polydisc. (Corrected per main's review REVIEW-X51-H4.md: the identity holds for ANY analytic slab family with K′(0) = X_s, centred or not:
+   ∂_k log W(0) = 0 automatically since ζ_k′(0) = ⟨X⟩_P by cyclicity, and ∂⁴W(0) = Σ_S M_S(−μ)^{4−|S|} is the centred four-point.
+   'Centring invariance of W' holds only for tilt families and is not needed.) The exponential tilt is not needed: any analytic slab family with K(0) = untilted slab and
    K′(0) = X_s gives the same identity. The 16 X50 terms equal Σ±∂⁴W(0) to 1e−11 (C).
 3. (V) Corollary X51.2: in X50's exact inequality,
      sup_{a≤a₀} [F(u+b)/F(u) − e^{−bm}] ≤ 4·sqrt(Z_P)·e^{2K}·sqrt(ν(P))/(r²V_s) ≤ 4√2·e^{2K}·sqrt(0.832)·e^{−m(P/2−a₀)/2}/κ_s,
@@ -46,8 +47,9 @@ no report). Labels: V proved, C computed and re-checked, N numerics/toy only, GU
 ## 1. Answer for the queue
 - Needed for the #210 route: no (V given X50's hypotheses).
 - Needed for existence or nontriviality of the limit: no; nontriviality is #64/#210 positivity (Freg > 0), not analyticity.
-- Needed for Theorem B's sup_{a≤a₀} form: one sufficient route, and the right replacement is (H4), which is weaker and avoids the
-  contact-term failure. (H4) also gives the uniform form without the Lean convergence premise.
+- Needed for Theorem B's sup_{a≤a₀} form: one sufficient route, and the right replacement is (H4), weaker than (SRC-K′)(exp) + (Σ1′_B) and avoiding the
+  contact-term failure; (H4) and (EB_δ) are INCOMPARABLE as far as shown (EB_δ allows growth of C_δ(P) at a rate < m(1−θ),
+  bounded Λ₄ forbids growth); (H4′) sup_{a≤a₀} Ccl/(Z_P V_s²) = o(e^{m(P/2−a₀)}) already suffices. (H4) also gives the uniform form without the Lean convergence premise.
 - Order-g² test of (Σ1′_B): passes at g = 0 in 4D Maxwell (C, three meshes) and along a weak-coupling trajectory in the compact toy
   (N); fails to be uniform at fixed strong coupling in the toy (N). Not huge.
 

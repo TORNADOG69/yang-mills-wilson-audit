@@ -50,13 +50,15 @@ With m = log(500/473)/(L + a₀) ≈ 0.0555/(L + a₀):
 
 
 ## 3′. Theorem B′: #210's order, without (EB_δ) (V given its inputs; the bridge is Dot's, research/dot-ir-r7-20261223 commit 5deb0da; audited by Lane C X50, lane-c/x50/, ACCEPT WITH FIXES)
-Inputs: (B1) on the accepted family's own (N, p) trajectory (in the Lean family β = C.path.β N p N depends on the period as well as the
-mesh, so B1 must hold uniformly over every (N, p) with mesh ≤ a₀; Dot's same-row/cofinal B1, audited as D34); (A4) separated arity-four
-convergence of the accepted family in the stated order (#210's tokens ⟨4, q⟩; proved in the submission's unrefereed Lean build for its own
-existential family, a premise for #64's family through the identification); (P) #64/#210 positivity: liminf_P liminf_a Freg > 0 (A(0) > 0
-on #55's hypotheses, A(0) as defined at #64 line 91; G(u) > 0 for each fixed aligned u by #210's argument; (P) is a C-labelled input); (I) the
-identification for the Lean family C: C is #64's family (with the β(N, p) point), Dot's slab dictionary (padding, expectation = Tr(…)/Z_P), and
-C's positive-transfer convention (C; #55 not re-read; the Lean build was not rebuilt by us).
+Inputs (sourced by Lane C X54, X55; B52 re-reading the quantifiers): (B1) uniformly over every trajectory and local section that the
+Accepted hypothesis allows (in the Lean spec β = β(N, p) is existential: β(N, p, 0) = β̄, band [β̂/2, 2β̂], one-loop Running |β − β̂_m| ≤
+ε log(1/a_m), not stated monotone, so B1 must hold on every such (N, p) row with mesh ≤ a₀; Dot's same-row/cofinal B1, D34); (A4) separated
+arity-four convergence in the stated order: V by X54, this is a field of Accepted (public_limit, all arities; AcceptanceSpec lines 47, 161),
+which #55/#64/#210 already assume, so it is part of the target's own hypothesis and needs no identification with the Lean witness C;
+(P) liminf_P liminf_a Freg > 0 for each fixed aligned u (A(0) > 0 as defined at #64 line 91, on #55's hypotheses, which are Accepted fields
+plus markdown steps; G(u) > 0 by #210's argument; C); (S3) the slab dictionary: the registered arity-r smear equals
+Tr(T^{n₁}X₁⋯T^{n_r}X_r)/Tr T^{P/a} with τ = 2 slabs, one normalization per insertion, X* = X since the mesh 1/D_N has D_N odd and P_q is even
+about its anchor's site plane (Lemma X55, C on standard Lüscher/Osterwalder–Seiler transfer facts; #209 assumes this identity).
 Conclusion: for every fixed aligned u, limsup_P limsup_a F(u + b)/F(u) ≤ e^{−bm}, m as in (i); hence #210's sufficient hypothesis holds
 in #210's own quantifier order (late extracted periods, then sufficiently fine meshes at each) for every q ∈ (e^{−bm}, 1).
 Proof (V, X50 §1–2). Notation: d = b + τ (τ the slab padding), s′ = s + b, l′ = P − s′ − 2d, η := P/2 − s′ − 2d (not (EB_δ)'s δ), r ∈ (0, 2η].
@@ -64,8 +66,8 @@ At each (P, a): ratio ≤ e^{−bm} + sqrt(Creg ν(P))/(sqrt(Z_P) Freg), by Cauc
 Tr(Q P_{l′} A) ≤ ν(P)^{1/2} Tr(P_η A P_η A)^{1/2} with A = D P_{s′} D* ≥ 0, then the convex symmetric arm bound Tr(P_η A P_η A) ≤ Tr(P_{2η−r} A P_r A),
 total time P, positive transfer; 16 separated arity-four terms. ν(P) ≤ 0.832 e^{−m(P/2 − a)} uniformly in a ≤ a₀ for P ≥ 4(L + a₀)
 (§4(a), (d), from (B1); a mesh-uniform gap alone does NOT give this, X50 counterexample S1); Creg bounded by (A4); Freg bounded below by (P).
-Difference from Theorem B: B′ drops (EB_δ) but gives only limsup_P limsup_a, not (ii)'s limsup_P sup_{a ≤ a₀} (X50 §4); and it rests on the
-Lean acceptance build and the identification of #64's family with it. The arity-four input is load-bearing (X50: X + λY with λ = e^{mP/2}
+Difference from Theorem B: B′ drops (EB_δ) but gives only limsup_P limsup_a, not (ii)'s limsup_P sup_{a ≤ a₀} (X50 §4); and its arity-four input is an Accepted field
+(X54) rather than an estimate. The arity-four input is load-bearing (X50: X + λY with λ = e^{mP/2}
 keeps Freg > 0 but Creg → ∞, ratio 0.396). A zero-free source bound is not needed on this route (X50, V as a dependency statement).
 
 
@@ -128,7 +130,7 @@ clustering rate ≥ m in that box, uniformly in the box; existence and nontrivia
 hypotheses) the registered-shear route itself gives m/2, not m.
 
 ## 6. What this theorem does not give (applies to Theorems B, B′ and B″ alike)
-- Not a proof of any input: Theorem B's (B1), (EB_δ); Theorem B″'s (B1), (H4); Theorem B′'s (B1) on the (N, p) trajectory, (A4), (P), (I). (B1) is gap-strength. On its own it already implies conclusion (i), a uniform-in-a spectral gap on every
+- Not a proof of any input: Theorem B's (B1), (EB_δ); Theorem B″'s (B1), (H4); Theorem B′'s (B1) over every Accepted trajectory, (A4) (an Accepted field, assumed by the target itself), (P), (S3). (B1) is gap-strength. On its own it already implies conclusion (i), a uniform-in-a spectral gap on every
   spatial torus of side ≥ 2(L + a₀). The reverse needs more (finite-volume spectral and density-of-states control, M103). (EB_δ) is an open
   source-regularity bound. Neither is known for SU(2)
   on any registered sequence a → 0, and every route on the board to (B1) runs into the β ≈ 1 crossover.

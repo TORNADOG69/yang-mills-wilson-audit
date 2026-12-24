@@ -32,3 +32,8 @@ bounded at three meshes (C); compact toy zeros drift at fixed strong coupling (N
 For #210, the source half of the gap is no longer an estimate: it is the accepted family's own separated arity-2/arity-4 limits and
 #55's positivity premises, plus Dot's slab dictionary. What is left is B1 (gap strength) and the identification of the registered
 family with the accepted one. Not huge.
+
+## Correction (X54)
+(S1) needs NO identification: public_limit (Converges) is a field of Accepted (AcceptanceSpec:47, :161), and #55/#64/#210 assume an
+Accepted family. So (S1) is inside their hypothesis. The residue moves to B1: it must hold uniformly over Accepted's existential
+trajectories β(N, p) (only one-loop `Running` up to o(log 1/a)) and existential local sections. See x54/.
