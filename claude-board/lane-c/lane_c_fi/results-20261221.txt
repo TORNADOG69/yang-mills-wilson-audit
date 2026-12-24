@@ -1,0 +1,36 @@
+beta=1.0 L=4 T=6 sweeps=1500  sup_k lam_max=0.2668 at k=(np.int64(1), np.int64(1), np.int64(2))  lam_max(k=0)=0.2625  min_k lam_max=0.2477  per-comp var~0.2395  time=8s
+beta=1.0 L=8 T=6 sweeps=1500  sup_k lam_max=0.2672 at k=(np.int64(3), np.int64(2), np.int64(6))  lam_max(k=0)=0.2587  min_k lam_max=0.2464  per-comp var~0.2374  time=31s
+beta=1.0 L=12 T=6 sweeps=1500  sup_k lam_max=0.2677 at k=(np.int64(0), np.int64(0), np.int64(2))  lam_max(k=0)=0.2555  min_k lam_max=0.2423  per-comp var~0.2400  time=97s
+beta=2.0 L=4 T=6 sweeps=1500  sup_k lam_max=0.3173 at k=(np.int64(1), np.int64(3), np.int64(2))  lam_max(k=0)=0.3137  min_k lam_max=0.2880  per-comp var~0.1886  time=9s
+beta=2.0 L=8 T=6 sweeps=1500  sup_k lam_max=0.3198 at k=(np.int64(3), np.int64(6), np.int64(4))  lam_max(k=0)=0.3163  min_k lam_max=0.2812  per-comp var~0.1801  time=28s
+beta=2.0 L=12 T=6 sweeps=1500  sup_k lam_max=0.3246 at k=(np.int64(9), np.int64(1), np.int64(11))  lam_max(k=0)=0.3107  min_k lam_max=0.2793  per-comp var~0.1825  time=107s
+beta=2.4 L=4 T=6 sweeps=1500  sup_k lam_max=0.2982 at k=(np.int64(0), np.int64(1), np.int64(0))  lam_max(k=0)=0.2870  min_k lam_max=0.2740  per-comp var~0.1656  time=10s
+beta=2.4 L=8 T=6 sweeps=1500  sup_k lam_max=0.3108 at k=(np.int64(1), np.int64(5), np.int64(4))  lam_max(k=0)=0.2972  min_k lam_max=0.2688  per-comp var~0.1569  time=32s
+beta=2.4 L=12 T=6 sweeps=1500  sup_k lam_max=0.3180 at k=(np.int64(0), np.int64(0), np.int64(0))  lam_max(k=0)=0.3180  min_k lam_max=0.2688  per-comp var~0.1516  time=116s
+beta=3.0 L=4 T=6 sweeps=1500  sup_k lam_max=0.2839 at k=(np.int64(0), np.int64(2), np.int64(2))  lam_max(k=0)=0.2298  min_k lam_max=0.2298  per-comp var~0.1425  time=10s
+beta=3.0 L=8 T=6 sweeps=1500  sup_k lam_max=0.2812 at k=(np.int64(1), np.int64(2), np.int64(2))  lam_max(k=0)=0.2496  min_k lam_max=0.2375  per-comp var~0.1245  time=35s
+beta=3.0 L=12 T=6 sweeps=1500  sup_k lam_max=0.2793 at k=(np.int64(1), np.int64(3), np.int64(2))  lam_max(k=0)=0.2678  min_k lam_max=0.2322  per-comp var~0.1263  time=105s
+beta=1.0 L=4 T=6 bnd=haar N=2000  holdout lam_max=0.2260  (in-sample top 0.8061, mean diag 0.2400)  max coherent k=0 var=0.2550  time=14s
+beta=1.0 L=6 T=6 bnd=haar N=2000  holdout lam_max=0.2183  (in-sample top 1.5636, mean diag 0.2400)  max coherent k=0 var=0.2506  time=34s
+beta=1.0 L=8 T=6 bnd=haar N=2000  holdout lam_max=0.2473  (in-sample top 2.8074, mean diag 0.2400)  max coherent k=0 var=0.2484  time=43s
+beta=1.0 L=4 T=6 bnd=flux N=2000  holdout lam_max=0.2302  (in-sample top 0.7967, mean diag 0.2390)  max coherent k=0 var=0.2636  time=12s
+beta=1.0 L=6 T=6 bnd=flux N=2000  holdout lam_max=0.2435  (in-sample top 1.5444, mean diag 0.2387)  max coherent k=0 var=0.2640  time=19s
+beta=1.0 L=8 T=6 bnd=flux N=2000  holdout lam_max=0.2469  (in-sample top 2.8099, mean diag 0.2389)  max coherent k=0 var=0.2726  time=50s
+beta=2.4 L=4 T=6 bnd=haar N=2000  holdout lam_max=0.2853  (in-sample top 1.6898, mean diag 0.2026)  max coherent k=0 var=0.2289  time=13s
+beta=2.4 L=6 T=6 bnd=haar N=2000  holdout lam_max=0.3171  (in-sample top 4.0653, mean diag 0.2019)  max coherent k=0 var=0.2220  time=21s
+beta=2.4 L=8 T=6 bnd=haar N=2000  holdout lam_max=0.2727  (in-sample top 8.3269, mean diag 0.2028)  max coherent k=0 var=0.2252  time=47s
+beta=2.4 L=4 T=6 bnd=flux N=2000  holdout lam_max=0.2663  (in-sample top 0.9963, mean diag 0.1537)  max coherent k=0 var=0.2810  time=13s
+beta=2.4 L=6 T=6 bnd=flux N=2000  holdout lam_max=0.2583  (in-sample top 2.2082, mean diag 0.1536)  max coherent k=0 var=0.3046  time=22s
+beta=2.4 L=8 T=6 bnd=flux N=2000  holdout lam_max=0.2772  (in-sample top 4.2056, mean diag 0.1536)  max coherent k=0 var=0.3241  time=51s
+beta=2.4 L=8 T=4 bnd=id sweeps=8000  coherent k=0 var per direction = 0.2870+-0.0062  0.2802+-0.0049  0.2946+-0.0054  time=116s
+beta=2.4 L=8 T=10 bnd=id sweeps=8000  coherent k=0 var per direction = 0.2920+-0.0056  0.2861+-0.0045  0.2938+-0.0054  time=271s
+beta=2.4 L=4 T=6 bnd=flux sweeps=8000  coherent k=0 var per direction = 0.2557+-0.0046  0.2614+-0.0052  0.2745+-0.0063  time=51s
+beta=2.4 L=6 T=6 bnd=flux sweeps=8000  coherent k=0 var per direction = 0.2780+-0.0046  0.2846+-0.0051  0.2725+-0.0044  time=82s
+beta=2.4 L=8 T=6 bnd=flux sweeps=8000  coherent k=0 var per direction = 0.2818+-0.0079  0.2773+-0.0044  0.2848+-0.0060  time=176s
+beta=2.4 L=10 T=6 bnd=flux sweeps=8000  coherent k=0 var per direction = 0.2848+-0.0065  0.2887+-0.0059  0.2851+-0.0079  time=312s
+beta=2.4 L=12 T=6 bnd=flux sweeps=8000  coherent k=0 var per direction = 0.2835+-0.0037  0.2881+-0.0063  0.2956+-0.0041  time=559s
+beta=2.4 L=4 T=6 bnd=id sweeps=8000  coherent k=0 var per direction = 0.2702+-0.0049  0.2564+-0.0043  0.2664+-0.0080  time=50s
+beta=2.4 L=6 T=6 bnd=id sweeps=8000  coherent k=0 var per direction = 0.2791+-0.0052  0.2782+-0.0037  0.2800+-0.0052  time=80s
+beta=2.4 L=8 T=6 bnd=id sweeps=8000  coherent k=0 var per direction = 0.2860+-0.0054  0.2894+-0.0059  0.2850+-0.0041  time=183s
+beta=2.4 L=10 T=6 bnd=id sweeps=8000  coherent k=0 var per direction = 0.2795+-0.0051  0.2957+-0.0054  0.2852+-0.0054  time=328s
+beta=2.4 L=12 T=6 bnd=id sweeps=8000  coherent k=0 var per direction = 0.2820+-0.0058  0.2786+-0.0051  0.2823+-0.0049  time=539s

@@ -1,0 +1,6 @@
+beta=0.5 plaq=0.1178
+dir 0: horiz (beta Hess S + Ric) -0.448  2|A_X|^2 0.295  |T X|^2 0.020  (II asym rel 3.2e-05)  ->  BE_B(X,X) = -0.133
+dir 1: horiz (beta Hess S + Ric) -0.434  2|A_X|^2 0.294  |T X|^2 0.020  (II asym rel 2.9e-05)  ->  BE_B(X,X) = -0.120
+beta=0.25 plaq=0.0638
+dir 0: horiz (beta Hess S + Ric) 0.005  2|A_X|^2 0.294  |T X|^2 0.020  (II asym rel 2.9e-05)  ->  BE_B(X,X) = 0.319
+dir 1: horiz (beta Hess S + Ric) 0.012  2|A_X|^2 0.295  |T X|^2 0.020  (II asym rel 7.0e-05)  ->  BE_B(X,X) = 0.327

@@ -1,0 +1,10 @@
+beta=1.0 L=4 plaq=0.2103
+conf 0: plaq=0.2309 gauge rank=768  horizontal dim=2304  lmin(beta Hess S + Ric)=-1.181  #neg=497  frac neg=0.216  quantiles 1%,10%,50%: [-1.034 -0.477  1.01 ]
+conf 1: plaq=0.2357 gauge rank=768  horizontal dim=2304  lmin(beta Hess S + Ric)=-1.151  #neg=486  frac neg=0.211  quantiles 1%,10%,50%: [-0.995 -0.46   1.019]
+conf 2: plaq=0.2436 gauge rank=768  horizontal dim=2304  lmin(beta Hess S + Ric)=-1.238  #neg=479  frac neg=0.208  quantiles 1%,10%,50%: [-1.    -0.444  1.038]
+beta=2.3 L=4 plaq=0.6305
+conf 0: plaq=0.6173 gauge rank=768  horizontal dim=2304  lmin(beta Hess S + Ric)=-1.809  #neg=130  frac neg=0.056  quantiles 1%,10%,50%: [-0.95   0.545  3.478]
+conf 1: plaq=0.6052 gauge rank=768  horizontal dim=2304  lmin(beta Hess S + Ric)=-1.655  #neg=149  frac neg=0.065  quantiles 1%,10%,50%: [-1.051  0.451  3.426]
+beta=0.5 L=4 plaq=0.0984
+conf 0: plaq=0.1226 gauge rank=768  horizontal dim=2304  lmin(beta Hess S + Ric)=-0.445  #neg=343  frac neg=0.149  quantiles 1%,10%,50%: [-0.361 -0.103  0.636]
+conf 1: plaq=0.1278 gauge rank=768  horizontal dim=2304  lmin(beta Hess S + Ric)=-0.428  #neg=337  frac neg=0.146  quantiles 1%,10%,50%: [-0.348 -0.095  0.642]

@@ -1,0 +1,21 @@
+Lattice data (D2(i), N): W = 3 exp(-L aE_e), worst-case midpoint factor exp((L/2) a m0++) (Delta E -> 0)
+ beta  L   x=L a sqrt(sigma)   aE_e   W            eps*_worst/kappa = W e^{L a m0/2}   NG W(x)
+ 2.3   6   2.21             0.60   8.20e-02     2.22e+00                        7.35e-02
+ 2.3   8   2.95             0.92   1.91e-03     2.06e-01                        1.51e-03
+ 2.3  10   3.69             1.20   1.84e-05     1.23e-02                        1.09e-05
+ 2.5   6   1.13             0.14   1.30e+00     2.60e+01                        3.00e+00
+ 2.5   8   1.50             0.15   9.04e-01     9.96e+00                        1.62e+00
+ 2.5  10   1.88             0.21   3.67e-01     8.57e+00                        3.14e-01
+
+String model (GUESS as a model), units sqrt(sigma): W(x) = 3 exp(-x e0(x)); Delta E(x) = e1 - e0;
+midpoint contamination eps*/kappa = W(x) exp((x/2) max(0, m0 - Delta E)); worst case uses Delta E = 0
+   x     e0     dE    W(x)        eps*/kappa (NG)   eps*/kappa (worst)
+  1.5   0.39   4.63   1.66e+00    1.66e+00          2.66e+01
+  2.0   1.38   3.82   1.90e-01    1.90e-01          7.67e+00
+  2.5   2.04   3.37   1.84e-02    2.76e-02          1.87e+00
+  3.0   2.63   3.03   1.13e-03    3.08e-03          2.91e-01
+  3.5   3.19   2.75   4.30e-05    2.25e-04          2.79e-02
+  4.0   3.73   2.52   9.98e-07    1.06e-05          1.63e-03
+  5.0   4.79   2.14   1.21e-10    5.93e-09          1.26e-06
+threshold eps*/kappa < 0.1: x >= 2.16 (NG Delta E), x >= 3.24 (worst case Delta E = 0)
+threshold eps*/kappa < 0.01: x >= 2.74 (NG Delta E), x >= 3.69 (worst case Delta E = 0)

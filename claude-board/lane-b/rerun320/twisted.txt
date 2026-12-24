@@ -1,0 +1,9 @@
+[1] L=3: spectrum max|num-analytic|=1.7e-08, lmin=0.500000 (2 sin^2(pi/2L)=0.500000), gauge sv min=1.414: PASS
+[1] L=4: spectrum max|num-analytic|=1.6e-08, lmin=0.292893 (2 sin^2(pi/2L)=0.292893), gauge sv min=1.082: PASS
+[2] tau(twist eater)=-1, tau(one flip)=+1 (conjugation-invariant -> two gauge classes), pair flip = Ad(Gamma_l): PASS
+[3] flux of single quanta by color: {0: [(0, 1, 1), (1, 0, 0)], 1: [(0, 1, 0), (1, 0, 1)], 2: [(0, 0, 1), (1, 1, 0)]} -> no single quantum in e=0: PASS
+[4] L=16 M=2: lambda_min(A) M^2=4.206 (>= 4), constrained floor=2.0769 (>= 2.0000), max|G|=0.1994: PASS
+[4] L=16 M=4: lambda_min(A) M^2=4.814 (>= 4), constrained floor=0.6626 (>= 0.5858), max|G|=0.2300: PASS
+[4] M=2: max|G|=0.1994 <= alpha^-1 g_T = 0.3491 (alpha=0.605, g_T=0.2112): PASS
+[4] M=4: max|G|=0.2300 <= alpha^-1 g_T = 0.3852 (alpha=0.605, g_T=0.2330): PASS
+ALL PASS

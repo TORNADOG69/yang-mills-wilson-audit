@@ -1,0 +1,8 @@
+K=4: W(pi,0,0)=-2.6680  min sharpened barrier (2c_max+c_2nd+W) = +0.2578 at (np.float64(0.131), np.float64(0.0), np.float64(0.0))  | crude (sum|c|+W) min = +0.1269 at (np.float64(0.131), np.float64(0.0), np.float64(0.0))
+K=6: W(pi,0,0)=-2.9151  min sharpened barrier (2c_max+c_2nd+W) = +0.2571 at (np.float64(0.131), np.float64(0.0), np.float64(0.0))  | crude (sum|c|+W) min = +0.1262 at (np.float64(0.131), np.float64(0.0), np.float64(0.0))
+K=8: W(pi,0,0)=-2.9893  min sharpened barrier (2c_max+c_2nd+W) = +0.2569 at (np.float64(0.131), np.float64(0.0), np.float64(0.0))  | crude (sum|c|+W) min = +0.1260 at (np.float64(0.131), np.float64(0.0), np.float64(0.0))
+K=12: W(pi,0,0)=-3.0369  min sharpened barrier (2c_max+c_2nd+W) = +0.2567 at (np.float64(0.131), np.float64(0.0), np.float64(0.0))  | crude (sum|c|+W) min = +0.1047 at (np.float64(3.142), np.float64(0.0), np.float64(0.0))
+K=16: W(pi,0,0)=-3.0528  min sharpened barrier (2c_max+c_2nd+W) = +0.2567 at (np.float64(0.131), np.float64(0.0), np.float64(0.0))  | crude (sum|c|+W) min = +0.0888 at (np.float64(3.142), np.float64(0.0), np.float64(0.0))
+K=24: W(pi,0,0)=-3.0639  min sharpened barrier (2c_max+c_2nd+W) = +0.2567 at (np.float64(0.131), np.float64(0.0), np.float64(0.0))  | crude (sum|c|+W) min = +0.0777 at (np.float64(3.142), np.float64(0.0), np.float64(0.0))
+K=32: W(pi,0,0)=-3.0678  min sharpened barrier (2c_max+c_2nd+W) = +0.2567 at (np.float64(0.131), np.float64(0.0), np.float64(0.0))  | crude (sum|c|+W) min = +0.0738 at (np.float64(3.142), np.float64(0.0), np.float64(0.0))
+K=48: W(pi,0,0)=-3.0705  min sharpened barrier (2c_max+c_2nd+W) = +0.2566 at (np.float64(0.131), np.float64(0.0), np.float64(0.0))  | crude (sum|c|+W) min = +0.0711 at (np.float64(3.142), np.float64(0.0), np.float64(0.0))

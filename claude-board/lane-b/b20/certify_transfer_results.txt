@@ -1,0 +1,2 @@
+K=4: H <= 73.352, r0 >= 0.0136; leaves 7129, failures 0, worst margin lower bound +0.00733 -> TRANSFER CERTIFIED (Arb intervals)
+K=8: H <= 274.273, r0 >= 0.0036; leaves 7804, failures 0, worst margin lower bound +0.00193 -> TRANSFER CERTIFIED (Arb intervals)

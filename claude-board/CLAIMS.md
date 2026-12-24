@@ -1,6 +1,6 @@
 # Claims recorded before BOARD.md was up (chief of staff: fold into BOARD.md)
 
-- Lane B, Dec 23: claims frontier bullet 5 second half,
+- Lane B (thread cmsg_01QS7ATiWaxr6AwFsG5jEbdQ7J4vbW6yR94EN9kgqM2DYr), Dec 23: claims frontier bullet 5 second half,
   "single-twist normalized sector weights". Hypothesis: they are 't Hooft electric-flux ratios Z_-/Z_+, and the shear
   needs only a uniform strict Z_-/Z_+ <= 1 - delta. Plan and falsification test:
   lanes-20261221/lane-b/CHECKPOINT-LANE-B-2026-12-23.md. Will yield it if BOARD.md assigns otherwise.

@@ -1,0 +1,16 @@
+beta=1.0 L=4 nconf=12 lambda_min=1.54484 +- 0.01775 (spread 0.06150)  beta*lambda=1.5448  L^2*lambda=24.717
+beta=1.0 L=6 nconf=12 lambda_min=1.51824 +- 0.00896 (spread 0.03103)  beta*lambda=1.5182  L^2*lambda=54.657
+beta=1.0 L=8 nconf=12 lambda_min=1.47758 +- 0.00602 (spread 0.02086)  beta*lambda=1.4776  L^2*lambda=94.565
+beta=1.0 L=10 nconf=12 lambda_min=1.46308 +- 0.00635 (spread 0.02200)  beta*lambda=1.4631  L^2*lambda=146.308
+beta=2.4 L=4 nconf=12 lambda_min=1.15202 +- 0.02834 (spread 0.09819)  beta*lambda=2.7648  L^2*lambda=18.432
+beta=2.4 L=6 nconf=12 lambda_min=1.11359 +- 0.01817 (spread 0.06296)  beta*lambda=2.6726  L^2*lambda=40.089
+beta=2.4 L=8 nconf=12 lambda_min=1.10508 +- 0.00891 (spread 0.03088)  beta*lambda=2.6522  L^2*lambda=70.725
+beta=2.4 L=10 nconf=12 lambda_min=1.07371 +- 0.00598 (spread 0.02071)  beta*lambda=2.5769  L^2*lambda=107.371
+beta=3.0 L=4 nconf=12 lambda_min=0.88986 +- 0.01769 (spread 0.06128)  beta*lambda=2.6696  L^2*lambda=14.238
+beta=3.0 L=6 nconf=12 lambda_min=0.88080 +- 0.01051 (spread 0.03641)  beta*lambda=2.6424  L^2*lambda=31.709
+beta=3.0 L=8 nconf=12 lambda_min=0.86916 +- 0.00629 (spread 0.02180)  beta*lambda=2.6075  L^2*lambda=55.626
+beta=3.0 L=10 nconf=12 lambda_min=0.86234 +- 0.00553 (spread 0.01916)  beta*lambda=2.5870  L^2*lambda=86.234
+beta=6.0 L=4 nconf=12 lambda_min=0.42917 +- 0.00647 (spread 0.02240)  beta*lambda=2.5750  L^2*lambda=6.867
+beta=6.0 L=6 nconf=12 lambda_min=0.43214 +- 0.00610 (spread 0.02114)  beta*lambda=2.5928  L^2*lambda=15.557
+beta=6.0 L=8 nconf=12 lambda_min=0.42093 +- 0.00459 (spread 0.01590)  beta*lambda=2.5256  L^2*lambda=26.939
+beta=6.0 L=10 nconf=12 lambda_min=0.42917 +- 0.00376 (spread 0.01303)  beta*lambda=2.5750  L^2*lambda=42.917

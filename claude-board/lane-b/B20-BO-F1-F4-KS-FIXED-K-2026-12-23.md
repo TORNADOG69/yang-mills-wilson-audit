@@ -1,0 +1,297 @@
+# B20: the Born-Oppenheimer step F1-F4 in Dot's form targets, for the fixed-K Kogut-Susskind Hamiltonian (untwisted) (Lane B, Dec 23)
+
+> **ERRATA after the independent review B22 (lane-b/B22-ADVERSARIAL-REVIEW-B20-B21.md). These override the text below.**
+> 1. FALSE: the "sharpened σ-bound" h >= 2x_max + x_2nd in K6′/K6″. A non-injective σ uses V_{1j} twice. Counterexample: at c = R(1,1,0) the transverse zero-point energy is 2√2R < 3R.
+>    The valid bounds are h >= Σ|x_i| (σ a 3-cycle) and h >= 2|x|_max (σ(2) = σ(3) = 1, dropping T₁ + V₂₃), patched by angular IMS at cost O(g²/|C|²).
+>    The barrier is now B_v(c) = max(Σc, 2c_max) + W(c). It is RECERTIFIED in Arb (b20/certify_bv_arb.py, bv_*.txt) at κ = 0.3 on the EXTENDED cube [0, π + 0.1]³, which covers the gluing
+>    slabs. All float decisions are removed. Results are in the status section. All B(c) certificates below concern the false object and are superseded.
+> 2. K3.3: the uniqueness radius is r < 0.0100 at K = 4, not 0.0132. The untwisted Stab floor modulo constants is 4 sin²(π/2K), so the factor is 3.88, not 2.7.
+>    Added gap (OPEN, V*): comparing two chart points with non-conjugate C ≠ C′ needs a joint contraction in (δC, χ) modulo the stabilizer.
+> 3. K4: the tube-localization IMS cost is g^{2η}, polynomial and not exponential. It is supported where g^{-2}V >= g^{-2η}, and it must be absorbed there by a relative potential shift
+>    plus Agmon again (written as V*). The Coulomb fiber space depends on C for non-abelian C, which needs a Christ-Lee moving frame (V*).
+> 4. K5: ‖(∂_C F)φ‖ = O(1) needs interacting moment bounds ⟨φ, |a|⁴φ⟩ = O(g⁴). These follow from (1 - θ)F_q <= F′ plus an Agmon bound in a (V*). "Polynomial in C" should read
+>    "analytic with C_K-bounded derivatives".
+> 5. K7: the IMS cost in V uses the UPPER bound |∇V|² <= 4|C|²V. It is O(g^{4/3-ζ}), better than stated. The near-valley constant is κ|C|/√3 with the recertified κ, not 0.4.
+> 6. Units: E_q(0) = 1828 at K = 4 is O(K⁴) in P = 1 units. The displayed Hamiltonian should read H = (g²/2)ΣE² + (2/g²)Σ(2 - tr U_p) (β = 4/g²), which is what the numerics use.
+> 1b. RECERTIFIED (Arb, κ = 0.3, cube [0, π + 0.1]³, symmetric fundamental domain, no float decisions): B_v >= 0.3·c_max for KS at K = 4 (7099 leaves, margin +0.024) and K = 8 (7680 leaves,
+>    margin +0.00006). For the transfer version, K = 4 (margin +0.00035) and K = 8 (margin +0.00009). The K = 8 margins are thin but rigorous. The scan suggests κ -> about 0.38 as K -> ∞
+>    (B22 grid: 0.426 at K = 8, 0.389 at 16, 0.378 at 48), so K >= 16 needs κ <= 0.35 and a rerun. Downstream, K3.6's slab bound becomes 0.3(π - 0.1) = 0.91 >> g^{2/3}, and K7's constant becomes 0.3|C|/√3.
+> 1c. BETTER ROUTE (K6‴, replaces the σ-bound in the OUTER region). For |C| >= g^{1/6}, put the charged CONSTANT modes into the fast fiber. Their frequency is ≈ |c| >= g^{1/6}, far above
+>    the slow window, and their adiabatic parameter is (g^{2/3}/|c|)^{3/2} <= g^{3/4}. The slow variables are then only the valley coordinates (c, R). The singlet restriction makes R
+>    trivial, and the Weyl-Jacobian transform costs O(g²/|c|²) <= g^{5/3}. The outer slow potential is the EXACT quadratic one-loop zero-point
+>        B_1(c) = Σ_{q=±1} Σ_{ALL k} [e(k + qc/K) - e(k)] = W(c) + 2e(c/K),   with e = K f (KS) or 2K asinh(f/2) (Wilson transfer),
+>    the lattice van Baal potential. It is EXACTLY center-periodic (B_1(2π e_μ) = 0) and equals 3.455 at (π,0,0), K = 4 (continuum van Baal 3.21).
+>    CERTIFIED (Arb, b20/certify_b1_arb.py, b1_*.txt): B_1 >= 0.5·c_max on [0, π + 0.1]³ for KS and for the transfer at K = 4 and 8 (margins +0.0008 to +0.0068). The k = 0 cone term is bounded
+>    at the lower corner, with no Taylor through the cone, and the small-c branch is made rigorous with the 0.99 factor. This route is sharper than B_v (κ 0.5 vs 0.3) and needs no
+>    σ-bound in the outer region. The inner region |C| <= g^{1/6} keeps h + W, using only Lemma V and W >= -½H₉|C|².
+>    For the TRANSFER this also resolves B21's (T-σ) objection: outer charged constants are exact Gaussian Trotter modes (energy 2 asinh), and inner constant modes have lattice frequency
+>    <= √3 g^{1/6}/K, so they are Trotter-short (BCH error relative O(g^{1/3}/K²)).
+> 4b. K5's moment bound PROVED (V), elementary, with no Feynman-Kac. Let F′ = T + V′ on the Dirichlet tube, with T = -(g²/2)∇·G∇ (G the bounded Christ-Lee metric), V′ >= (1-θ)ω_min²|a|²/(2g²),
+>     and |∇V′| <= C|a|/g². For the exact fiber ground state φ (F′φ = Eφ, φ = 0 on the tube boundary):
+>       E² = ‖F′φ‖² = ‖Tφ‖² + ‖V′φ‖² + 2Re⟨Tφ, V′φ⟩,  and  2Re⟨Tφ, V′φ⟩ = g²∫V′∇φ̄·G∇φ + g²Re∫φ̄ ∇V′·G∇φ >= -C‖|a|φ‖‖∇φ‖/1 >= -C E.
+>     The boundary terms vanish because φ = 0 there. Here ‖|a|φ‖ <= g(2E/((1-θ)ω²))^{1/2} and ‖∇φ‖ <= (2E/g²)^{1/2}·‖G^{-1}‖^{1/2}.
+>     So ‖V′φ‖ <= (E² + CE)^{1/2}, hence ‖|a|²φ‖ <= 2g²(E + C)/((1-θ)ω_min²) = O_K(g²). On the tube |a|³ <= 2C_Kε|a|², so ‖(∂_C F)φ‖ <= g^{-2}(c₂‖|a|²φ‖ + c₃‖|a|³φ‖) = O_K(1).
+>     The same argument with the next derivative gives ∂²P = O_K(1).
+> 2b. K3's non-conjugate comparison PROVED (V). Wrapping holonomies are gauge invariants up to conjugation at the base point. For U = e^{C/K}e^{a} with |a|_∞ <= r and a ⟂ constants,
+>     h_μ = e^{C_μ}(1 + O(K r)) by BCH along the line. If (C,a) ~ (C′,a′), the triples (e^{C_μ}) and (e^{C′_μ}) are simultaneously conjugate up to O(Kr). exp is injective with inverse Lipschitz
+>     constant <= (π+w)/(2 sin((π+w)/2)) ≈ 1.6 on |C_μ| <= π + w < 2π. So C′ = Ad(g₀)C + O(Kr). After the constant rotation g₀, the joint linearization (δC, χ) -> (constant part, Coulomb
+>     condition) is block-diagonal: the identity on δC and FP on χ. Its floor is min(1, λ_FP), and M48's background-free BCH remainder closes the same contraction with r < min(1, λ_FP)/(3.88·12) - ...,
+>     i.e. r < 0.0100 at K = 4 as in erratum 2. So uniqueness holds modulo constant gauge transformations, which is the singlet restriction of K3.4.
+> 3b. Tube IMS absorption PROVED (V), and Agmon is not even needed.
+>     - Take χ_in² + χ_out² = 1, with χ_in = 1 on T_ε and 0 off T_{2ε}, and |∇χ|² <= C/ε² in the link metric (a plaquette moves by <= 4× its links).
+>     - IMS gives H >= Σ_j χ_j H χ_j - (g²/2)(C/ε²)1_shell with 1_shell <= 1_{T_ε^c} <= g^{-2}V/(g^{-2}ε²). So the error is <= g^{4η}·g^{-2}V
+>       (ε = g^{1-η}), and χ_in(...)χ_in >= (1 - g^{4η})χ_in H_tube χ_in.
+>     - On supp χ_out the potential is >= g^{-2η} >> E_* + 1, so that part has no spectrum in the window.
+>     - Min-max: λ₁ - λ₀ >= (λ₁ - λ₀)(tube) - g^{4η}λ₁(tube) - e^{-c/g}. This needs g^{4η}E_* << g^{2/3}, i.e. η > 1/6 at fixed K.
+>       Together with K4's need for εK⁴ -> 0, choose η ∈ (1/6, 1/3). [Erratum 11: the stated rate g^{1/6} needs 4η − 2/3 ≥ 1/6, so η ∈ [5/24, 1/3).]
+> 3c. Moving frame (V*, the reasons written out).
+>     - Inner region: |C| <= g^{1/6} is a ball, so the fiber subspace {a ⟂ constants, D_C*a = 0} has a smooth orthonormal frame E(C), a = E(C)ξ. The kinetic term gains cross terms
+>       g²Γ(C)ξ∂_ξ·∂_C with ‖Γ‖ <= C_K. On φ, ‖ξ∂_ξφ‖ = O(1) by 4b, so these enter Dot's (iii) as C_K g²‖∇u‖, within K5's exponents.
+>     - Outer region: first reduce by the global SO(3) (the singlet sector) to Weyl-chamber coordinates c. The residual U(1) stabilizer acts on the fiber, and the frame is chosen
+>       U(1)-equivariantly. This is standard Weyl integration (C), with a Jacobian transform cost O(g²/|c|²) <= g^{5/3} as in 1c.
+> 6b. K7's two "N constants" are only needed as FINITE C_K (V).
+>     - W is real-analytic on the chart, because every fast frequency stays >= the certified abelian floor minus O(d) > 0 near the valley.
+>     - In the inner ball, W''(0) = -2α_K·I. Global SO(3) acts on color and the cubic group acts irreducibly on directions (Schur), so Σ_μ|C_μ|² is the only invariant quadratic form.
+>       α_K is exact from the closed form on the abelian line. W is even (C -> -C), so W(C) >= -(α_K + C_K g^{1/3})|C|² for |C| <= g^{1/6}.
+>     - L_W = sup|∇W| over the chart is finite by analyticity.
+>     The measured values (1.44, 22 at K = 4) only affect g_K.
+> 7. Label: B20's conclusion for KS (E₁ - E₀ >= g^{2/3}(e₁ - e₀ - C_K g^{1/6}) in e = 0, fixed K, g <= g_K) is "V given the Christ-Lee/Weyl reduction (item 3c: C + V*) and main's M48 BCH factor (V-sketch)". Items 2b, 3b, 4b and 6b are V.
+> 8. (Dec 24, 05:53 UTC) K3.4 upgraded from C to V, given 2b's chart. The proof:
+>    - Groups. G = all lattice gauge transformations on the K³ torus, G₀ = {g : g(x₀) = 1}. G₀ acts FREELY on all of SU(2)^links: if g fixes U
+>      then g(x+μ) = U(x,μ)g(x)U(x,μ)⁻¹, so g is fixed by g(x₀) = 1 along a spanning tree, i.e. g ≡ 1. The action is by isometries of the
+>      bi-invariant metric and is proper (compact group). G/G₀ ≅ SU(2) acts by conjugation at x₀, and the center acts trivially, so SO(3).
+>    - Quotient. The tube T is G-invariant. By 2b (existence and uniqueness of the Coulomb representative in the chart, via M48's contraction),
+>      the chart (C, a) ↦ e^{C/K}e^{a} is a diffeomorphism from 𝒟 onto a global slice of T/G₀. So π : T → T/G₀ ≅ 𝒟 is a Riemannian
+>      submersion for the quotient metric. The quotient metric pulled back to 𝒟 is the Christ–Lee metric G_{ij}(C, a).
+>    - Forms. Let f ∈ C_c^∞(T) be G₀-invariant, f = f̃∘π. Then ∇f is horizontal and |∇f| = |∇_{𝒟}f̃|_G. The coarea formula for the submersion gives
+>      ∫_T F∘π dHaar = ∫_𝒟 F · vol(G₀-orbit) dvol_G. So
+>      ⟨f, H_KS f⟩ = ∫_𝒟 [(g²/2) G^{ij}∂_i f̃ ∂_j f̃ + V f̃²] J dC da and ‖f‖² = ∫_𝒟 f̃² J dC da,
+>      with J = vol(orbit)·√det G in chart coordinates. This is K3.5's J = det FP · det dexp · metric factor: the G₀-orbit volume density at a
+>      slice point is |det FP| up to a constant.
+>    - Conclusion. f ↦ f̃ is unitary from L²(T)^{G₀} onto L²(𝒟, J dC da), and it intertwines the closed quadratic forms (Dirichlet on ∂T,
+>      which is G-invariant). The SU(2) constants act on 𝒟 by simultaneous conjugation, since the Coulomb condition is conjugation-covariant.
+>      So L²(T)^{G} ≅ L²(𝒟, J dC da)^{SO(3)}, and the KS form restricted to the tube is the weighted Christ–Lee form T = −(g²/2)J⁻¹∂_i(J G^{ij}∂_j) + V.
+>      That is exactly the operator 4b and K4–K7 use. ∎
+>    - So B20's conclusion is now "V given main's M48 BCH factor (V-sketch), which enters through 2b's contraction". The Christ–Lee/Weyl
+>      reduction is no longer a separate input, for the inner region. The outer region (|C| ≥ g^{1/6}) additionally uses Weyl-chamber
+>      coordinates (1c, 3c). That is the same submersion argument for the residual SO(3) → U(1) action on the regular set, where the stabilizer
+>      is a constant U(1): Weyl integration, V by the same coarea step, with the Jacobian transform cost as in 1c.
+>    T-BO_K (the Wilson transfer at L = K) has the same label, plus the transfer-Feshbach write-up (V*).
+> 9. (Dec 24) After B28 and an independent end-to-end re-read (b28/REVIEW-B20-END-TO-END.md):
+>    - M48's BCH factor is now V (B28 Lemma BCH2).
+>    - 2b's radius: "r < 0.0100" (and B28's 0.009) is only a χ-only ball, and it fails on the gluing slabs (needs r < 0.00857 at K = 4).
+>      The joint (δC, χ) remainder is unbounded. Read 2b as V* with r_K > 0 unevaluated.
+>    - Erratum 8 holds (G₀ acts freely and properly on all of SU(2)^links), but 𝒟 is a slice of the chart-0 part of the tube, and the
+>      gauge-fixing existence step is V*.
+>    - 3b needs η ∈ [5/24, 1/3). 6b: α_K = 0.233, restricted to a near-valley chart. 4b's kinetic part needs an H² bound (V*).
+>    - 3c's ‖ξ∂_ξφ‖ = O(1) follows by pairing the eigen-equation with |ξ|²φ̄.
+>    - Overall: V given five V* items (2b joint contraction, gauge-fixing existence, 1c outer BO, 4b kinetic part, 3c inner frame) and C for
+>      the normalization of Dot's 0.128.
+Labels: V = proved here; V* = proof sketched with every step standard and finite-dimensional, constants not evaluated; N = numerics
+(b20/eq_constant.py, b20/cartan_cube.py; raw eq_K4.txt, cube_K4.txt); OPEN.
+
+> 10. (Dec 24, B32) The joint chart is proved by a soft argument (lane-b B32, Lemma CH, V): the differential of (C, a, g) -> g·U(C, a) at a = 0 is invertible
+>     (FP floor plus translation invariance), the map is injective modulo constant SU(2) on the valley (holonomies plus the stabilizer computation), and a local
+>     homeomorphism injective on a compact set is injective on a neighbourhood. This gives existence and uniqueness on a tube of radius r_K > 0, with C_K-bounded
+>     derivatives. Items "2b joint contraction" and "gauge-fixing existence" are now V. Overall label: V given three V* items (1c outer BO, 4b kinetic part, 3c inner
+>     frame) and C for the normalization of Dot's 0.128.
+
+> 11. (Dec 24, B33 + B34, both adversarially reviewed, HOLD WITH FIXES applied) The last V* items are closed:
+>     - 1c outer region: B20 needs only a lower bound there; Lemma SC (Schur complement) + charged constants in the fiber + the Arb B_1 certificate (B33 §1);
+>     - 4b kinetic part: smooth fiber extension on R^n + textbook W^{2,2} + moments of every order (B33 §2);
+>     - 3c inner frame (B33 §3); K5's Christ–Lee cross terms in a Q-energy-norm version of Dot's (iii) (B34 (i));
+>     - K8's kinetic comparison: exact sinc factors for the SU(2) constant-mode plaquette and dexp metric (B34 (ii));
+>     - B32's tube lemma (B34 (iii)).
+>     The recorded fixes are now written into the text (3b's η range, 6b's α_K, K3.6's Polyakov partition, K7's RESULT line).
+>     LABEL: for the fixed-K Kogut–Susskind Hamiltonian, e = 0, E₁ − E₀ ≥ g^{2/3}(e₁ − e₀ − C_K g^{1/6}) for g ≤ g_K is V given C, at K = 4 and 8 (where the Cartan
+>     barrier certificates B_1 ≥ 0.5 c_max exist). The C items: the normalization link from Dot's certified reduced-problem gap e₁ − e₀ > 0.128 to our h, and the
+>     textbook global W^{2,2} estimate. The Wilson-transfer version T-BO_K keeps one V* item (the transfer-Feshbach write-up). (H-local) stays OPEN. This is a
+>     fixed small box (g_K ≈ 1e−8 at K = 4), not the continuum gap.
+
+## Why the Kogut-Susskind (KS) model
+Dot's audit shows that (I1)'s T-local polymer action does not give an equal-time Hamiltonian (the non-Markov U = X + εY), so (H-local) is a separate
+hypothesis. This file proves what can be proved ONCE a Hamiltonian is given. It takes the KS Hamiltonian on the K³ spatial torus (lattice
+spacing P/K, untwisted, fixed K):
+    H_g = (g²/2) Σ_ℓ E_ℓ² + g^{-2} V_cl,   V_cl = Σ_p (2 - tr U_p) = Σ_p |U_p - 1|²,
+on gauge-invariant L²(SU(2)^{3K³}). The target is Dot's §6 hypotheses (i)-(iii), then the gap. The link to the Wilson transfer and the RG is
+(H-local), which stays OPEN.
+
+## K1. No remote wells (V)
+- V_cl = 0 iff U is flat. On the untwisted T³, flat connections are classified by commuting holonomy triples mod conjugation (π₁ is abelian).
+  So the zero set is exactly the valley: commuting constant modes and their center images. There is no second family of minima.
+- This answers Dot's F1 counterexample (½y²(1 - gy)² has a second zero). Here the potential's zero set is computed exactly, so no remote well exists.
+- Quantitative: V_cl <= ε² implies every |U_p - 1| <= ε. Then (B15 holonomy lemma, untwisted) |[h_i,h_j]| <= K²ε. Then (SU(2), Dot's singular-value
+  bound) the constant part is within O((K²ε)^{1/2}) of a commuting triple. This is the quartic valley degeneracy, which h treats exactly.
+
+## K2. Exile of large fields (V)
+Let ε := g^{1-η} with 0 < η < 1/3, and the tube T_ε := {all |U_p - 1| <= ε}. Outside T_ε, g^{-2}V_cl >= g^{-2η}.
+- Every eigenfunction with energy <= E_* + 1 (E_* = O(K³) is the fast zero-point energy) satisfies ‖ψ 1_{T_{2ε}^c}‖ <= C_K exp(-c g^{-2η})‖ψ‖, for g <= g_K.
+- Proof: Agmon estimate on the compact Riemannian manifold SU(2)^{3K³} with kinetic g²Δ. Changing one plaquette by ε requires moving its links by
+  >= ε/4, so dist(∂T_ε, ∂T_{2ε}) >= ε/4. On T_ε^c, g^{-2}V - E >= g^{-2η}/2 once g^{-2η} >= 2(E_* + 1), which holds for small g at fixed K.
+  The Agmon metric density is √(2(V - g²E))/g² >= ε/g² on T_ε^c (for small g). Over the distance ε/4 the weight drops by e^{-(ε/4)(ε/g²)} = e^{-g^{-2η}/4}. ∎
+- So all low-energy analysis can be done on T_{2ε} with IMS errors O(e^{-cg^{-2η}}). That is the "localization first" order Dot requires.
+
+## K3. Chart on the tube (V*)
+On T_{2ε} near the center image C = 0, use Lüscher's coordinates: U_ℓ = exp((C_μ + a_ℓ)/K), with C constant (9 real coordinates) and a non-constant in
+lattice Coulomb gauge relative to C. This is a smooth finite-dimensional chart for |C_μ| <= π + margin and |a| <= 2C_K ε. The Faddeev-Popov
+operator is invertible there: its free part is >= |k|²/2 on the hypercube (Dot §4), and it is a Lipschitz perturbation on the tube.
+Chart gluing across |c_μ| = π to the neighbouring center image is by the exact Z₂³ symmetry. These are standard and OPEN only as written-out estimates.
+
+## K4. F1 on the tube: fiber gap and fiber energy (V*, exponents explicit)
+Fiber F(C) = (g²/2)Π_a² + g^{-2}[⟨a, M(C)a⟩ + W₃ + W₄] + (Coulomb/Christ-Lee terms), restricted to |a| <= 2C_Kε (Dirichlet; the cutoff costs e^{-cε²/g²}).
+- On the tube |W₃| <= C_K|a|³ <= C_K ε|a|² and |W₄| <= C_K ε²|a|². With M(C) >= ω_min(C)² >= (3.06)² on |c| <= π at K = 4 (main's fibergap table), this gives
+  (1 - C_Kε)F_q(C) <= F(C) <= (1 + C_Kε)F_q(C) as forms. This is a RELATIVE bound on the tube, which is legitimate because K2 removed the region where
+  Dot's unboundedness objection applies.
+- Gap: λ₂(F) - λ₁(F) >= ω_min(C) - C_Kε E_q(C) >= ω_min(C)/2 for g <= g_K, since εK³ -> 0.
+- Fiber energy (Temple + Rayleigh, with the exact interacting ground state φ(C)): ⟨φ_q, W₃φ_q⟩ = 0 (odd), ‖g^{-2}W₃φ_q‖ <= C_K g, ⟨g^{-2}W₄⟩ <= C_K g².
+  So |E_fib(C) - E_q(C)| <= C_K g² uniformly on the chart, with E_q(C) = ½ tr √M(C).
+- With P(C) the projector on the EXACT interacting fiber ground state (Dot's §5 option), QF(C)P = 0. So no cubic term is double counted, and the pure-fast
+  O(g) cubic only enters E_fib, at O(g²).
+
+## K5. F2/F3 in form version (V*: Dot's (iii) with exponent g, not g^{4/3})
+F(C) is a POLYNOMIAL in C on the tube, with C_K-bounded coefficients. So the following hold:
+- ‖∂_C P‖ <= 2‖(∂_C F)φ‖/ω_min <= C_K, since (∂_C F)φ = g^{-2}O(|a|²)φ = O(1).
+- ‖∂²_C P‖ <= C_K, from (∂²F)φ and (∂F)R_Q(∂F)φ, both O(1)/ω_min.
+- Dot's two-level example (θ = ε³ sin(C/ε²)) needs C-oscillation at scale ε², which a fixed polynomial on a fixed chart cannot have.
+Cross terms on u ∈ Ran P, v ∈ Ran Q:
+- nonadiabatic g²(∂P)·∂u + (g²/2)(ΔP)u;
+- Christ-Lee g²Π_C·(fast bilinear), whose amplitude on φ is O(g²);
+- no cubic term, since the exact fiber ground state is used.
+So |H(v,u)| <= C_K(g²‖∇u‖ + g²‖u‖)‖v‖. This is Dot's (iii) with a BETTER second exponent (g² instead of g^{4/3}). (i) holds with δ_K = ω_min/2, by K4.
+(ii) holds with the reference E_* = E_fib(0): L = PHP - E_* >= c_K g²‖∇u‖² + [W(C)-dependent term] - C_K g²‖u‖². That is K6's job.
+
+## K6. F4: the slow operator and a NEW sign fact (N), which changes the barrier argument
+The slow operator is L = (g²/2)(-Δ_C)_metric + g^{-2}V(C) + W(C) + O(g²), with W(C) := E_q(C) - E_q(0) the fast zero-point energy.
+- FINDING (N, K = 4): W < 0 everywhere tested.
+  - Abelian valley: W(c) = -0.059, -0.24, -1.01, -2.67 at c = 0.5, 1, 2, π, i.e. W ≈ -0.27|c|². It is monotone down to -10.4 at c = 6 → 2π, because a charged
+    non-constant mode becomes a constant-mode copy there.
+  - Random non-commuting C: W ≈ -(0.2 to 0.7)|C|².
+  - So the fast zero-point energy ALONE does not confine. Main's R-c, which takes the one-loop barrier from E_fib, needs the charged CONSTANT modes'
+    zero-point energy too. That energy is inside h, not inside E_fib.
+- Repair (V given the numerics): Lemma V's form bound, scaled, gives (g²/2)(-Δ_C) + g^{-2}V(C) >= Σ_i |C_i| (continuum constant-mode operator). Hence
+  L >= Σ_i|C_i| + W(C) - O(g²). On the Cartan cube |c_μ| <= π (N, K = 4), Σ|c_μ| + W(c) >= +0.47, attained at c = (π, 0, 0). Other values: +1.93 at (π,π,0), +3.73 at (π,π,π),
+  +2.32 at (1,1,1).
+  So the slow potential has a POSITIVE barrier on the whole fundamental chart, even with Lemma V's crude factor (the true charged zero-point is about 2Σ|c|).
+  Off the valley, ½g^{-2}V(C) (with Lemma V applied to half the potential, costing a factor 2^{-1/3}) dominates W, since V(C) >= s₂⁴ (Dot) and W >= -0.7|C|².
+- Near the center image, W(C) = -α_K|C|² + O(|C|⁴) with α_K ≈ 0.27 (K = 4) [Erratum 11: α_K = 0.233 exactly, from 6b's closed form on a near-valley chart]. In x-units, L = g^{2/3}[h(x) - α_K g^{2/3}|x|² + O(g^{4/3}|x|⁴)]. The quadratic term is NOT
+  h-form-bounded globally (h confines only linearly along the valley). So F4 is done with a two-region IMS:
+  - on |x| <= X := g^{-2/3+κ}, |x|² <= X|x|, so α_K g^{2/3}|x|² <= α_K g^{κ}|x| <= √3 α_K g^{κ} h, using h >= Σ|x_i| >= |x|/√3. So the quadratic term is a relative
+    form perturbation of size O(g^κ) there;
+  - on |x| >= g^{-2/3+κ}, the barrier bound above gives L >= Σ|C_i| + W >= c g^{κ}.
+  This gives λ₁ - λ₀ >= g^{2/3}(e₁ - e₀ - C_K g^{δ}) for some δ = δ(η, κ) > 0. Here e₁ - e₀ > 0.128 is Dot's elementary bound, re-derived in B19.
+
+## K6′. K-dependence and a sharper barrier (N + V)
+- K = 6 on the abelian line (b20/valley_K6.txt): W = -0.279, -1.144, -2.915 at c = 1, 2, π (K = 4: -0.239, -1.008, -2.668). So W grows slowly with K. The crude barrier
+  c + W at c = π drops to +0.23 at K = 6, and it will likely turn negative at larger K. Lemma V's crude factor is NOT enough uniformly in K.
+- Sharper bound (V): for any map σ with σ(j) ≠ j, h >= Σ_j (T_j + V_{σ(j)j}) >= Σ_j |x_{σ(j)}|. Choosing σ by which column is longest (an IMS partition in x, with
+  localization cost O(R^{-2}) at |x| ~ R) gives h >= 2 max_i |x_i| + (others) - O(R^{-2}) at large |x|. This is the exact asymptotic (two transverse columns,
+  two directions each, frequency |x_max|). In absolute units the barrier at c = (π, 0, 0) becomes about 2π + W(π) ≈ +3.4 (K = 6), robustly positive.
+  Certifying it chart-wide still needs (a) and (b) below.
+
+## K6″. Closed form and a K-uniform barrier (V for the formula; N for the scan)
+- On the abelian valley (links e^{iσ₃c_μ/(2K)}), the non-constant quadratic modes decouple by momentum and charge q ∈ {0, ±1}. Charged colors see p = k + qc/K, with 2 transverse
+  modes per (k, q) and ω(p) = K√(Σ 4 sin²(p_μ/2)). The charged k = 0 modes are constant (slow) and excluded. So
+      W(c) = Σ_{q=±1} Σ_{k≠0} [ω(k + qc/K) - ω(k)]   (b20/w_closed.py).
+  This matches the brute-force Hessian to 4 digits at K = 4, 6 (V as a computation).
+- W converges as K → ∞: W(π,0,0) = -2.668, -2.989, -3.053, -3.071, -3.072 at K = 4, 8, 16, 48, 96. It is finite in the continuum, as van Baal's potential is.
+- Sharpened barrier B(c) := 2c_max + c_2nd + W(c) (the σ-bound of K6′ plus the fast zero-point energy). On the Cartan chart |c_μ| <= π (grid π/24, b20/barrier_ratio.py):
+      min B(c)/c_max = 1.151 (K = 4), 0.920 (K = 8), 0.868 (K = 16), 0.853 (K = 48),
+  attained at c = (π,π,π) for K >= 8. So B(c) >= 0.85 c_max, K-UNIFORMLY. This is the global slow barrier, with linear growth away from the center image, that the
+  two-region IMS of K6 needs. The crude Σ|c| + W stays positive but tends to about 0.07 at c = (π,0,0), which is why the sharpened σ-bound matters.
+- CERTIFIED (b20/certify_barrier.py, results b20/certify_results.txt; double precision, not interval arithmetic): B(c) >= 0.5·c_max on the whole Cartan chart for K = 4, 8, 16.
+  Method:
+  - per-mode Hessian bound ‖∇²_p f‖ <= 2/f (V, since sin²p <= 4 sin²(p/2)), so ‖∇²_c W‖ <= H := Σ_{q,k} 2/(K f_min(k)) with f_min an exact interval minimum
+    (H = 41.9, 146.5, 526.2);
+  - small c: W >= -H|c|²/2, using W(0) = 0 and ∇W(0) = 0 by c -> -c;
+  - elsewhere, adaptive boxes with a second-order Taylor bound, about 7-18k leaves, worst margin > 0.
+  Re-verified in INTERVAL ARITHMETIC (Arb via python-flint, 80 bits; b20/certify_barrier_arb.py, certify_arb_results.txt) at K = 4: 7097 leaves, 0 failures, worst rigorous
+  margin +0.0083; K = 8: 7262 leaves, 0 failures, margin +0.0038. So B(c) >= 0.5 c_max on the Cartan chart is PROVED at K = 4 and K = 8 (computer-assisted). The off-valley extension is in K7.
+
+## K7. Off the valley, and the F4 IMS made precise (V as logic; N for the two constants)
+Scales in absolute units (P = 1). The center-image chart is split three ways.
+- INNER |C| <= g^{1/6}, i.e. |x| <= g^{-1/2}. Here L = g^{2/3}[h(x) + g^{-2/3}W(g^{2/3}x)] + O(g²).
+  - Input (b): W(C) >= -½H₉|C|² for ALL C ∈ su(2)³ on the chart (a 9-dim Hessian bound; N: max -W/|C|² = 1.44 at K = 4 over 10 random directions with |C| <= 5.4, b20/w9_constants.txt).
+  - Then g^{-2/3}|W| <= ½H₉ g^{2/3}|x|² <= ½H₉ g^{2/3}·g^{-1/2}|x| <= (√3/2)H₉ g^{1/6} h.
+  - So L = g^{2/3}h(1 + O(g^{1/6})) in form sense there, and min-max gives the levels g^{2/3}(e_n + O(g^{1/6})).
+- OUTER, near the valley: |C| >= g^{1/6} and V(C) <= 2v, with v := g^{2/3+ζ}, 0 < ζ < 1/4.
+  - Dot's singular-value bound puts C within d <= √2(4v)^{1/4} = O(g^{1/6+ζ/4}) of a commuting C′.
+  - Input (a): W is L_W-Lipschitz on the chart (N: max ray slope 21.6 at K = 4; only the constant C_K changes).
+  - The σ-bound holds for all C. So L >= b(C′) - O(d) + W(C′) - L_W d >= 0.5 c_max(C′) - O(g^{1/6+ζ/4}) >= 0.4 g^{1/6}, by the certified barrier.
+- OUTER, off the valley: V(C) >= v. Then L >= g^{-2}v + W >= g^{-4/3+ζ} - 10, which is huge.
+- IMS cost: the partition in V has width v/|∇V| with |∇V| ~ |C|³ >= g^{1/2}, so the cost is g²(|∇V|/v)² <= g^{2/3-2ζ}. This is << g^{1/6} because ζ < 1/4.
+  The inner/outer cut at |C| = g^{1/6} costs g²·g^{-1/3} = g^{5/3}.
+- RESULT (V given (a), (b), the certified Cartan barrier, K2-K5 and (H-local)) [Erratum 11: after B32–B34 the outer region is done by B33 §1, so (a) and the σ-bound are
+  no longer used; (b) is a finite C_K by 6b; (H-local) concerns the RG/transfer link and is NOT needed for this KS statement. Label: see erratum 11]: in e = 0, for the fixed-K KS Hamiltonian,
+      E₁ - E₀ >= g^{2/3}(e₁ - e₀ - C_K g^{1/6}) >= 0.12 g^{2/3}/P   for g <= g_K,
+  using Dot's e₁ - e₀ > 0.128. The localized states in the 8 center-image charts are combined by Z₂³ symmetry. The e-sector splitting is O(e^{-c/g}), and in e = 0 one
+  combination per local level survives.
+
+## K8. Lattice correction to the σ-bound (V for the potential; V* for the kinetic comparison)
+- Exact: for constant links A = e^{C_μ/K}, B = e^{C_ν/K}, 2 - tr(ABA^{-1}B^{-1}) = |AB - BA|² = 4|a × b|², with a = sin(|C_μ|/2K) n̂_μ. So the lattice constant-mode potential is
+  EXACTLY the continuum quartic in chord variables X_μ := 2K sin(|C_μ|/2K) n̂_μ: V = (1/4K) Σ|X_μ × X_ν|².
+- In the σ-bound T_j + V_{ij} >= |X_i|, only the transverse column X_j fluctuates. Its oscillator width is |X_i|^{-1/2} ≈ 0.56 at |X_i| = π. So the curvature of SU(2) (the kinetic metric
+  in chord coordinates) costs a relative O(|X_j|²/K²) ≈ 2% at K = 4 on its support, plus an Agmon tail.
+- The chord factor is |X_i| >= |C_i|(1 - |C_i|²/(24K²)), which is 0.974 at |C| = π, K = 4. Both corrections are far inside the certified margin (B >= 0.5 c_max against the
+  exact 2c_max + c_2nd). So the lattice σ-bound holds with b(C) replaced by 0.95·b(C) for K >= 4 (V*).
+
+## K3 written out: the valley chart, its Jacobian, and gluing between center images (V, except where marked C)
+Units: lattice spacing 1 inside the K³ box, links U_ℓ = exp(A_ℓ) with A_ℓ ∈ su(2) ≅ R³ (rotation-vector convention as in main's M48).
+K3.1 Coordinates. The constant modes are C = (C_μ) ∈ su(2)³, scaled so that U_ℓ = exp(C_μ/K)·exp(a_ℓ). The fluctuation a is in the Hilbert complement of constants and
+     satisfies the background Coulomb condition D_C*·a = 0, with D_C the covariant lattice difference in the constant background.
+     The domain is 𝒟 = {C in the near-valley region of K7, |a|_∞ <= r}.
+K3.2 Faddeev-Popov floor (V, closed form). At a = 0 and C abelian (C_μ = c_μ T₃, |c_μ| <= π), the FP operator D_C*D_C on non-constant adjoint scalars is diagonal.
+     The charge-q modes have eigenvalue f(k + qc/K)² = Σ_μ 4 sin²((k_μ + qc_μ/K)/2), k ≠ 0. Some component has |k_μ| >= 2π/K and |qc_μ/K| <= π/K, so
+         λ_FP(C) >= 4 sin²(π/2K)   (= 0.586, 0.152, 0.038 at K = 4, 8, 16; attained at the chart faces).
+     Near-valley non-commuting C is within d = O(g^{1/6+ζ/4}) of a commuting C′ (K7). There λ_FP(C) >= 4 sin²(π/2K) - 8√3·d/K, by ‖D_C - D_{C′}‖ <= |C - C′|/K and ‖D‖ <= 2√3 (d = 3).
+     Inner |C| <= g^{1/6}: λ_FP(C) >= λ_FP(0) - 8√3|C|/K = 4 sin²(π/K) - O(g^{1/6}), which is >= 4 sin²(π/2K). Both are positive for g <= g_K.
+K3.3 Existence and uniqueness of the representative (reusing main's M45/M48, background-independent constants). Write the gauge condition's nonlinear remainder as N(χ; a).
+     M48's BCH bound ‖N‖₂ <= 4d(‖a‖‖χ‖ + ‖χ‖²) uses only link-wise BCH and the incidence count, so it holds at ANY background (d = 3: constant 12).
+     Then FP·χ = -N forces χ = 0 once ‖χ‖ < λ_FP/12 - r.
+     At K = 4 that is 0.586/12 = 0.0488 - r. With M48's χ-vs-r estimate ‖χ‖ <= 2.7r (Lemma Stab applies to the NON-CONSTANT gauge part; the constant gauge
+     transformations are not fixed by the chart, see K3.4), the closing inequality is 2.7r < 0.0488 - r, i.e. r < 0.0132.
+     The tube needs r = 2C_Kε = O(g^{1-η}), so this holds for g <= g_K. Existence follows by the same contraction (Banach fixed point on the ball ‖χ‖ <= 2.7r). (V, given M48's
+     V-sketch BCH cubic factor (1 + O(ρ)).)
+     COMPARISON with main's chart: main's twisted radius 0.0244 uses λ_FP = 8 sin²(π/2K) = 1.17. The untwisted valley chart has HALF the FP floor at its faces, so a
+     smaller radius (0.0132 at K = 4). That is consistent, with no conflict, since the tube radius is O(g^{1-η}) -> 0.
+K3.4 Residual symmetry and the Hilbert space (C: Christ-Lee 1980; Lüscher 1983). Constant gauge transformations act on (C, a) by simultaneous conjugation and are not
+     fixed. The gauge-invariant KS Hilbert space restricted to the tube is unitarily L²(𝒟, J dC da)^{SO(3)}, the singlet sector. This matches h's singlet sector, and that is
+     where e₁ - e₀ > 0.128 is proved.
+K3.5 Jacobian (V). J(C,a) = det FP(C,a) · det(dexp)(C,a) · (metric factor). On 𝒟:
+     |log J(C,a) - log J(C,0)| <= n·‖FP(C)^{-1}‖·‖∂_a FP‖·|a| + n·O(|a|²) <= (3K³)(1/λ_FP)·c_FP·r, with c_FP <= 2d·2√d from the bilinear dependence of FP on a.
+     At fixed K this is O(r) = O(g^{1-η}). Derivatives of J^{1/2} in a are bounded by C_K, which is what K4 step 1 uses.
+K3.6 Gluing between center images (V given the certified barrier).
+     - The center group Z₂³ acts exactly on the lattice: flip the sign of all μ-links crossing a fixed plane.
+     - In the outer near-valley region (|C| >= g^{1/6}), use coordinates (c ∈ Cartan, R ∈ SO(3)/U(1), transverse charged constants y). These are smooth because c ≠ 0 there.
+       The center element acts as c_μ -> c_μ + 2π (the Weyl reflection c -> -c is a constant gauge transformation).
+     - Partition the Cartan cube by smooth χ_j(c), with transitions in the slabs π - w <= |c_μ| <= π + w, w = 0.1 [Erratum 11: define χ_j through the Polyakov-loop
+       traces tr h_μ (gauge invariant, smooth; sign of tr h_μ ↔ |c_μ| < π), so the partition is well defined on chart overlaps]. Kinetic IMS cost: g²Σ|∇χ_j|² = O(g²/w²).
+     - On those slabs the certified barrier gives L >= 0.5·c_max >= 0.5(π - w) > 1.5 ≫ g^{2/3}. So the gluing changes the low spectrum by O(g²) plus the tunnelling overlap e^{-c/g}.
+     - Each center image carries one copy of the K4-K7 analysis. The Z₂³ action permutes the copies, so in e = 0 exactly one symmetric combination of each local level survives
+       (min-max on the e = 0 subspace with the symmetrized trial states; lower bound by IMS).
+Status of K3: V except K3.4 (C, standard). With that, every step of F1-F4 for the fixed-K KS Hamiltonian is written out. The remaining inputs are main's M48 BCH factor (V-sketch),
+the two measured W constants of K7 (½H₉ <= 1.44, L_W <= 22 at K = 4, N), and (H-local).
+
+## K4 written out (the inequality chain; V given the chart K3)
+Fix C in the chart and write the fiber variables a ∈ R^n (n = 9K³ - 9 - gauge, Coulomb), with the fiber measure J(C,a)da, where J is the FP/Christ-Lee Jacobian. J is smooth and positive
+on the tube, and J(C,a) = J(C,0)(1 + O(|a|)).
+1. Ground-state transform by J^{1/2}. This changes the potential by g²·(bounded smooth function) on the tube (V, since J ∈ C² there). That is O(g²), absorbed in E_fib.
+2. Taylor on the compact tube: V_cl(C + a) = V_cl(C) + ℓ_C(a) + ½⟨a, M(C)a⟩ + R_C(a), with |R_C(a)| <= c₃|a|³, where c₃ is the max third derivative of the plaquette sum over the chart (finite).
+   ℓ_C(a) = 0 for non-constant a, because the background gradient is constant along each direction (momentum conservation, main's R-a). This holds also for non-commuting C.
+3. Relative bound: |a| <= 2C_Kε on the tube and M(C) >= ω_min(C)², so |R_C| <= (2c₃C_Kε/ω_min²)⟨a, Ma⟩ =: θ⟨a, Ma⟩, and
+   (1 - θ)F_q <= F - g^{-2}V_cl(C) <= (1 + θ)F_q, with F_q = (g²/2)Π² + (1/2g²)⟨a, Ma⟩.
+   (F_q's kinetic term is untouched, so the bound is on the potential only. Then (1-θ)F_q <= F' <= (1+θ)F_q holds as forms, because the kinetic term is positive.)
+4. Fiber gap: by min-max, λ₂(F) - λ₁(F) >= (1-θ)(E_q + ω_min) - (1+θ)E_q = (1-θ)ω_min - 2θE_q >= ω_min/2 once θ <= ω_min/(2ω_min + 4E_q). With E_q = O(K³), this needs
+   ε <= c ω_min³/(c₃C_K K³), which holds for g <= g_K.
+5. Fiber energy to O(g²): Rayleigh with the Gaussian φ_q gives E_fib <= E_q + ⟨R⟩/g² = E_q + O(g²), since ⟨R⟩ = O(g⁴) (odd cubic averages vanish, and the quartic is ~ g⁴).
+   Temple with gap >= ω_min/2 gives E_fib >= E_q + ⟨R⟩/g² - ‖(R - ⟨R⟩)φ_q‖²/(g⁴ ω_min/2) >= E_q - C g². Here ‖Rφ_q‖ <= c₃‖|a|³φ_q‖ = O(g³), so ‖(R - ⟨R⟩)φ_q‖²/g⁴ = O(g²).
+   So |E_fib(C) - E_q(C) - V_cl(C)/g²| <= C_K g².
+Only K3 (the chart, the Jacobian smoothness, and the gluing) is left as V*.
+
+## Status of BO after B20
+- PROVED (V): K1 no remote wells; K2 exile of large fields.
+- V* (standard, finite-dimensional, constants not evaluated): the chart K3, the fiber gap and energy K4, the cross-form bounds K5 (Dot's (i)-(iii)).
+- N + V: the K6 barrier at K = 4, 6 (crude: +0.47, +0.23; sharpened via K6′: about +3.4). A rigorous version needs either (a) a certified evaluation of min over the chart of [Σ|C_i| + W(C)] with a Lipschitz bound on W
+  (finite-dimensional, doable), or (b) the lattice correction to Lemma V (V_lattice vs the continuum quartic at |C| ~ π is O(|C|²/K²)), plus K = 6, 8 checks.
+- OPEN, unchanged: (H-local), i.e. that the Wilson transfer and RG give this Hamiltonian. Also the ordered thermal-limit issue (B19 item 12) and large P.
+- So BO for the fixed-K KS Hamiltonian is reduced to one certified finite-dimensional barrier evaluation plus written-out standard estimates.
+  This is a fixed-K lattice statement, not a continuum one.

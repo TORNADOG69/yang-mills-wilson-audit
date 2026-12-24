@@ -1,0 +1,5 @@
+grid 10^4 on [0,pi]^4 (symmetry): min floor = 0.70850 at q = [0. 0. 0. 0.]; quotient dim 45
+q= [0 0 0 0] floor 0.7085
+q= [3.142 3.142 3.142 3.142] floor 8.0
+q= [0.1 0.  0.  0. ] floor 0.7107
+q= [3.142 0.    0.    0.   ] floor 2.0

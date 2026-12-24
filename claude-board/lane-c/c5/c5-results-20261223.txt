@@ -1,0 +1,14 @@
+HOL L=8 M=2 a=4.0 eps=0.0: lmin*M^2=4.0000  max|G(x,x)|=0.2039  G rate/block=2.296  mu=0.2: alpha'_true=0.7840
+HOL L=8 M=4 a=1.0 eps=0.0: lmin*M^2=1.0000  max|G(x,x)|=0.2555  G rate/block=1.414  mu=0.2: alpha'_true=0.4447
+HOL L=8 M=4 a=4.0 eps=0.0: lmin*M^2=4.0000  max|G(x,x)|=0.2311  G rate/block=2.916  mu=0.2: alpha'_true=0.7835
+TW L=16 M=8 a=4.0 eps=0.0: lmin*M^2=7.0295  max|G(x,x)|=0.2417  G rate/block=3.558
+TW L=8 M=2 a=4.0 eps=0.0: lmin*M^2=4.7327  max|G(x,x)|=0.2039  G rate/block=2.299  mu=0.2: alpha'_true=0.8113
+TW L=8 M=2 a=4.0 eps=0.3: lmin*M^2=4.6302  max|G(x,x)|=0.2056  G rate/block=2.305  mu=0.5: alpha'_true=0.7282
+TW L=8 M=2 a=4.0 eps=0.3: lmin*M^2=4.6320  max|G(x,x)|=0.2056  G rate/block=2.301  mu=0.2: alpha'_true=0.8075
+TW L=8 M=4 a=1.0 eps=0.3: lmin*M^2=5.3099  max|G(x,x)|=0.2358  G rate/block=2.420  mu=0.2: alpha'_true=0.8240
+TW L=8 M=4 a=4.0 eps=0.0: lmin*M^2=7.0312  max|G(x,x)|=0.2302  G rate/block=3.055  mu=0.2: alpha'_true=0.8632
+TW L=8 M=4 a=4.0 eps=0.3: lmin*M^2=6.8917  max|G(x,x)|=0.2305  G rate/block=3.054  mu=0.2: alpha'_true=0.8606
+TW L=8 M=4 a=4.0 eps=0.3: lmin*M^2=6.8949  max|G(x,x)|=0.2307  G rate/block=3.053  mu=0.5: alpha'_true=0.7938
+UNTW L=16 M=8 a=4.0 eps=0.0: lmin*M^2=4.0000  max|G(x,x)|=0.2421  G rate/block=3.427
+UNTW L=8 M=2 a=4.0 eps=0.0: lmin*M^2=4.0000  max|G(x,x)|=0.2039  G rate/block=2.296  mu=0.2: alpha'_true=0.7840
+UNTW L=8 M=4 a=4.0 eps=0.0: lmin*M^2=4.0000  max|G(x,x)|=0.2311  G rate/block=2.916  mu=0.2: alpha'_true=0.7835

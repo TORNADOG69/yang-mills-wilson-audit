@@ -1,0 +1,7 @@
+g'(1) = [0.425335383545492 +/- 7.81e-16]  <= 0.4254: True
+g(1) - 1 = [0.188395105778121 +/- 4.01e-16]  <= 0.189: True
+sampled max of |z-x-y| / bound = 0.9998 (must be <= 1);  cubic form: 0.2463
+twisted (main's chart), K=4: r=0.022, Ftot=1.13089, needs r < 0.02333  ->  CLOSES
+twisted at M48's 0.0244: r=0.0244, Ftot=1.14594, needs r < 0.02303  ->  FAILS
+untwisted (B20), K=4: r=0.009, Ftot=1.07261, needs r < 0.00933  ->  CLOSES
+untwisted at B20's old 0.0100: r=0.0100, Ftot=1.08091, needs r < 0.00925  ->  FAILS

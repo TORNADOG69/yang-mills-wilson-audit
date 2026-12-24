@@ -1,0 +1,6 @@
+beta 1 Turan lam_j<=lam^{2j}: True  z(3)= 1.416e-11  bound= 1.416e-11
+beta 2 Turan lam_j<=lam^{2j}: True  z(3)= 5.756e-7  bound= 5.756e-7
+beta 4 Turan lam_j<=lam^{2j}: True  z(3)= 0.00107  bound= 0.001071
+beta 8 Turan lam_j<=lam^{2j}: True  z(3)= 0.05391  bound= 0.05605
+beta 16 Turan lam_j<=lam^{2j}: True  z(3)= 0.3095  bound= 0.3856
+max z/bound 1.0

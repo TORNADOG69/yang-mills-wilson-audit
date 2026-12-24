@@ -1,0 +1,5 @@
+K=4: min over the Cartan chart of (2c_max + c_2nd + W(c))/c_max = 1.1508 at (np.float64(3.14), np.float64(0.0), np.float64(0.0));  at c=(pi,0,0): 1.1508
+K=8: min over the Cartan chart of (2c_max + c_2nd + W(c))/c_max = 0.9196 at (np.float64(3.14), np.float64(3.14), np.float64(3.14));  at c=(pi,0,0): 1.0485
+K=16: min over the Cartan chart of (2c_max + c_2nd + W(c))/c_max = 0.8677 at (np.float64(3.14), np.float64(3.14), np.float64(3.14));  at c=(pi,0,0): 1.0283
+K=48: min over the Cartan chart of (2c_max + c_2nd + W(c))/c_max = 0.8532 at (np.float64(3.14), np.float64(3.14), np.float64(3.14));  at c=(pi,0,0): 1.0226
+continuum check W(pi,0,0) K=96: -3.0721575782517903

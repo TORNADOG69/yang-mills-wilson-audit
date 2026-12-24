@@ -1,0 +1,6 @@
+K=4: Hessian bound H = 41.852; small-c region c_max <= 0.0239 certified analytically
+  leaf boxes 7097: failures 0, worst certified margin +0.0083  -> CERTIFIED (double precision)
+K=8: Hessian bound H = 146.523; small-c region c_max <= 0.0068 certified analytically
+  leaf boxes 7262: failures 0, worst certified margin +0.0038  -> CERTIFIED (double precision)
+K=16: Hessian bound H = 526.221; small-c region c_max <= 0.0019 certified analytically
+  leaf boxes 17663: failures 0, worst certified margin +0.0002  -> CERTIFIED (double precision)

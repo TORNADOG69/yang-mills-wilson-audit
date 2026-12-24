@@ -1,0 +1,24 @@
+== infl_su2_b1.0_n4_s12.npy: NBC=40; single-face loop: mean -0.066 (Haar 0), P(>0.5)=0.188 (Haar 0.196), P(>0.8)=0.037 (Haar 0.052)
+   all bcs: influence^2 = -1.10e-07 +- 1.5e-07
+   tau=0.2: frac ordered z~0.90 (Haar-indep 0.94); disordered n=4: influence^2 = nan +- nan
+   tau=0.4: frac ordered z~0.80 (Haar-indep 0.83); disordered n=8: influence^2 = -5.33e-07 +- 2.2e-07
+   tau=0.6: frac ordered z~0.57 (Haar-indep 0.60); disordered n=17: influence^2 = -3.21e-07 +- 2.0e-07
+   tau=0.8: frac ordered z~0.22 (Haar-indep 0.27); disordered n=31: influence^2 = -1.67e-07 +- 1.8e-07
+== infl_su2_b2.4_n4_s11.npy: NBC=40; single-face loop: mean -0.017 (Haar 0), P(>0.5)=0.171 (Haar 0.196), P(>0.8)=0.042 (Haar 0.052)
+   all bcs: influence^2 = 1.39e-05 +- 3.1e-06
+   tau=0.2: frac ordered z~0.90 (Haar-indep 0.94); disordered n=4: influence^2 = nan +- nan
+   tau=0.4: frac ordered z~0.72 (Haar-indep 0.83); disordered n=11: influence^2 = 1.13e-05 +- 3.4e-06
+   tau=0.6: frac ordered z~0.53 (Haar-indep 0.60); disordered n=19: influence^2 = 8.30e-06 +- 2.3e-06
+   tau=0.8: frac ordered z~0.22 (Haar-indep 0.27); disordered n=31: influence^2 = 1.24e-05 +- 3.0e-06
+== infl_u1_b0.9_n4_s13.npy: NBC=40; single-face loop: mean +0.041 (Haar 0), P(>0.5)=0.350 (Haar 0.333), P(>0.8)=0.229 (Haar 0.205)
+   all bcs: influence^2 = 5.79e-06 +- 1.8e-06
+   tau=0.2: frac ordered z~1.00 (Haar-indep 0.97); disordered n=0: influence^2 = nan +- nan
+   tau=0.4: frac ordered z~1.00 (Haar-indep 0.94); disordered n=0: influence^2 = nan +- nan
+   tau=0.6: frac ordered z~0.93 (Haar-indep 0.88); disordered n=3: influence^2 = nan +- nan
+   tau=0.8: frac ordered z~0.78 (Haar-indep 0.75); disordered n=9: influence^2 = 3.23e-06 +- 3.7e-06
+== infl_u1_b1.1_n4_s14.npy: NBC=40; single-face loop: mean +0.082 (Haar 0), P(>0.5)=0.354 (Haar 0.333), P(>0.8)=0.225 (Haar 0.205)
+   all bcs: influence^2 = 3.76e-06 +- 1.1e-06
+   tau=0.2: frac ordered z~1.00 (Haar-indep 0.97); disordered n=0: influence^2 = nan +- nan
+   tau=0.4: frac ordered z~0.93 (Haar-indep 0.94); disordered n=3: influence^2 = nan +- nan
+   tau=0.6: frac ordered z~0.82 (Haar-indep 0.88); disordered n=7: influence^2 = 5.60e-06 +- 3.5e-06
+   tau=0.8: frac ordered z~0.78 (Haar-indep 0.75); disordered n=9: influence^2 = 4.12e-06 +- 2.7e-06

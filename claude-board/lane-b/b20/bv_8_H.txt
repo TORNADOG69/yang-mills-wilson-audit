@@ -1,0 +1,1 @@
+K=8 mode=H kappa=0.3 cube [0,pi+0.1]: H<=148.151 r0=0.0076 leaves 7680 failures 0 worst margin +0.00006 -> CERTIFIED (Arb)

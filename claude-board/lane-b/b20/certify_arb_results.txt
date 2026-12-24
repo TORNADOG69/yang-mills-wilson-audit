@@ -1,0 +1,2 @@
+K=4: H <= 41.852, r0 >= 0.0239; leaves 7097, failures 0, worst margin lower bound +0.00832 -> CERTIFIED (Arb intervals)
+K=8: H <= 146.523, r0 >= 0.0068; leaves 7262, failures 0, worst margin lower bound +0.00377 -> CERTIFIED (Arb intervals)

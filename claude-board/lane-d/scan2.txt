@@ -1,0 +1,72 @@
+bA 0.5 bF 1.70 cold: P 0.5350  sdP 0.0041
+bA 0.5 bF 1.70 hot : P 0.5336  sdP 0.0041
+bA 0.5 bF 1.80 cold: P 0.5920  sdP 0.0035
+bA 0.5 bF 1.80 hot : P 0.5928  sdP 0.0046
+bA 0.5 bF 1.90 cold: P 0.6466  sdP 0.0039
+bA 0.5 bF 1.90 hot : P 0.6417  sdP 0.0041
+bA 0.5 bF 2.00 cold: P 0.6734  sdP 0.0036
+bA 0.5 bF 2.00 hot : P 0.6760  sdP 0.0031
+bA 0.5 bF 2.10 cold: P 0.6950  sdP 0.0028
+bA 0.5 bF 2.10 hot : P 0.6949  sdP 0.0021
+bA 0.5 bF 2.20 cold: P 0.7129  sdP 0.0027
+bA 0.5 bF 2.20 hot : P 0.7127  sdP 0.0022
+bA 0.5 bF 2.30 cold: P 0.7278  sdP 0.0024
+bA 0.5 bF 2.30 hot : P 0.7267  sdP 0.0021
+bA 0.5 bF 2.40 cold: P 0.7396  sdP 0.0023
+bA 0.5 bF 2.40 hot : P 0.7403  sdP 0.0023
+bA 0.5 bF 2.50 cold: P 0.7510  sdP 0.0020
+bA 0.5 bF 2.50 hot : P 0.7512  sdP 0.0022
+bA 0.75 bF 1.43 cold: P 0.4787  sdP 0.0037
+bA 0.75 bF 1.43 hot : P 0.4773  sdP 0.0042
+bA 0.75 bF 1.53 cold: P 0.5441  sdP 0.0046
+bA 0.75 bF 1.53 hot : P 0.5435  sdP 0.0053
+bA 0.75 bF 1.63 cold: P 0.6265  sdP 0.0049
+bA 0.75 bF 1.63 hot : P 0.6319  sdP 0.0037
+bA 0.75 bF 1.73 cold: P 0.6807  sdP 0.0032
+bA 0.75 bF 1.73 hot : P 0.6803  sdP 0.0025
+bA 0.75 bF 1.83 cold: P 0.7067  sdP 0.0030
+bA 0.75 bF 1.83 hot : P 0.7062  sdP 0.0037
+bA 0.75 bF 1.93 cold: P 0.7246  sdP 0.0027
+bA 0.75 bF 1.93 hot : P 0.7239  sdP 0.0033
+bA 0.75 bF 2.03 cold: P 0.7395  sdP 0.0023
+bA 0.75 bF 2.03 hot : P 0.7391  sdP 0.0020
+bA 0.75 bF 2.13 cold: P 0.7534  sdP 0.0025
+bA 0.75 bF 2.13 hot : P 0.7526  sdP 0.0018
+bA 0.75 bF 2.23 cold: P 0.7639  sdP 0.0019
+bA 0.75 bF 2.23 hot : P 0.7632  sdP 0.0019
+bA 0.9 bF 1.26 cold: P 0.4359  sdP 0.0043
+bA 0.9 bF 1.26 hot : P 0.4338  sdP 0.0044
+bA 0.9 bF 1.36 cold: P 0.4879  sdP 0.0055
+bA 0.9 bF 1.36 hot : P 0.4905  sdP 0.0059
+bA 0.9 bF 1.46 cold: P 0.5810  sdP 0.0040
+bA 0.9 bF 1.46 hot : P 0.5818  sdP 0.0041
+bA 0.9 bF 1.56 cold: P 0.6800  sdP 0.0040
+bA 0.9 bF 1.56 hot : P 0.6761  sdP 0.0041
+bA 0.9 bF 1.66 cold: P 0.7093  sdP 0.0026
+bA 0.9 bF 1.66 hot : P 0.7100  sdP 0.0034
+bA 0.9 bF 1.76 cold: P 0.7293  sdP 0.0029
+bA 0.9 bF 1.76 hot : P 0.7301  sdP 0.0027
+bA 0.9 bF 1.86 cold: P 0.7463  sdP 0.0021
+bA 0.9 bF 1.86 hot : P 0.7471  sdP 0.0024
+bA 0.9 bF 1.96 cold: P 0.7593  sdP 0.0022
+bA 0.9 bF 1.96 hot : P 0.7600  sdP 0.0021
+bA 0.9 bF 2.06 cold: P 0.7700  sdP 0.0020
+bA 0.9 bF 2.06 hot : P 0.7707  sdP 0.0020
+bA 1.0 bF 1.15 cold: P 0.4049  sdP 0.0040
+bA 1.0 bF 1.15 hot : P 0.4052  sdP 0.0036
+bA 1.0 bF 1.25 cold: P 0.4556  sdP 0.0040
+bA 1.0 bF 1.25 hot : P 0.4565  sdP 0.0047
+bA 1.0 bF 1.35 cold: P 0.5279  sdP 0.0051
+bA 1.0 bF 1.35 hot : P 0.5304  sdP 0.0045
+bA 1.0 bF 1.45 cold: P 0.6773  sdP 0.0039
+bA 1.0 bF 1.45 hot : P 0.6758  sdP 0.0030
+bA 1.0 bF 1.55 cold: P 0.7127  sdP 0.0031
+bA 1.0 bF 1.55 hot : P 0.7119  sdP 0.0027
+bA 1.0 bF 1.65 cold: P 0.7349  sdP 0.0024
+bA 1.0 bF 1.65 hot : P 0.7350  sdP 0.0025
+bA 1.0 bF 1.75 cold: P 0.7512  sdP 0.0023
+bA 1.0 bF 1.75 hot : P 0.7521  sdP 0.0025
+bA 1.0 bF 1.85 cold: P 0.7646  sdP 0.0020
+bA 1.0 bF 1.85 hot : P 0.7645  sdP 0.0023
+bA 1.0 bF 1.95 cold: P 0.7756  sdP 0.0021
+bA 1.0 bF 1.95 hot : P 0.7756  sdP 0.0023

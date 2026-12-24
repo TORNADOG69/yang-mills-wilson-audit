@@ -1,0 +1,16 @@
+L=3: min gauge singular value 1.414e+00 (no gauge zero mode = isolated flat connection)
+  horizontal Hessian: min 0.500000  #neg 0  analytic min 0.500000 = 2 beta sin^2(pi/2L) = 0.500000
+  max |numeric - analytic| over the full sorted spectrum: 1.67e-08  (dims 162 vs 162)
+  omega_min * L in continuum units (omega = khat/a, P = L a): 4.24264  (limit sqrt2*pi = 4.44288; bound 2*sqrt2 = 2.82843)
+L=4: min gauge singular value 1.082e+00 (no gauge zero mode = isolated flat connection)
+  horizontal Hessian: min 0.292893  #neg 0  analytic min 0.292893 = 2 beta sin^2(pi/2L) = 0.292893
+  max |numeric - analytic| over the full sorted spectrum: 1.65e-08  (dims 384 vs 384)
+  omega_min * L in continuum units (omega = khat/a, P = L a): 4.32957  (limit sqrt2*pi = 4.44288; bound 2*sqrt2 = 2.82843)
+L=5: min gauge singular value 8.740e-01 (no gauge zero mode = isolated flat connection)
+  horizontal Hessian: min 0.190983  #neg 0  analytic min 0.190983 = 2 beta sin^2(pi/2L) = 0.190983
+  max |numeric - analytic| over the full sorted spectrum: 1.77e-08  (dims 750 vs 750)
+  omega_min * L in continuum units (omega = khat/a, P = L a): 4.37016  (limit sqrt2*pi = 4.44288; bound 2*sqrt2 = 2.82843)
+L=6: min gauge singular value 7.321e-01 (no gauge zero mode = isolated flat connection)
+  horizontal Hessian: min 0.133975  #neg 0  analytic min 0.133975 = 2 beta sin^2(pi/2L) = 0.133975
+  max |numeric - analytic| over the full sorted spectrum: 1.74e-08  (dims 1296 vs 1296)
+  omega_min * L in continuum units (omega = khat/a, P = L a): 4.39230  (limit sqrt2*pi = 4.44288; bound 2*sqrt2 = 2.82843)

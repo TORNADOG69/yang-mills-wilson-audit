@@ -1,0 +1,11 @@
+d=3 M=2: region (2M)^d Neumann floor * M^2 = -0.0000  (constraints 12, edges 144)
+   global L=8, untwisted: floor * M^2 = 8.0000
+   global L=8, twisted color0: floor * M^2 = 9.2179
+d=3 M=3: region (2M)^d Neumann floor * M^2 = -0.0000  (constraints 12, edges 540)
+   global L=12, untwisted: floor * M^2 = 9.0000
+   global L=12, twisted color0: floor * M^2 = 10.2267
+d=3 M=4: region (2M)^d Neumann floor * M^2 = -0.0000  (constraints 12, edges 1344)
+   global L=16, untwisted: floor * M^2 = 9.3726
+   global L=16, twisted color0: floor * M^2 = 10.6023
+
+[exited with code 0]

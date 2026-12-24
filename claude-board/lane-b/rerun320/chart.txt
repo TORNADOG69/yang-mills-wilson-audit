@@ -1,0 +1,8 @@
+  rank B 198 of 198
+C abelian part [-1.546 -1.306  2.037]  dim (576, 576)  min singular value 1.0  cond 3.46
+  rank B 198 of 198
+C abelian part [-0.437  1.098 -0.501]  dim (576, 576)  min singular value 1.0  cond 3.46
+  rank B 198 of 198
+C abelian part [-1.179  2.75  -0.189]  dim (576, 576)  min singular value 0.89942  cond 3.85
+  rank B 198 of 198
+C abelian part [0.107 0.606 2.348]  dim (576, 576)  min singular value 0.94455  cond 3.67

@@ -1,0 +1,25 @@
+K=4: dims 378, E_q(0) = 1828.0710, omega_min(0) = 5.6569
+abelian valley C = (c e3, 0, 0):
+  c=0.500: E_q - E_q(0) = -0.0587, omega_min = 5.2925, #neg eig 0
+  c=1.000: E_q - E_q(0) = -0.2385, omega_min = 4.9075, #neg eig 0
+  c=2.000: E_q - E_q(0) = -1.0077, omega_min = 4.0815, #neg eig 0
+  c=3.142: E_q - E_q(0) = -2.6680, omega_min = 3.0615, #neg eig 0
+  c=4.000: E_q - E_q(0) = -4.5033, omega_min = 2.2523, #neg eig 0
+  c=5.000: E_q - E_q(0) = -7.2041, omega_min = 1.2777, #neg eig 0
+  c=6.000: E_q - E_q(0) = -10.3587, omega_min = 0.2831, #neg eig 0
+random non-commuting C (|C_mu| ~ r):
+  r=0.05: E_q - E_q(0) = -0.00176  (sum|C_i x C_j|^2 = 1.286e-05, min eig*kappa = +31.6001)
+  r=0.05: E_q - E_q(0) = -0.00178  (sum|C_i x C_j|^2 = 4.666e-06, min eig*kappa = +31.6033)
+  r=0.05: E_q - E_q(0) = -0.00176  (sum|C_i x C_j|^2 = 1.600e-05, min eig*kappa = +31.5991)
+  r=0.2: E_q - E_q(0) = -0.02820  (sum|C_i x C_j|^2 = 1.335e-03, min eig*kappa = +30.4544)
+  r=0.2: E_q - E_q(0) = -0.02874  (sum|C_i x C_j|^2 = 4.188e-03, min eig*kappa = +30.3830)
+  r=0.2: E_q - E_q(0) = -0.02862  (sum|C_i x C_j|^2 = 3.569e-03, min eig*kappa = +30.4411)
+  r=0.5: E_q - E_q(0) = -0.20076  (sum|C_i x C_j|^2 = 1.460e-01, min eig*kappa = +27.9682)
+  r=0.5: E_q - E_q(0) = -0.19819  (sum|C_i x C_j|^2 = 1.323e-01, min eig*kappa = +27.9915)
+  r=0.5: E_q - E_q(0) = -0.20612  (sum|C_i x C_j|^2 = 1.750e-01, min eig*kappa = +27.8162)
+  r=1.0: E_q - E_q(0) = -1.09294  (sum|C_i x C_j|^2 = 2.250e+00, min eig*kappa = +24.0591)
+  r=1.0: E_q - E_q(0) = -1.08696  (sum|C_i x C_j|^2 = 2.218e+00, min eig*kappa = +24.0436)
+  r=1.0: E_q - E_q(0) = -1.04015  (sum|C_i x C_j|^2 = 1.963e+00, min eig*kappa = +24.2951)
+  r=2.0: E_q - E_q(0) = -5.69159  (sum|C_i x C_j|^2 = 1.795e+01, min eig*kappa = +19.9876)
+  r=2.0: E_q - E_q(0) = -6.40243  (sum|C_i x C_j|^2 = 2.199e+01, min eig*kappa = +17.7926)
+  r=2.0: E_q - E_q(0) = -8.34885  (sum|C_i x C_j|^2 = 3.288e+01, min eig*kappa = +16.9145)

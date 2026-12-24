@@ -1,0 +1,1 @@
+max |plaquette formula error| 1.5543122344752192e-15   max |dexp singular value error| 1.8254915368220992e-07

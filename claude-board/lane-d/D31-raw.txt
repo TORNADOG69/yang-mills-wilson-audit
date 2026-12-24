@@ -1,0 +1,21 @@
+min (0++,2++), no torelons             | b2.3: n0=7 (n0 a sqrt(sig)=2.58) | b2.4: n0=8 (n0 a sqrt(sig)=2.14) | b2.5: n0=11 (n0 a sqrt(sig)=2.07) | b2.6: n0=15 (n0 a sqrt(sig)=2.04) | b2.7: n0=20 (n0 a sqrt(sig)=2.00)
+min + torelons                         | b2.3: n0=7 (n0 a sqrt(sig)=2.58) | b2.4: n0=9 (n0 a sqrt(sig)=2.41) | b2.5: n0=12 (n0 a sqrt(sig)=2.26) | b2.6: n0=16 (n0 a sqrt(sig)=2.18) | b2.7: n0=22 (n0 a sqrt(sig)=2.20)
+full set + torelons                    | b2.3: n0=7 (n0 a sqrt(sig)=2.58) | b2.4: n0=9 (n0 a sqrt(sig)=2.41) | b2.5: n0=12 (n0 a sqrt(sig)=2.26) | b2.6: n0=16 (n0 a sqrt(sig)=2.18) | b2.7: n0=22 (n0 a sqrt(sig)=2.20)
+full + torelons + Hagedorn tail        | b2.3: n0=7 (n0 a sqrt(sig)=2.58) | b2.4: n0=9 (n0 a sqrt(sig)=2.41) | b2.5: n0=12 (n0 a sqrt(sig)=2.26) | b2.6: n0=16 (n0 a sqrt(sig)=2.18) | b2.7: n0=22 (n0 a sqrt(sig)=2.20)
+full + torelons, masses -5%            | b2.3: n0=7 (n0 a sqrt(sig)=2.58) | b2.4: n0=9 (n0 a sqrt(sig)=2.41) | b2.5: n0=12 (n0 a sqrt(sig)=2.26) | b2.6: n0=17 (n0 a sqrt(sig)=2.31) | b2.7: n0=22 (n0 a sqrt(sig)=2.20)
+full + torelons, Boltzmann             | b2.3: n0=7 (n0 a sqrt(sig)=2.58) | b2.4: n0=9 (n0 a sqrt(sig)=2.41) | b2.5: n0=12 (n0 a sqrt(sig)=2.26) | b2.6: n0=16 (n0 a sqrt(sig)=2.18) | b2.7: n0=22 (n0 a sqrt(sig)=2.20)
+
+full + torelons      continuous crossing n0*a*sqrt(sigma): b2.3: 2.307 (n0 6.3)  b2.4: 2.210 (n0 8.2)  b2.5: 2.163 (n0 11.5)  b2.6: 2.145 (n0 15.8)  b2.7: 2.137 (n0 21.4)
+glueballs only       continuous crossing n0*a*sqrt(sigma): b2.3: 2.272 (n0 6.2)  b2.4: 2.135 (n0 8.0)  b2.5: 2.051 (n0 10.9)  b2.6: 2.015 (n0 14.8)  b2.7: 1.996 (n0 20.0)
+torelons only        continuous crossing n0*a*sqrt(sigma): b2.3: 2.025 (n0 5.5)  b2.4: 2.020 (n0 7.5)  b2.5: 2.019 (n0 10.7)  b2.6: 2.018 (n0 14.8)  b2.7: 2.017 (n0 20.2)
+  beta 2.5 n=12 contribution to z: 0++ only     0.00759
+  beta 2.5 n=12 contribution to z: 2++ only     0.00168
+  beta 2.5 n=12 contribution to z: rest of set  0.00085
+  beta 2.5 n=12 contribution to z: torelons     0.00350
+kmax check beta 2.3 n=7: 0.0057458807738965 0.006560498567179412  (BZ exact for Ls=14)
+masses +5%               b2.3: 2.241  b2.4: 2.158  b2.5: 2.122  b2.6: 2.108  b2.7: 2.101
+masses -5%               b2.3: 2.387  b2.4: 2.276  b2.5: 2.220  b2.6: 2.199  b2.7: 2.189
+min set                  b2.3: 2.281  b2.4: 2.190  b2.5: 2.150  b2.6: 2.134  b2.7: 2.127
++Hagedorn tail Mc 6.5    b2.3: 2.456  b2.4: 2.343  b2.5: 2.261  b2.6: 2.231  b2.7: 2.215
+a sqrt(sigma) x0.97: b2.3: 2.368 (phys with true a)  b2.4: 2.273 (phys with true a)  b2.5: 2.227 (phys with true a)  b2.6: 2.211 (phys with true a)  b2.7: 2.202 (phys with true a)
+a sqrt(sigma) x1.03: b2.3: 2.249 (phys with true a)  b2.4: 2.148 (phys with true a)  b2.5: 2.102 (phys with true a)  b2.6: 2.084 (phys with true a)  b2.7: 2.076 (phys with true a)

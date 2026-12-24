@@ -1,0 +1,10 @@
+dir 0: max -W/|C|^2 so far 1.369, max |dW/dt| along rays so far 20.311
+dir 1: max -W/|C|^2 so far 1.369, max |dW/dt| along rays so far 20.311
+dir 2: max -W/|C|^2 so far 1.369, max |dW/dt| along rays so far 20.311
+dir 3: max -W/|C|^2 so far 1.369, max |dW/dt| along rays so far 20.311
+dir 4: max -W/|C|^2 so far 1.369, max |dW/dt| along rays so far 20.311
+dir 5: max -W/|C|^2 so far 1.369, max |dW/dt| along rays so far 20.311
+dir 6: max -W/|C|^2 so far 1.369, max |dW/dt| along rays so far 20.311
+dir 7: max -W/|C|^2 so far 1.369, max |dW/dt| along rays so far 20.311
+dir 8: max -W/|C|^2 so far 1.439, max |dW/dt| along rays so far 21.615
+dir 9: max -W/|C|^2 so far 1.439, max |dW/dt| along rays so far 21.615
