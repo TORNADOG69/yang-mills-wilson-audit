@@ -116,3 +116,6 @@ supplies it.
   AF-tuned SU(2) scheme is not killed. P4 alone is abelian-blind, so nothing on the board survives as a short nonabelian input.
 - The one real gap, in both forms: one coupling (or one cutoff-uniform family) where UV control and a certified finite criterion both hold,
   i.e. the crossover.
+- M101–M102 (Conditional Theorem B, full proof, reviewed): Theorem G for the registered source ⇐ (B1′) Dot's seed for all a ≤ a₀ and all
+  L ∈ [L₀, 2L₀] + (EB) a uniform energy bound for the (padded) smeared #64 insertion + (VF) nontriviality V_s/V_{s₀} ≥ c(s); q = e^{−b m},
+  m = log(500/473)/(L₀ + a₀). (B1′) is the only gap-strength input. Correction: the registered insertion is #64's h-smeared P_q.
