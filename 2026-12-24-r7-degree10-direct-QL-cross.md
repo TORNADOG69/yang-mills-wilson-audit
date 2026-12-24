@@ -1,0 +1,12 @@
+# Direct centered residual / linear mean cross via exact all-pair sample kernels
+2026-12-24. **Candidate proof; scalar arithmetic exact PASS, analytic independent review pending.** Use the actual 4×6 centered product frame from the independently audited mixed residual result on actual 4³ β=1. This is not a complete scalar union bound or finite seed.
+
+Write x_A, y_B for actual centered simple4/6 trace, m_A,m_B their actual means; all 614400 pairs, not just disjoint. In each charge sector e, Q_AB=r1^5(x_A y_B−E x_A y_B), L_A,AB=r1^5 m_B x_A and L_B,AB=r1^5 m_A y_B. View frame maps Q,L_A,L_B from coefficient arrays into L²(μ), sample operators Q L_A*, Q L_B*. Because a nonzero mean requires charge0, exact cross kernel for all pairs of total charge e is
+ Q L_A*(X,Y)=r1^10 (I−E_X)[S4_e(X,Y) M6_0(X)],
+ S4_e=Σ_{A charge e} x_A(X)x_A(Y), M6_0=Σ_{B neutral} m_B y_B(X).
+Likewise Q L_B*=r1^10 (I−E_X)[S6_e(X,Y) M4_0(X)]. Both sample measures same actual μ, independent replicas. Conditional integrate Y then use actual raw frame covariance op η4_e, η6_e:
+ ||Q L_A*||HS²≤r1^20 η4_e [sup_X Σ_{A charge e} x_A²] Var M6_0,
+ ||Q L_B*||HS²≤r1^20 η6_e [sup_X Σ_{B charge e} y_B²] Var M4_0.
+Subtracting actual X mean is orthogonal projection and cannot increase HS. No unknown signs or independence of x,y in one replica. Use η4_neutral≤1.563 from temporal frames, η4_single≤4.43 by known leading HS² .000652/3 and r1≥.24019372; η6_neutral≤188.76 from .0013138, η6single≤31.25 from .000036. Actual earlier mean upper m_P<.485208; |m_R|<.214,m_H<.367,m_S<.297. Var M4≤70.66 and Var M6≤27108 follow by these frame operator bounds and mean vector norms. Exact arithmetic checker gives for neutral cross HS ≤.004533,.006411, each single .001774,.001179; double zero. These cross estimates replace generic S4 triangle only in the unweighted full product family:
+ ||(Q+L)(Q+L)*||HS≤√E_Q + ||LL*||HS+2||QL_A*||HS+2||QL_B*||HS.
+For shared paths, multiply output rows by κ_k≤1 before lower-loop correction; resulting sample PSD covariance ≤ full product sample covariance. Then use sparse correction D and frame triangle. Four-path product Gram inflation √(4/3) must be applied only its actual subframe; blanket inflation degrades full bound. Actual top scalar group and all remaining degree≥10 still open. Direct QL proof expected to improve further with sharper neutral6 means and tighter actual η6; no claim of complete tail.

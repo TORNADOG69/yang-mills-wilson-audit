@@ -1,0 +1,27 @@
+# Thin two-crossing simple-ten degree10 endpoint caps
+2026-12-24 11:24 UTC. Finite β=1 actual 3D Wilson conditional on previously independently audited 2D-to-3D minmax/reference inputs. Mathematical low parity evaluation and new d4 walk-tail certificate. Exact arithmetic replay in companion checker. No self/cross aggregate or continuum result.
+
+For a thin width1 simple fundamental loop with two temporal crossings, spatial endpoint paths α,β are separately simple 2D paths between distinct vertices u,v, |α|+|β|=8. They need not be disjoint after projection. Let far α length k, distance d in 4×4 torus Manhattan, and reference u=√M/√z_s (notation u for reference vector independent of endpoint vertex). The low covariant kinetic path basis consists of all simple paths γ of length 1 and3 when d1, shortest length2 when d2, shortest length3 when d3, shortest length4 when d4. In these low degrees no disconnected closed loop (girth4) or branching/stub multiplicity is possible; NB path count equals simple path count for specified degrees and endpoints. Each such vector Dγ is Haar normalized and edge-orthogonal to other paths. Kinetic coefficient r1^|γ|. The exact reference Fourier coefficient normalized by z_s is E_ref Tr(Dγ†Dα)/2. Its absolute value ≤f(Pα XOR Pγ) by previously audited axial comb parity projection in 2D reference; zero if nontrivial center charge, and f(0)=1, else f=min(1,1.000001*.402^A + b_A*.402^(15−A)), b1=.55,b_{A≥2}=.409, A minimal filling face count (16-face torus). This applies even with repeated edges in composed paths, because normalized trace ≤1 and its center parity is exact symmetric difference. The low endpoint function is weighted trace Tr(Dβ Dγ†) times reference vector u and factor z_s/λ0≤1. For β=γ, its Qψ projected norm ≤2||ψ−u||<.04846. Otherwise the private symmetric-difference edges each appear once. Under actual 2D reference Wilson law select a maximal coplaquette-independent mask of size m on this set. χ1²=1+χ2, conditional vMF concentration≤2, expectation of spin-one matrix norm ≤r2(2)<.133746. Hence ||Qψ χ1(Dβ Dγ†)u|| ≤ ||χ1(Dβ Dγ†)u|| ≤sqrt(1+3*.133746^m). No noncommuting repeated-edge contraction is assumed on private edges. Triangle over low γ gives valid endpoint low projection norm. Enumerate α,β independently every simple path with specified lengths, endpoints representatives (1,0),(2,0),(1,1),(2,1),(2,2), all lattice symmetries. Upper max low norms (rounded up):
+d1 k1 .252354,k3 .117771,k5 .051713,k7 .003837;
+d2 k2 .082501,k4 .037027,k6 .011219;
+d3 k3 .027843,k5 .013389;
+d4 k4 .008211.
+Lengths and path counts exact; no geometric omissions if α and β share projected edges. 
+
+Previously audited pointwise open-kinetic discarded errors .125 for d1 (D≥5), .144 d2 (D≥4), .06370 d3 (D≥5), unchanged by far path since ||M Dα||₂=||M||₂. New d4: weighted chord forest bound with scalar residual-conjugation multiplicity-free external evaluation and r1≤.2402 gives .121^D per label after squared kinetic weight. Every open labeling has one NB path plus NB cycles; cyclic rooting each closed walk at least4 distinct roots up to orbit because primitive period≥4 on bipartite simple graph. Use ordered sequence overcount A_v(z)/(1−Σ_l floor(C_l/4)z^l). At v=(2,2), exact NB counts A_4=24,A_6=96,A_8=1104,A_10=9888,A_12=88872,A_14=794688; C_l as previous forest note. F(.2)<.5. Integer sum to40 of F_D(.121)^D for D≥6 plus .5*(.605)^41 upper <.000424737. Tail norm≤2*5.775*sqrt(.000424737)<.2381. (Optional stronger low-label forest could improve d4, not needed for safe current cap.) Add B_G(ψ−u) norm ≤2||ψ−u||<.04846 to each low+discarded total. Final safe endpoint norms for length sum8:
+d1 {1:.426,3:.292,5:.226,7:.178};
+d2 {2:.276,4:.230,6:.204};
+d3 {3:.141,5:.126};
+d4 {4:.295}.
+Both forward/adjoint endpoint orientations by exchanging paths. Q projection onto vacuum is always contraction; charged cases mean zero but no need exploit. Only two temporal crossings; four or more crossings require different estimates. No claim on width2, other higher loops, full finite HS budget or physical gap.
+
+## Sharper discarded diagonals (exact low-label forest extension)
+At D≤12 enumerate all open NB edge-multiplicity vectors B_v[D] and rooted seam-NB closed vectors C[D] for D=4,6,8,10, using 4-bit edge multiplicities (no overflow at these degrees). Build S_v[D]=B_v[D] union (S_v[D−k]+C[k]) over closed k≥4, recursively; covers any open decomposition with arbitrary number of cycles. For each vector remove maximum weight spanning forest, sum chord product (n_e+1)^2, and multiply by r1^(2D) to upper bound its weighted diagonal. Forest sums by distance:
+d1 D5,7,9,11: 120,1058,13276,141476;
+d2 D4,6,8,10,12: 12,280,2868,36208,408380 (both diagonal and axial);
+d3 D5,7,9,11: 42,786,9044,111830;
+d4 D6,8,10,12: 96,2760,28336,372400.
+For all D≥13 use prior improved F(.121) generating bound (C_l/4 cyclic orbit cap); exact directed remainders with sum through40 plus .5*(.605)^41. Result discarded endpoint norms <.10446,.13887,.06362,.02470 at distances1,2,3,4. Thus improved complete safe caps:
+d1 {1:.406,3:.271,5:.205,7:.157}; d2 {2:.270,4:.225,6:.199}; d3 {3:.140,5:.126}; d4 {4:.082}.
+Exact independent-enumeration checker check_r7_simple10_thin_endpoint_sharper_forest.js PASS and prior low-path checker remains valid. Stronger caps still conditional on reference Hellinger/minmax input and single thin two-crossing insertion scope. No full aggregate or finite proof.
+

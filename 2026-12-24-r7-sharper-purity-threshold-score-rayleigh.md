@@ -1,0 +1,28 @@
+# Sharper fixed-coupling finite seed via exact purity and Casimir score normalization
+2026-12-24 11:23 UTC. **Proved conditional criterion and actual finite β=1 normalization lower bound.** Exact rational replay PASS, independent analytic review of score PASS. No complete finite isotropic seed; no continuum result. This increases the admissible generic missing HS² budget from .00003065 to .0000784 without changing the already-audited included covariance families.
+
+## 1. Directional doubling threshold
+Use the actual positive periodic all-axis transfer criterion in `2026-12-23-r7-four-dimensional-purity-doubling-robust-seed-criterion.md` section 7. For z=max directional defects at (n,2n,2n,2n), each coordinate ordering gives a_i <= F(2^i z + sum_{j<i} 2^(i-j-1) a_j), i=0,1,2,3, F(u)=-log(1-(exp(u)-1)^2/2). z(2n)<=a_3; full cube defect <=H=sum 2^(3-i) a_i. Previously z<=.022 or .023 by coarser rational bounds. Exact Taylor upper, for 0<=u<1 and N=10:
+  v=sum_{j=1}^N u^j/j! + [u^(N+1)/(N+1)!]/[1-u/(N+2)],
+  w=v²/2,
+  F(u)<=sum_{j=1}^N w^j/j + w^(N+1)/[(N+1)(1-w)].
+These are absolute positive geometric-tail upper bounds. At e=.0232, outward rational a_i bounds on 10^10 grid: [2754869, 11422088, 49226670, 231611310]. Thus a3<=43.04 e², H<=74 e² and 43.04 e=.998528<1. F(theta u)<=theta² F(u), so the inductive quadratic bounds hold uniformly below e. Also 2*74<43.04². This gives same theorem: fixed-volume-positive physical transfer for all comparable spatial boxes sides>=2n0; lattice gap >=log(1/.998528)/n0, once actual seed z(n0)<=e. For initial window need separate full cube defect if desired. Do not confuse fixed n0 and actual accepted continuum mesh/coupling.
+
+## 2. An actual Casimir correlation free of signed cancellations
+Consider actual 3D isotropic 4³ Wilson spatial measure μ at β=1, normalized Haar density. Gauge-invariant Haar basis φ_s with nontrivial kinetic weights λ_s=∏r_{n_e}. Use real normalized basis or complex pairing with conjugation, a_s=√λ_s μφ_s. Truncate to any finite set containing baseline elementary plaquettes, disjoint pairs and the audited new connected rectangle/chair/prism modes. A=1+Σ_s λ_s|μφ_s|². C is weighted centered covariance, and Rayleigh on (1,a) in exact G=aa*+C (now a includes coordinate zero) yields top L≥A+Var_μ(F)/A, F=Σ_s λ_s conj(μφ_s) φ_s. Hermitian-real choice makes F real; equivalently include conjugate-paired modes. This remains valid when ignored features are discarded by compressing onto the selected coordinates; no upper bound on A is needed.
+
+Select one of four parity colors with no two links sharing a plaquette, as proved in the four-color note. Each contains 48 positive links; condition on all other links. Conditional law of selected links independent shifted vMF on SU2, concentrations κ_e<=4, because four incident plaquettes at β=1. On unit S³ choose x coordinate along each local field. Define G_e=Δ_e μ/μ=κ_e²(1−x²)−3κ_e x. Δ_e is unit-sphere Laplacian with eigenvalue −n_e(n_e+2) on PW label n_e. G_e has conditional mean0; selected links conditionally independent. Integration by parts twice gives E_μ[F G_e]=E_μ[Δ_e F], exactly. Therefore
+  E (F−EF) Σ_{e in color} G_e = −Σ_s λ_s |μφ_s|² Σ_{e in color} n_e(n_e+2).
+Every term on right nonpositive, regardless of unknown covariance signs. Choose the color maximizing this sum: at least one fourth of all-edge Casimir. Elementary fundamental loop D4 contributes 12 total, two disjoint fundamental loops D8 contribute24; keep only these nonnegative terms. From independently verified baseline,
+ A4≥192·4·r_lo^6, A44≥9504·16·r_lo^12, r_lo=.24019372.
+So covariance magnitude ≥G=3A4+6A44>.47608. This does not assume GKS for unrelated Wilson loops: uses the exact positive mean-square lower of the already audited baseline.
+
+## 3. Deterministic score variance bound
+For a single link with field κ, m=Eκ[x] (mean of x for vMF concentration κ). By ∫Δ μ=0, κ E(1−x²)=3m. Since E G²=E ΔG,
+ E G²=6κ²−15κm=E[(3+2κx)κ²(1−x²)].
+The distribution tilted by 1−x² has density proportional (1−x²)^(3/2)e^(κx); its mean is I3(κ)/I2(κ), increasing in κ by the variance derivative, <=I3(4)/I2(4)<.52. Hence E[G²|outside]≤(3+8*.52)3κm. At κ=0 both zero. Unconditionally E κm=E κx=2 μχ_P≤2*.485208: local total four plaquette traces S_e=2κx; isotropy yields E S_e=4 μχ_P. Conditional mean zero and product law imply score cross terms vanish, so Var(ΣG_e)≤48(3+8*.52)3·2*.485208=1000.53771264. Rational positive Bessel series verify I3(4)/I2(4)<.52.
+
+Cauchy-Schwarz yields Var F≥v=(3A4+6A44)²/1000.53771264>.0002265329. Earlier connected rectangle/chair/prism lower, after independent nonoverlap check, yields A≥L0=1.155999045632. Since A+v/A increases for A≥sqrt(v), evaluate at L0 (not an assumed upper of A): L≥L0+v/L0>1.1561950085. Thus h2<=E/L² for full weighted covariance HS² E, and z(n0=2)=2log(1+h2)−log(1+h4)≤2log(1+E/L²). The exact target L²(exp(e/2)−1)>.0155970158. Therefore E≤.015597 suffices for the new fixed β=1 seed. Independent previous included aggregate .013463704 and any omitted entire-tail HS²<.0000784 would, by sample-space Gram triangle, give E<.015597. Exact square test in checker. **Full omitted tail not bounded; no seed established.** Even a complete fixed β=1 seed would still require actual AF trajectory/physical crossover proof.
+
+## 4. Reproduction and review
+Run `python check_r7_purity_sharper_and_score.py`. Independent analytic checks of integration by parts, sign, conditional variance cancellation, weighted vMF Bessel mean, Casimir argument, and Rayleigh normalization passed. All exact numerical comparisons independently replayable. This is not an assumption that any omitted feature is negligible, nor a new PR.

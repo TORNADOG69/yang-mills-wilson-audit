@@ -1,0 +1,15 @@
+# Improved actual neutral6 loop mean caps for degree10 incidence (Dec24 11:41 UTC)
+Status: new conditional finite β=1 refinement using audited open endpoint forest/centered endpoint norms and minmax ψ-u²<.000587. Exact arithmetic replay PASS. No mixed residual closure on its own.
+
+For any normalized transfer insertion B_G of bounded trace sup2, write u=cψ+e, e⊥ψ, ||e||²≤.000587, c²≥1−.000587. Then exact
+ |μ_v G|≤ (|⟨u,B_Gu⟩|+||e||[||Q B_Gψ||+||Q B_G*ψ||]+2||e||²)/(1−.000587).
+This replaces crude 4||ψ−u|| difference by actual small centered endpoint norms. Finite mean differs ≤2(h3+h4) for one-bond insertion, or4h4 for slice.
+
+Neutral rectangles R6 entirely slice: exact 2D ref expectation≤2r1²+1e−6. Actual vacuum centered vector²≤1.351+16h4 via local independent edge variance, finite/vac TV. Both endpoint vectors same. R mean cap<.174 (numeric .172992).
+
+Neutral nonplanar chairs H6: choose time direction far3 simple plaquette-detour path α, near direct1 β. In exact B_Gu low open expansion D1 direct coefficient/z_s≤r1+1e−6 and contracted trace2. D3 matching detour coefficient1, opposite plaquette detour difference simple rectangle coeff≤r1²+1e−6, reverse winding coeff0 by center. Each near+detour trace under normalized 2D reference mean≤2r1+1e−6. Thus low vacuum-reference bilinear |⟨u,B_Gu⟩|≤2r1(r1+1e−6)+r1³(2r1+1e−6)(1+r1²+1e−6). Tail improvement: exact bilinear expression (λ0 z_s)^−1 ∫ M Tr(Dβ[K_tail(M Dα)]*), normalized matrix L², so tail abs≤2||M||₂² ||K_tail||op/(λ0 z_s)≤2(5.775)^2 r1^5 (odd open degrees≥5, r_n≤r1^n, λ0,z_s≥1). No pointwise tail needed for a single scalar mean. Actual centered endpoint norms .194,.410 by audited nonplanar6. Substitute above replacement formula, finite correction, yields |μ_H|<.192 (numeric .191713).
+
+Neutral skew S6: diagonal endpoint distance2, near/far distinct shortest length2 L paths. D2 low matching coeff1 contracted elementary trace mean≤2r1+1e−6; other coeff≤r1+1e−6 trace constant2; sum≤r1²(4r1+3e−6). Extend exact open band through D4: enumeration has exactly12 simple NB length4 paths (no repeated vertex, girth4 and distinct endpoints). No additional closed component with D4 since open minimum2 and closed minimum4. For each length4 γ, coefficient/z_s=E_ref χ(Dγ*Dα)/2≤r1+1e−6 in abs: two distinct simple paths lengths4,2 with same endpoints, union after common edges cancel yields one simple4 or6 closed loop (cannot split two loops total≤6), or winding sector (mean0). Product trace sup2. Thus D4 scalar mean bound ≤24 r1^4(r1+1e−6). Remaining even degree≥6 bilinear tail≤2(5.775)^2 r1^6. Centered endpoint norms .252 both. Replacement formula plus finite correction yields |μ_S|<.102 (numeric .100904). All bounds conservative, no extrapolation.
+
+Therefore use mean caps R=.174,H=.192,S=.102 (replace previous .214/.367/.297). All neutral6 sum μ_B²≤384(.174)^2+768(.192)^2+256(.102)^2<42.61, prior143.60832. This sharpens c4=r1^6 Σμ² and Var M6≤η6,raw Σμ² by factor >3.3, plus linear and QL cross. Center-charged C and W means remain exactly0. Independent review requested; numerical checker `check_r7_degree10_mean_incidence_refinement.js`.
+
