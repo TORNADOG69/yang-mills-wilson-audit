@@ -1,0 +1,7 @@
+k=0.5: threshold 0.0448: time extent L*sqrt(sigma) = 3.852, spatial side = 1.926
+k=0.5: threshold 0.00122: time extent L*sqrt(sigma) = 4.659, spatial side = 2.330
+k=0.5: threshold 0.000306: time extent L*sqrt(sigma) = 4.941, spatial side = 2.470
+k=0.25: threshold 8.37e-05: time extent L*sqrt(sigma) = 8.032, spatial side = 2.008
+k=0.25: threshold 2.4e-08: time extent L*sqrt(sigma) = 9.793, spatial side = 2.448
+k=0.25: threshold 6e-09: time extent L*sqrt(sigma) = 10.066, spatial side = 2.517
+k=2: threshold 0.022: time extent L*sqrt(sigma) = 2.098, spatial side = 4.196

@@ -1,0 +1,20 @@
+(a) scalar, site reflection x0 -> -x0, linear functions on Lambda_+ (x0 = 0..L0/2)
+  shape (8,), massive m^2=1e-2  : min eig = -3.4244e-15, max eig = 6.204e+01, single-site <theta phi(x) phi(x)> at x0=L0/4:  1.2163e+01
+  shape (8,), zero-mode-deleted : min eig = -8.0741e-01, max eig = 1.250e+00, single-site <theta phi(x) phi(x)> at x0=L0/4: -3.4375e-01
+  shape (8, 4), massive m^2=1e-2  : min eig = -2.6740e-15, max eig = 6.204e+01, single-site <theta phi(x) phi(x)> at x0=L0/4:  3.0423e+00
+  shape (8, 4), zero-mode-deleted : min eig = -8.0741e-01, max eig = 1.250e+00, single-site <theta phi(x) phi(x)> at x0=L0/4: -8.4373e-02
+  shape (8, 4, 4), massive m^2=1e-2  : min eig = -5.3124e-15, max eig = 6.204e+01, single-site <theta phi(x) phi(x)> at x0=L0/4:  7.6105e-01
+  shape (8, 4, 4), zero-mode-deleted : min eig = -8.0741e-01, max eig = 1.250e+00, single-site <theta phi(x) phi(x)> at x0=L0/4: -2.0607e-02
+  shape (8, 4, 4, 4), massive m^2=1e-2  : min eig = -2.2157e-15, max eig = 6.204e+01, single-site <theta phi(x) phi(x)> at x0=L0/4:  1.9042e-01
+  shape (8, 4, 4, 4), zero-mode-deleted : min eig = -8.0741e-01, max eig = 1.250e+00, single-site <theta phi(x) phi(x)> at x0=L0/4: -4.9934e-03
+(b) Maxwell holonomy h(x_perp) = sum_{x1} A_1, constant modes deleted, reflection in axis 0, shape (L0,L1,L2,L3)
+  shape (8, 4, 4, 4): min eig = -3.2296e+00; <theta h h> at x0 = L0/4: -8.2429e-02
+  shape (8, 6, 4, 4): min eig = -4.8445e+00; <theta h h> at x0 = L0/4: -1.2364e-01
+  shape (12, 4, 4, 4): min eig = -7.1466e+00; <theta h h> at x0 = L0/4: -1.2651e-01
+(c) (T) test at fixed slice S = (4,4,4) for the zero-mode-deleted massless scalar: Z(t) = (2pi)^{(V-1)/2} det'(-Lap)^{-1/2} * V^{a/2}
+    (a = 0: orthonormal mean-zero coordinates; a = 1: pinned site). Extensive parts cancel exactly in d.
+    a=0: t=2: d= 1.8739; t=4: d=-1.5100; t=8: d=-2.3049; t=16: d=-2.9984; t=32: d=-3.6915; t=64: d=-4.3847
+    a=1: t=2: d= 3.9533; t=4: d= 0.9160; t=8: d= 0.4677; t=16: d= 0.1208; t=32: d=-0.2258; t=64: d=-0.5724
+(d) the one symmetric normalization that is a positive trace in every direction: Z = V * det'(-Lap)^{-1/2} (times c^V):
+    in direction t it equals vol_S * (Fock trace over p_s != 0) = a vol_S-fold degenerate vacuum, so d -> log vol_S (here log 64 = 4.159)
+    t=2: d= 6.9517; t=4: d= 4.2609; t=8: d= 4.1592; t=16: d= 4.1589; t=32: d= 4.1589; t=64: d= 4.1589

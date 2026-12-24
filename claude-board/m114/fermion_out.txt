@@ -1,0 +1,13 @@
+Check 1: det D_W = C^t * Fock trace in every direction, max rel. error 2.8e-16
+Check 3 (Dot's V theorems must not fire on this gapless theory): min over n of z^(2), z^(4), Dirac (4 modes) and one-mode Z^{1/4}
+   k=2, modes=4: min z = 6.1773 (threshold 0.0232) OK
+   k=2, modes=1: min z = 1.5443 (threshold 0.0232) OK
+   k=4, modes=4: min z = 53.0101 (threshold 0.194) OK
+   k=4, modes=1: min z = 13.2525 (threshold 0.194) OK
+Table z^(k)(n) [Dirac = 4 modes; Z^{1/4} = 1 mode is exactly 1/4 of it]; lowest slice level E1 * l; asymptote 2*mult*8*e^{-sqrt3 pi/k}
+  k=0.25: n=4: 3.331e-03 (E1*l=1.946); n=8: 2.304e-04 (E1*l=3.134); n=16: 3.307e-06 (E1*l=4.203); n=32: 1.431e-07 (E1*l=4.980); n=64: 3.838e-08 (E1*l=5.309); n=128: 2.591e-08 (E1*l=5.407); n=192: 2.401e-08 (E1*l=5.426); asympt Dirac 2.257e-08
+  k=0.5: n=2: 1.600e-01 (E1*l=1.946); n=4: 1.212e-01 (E1*l=3.134); n=8: 1.932e-02 (E1*l=4.203); n=16: 3.078e-03 (E1*l=4.980); n=32: 1.569e-03 (E1*l=5.309); n=64: 1.288e-03 (E1*l=5.407); n=128: 1.223e-03 (E1*l=5.433); asympt Dirac 1.202e-03
+  k=1.0: n=1: 9.874e-01 (E1*l=1.946); n=2: 2.668e+00 (E1*l=3.134); n=4: 2.207e+00 (E1*l=4.203); n=8: 6.124e-01 (E1*l=4.980); n=16: 3.335e-01 (E1*l=5.309); n=32: 2.939e-01 (E1*l=5.407); n=64: 2.850e-01 (E1*l=5.433); asympt Dirac 2.773e-01
+Max over n >= 2 (k = 1/2, n = 2..128 even) and min:
+  Dirac: max 1.5996e-01 at n=2, min 1.2231e-03 at n=128; one-mode: max 3.9989e-02, min 3.0578e-04
+  k=1/4 Dirac: max 3.3306e-03 at n=4, min 2.4007e-08; one-mode: max 8.3264e-04

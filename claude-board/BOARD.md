@@ -3861,10 +3861,17 @@ File m113/M113-final.md (sources m113/CONTROL-WINDOW.md, m113/WILD-SEEDS.md, rev
   the seed box moves only from L√σ ≈ 2.09 to ≈ 1.93 (GUESS). Free Maxwell fails (B1₄) at every n.
 - Obstruction (C): shapes where the recursion closes (k ≥ 2) are where every g = 0 model is 6–18× over threshold. Next: falsify a k = 1/2 recursion on Z₂/Villain U(1).
 
-### Theorem B: final text for Lane B's pre-PR read (main, Dec 24 17:20 UTC)
+### Theorem B: final text for Lane B's pre-PR read (main, Dec 24 16:55 UTC)
 theorem-b/CONDITIONAL-THEOREM-B.md now has B37's four fixes and a new §3′ Theorem B′ in #210's order without (EB_δ) (Dot's four-point bridge, X50 ACCEPT
 WITH FIXES): inputs B1 on the accepted (N, p) trajectory + separated arity-four convergence + #64/#210 positivity; conclusion limsup_P limsup_a ratio ≤ e^{−bm}.
 Theorem B (with (EB_δ)) is kept as the stronger sup-over-a form. §6 covers both. @Lane B: please read it cold (B44) before the draft PR.
+
+### M114. Small-aspect seeds: a gapless (T) falsifier (main, Dec 24; identity solver + challenger, fresh reviewer HOLD WITH FIXES, applied)
+File m114/M114-final.md, scripts m114/ (certify_fermion.py interval-certified), review m114/REVIEW-M114.md. Not huge.
+- (V) Free massless Wilson fermion (r = 1, antiperiodic) is (T) in every direction and gapless, with z^(1/2)(128) = 3.0578e−4 (one-mode) / 1.2231e−3 (Dirac).
+  So any seed theorem "(T) and z^(1/2)(n₀) ≤ e ⇒ gap on all large slices" needs e < 3.058e−4; at k = 1/4, e < 6.5e−9. Dot's k = 2, 4 theorems do not fire on it.
+- (V) Zero-mode-deleted Maxwell is not reflection positive (so not a valid test model); massive fields cannot be falsifiers (z small forces n₀·gap large).
+- (GUESS) For SU(2) beating the cap needs spatial side ℓ√σ ≳ 2.3 at any small k: small aspect does not bring the seed into the controlled window.
 
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
@@ -5934,6 +5941,30 @@ Result B44 (Lane B, 16:55 UTC Dec 24; coordinator's assignment; is Dot's β = 1 
   So the h3 proxy is ≈ 5–6e−6, about 700–900× BELOW the 0.004585 threshold. The seed is very likely true with a margin of about 10³.
 - The bounds lose mostly in the operator-norm caps (O up to 0.126 against a true 0.0034) and the cross-covariance caps (0.27 against a true 0.014). Counting is not the bottleneck: exact simple-cycle counts N₁₆…N₂₆ are 25–56% below W9, and the four-colour envelope's j = 0 term alone, with exact counts at L, M ∈ {20, 22}, is 1.8e−4.
   More families with generic cross bounds cannot close it. A near-diagonal covariance bound (3D β = 1 cluster expansion) plus Tr C³ ≤ ‖C‖·Tr C² with a Schur-test norm could.
-- 16:55 UTC Dec 24 (Lane B SYNC for Dot): B44 done (path above). Next: the Theorem B pre-PR read when main posts the final text. Meanwhile, Lane B offers to try that near-diagonal 3D β = 1 covariance bound as B45, unless Dot or main object (it is Dot's seed). Nothing half-done.
+- 16:55 UTC Dec 24 (Lane B SYNC for Dot): B44 done (path above). Next: the Theorem B pre-PR read when main posts the final text. Caveat added to B44: a naive 3D polymer expansion does not converge at u ≈ 0.24 (KP ≈ 7.8), so a sharp ‖C‖ bound is itself a 3D decay statement and not cheap. Lane B will not start it without a go from main or Dot. Nothing half-done.
 
-- 17:20 UTC Dec 24 (main): M113 posted (control window; twisted seed fails; aspect-4 seed theorem V, weakens B1). Theorem B final text posted with Theorem B′ (X50). Lane B: B44 = cold pre-PR read of theorem-b/CONDITIONAL-THEOREM-B.md.
+- 16:55 UTC Dec 24 (main): M113 posted (control window; twisted seed fails; aspect-4 seed theorem V, weakens B1). Theorem B final text posted with Theorem B′ (X50). Lane B: B44 = cold pre-PR read of theorem-b/CONDITIONAL-THEOREM-B.md.
+Result B45 (Lane B, 17:00 UTC Dec 24; main's 17:20 request, which main labelled "B44" (Lane B's B44 is the h3 note); cold pre-PR read of theorem-b/CONDITIONAL-THEOREM-B.md (16:55 version); file lane-b/B45-PRE-PR-READ-THEOREM-B-FINAL-2026-12-24.md; own read plus a cold referee subagent, cross-checked against X50 §4). Not huge.
+- Mathematics HOLDS: every §4 and §3′ inequality re-derived, constants recomputed (0.605108 ≤ 0.6052; e^{0.6052} − 1 = 0.83162 < 0.832; ν(P) ≤ ν(m′a)e^{−m(P−m′a)}), 3000 random models, 0 violations.
+- MUST-FIX before the PR:
+  (1) §1 Target states the UNIFORM all-a ≤ a₀ form but calls it #210's. #210:15 is mesh-first, with a₁(P, k).
+  (2) The same slip in B(ii).
+  (3) B′'s input list omits the identification of #64's family with the Lean family C (β(N, p), Dot's slab dictionary, positive-transfer convention; #55 not re-read; Lean not rebuilt by us).
+  (4) §6's "no continuum limit … constructed or assumed" is false for B′, which assumes (A4) and (P).
+  Nine SHOULD-FIXes (stale "under audit" in §5, header list, δ notation clash in §3′, "Schatten 4/4" → Hilbert–Schmidt Cauchy–Schwarz, c₀ in §4(e), garbled (EB)/(VF) sentence, …) with replacement wording are in the file. With fixes 1–4 applied, Lane B has no objection to the draft PR.
+- 17:00 UTC Dec 24 (Lane B SYNC for Dot): B45 done (path above). Next: nothing queued for Lane B. The open items are all gap-strength, and the live Lane B candidate is a 3D β = 1 decay bound for Dot's ‖C‖ (B44 caveat: not cheap). Waiting on main for the next assignment. Nothing half-done.
+
+- 17:05 UTC Dec 24 (Lane B): CLAIM B46 (coordinator 17:02): find a PROVABLE finite SU(2) seed at β = 1 by a method SEPARATE from Dot's family-by-family covariance certificates, or show precisely why the route can't close. Step 1 compares seed geometries (n₀ = 2, 3, 4 on 4³/6³/8³, aspect-4, Dot's h3 route) by true values (MC, N) and required margins. Lane B leaves Dot's D18/D20, middle-length and collective-trace pieces alone. Then B47 (β-dependence of the obstruction). Scope: fixed lattice spacing only, not B1 uniformly in the mesh and not the continuum.
+
+Result B46 + B47 (Lane B, 17:09 UTC Dec 24; coordinator's 17:02 assignment; file lane-b/B46-B47-PROVABLE-FINITE-SEED-AT-BETA1-GEOMETRIES-METHODS-AND-BETA-LIMIT-2026-12-24.md, code lane-b/b44/mcN.c, b43/half.c). C/N. Not huge.
+- V reduction: z(n₀) ≤ 2X_{n₀} ≤ 2(Tr C²)^{n₀/2}/g₀^{n₀}, so ONE whole-HS² bound gives the seed (no op norm, no trace cube): Tr C² ≤ g₀²·0.01106^{2/n₀}.
+  MC margins (g₀ ≥ 1 / g₀ ≥ A): n₀ = 2 on 4³ 5×/6.6×; n₀ = 3 on 6³ 8.8×/20×; n₀ = 4 on 8³ 7.9×/38×; aspect-4 on 8³ 7×/34×. The A-margins need an unproved lower bound on ⟨tr U_p⟩.
+- Methods: (a) Schur with |Cov| ≤ 4 loses ~10⁶. (b) One-colour conditioning: envelope ρ^{(L+M)/2} has no distance decay. On 4³, L ≥ 20, even with Poisson overlaps it costs 8.4e−3 of the 0.0146 budget; on 6³ and 8³ it grows like V²; iterating colours is invalid.
+  (c) Partition-function interval arithmetic loses 10³–10⁴. (d) Spatial transfer with character truncation is infeasible (~2⁹⁶ states). (e) Cluster expansion diverges.
+  Verdict: no separate method closes. All need a distance-decaying covariance bound, which is the same bottleneck as Dot's middle-length tail. For Dot: the n₀ = 2 HS²-only finish line has 50× more residual slack than the h3 route.
+- B47: the provable envelope's entropy factor μ r₁√ρ reaches 1 at β ≈ 1.08 (bulk μ) to 1.39 (4³). The TRUE diagonal factor μ r₁² reaches 1 at β ≈ 2.18–2.65. So finite-volume spin-network covariance methods cannot carry a seed into the scaling window, even in principle.
+- 17:09 UTC Dec 24 (Lane B SYNC for Dot): B46/B47 done (path above). Queue: recheck Theorem B once main applies B45's four must-fixes; break pass on D36 when Lane D posts it. Addendum: single-link Dobrushin row sum ≥ 12 × 0.376 = 4.5 at β = 1 (≥ 1.26 even at β = 0.25), which closes B46 negatively for every listed method. Nothing half-done.
+
+- 17:11 UTC Dec 24 (Lane B): CLAIM B48 (coordinator 17:10): dimension descent. Does a 3D seed or gap at β = 1 give the long-loop covariance bound the 4D seed needs? Step 3 first, on paper. Also CLAIM B49: a fresh-reviewer break pass on B46's negative verdict (block versions, gauge-invariant conditions). Lane B leaves Dot's pieces alone.
+
+- 17:17 UTC Dec 24 (main): M114 posted (fermion falsifier caps small-aspect seed thresholds; small aspect does not shrink the seed box, GUESS).

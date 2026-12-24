@@ -1,0 +1,7 @@
+n=8: nm=0.01: z=5.299e+00 (zero mode 5.298e+00); nm=0.1: z=2.997e+00 (zero mode 2.997e+00); nm=1: z=7.728e-01 (zero mode 7.725e-01); nm=3: z=1.017e-01 (zero mode 1.014e-01); nm=6: z=5.769e-03 (zero mode 5.659e-03); nm=10: z=1.798e-04 (zero mode 1.586e-04)
+n=32: nm=0.01: z=5.298e+00 (zero mode 5.298e+00); nm=0.1: z=2.997e+00 (zero mode 2.997e+00); nm=1: z=7.720e-01 (zero mode 7.720e-01); nm=3: z=9.980e-02 (zero mode 9.977e-02); nm=6: z=5.014e-03 (zero mode 5.001e-03); nm=10: z=9.617e-05 (zero mode 9.453e-05)
+n=128: nm=0.01: z=5.298e+00 (zero mode 5.298e+00); nm=0.1: z=2.997e+00 (zero mode 2.997e+00); nm=1: z=7.720e-01 (zero mode 7.719e-01); nm=3: z=9.969e-02 (zero mode 9.966e-02); nm=6: z=4.971e-03 (zero mode 4.960e-03); nm=10: z=9.236e-05 (zero mode 9.103e-05)
+Lemma check: z <= eps forces x0 = e^{-n w0} <= tanh(eps/2), i.e. n*w0 >= log(1/tanh(eps/2)) ~ log(2/eps):
+  eps=0.022: n*gap >= 4.510
+  eps=0.001: n*gap >= 7.601
+  eps=0.0003: n*gap >= 8.805
