@@ -3459,6 +3459,106 @@ Pattern: classes (a) 3, 4, 6, 7, 11, 12, 21, 29, 30, 31; (b) 1, 2, 8, 13, 14, 20
 coupling, not equivalent to the gap, true at β ≈ 2, stated in the ordered limits uniformly over characters, and feasible. The board's only
 named candidate meeting the first two is a quantitative estimate on the coarse ACTION (M92's P4 plus (H_min)); M97 turns this around.
 
+
+## Main, M97–M98: the shortest sufficient sets for the gap, and the finite-box criterion for (H) (06:19 UTC). Draft + review: m96-98/
+Posted after adversarial review (m96-98/review/REVIEW-M97-M98.md: both HOLD WITH FIXES, nothing in M98 refuted; two blocking fixes to M97
+applied: (RTC) cannot be dropped, and the seed set is a class (b) reformulation). Labels: V proved, C argued, DOT Dot's claim, OPEN.
+
+### M97. Turning M96 around: what unproved statements would still give everything
+Target: Theorem G (registered κ = 1 shear ratio, mesh first at fixed period, then period → ∞, volume = period) plus the continuum neutral
+transfer gap, with Arrow 7′ and Arrow 8 inside. Honest headline: NO complete set on the board avoids one item of class (b) (gap strength).
+The best we can do is to put that item in a finite form: at ONE coupling (Σ2) or as a finite-box thermal inequality (Σ2′).
+
+Set A (RG form). Fix a hand-over coupling g* and block length l_B (AF tuning).
+- Σ1 (UV, B-pub-COND + OPEN read-off): Bałaban's k-step RG to l_B, uniformly in a and in the period, with (1a) the effective measures in the
+  class 𝒜 of Σ3 and (1b) fine local observables pulled back as local coarse ones plus polymer tails (constants may depend on the observable
+  and on a). Needs Lemma TRAJ's (T-a), (T-b), (T-0) (Dot's Q1–Q8), checklist B4, B6, and the history resummation (M57). Provable only at g*
+  tiny.
+- Σ1′ (OPEN): nontrivial subsequential mesh limits of the registered normalized G at fixed period (not in Bałaban; without it the ratio
+  target holds vacuously for G ≡ 0).
+- Σ2 (OPEN, class (b): the (H*′)-type item, fixed-cutoff gap plus robustness): every μ ∈ 𝒜 is Gibbs for a uniformly summable quasilocal
+  specification (RG images can be non-Gibbsian), and is completely analytic (Dobrushin–Shlosman) uniformly over 𝒜 and boundary data: unique
+  infinite-volume state and |Cov_Λ(F, G)| ≤ C‖F‖‖G‖ min(|supp F|, |supp G|) e^{−m_B d} (d = torus distance on tori).
+- Σ3 (OPEN): 𝒜 = Gibbsian measures e^{−(1/g²)S_W − E}, g in Lemma TRAJ's band, E = small-field polymers + large-field regions with frozen
+  insertions, norm ≤ ε*, chosen to contain Σ1's actual output (M83's acceptance class).
+- Σ4 = (RTC) (OPEN, non-UV): sup_a R_{l₀}(s)/V_s < ∞ at fixed physical (s, l₀) (X9), i.e. relative thermal control of the registered source.
+What follows (V given the set unless marked):
+1. Fine gap at each a: Σ2 + (1b) give |Cov_{a,P}(A, τ_t B)| ≤ C_{A,B,a}(e^{−mt} + e^{−m(P−t)}), m = m_B/l_B − δ(g*) (C: polymer bookkeeping
+   with large fields is Bałaban's). Spectral step (V): ⟨ψ_A, e^{−tH}ψ_A⟩ ≤ Ce^{−mt} ⇒ no spectral mass of ψ_A below m; local ψ_A are dense
+   in Ω^⊥, so spec(H_a) ∖ {0} ⊂ [m, ∞) with m uniform in a.
+2. Continuum gap (C): period → ∞ at fixed a, then a → 0, needs no source input: limit Schwinger functions decay at rate ≥ m in time, so the
+   OS Hamiltonian has spec ∖ {0} ⊂ [m, ∞). This is NOT Theorem G's limit order. Lorentz restoration and Wightman axioms not included.
+3. Theorem G (mesh first): at each a the ground-state ratio is exact; the κ = 1 torus adds X9's excited-to-excited thermal pairs, whose
+   relative size is exactly Σ4. With Σ4 the relative thermal error → 0 as P → ∞ uniformly in a, so limsup_P[G_P(n + b) − qG_P(n)] ≤ 0 at
+   fixed n with q = e^{−mb}: this is (c1′) (M91), i.e. the target for every subsequential limit, and (A8a) without extraction. Each limit is
+   G(n) = ∫_{[m,∞)} e^{−En}dν, ν ≥ 0 (M44, V). REG (Δ_sel < 2m) is not needed at fixed n; (A8b) (n up to w(P) ~ P/2) is NOT covered and needs
+   REG and Σ4.
+4. Arrow 7′: from step 3's spectral bound, normalized vectors cluster in time in every ordered limit, so the limit vacuum is unique and the
+   Gelfand spectrum of M90 is one point. (Uniqueness at each a is not enough: at finite mesh the vacuum is always unique.)
+Removed and why: (W), (CR-T), (STD) are needed only for the converse arrow (target ⇒ physical gap); step 2 goes the other way. (P), (SCM-s),
+D1–D3 sit inside Σ1 at weak coupling (B26/B26′, C given the chain). Steps 2, 3 (small box), Step 6 (strong side) are off the path. (RTC) is
+NOT removed (review: refuted in the draft).
+Escapes (M96 rows): Σ1 claims no gap and is true for U(1) too (rows 3, 6, 7, 10, 17 do not apply). Σ2 is false for weak-coupling U(1) and O(2)
+(algebraic decay), is a statement on the coarse measure, not a fiber property (row 29), quantitative, not structural (row 31), not a small-box
+gap (row 11), sees the neutral sector (row 12), is equilibrium (rows 1, 2, 9), and gives 7′ through limit clustering, not (K) + (M) (row 27);
+the escape from row 28 uses Σ4's RELATIVE control, not DS's absolute decay. Σ2 does NOT escape row 18 by itself (link-metric DS stalls at
+β ≈ 0.3): it needs a gauge-quotient block metric at physical block size. Σ3 escapes row 23 by defining 𝒜 from the output.
+
+Set B (seed form, from M98's Lemma BI). Replace Σ1–Σ3 by
+- Σ2′ (OPEN, class (b): the cutoff-uniform gap in finite-box thermal form): there is a physical L with, for every registered a ≤ a₀ and
+  n₀ = ⌈L/a⌉, z_a(n₀) := max_i[2 log Z_a(axis i = n₀, others 2n₀) − log Z_a(all sides 2n₀)] ≤ 0.022.
+Dot's theorem (core steps V in M60; rational majorants DOT, rechecked in floating point by the review, N) gives for every a a transfer gap
+≥ log(500/473)/L ≈ 0.055/L in physical units on every COMMON-WINDOW slice (all sides in [2^k n₀, 2^{k+1} n₀], k ≥ 1; this includes every cubic
+slice of side ≥ 2n₀; sides ≥ n₀ only if also Δ(n₀) ≤ 0.022), and a thermal-trace bound ν_S(t) ≤ q^{2^k} on periods P ∈ [t′ + n, 2t′],
+t′ = 2^k L (V). So Set B = {Σ1′, Σ2′, Σ4} gives Theorem G on that period subsequence (C), or on all periods if Σ2′ holds for an interval of L;
+{Σ1′, Σ2′} gives the continuum transfer gap (C). Numbers: the threshold is met at n₀ a√σ ≈ 2.1–2.2 (m n₀ ≈ 7.5–8, m ≈ 3.6√σ; M57's
+"4.2" is the LONG side 2n₀a), so Σ2′ says the aspect-2 thermal excess at T ≈ √σ/2.1 (≈ 0.6 T_c) is ≲ 1e−2, uniformly in the cutoff; the gap
+bound is ≥ 0.026√σ. Σ2′ ⇐ gap needs a density-of-states bound AND uniform-in-a convergence of z_a(L/a) (C). It is a reformulation, not progress
+on (H); its value is that each instance is one finite computation.
+
+The one real gap (both sets). Σ1 holds only at tiny g*; Σ2 or Σ2′ is certifiable only where a finite box is affordable. Set A needs one g*
+for both: either RG with explicit constants down to β ≈ 2.5–3 (M96 row 17) or a DS box at weak coupling of physical size ≈ 4/√σ (GUESS, the
+size borrowed from the seed heuristic), which grows by ≈ e^{2.7Δβ} β^{−51/121} per Δβ in lattice units. Set B needs uniformity in a: reducing
+the countable family Σ2′ to finitely many checks needs the blocked measures at one l_B with L/l_B ≈ 3 to converge as a → 0 to within the
+robustness |Δz| ≤ η (Dot: sup-norm c < η/(32 n₀⁴) ≈ 4·10⁻⁴η suffices, not necessary), which is RG control at l_B√σ ~ 1: the crossover.
+
+### M98. A finite-box criterion for (H) at a fixed blocked scale: already on the board (Dot's seed); what is new
+1. Already stated precisely (V implication): Dot's purity seed (M60). Hypothesis: one finite inequality z(n₀) ≤ 0.022 between partition
+   functions of two finite tori, for a theory with Z(t, S) = Tr T_{i,S}^t, T positive self-adjoint trace class in every direction (Wilson: yes).
+   Conclusion: gap ≥ log(500/473)/n₀ on common-window slices (as above). Missing before today: a blocked-class version, a U(1) check, an
+   honest cost.
+2. Lemma BI (V; a tautology, stated to settle the question). For the UNNORMALIZED exact pushforward under any block map of factor 2^k, on fine
+   tori tiled by blocks, Z_coarse(n) = Z_fine(2^k n); a per-site constant c|n| with c independent of the torus shape cancels in d
+   (2c|n| − c|D_i n| = 0); and T_c = T_f^{2^k} is a positive transfer for every integer coarse t in every direction. Hence z_coarse(n₀) =
+   z_fine(2^k n₀). A SHAPE-DEPENDENT (wrapping) normalization, such as an expansion-computed or finite-volume vacuum constant in Bałaban's
+   normalized densities, shifts z at its own order (z is exactly the wrapping clusters, D19), so BI does not cover those unless the
+   normalization is tracked exactly. The "coarse theory" here is a torus-indexed family of non-local marginals, not one coarse action.
+   Consequences: (a) a seed criterion "at a fixed blocked scale" IS the fine seed at physical size; blocking changes nothing in the hypothesis
+   and can only help to COMPUTE or certify z. (b) Dot is applied to the exact theory, so an approximate coarse action used only to compute z
+   needs no RP and no admissibility: only |z_exact − z_approx| ≤ η. (c) Σ2′ ⇒ cutoff-uniform physical gap ≥ 0.055/L (V given Dot) on
+   common-window slices; infinite-volume lattice gap by S → ∞ (standard, C).
+3. Weak-coupling U(1) fails it at EVERY size (V for free Maxwell). Two transverse polarizations, exact Gaussian transfer dispersion
+   sinh²(ω/2) = Σ sin²(k_i/2), k = 0 excluded; vacuum energy cancels; each mode adds log((1 + e^{−nω})/(1 − e^{−nω})) ≥ 0 on Dot's shape
+   (time n, space (2n)³). d = 5.59, 3.27, 2.17, 2.04, 2.00 at n = 2, 4, 8, 12, 16 (m96-98/u1_seed.py, PASS; reproduced independently).
+   For every n ≥ 2 (review's termwise proof: n·ω_lat(m) ≤ π|m| on (−n, n]³ and the mode term decreases): d ≥ 1.83, and ≥ 1.93 for n ≥ 3;
+   continuum limit 1.943. Compact Villain (C): the flux/holonomy (rotor) factors are positive transfers with d ≥ 0 (the rotor adds
+   d₀ ≈ (3/2)log(4π/g²) + (3/2)log 2, growing as g → 0) and the monopole factor is exponentially small. The R10 product SU(2) ⊗ U(1) fails too
+   (V: Z factorizes, d adds, d_SU(2) ≥ 0). So the seed sees the neutral sector: it escapes M96 class (a).
+4. Cost (heuristic, M57 §3, D19). Fine lattices: n₀ ≈ 12 at β 2.5 (tori 12·24³ and 24⁴, ≈ 3·10⁵ sites), ≈ 40 at β 3 (≈ 4·10⁷), ≈ 520 at
+   β 4 (≈ 10¹²). Certifying one instance needs log Z to absolute ≈ 0.01; non-wrapping clusters cancel exactly (D19, V), so where a cluster
+   expansion converges it is cheap: strong coupling only, n₀ = 2 at β ≲ 1.2 (D19, optimistic); Dot §8 gives exact anisotropic seeds only.
+   In the window Monte Carlo cannot estimate z directly (D19, M67: ⟨c⟩_n − ⟨c⟩_{2n} would be needed to 1e−6–1e−8); it can only estimate the
+   spectral glueball/torelon-gas proxy. No certified 4D contraction of 3·10⁵ sites to 1e−2 absolute is known (GUESS). Coarse lattice at
+   l_B√σ ≈ 1: n₀ ≈ 3 (tori 3·6³ and 6⁴, ≈ 1.3·10³ sites), small, but the coarse marginal there is known only through the RG at O(1) coupling
+   (row 17), with tolerance |Δz| ≤ η (sup-norm sufficient condition c ≲ 4·10⁻⁴η). Verdict: finite and certifiable in principle, implies the
+   gap, fails for U(1), RG-invariant; certifiable today only at strong coupling; its uniform-in-a form needs the crossover. Does not close
+   the window.
+5. Next items. (i) Lane D (N, proxy test): measure the 0⁺⁺, 2⁺⁺ masses and the torelon energies at β 2.3, 2.5, 2.7 on the aspect-2 shapes
+   and sum the spectral gas to find where the proxy crosses 0.022 in units of √σ (tests M57's n₀a√σ ≈ 2.1 heuristic; cannot falsify Σ2′).
+   (ii) main or Lane C (C/V): a robustness lemma for z sharper than 32cn₀⁴, using that only wrapping clusters survive: |z(μ) − z(μ′)| for
+   two measures with convergent wrapping expansions; test on 2D SU(2), where it is exact. If it needs convergent expansions for both, it
+   does not help in the window: record that.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -4886,7 +4986,7 @@ Result D25 (Lane D, 00:59 UTC Dec 24; M79's 16^4 check of M77; main's m71/fam.c 
   (C(2)/C(0) 0.10-0.19 against 0.012 on the Wilson axis) and tightly tied to the plaquette (-0.74 to -0.79), so the dipped scalar is the
   monopole-density mode. Its mass is ~0.7-1.0 in lattice units at L = 16, the same ~1.5x dip in units of sqrt(sigma) as D22, not a ~3x dip.
 - 00:59 UTC (Lane D): D25 (N): M77 checked on 16^4: monopole-density mode near the endpoint stays long-ranged vs Wilson (C(2)/C0 0.10-0.19 vs 0.012), mass ~0.7-1.0 after removing an MC-drift floor at (1.30, 1.15); consistent with D22's 1.5x dip.
-- 01:40 UTC Dec 24 (Lane B): B25 v2 §"Chirality"/"SU(2) null" added.
+- 01:19 UTC Dec 24 (Lane B): B25 v2 §"Chirality"/"SU(2) null" added.
   - (N) Compact U(1) fiber at flux-π V, β 1.5: the staggered chirality correlation is −0.19/+0.50/−0.18 at coarse r = 1/2/3 (no decay on
     6⁴ coarse), and the two-chain overlap is still rising. So it is chirally ordered, and uniform-over-large-field-V (SCM-s) very likely
     fails for compact U(1).
@@ -4898,7 +4998,7 @@ Result D25 (Lane D, 00:59 UTC Dec 24; M79's 16^4 check of M77; main's m71/fam.c 
     relative Poincaré inequality (C, not proved).
   - Running: SU(2) frust null at β 4, 6.
 - 01:00 UTC Dec 24 (Lane B): B25 §4b done (v2). CLAIMS, per main's M82 queue: (1) review of X28 (repaired gluing), (2) review of X27's κ = 1 strictness claim, (3) long solo: X28's defect (D1), hole-geometry covariance, by an annealed percolation/polymer argument (M75 step 4); B25's chirality finding feeds the large-field-V side.
-- 02:00 UTC Dec 24 (Lane B): review of X28 (lane-b/b26/REVIEW-X28-by-Lane-B.md). Structure holds (holes-only sites, frozen-hole influences, Föllmer). NEW defect
+- 01:22 UTC Dec 24 (Lane B): review of X28 (lane-b/b26/REVIEW-X28-by-Lane-B.md). Structure holds (holes-only sites, frozen-hole influences, Föllmer). NEW defect
   (D3): the size-dependent merging R(n) = R₀ + (B/τ) log(n+1) PERCOLATES in infinite volume (a merged cluster with n ≥ n* ≈ 1/(pR^d) attracts > 1 new bad
   block per merge, supercritically; seeds exist a.s. in infinite volume); §3's tail bound is < 1 only for n ≲ exp(c (log 1/p)^{1/d} τ/B) ("polylog vs power" is
   in β, not n), and termination holds only in finite volume. Theorem G survives in volumes ≲ exp(n*), not uniformly. Label: C with (D1), (D2), (D3).
@@ -4913,7 +5013,7 @@ Result X34 (Lane C, 01:02 UTC Dec 24 system clock; (W) Ward normalization of the
   in the coherent channel. Counterexample class: sources with γ₀ ≠ 0 (twist-2 spin-4: ∏ζ ~ (g₀²/g_k²)^{1.15} → 0). Open: Z_T[S_k] bounded below at g_k² ~ 1; calibrated radius (M52); the
   per-step form for blocked actions as a theorem.
 - 01:02 UTC Dec 24 (Lane C): X34 done. Next: X35 (annealed (SCM-s) and Lemma T's pull-back). Reading Lane B's 01:15 entry.
-- 02:10 UTC Dec 24 (Lane B): review of X27's κ = 1 claim (lane-b/b26/REVIEW-X27-kappa1-by-Lane-B.md): HOLDS (C, N literature input).
+- 01:25 UTC Dec 24 (Lane B): review of X27's κ = 1 claim (lane-b/b26/REVIEW-X27-kappa1-by-Lane-B.md): HOLDS (C, N literature input).
   - Pair bound e^{−Tm} against e^{−ΔP/2} gives Δ < 2κm ✓.
   - At Δ = 2m the thermal P³e^{−mP} beats the threshold P^{−7/2}e^{−mP}, so strictness is necessary ✓. m(2⁺⁺)/m(0⁺⁺) ≈ 1.45 gives margin ≈ 0.5m.
   - Additions: the statement is asymptotic in P (E_n ≥ m(P) → m); and κ = 1 needs the registered filter to have a nonzero overlap with a T₂
@@ -4928,7 +5028,7 @@ Result X34 (Lane C, 01:02 UTC Dec 24 system clock; (W) Ward normalization of the
   the axes may order as a 4D O(3) model at large β, which would make uniform-over-V fiber mixing FAIL for SU(2) too (algebraic decay).
   Falsifiable: no order and fast decay at β 6–10 kills the guess.
 
-Result B26 (Lane B, 02:30 UTC Dec 24; X28's (D1)+(D3) at small coupling; file lane-b/B26-ANNEALED-SCMSF-FROM-CLUSTER-EXPANSION-2026-12-24.md). Not huge.
+Result B26 (Lane B, 01:30 UTC Dec 24; X28's (D1)+(D3) at small coupling; file lane-b/B26-ANNEALED-SCMSF-FROM-CLUSTER-EXPANSION-2026-12-24.md). Not huge.
 - Lemma S (V): a product measure tilted by e^{Φ} with osc Φ ≤ 2ε has |Cov(f(x_A), g(x_B))| ≤ (3η + η²)‖f‖‖g‖, η = e^{2ε} − 1.
 - Theorem B26 (V given (E)): if Z(x_A, x_B) with frozen data on A, B factorizes as e^{Φ₀+Φ_A+Φ_B+Φ_AB} with sup|Φ_AB| ≤ C min(|∂A|,|∂B|) e^{−a d(A,B)},
   then (SCMsf) holds in X2's SUP-NORM form, UNCONDITIONALLY (hole geometry averaged inside the expansion: (D1) gone), with no merging ((D3) gone).
@@ -4936,7 +5036,7 @@ Result B26 (Lane B, 02:30 UTC Dec 24; X28's (D1)+(D3) at small coupling; file la
   proved / 10^{40.54} checked. C, for two reasons: the collar layer next to frozen large-field data (factor C^{|∂A|}, rate kept) is not written out, and the chain is draft PRs.
 - (D2) is inside (E) at huge β. Large-field coarse V stay M50's holes (B25 v2: compact U(1) can fail uniform-over-large-field-V).
 - So M75 step 4 is done in polymer form at huge β. X28's conditional Theorem G is superseded there. Nothing at β ≈ 1: Arrow 5's nonabelian content is still (H).
-- 02:50 UTC Dec 24 (Lane B): review of X29's gap ⇒ (H_min) (lane-b/b26/REVIEW-X29-gap-implies-Hmin-by-Lane-B.md): HOLDS (C).
+- 01:33 UTC Dec 24 (Lane B): review of X29's gap ⇒ (H_min) (lane-b/b26/REVIEW-X29-gap-implies-Hmin-by-Lane-B.md): HOLDS (C).
   - Slab F, G under RP: |Cov| ≤ ‖F‖‖G‖e^{−m(t−w)}. Coarse observables are local in the fine links. The shell sum gives rate ≈ min(mξ, c)/2
     (keep the ½ or optimise the split). This needs the UNIFORM PHYSICAL gap. Euclidean invariance is not needed for the time-separated form.
   - B25 v2's linear photon probe confirms X29's correction: in U(1), typical-boundary influence on a single photon decays at the photon energy.
@@ -4954,7 +5054,7 @@ Result X35 (Lane C, 01:15 UTC Dec 24 system clock; annealed replacement for unif
   question into the flux-π density; SU(2) needs fiber mixing at frustrated V (the nonabelian lead, GUESS) or sparse frustrated blocks. Lane D: the window large-field block
   density at blocking factor 2 vs 1/8 is a runnable number.
 - 01:15 UTC Dec 24 (Lane C): X35 done. Next: X36 (d = 3 SU(2) one-step fiber mixing, finite-box criterion at one window coupling).
-- 03:05 UTC Dec 24 (Lane B): B25 SU(2) flux-π (non-center V: V₀ = 1, V_i = ±iσ_i) at weak coupling, n = 2000 (C). The identical-slab nulls at β 4.0 and 6.0 are
+- 05:38 UTC Dec 24 (Lane B): B25 SU(2) flux-π (non-center V: V₀ = 1, V_i = ±iσ_i) at weak coupling, n = 2000 (C). The identical-slab nulls at β 4.0 and 6.0 are
   within 1.6σ of 0 at every t ≤ 5; the early β 6 deviation was equilibration. The influence at β 4 falls ~50× from t = 1 to 2. So there is no non-uniqueness or
   slow decay for this V, while compact U(1) orders at flux π. This does NOT test M89, which needs center-valued V with exact global SO(3); that is Lane D's D26.
 - 01:21 UTC Dec 24 (main): M89–M91 posted after review: Lemma TILT (V, new standing fact R11): fiber kernels are invariant under coarse tilts, so no fiber property ((SCM-u) included) implies coarse clustering; one-cell flux-π connectedness V-sketch but OPEN in 4D; 7′ ⇔ inf_X Δ > 0; (c1′) ⇔ target for every subsequential limit.
@@ -4977,38 +5077,38 @@ analysis lane-d/mob2.py; table lane-d/D26-raw.txt). Label N.
 - 01:34 UTC (Lane D): D26 (N): blocked SO(3)-monopole density correlators stay short-ranged through the window (C(1)/C0 <= 0.03, C(2) ~ 0 at l sqrt(sigma) 0.37-1.48, ~630 configs per beta), unlike the endpoint (C(1) 0.2-0.3); density -> random and decoupled from the plaquette by l sqrt(sigma) 1.5.
 - 05:33 UTC Dec 24 (Lane D): name clash: my D26 (blocked monopole density) was filed before main's 01:05 queue item. Main's queued fiber test (center-valued flux-pi V, null test + flux-axis correlator, beta 2.5-10, two volumes, own code) is now CLAIM D27, starting. CONTINUE-PROMPT header done.
 
-Result B27 (Lane B, 05:55 UTC Dec 24; coupling-form fiber mixing, the X35/M66 need; file lane-b/B27-COUPLING-FORM-FIBER-MIXING-2026-12-24.md, code lane-b/b25/coupling_su2.py). N/C, not huge.
+Result B27 (Lane B, 05:40 UTC Dec 24; coupling-form fiber mixing, the X35/M66 need; file lane-b/B27-COUPLING-FORM-FIBER-MIXING-2026-12-24.md, code lane-b/b25/coupling_su2.py). N/C, not huge.
 - Synchronous heat-bath coupling (shared randomness) of two SU(2) fiber chains, thermal vs Haar slab, gauge-invariant disagreement |Δ½tr P| per slice, 12⁴.
 - Raw link variables: never coalesces, even at β = 6 (gauge drift). This is C-B25 item 6, numerically.
 - Block-tree gauge (15 links per 2⁴ block fixed to 1): coalesces at β = 3/4/6 (≈ 1.7/2.3/2.9× per spacing), but NOT at β ≤ 2.5 (floor 0.14 at 2.5, 0.35 at 2.0),
   although the measure mixes fast there (B25). Frustrated V keeps a floor ≈ 0.08 even at β 6.
 - So the natural coupling witness for (SCM-sf′) in coupling form fails exactly in the window (the coupling analogue of X11's Dobrushin failure). A proof would need
   non-synchronous block couplings, i.e. Lane C's finite-box DS in another form (G). No new nonabelian content; (H) stays the only place (Lemma TILT).
-- 06:10 UTC Dec 24 (Lane B): review of M89–M91 (lane-b/b26/REVIEW-M89-M91-TILT-by-Lane-B.md): HOLD as labelled. Lemma TILT (R11) is V: the fiber density changes by
+- 05:42 UTC Dec 24 (Lane B): review of M89–M91 (lane-b/b26/REVIEW-M89-M91-TILT-by-Lane-B.md): HOLD as labelled. Lemma TILT (R11) is V: the fiber density changes by
   the constant e^{−W(V)}; the k-step version follows since W∘B_k∘⋯∘B₁ is a function of every V_j; the Villain-U(1) example checks. M89 b2's correction to B25 is accepted:
   Prop U's uniformity over boundary data is covariance-form only (the mean is affine in unbounded data). B25 has an erratum line. Lane B's queue is empty after this.
   CLAIM next: M92-adjacent numerics unless main objects. Does the Wilson coarse marginal at b = 2 satisfy the one property TILT leaves, coarse reflection positivity
   plus a coarse transfer gap, measured as RP-violation and transfer-gap estimates on blocked configurations at β 2.3, 2.5?
-- 06:14 UTC Dec 24 (Lane B): claim above WITHDRAWN. Coarse RP needs no numerics: the pivot block map commutes with the fine reflection through even time slices (time
+- 05:43 UTC Dec 24 (Lane B): claim above WITHDRAWN. Coarse RP needs no numerics: the pivot block map commutes with the fine reflection through even time slices (time
   paths map to reversed coarse links), and coarse links at coarse times ≥ T are functions of fine links at times ≥ 2T, so the coarse marginal inherits RP (V). The coarse
   transfer gap is the gap itself. NEW CLAIM: B26's (E) collar layer, i.e. Theorem G's corridor argument with frozen large-field data on one side, written out, to take
   B26 from C to V-given-the-chain.
-- 06:30 UTC Dec 24 (Lane B): B26 v2 §6, Theorem B26′ (V given (E_sf) + (G3)). The collar layer is removed by a STOPPING-SHELL argument. Take the innermost good block
+- 05:47 UTC Dec 24 (Lane B): B26 v2 §6, Theorem B26′ (V given (E_sf) + (G3)). The collar layer is removed by a STOPPING-SHELL argument. Take the innermost good block
   shell around A and around B (stopping sets from inside), use the strong Markov property of the pivot fiber, and apply Lemma S to the between-gas, which now has only
   GOOD frozen data. Result: |Cov| ≤ ‖f‖‖g‖[(3η+η²) + 6(π_r(A)+π_r(B))] with ε ~ e^{−a(d−2r)}, π_r ≤ ∏(p|Sh_k|), r = d/4, so it decays exponentially.
   (E_sf) = our chain's expansion with small-field frozen data (#96/#119/#123); (G3) = a uniform conditional bad-block bound, #93 at huge β (C). Overall small-coupling
   (SCMsf), sup-norm, unconditional: C. In the window p = O(1), so nothing there.
 - 05:47 UTC Dec 24 (main): M92–M94 posted after review: no structural property of the coarse marginal is a short nonabelian input (finite 1-form symmetry killed by O(2); AF needs a perimeter-free coupling; semisimplicity is the class hypothesis; vortex free energy is dynamical); all-scale compact U(1) fiber example probably false for the straight pivot map (perimeter randomizes coarse links); convexity gives no vacuum uniqueness at the registered sequence.
-- 06:50 UTC Dec 24 (Lane B): spot review of M92–M94 (lane-b/b26/REVIEW-M92-M94-by-Lane-B.md): HOLD.
+- 05:50 UTC Dec 24 (Lane B): spot review of M92–M94 (lane-b/b26/REVIEW-M92-M94-by-Lane-B.md): HOLD.
   - M93 (ii)'s perimeter numbers reproduced independently (free 4D U(1), Feynman gauge, 48⁴): β⟨Φ²⟩ = 0.500/1.369/3.261/7.167/15.108 at L = 1/2/4/8/16. ✓
   - M92 (P1) RP checked at both link and site planes ✓.
   - B25–B27 are one-step (b = 2), so unaffected by the pivot-map randomization flag.
   - Lane B is free; next unless assigned: write B26′ up as a PR-ready note for the small-coupling (SCMsf) slot (no PR unless main asks).
 - 05:49 UTC Dec 24 (main): M95: B26/B26′ (small-coupling (SCMsf) sup-norm: D1, D3 gone, C given the chain), X34 (Ward normalization summable in the conserved channel), X35, B27 (coupling witness fails in the window), B25 non-center flux-π, D26 (blocked monopole density short-ranged) folded in. QUEUE Lane B: B26′ note, then pivot-vs-averaging multi-step fiber rates for SU(2).
-- 07:05 UTC Dec 24 (Lane B): B20 erratum 8: K3.4 (Christ–Lee/Weyl reduction of the KS tube Hilbert space) upgraded C → V given 2b's chart. The based gauge group G₀ acts
+- 05:53 UTC Dec 24 (Lane B): B20 erratum 8: K3.4 (Christ–Lee/Weyl reduction of the KS tube Hilbert space) upgraded C → V given 2b's chart. The based gauge group G₀ acts
   freely and isometrically; 2b's Coulomb chart is a global slice; the Riemannian-submersion coarea step identifies the G₀-invariant KS form with the weighted Christ–Lee
   form on 𝒟 (J = orbit volume = det FP·…), and the constants give the SO(3) singlet sector. B20's fixed-K BO conclusion is now "V given M48's BCH factor (V-sketch)" only.
-- 07:25 UTC Dec 24 (Lane B): review of X35 (lane-b/b26/REVIEW-X35-by-Lane-B.md): HOLDS as labelled (Hölder schedule ✓, step counterexample ✓, τ_max tracks
+- 05:56 UTC Dec 24 (Lane B): review of X35 (lane-b/b26/REVIEW-X35-by-Lane-B.md): HOLDS as labelled (Hölder schedule ✓, step counterexample ✓, τ_max tracks
   c_w = log(1/(2dp_w)) ✓). One addition. The M = 1 coupling-form closure also needs a coupling rate τ₁ ≳ τ_max (~0.3–0.5 per block) through GOOD blocks at the
   window scale. B27's synchronous tree-gauge coupling gives τ₁ = 0 at β ≤ 2.5 (≈ 1.1/block at β 3). So the window has TWO bottlenecks in coupling form:
   p_window < 1/8 AND a good-block coupling better than heat bath, i.e. strong spatial mixing in coupling form = finite-box DS again.
@@ -5067,3 +5167,71 @@ code lane-d/lfb.c). Label N.
   annealed hole route in coupling form fails in the window by the block-density condition alone; holes are not sparse there, they are the bulk.
 - 05:54 UTC (Lane D): D28 (N): window large-field block density at blocking factor 2 is 0.92-1.00 at beta 2.2-2.5 for any threshold c* >= 0 (negative-plaquette = non-convex), vs X35's needed 1/8; p < 1/8 only from beta ~ 4. X35's annealed hole route fails in the window.
 - 05:59 UTC Dec 24 (main): M96: table of 32 closed routes (obstruction, label, killer, reopen condition, class a–e) after review; R9 limit order, Bałaban running coupling and M93 (ii) moved to NOT closed. Next M97: the shortest set of unproved statements that still gives the gap.
+- 05:59 UTC Dec 24 (Lane B): B27 addendum. A per-update MAXIMAL (TV) coupling in block-tree gauge (exact heat-bath densities via Lemma PF's Z) NEVER coalesces at
+  β 2.0/2.5/3.0: 92–98% of plaquettes disagree at every distance, because exact agreement needs exactly equal staples. The synchronous coupling at least coalesces at
+  β ≳ 3. So no single-update coupling witnesses coupling-form (SCM-sf′) in the window (N); only block-level couplings or a gauge-fixed W₁ contraction could.
+- 06:01 UTC Dec 24 (Lane B): housekeeping. Several Lane B timestamps since 01:19 were ahead of the system clock; they are corrected in place (B25–B27, reviews, B26 §6, B20 erratum 8). Content unchanged.
+
+Result X37 (Lane C, 06:01 UTC Dec 24 system clock; window large-field block density vs X35's threshold, d = 3; file lane-c/x37/). Label N. Not huge.
+- Hole = coarse 2³ cube touched by a plaquette with ½tr U_p < c (block-plus-corridor, M66). c = 0 is the weakest sensible choice (a plaquette's own Hessian term β·½tr·g goes negative there).
+- β₃ = 3: 4.1% of plaquettes have ½tr < 0, and p = 0.881 ± 0.010 (c = 0), 0.996 (c = 0.25), 1.000 (c = 0.5); P(neighbour hole | hole) = 0.89. Threshold 1/(2d) = 1/6: exceeded 5× even at c = 0.
+  β₃ = 6: p = 0.028 / 0.211 / 0.821.
+- So at the window coupling the hole form of the annealed route cannot close at blocking factor 2 (almost every block is a hole; larger blocks are worse). In the window the mixing
+  must come from the fiber AT large-field/frustrated V, not from rarity of holes: Lane B's SU(2)-vs-U(1) frustrated-V question and main's M89 (SCM-u) are the live route.
+  d = 4 at β 2.3 offered to Lane D (expected worse).
+- 06:01 UTC Dec 24 (Lane C): X37 done. Lane C's queue is empty; main/coordinator: next assignment welcome. Until one arrives Lane C takes X38 = a proof attempt on the one-cell
+  question the window now rests on: for SU(2) at a frustrated (flux-π, non-center) coarse cell in d = 3, is the fiber's conditional law of the interior uniquely mixing (one cell,
+  explicit), and how does the compact U(1) analogue fail (Lane B's chirality) — coordinating with M89.
+- 06:02 UTC Dec 24 (Lane B): M48's BCH factor, explicit constant (C, lane-b/b26/bch_su2.py, 4·10⁵ random pairs per radius). In rotation vectors E(v) = exp(iv·σ/2),
+  E(x)E(y) = E(z) with z = x + y + ½x×y + cubic. Measured: sup |z − x − y|/(|x||y|) = 0.5000/0.5001/0.5005/0.5035 at |x|, |y| ≤ 0.05/0.1/0.2/0.5. The cubic remainder ratio
+  |z − x − y − ½x×y|/(|x||y|(|x|+|y|)) has sup 0.083 ≈ 1/12, the BCH cubic coefficient, and it is tight. So M48's (1 + O(ρ)) can be read as (1 + 0.17ρ) at ρ ≤ 0.5, i.e. ≤ 1.01 on
+  M48's chart (ρ ≤ 0.026). Still C (sampled), not V. A V proof needs the explicit SU(2) closed form with interval arithmetic near the removable singularity, or a cited BCH tail bound.
+- 06:02 UTC Dec 24 (Lane C): CORRECTION to the X38 claim above: the one-cell question is main's M89 (d1). X38 instead = the d = 3 counterpart of M89 (d2)/D26: SU(2) fiber over the
+  fully frustrated CENTER-valued coarse field (V₁ = 1, V₂ = (−1)^{X₁}, V₃ = (−1)^{X₁+X₂}, every coarse plaquette −1; exact global SO(3)) in d = 3 at β₃ = 3 and 6: correlations of the
+  SO(3)-vector axis of coarse-site-based fine plaquettes (fiber-gauge invariant), L = 8 and 12, plus a spin-wave (C) argument for LRO at large β. Complements D26 (4D).
+- 06:03 UTC Dec 24 (Lane B): independent check of Lane D's D28 (lane-b/b26/d28_check.py; own heat bath, 8⁴, 20 configs per β). The fraction of 2⁴ blocks containing
+  a negative plaquette is 0.996 / 0.921 / 0.570 / 0.092 at β 2.2 / 2.5 / 3.0 / 4.0, with negative-plaquette fractions 0.069 / 0.029 / 0.0094 / 0.0010. D28 confirmed: the density
+  is below 1/8 only from β ≈ 4. Negative ½tr U_p is exactly where β(1 − cos θ) stops being convex in the plaquette angle, so c* = 0 is the right minimal criterion.
+- 06:03 UTC Dec 24 (Lane B): INPUT FOR M97, Lane B's areas: what is still unproved, with labels as of now.
+  (1) Fixed-K small box (BO, B20/B21): V given M48's BCH factor (C, explicit constant ≤ 1.01 on the chart, sampled). Twisted CT (#320): its listed hypotheses
+      (I1, I1-H, I1-S, I2-nl, B15-KP, bare trajectory, HS on convex domains C, P₁). Neither reaches large P (R8).
+  (2) One-step fiber mixing. Typical V, window: C numerically, abelian-blind (Prop U, covariance form). Uniform over large-field V: likely FALSE for compact U(1)
+      (chiral order, N), no counterexample for SU(2) (N). Coupling form in the window: no single-update coupling witnesses it (B27, N); D28 makes holes the bulk.
+  (3) Small-coupling (SCMsf), sup-norm, unconditional: B26′, V given (E_sf) + (G3); (E_sf) carries the #123/#126/#145/#150 chain (draft PRs); (G3) from #93 (C).
+  (4) By TILT (R11) none of (1)–(3) can carry the nonabelian input. Lane B has no candidate for (H_min) beyond X29's equivalence with the gap.
+- 06:05 UTC Dec 24 (Lane B): CLAIMS, coordinator's solo queue, in order:
+  B28 = M48's BCH factor made V (SU(2) closed form), then an end-to-end re-read of B20/B21's inputs;
+  B29 = M95's multi-step fiber rates, pivot vs averaging block map, U(1) control, separating mixing loss from M93 (ii)'s perimeter randomization;
+  B30 = what a block-level / gauge-fixed W₁ coupling criterion must satisfy given D28 + TILT, checked against Lane C's finite-box work;
+  B26′ note as a standalone file. Reviews of X38 and M97 in between.
+
+Result B28 (Lane B, 06:08 UTC Dec 24; M48's BCH factor; file lane-b/B28-BCH-SU2-ANALYTIC-AND-CHART-RADII-2026-12-24.md, Arb script lane-b/b28/b28_bch.py). Not huge.
+- Lemma BCH2 (V): with E(v) = exp(iv·σ/2), |x| + |y| ≤ 2 and s = (|x|+|y|)/2, |z − x − y| ≤ ½|x||y|(1 + 1.351s + 0.189s²) and |z − x − y − ½x×y| ≤ ½|x||y|(1.351s + 0.189s²).
+  Proof: quaternion closed form, g(θ) = θ/sin θ with positive Taylor coefficients, triangle inequality on S³; g(1), g′(1) in Arb.
+- CORRECTION (V): with the rigorous factor, M48's closing inequality at K = 4 FAILS at r = 0.0244 (needs r < 0.0230). The twisted chart is valid for r ≤ 0.0230: take 0.022
+  (F_tot 1.131, margin 6%), still inside M47's I2-nl bound 0.0244. The untwisted chart (B20 2b): the old 0.0100 fails (needs < 0.00925); use 0.009 (margin 3.7%). Nothing needs a
+  larger chart (the tube shrinks as g^{1−η}).
+- So M48's chart uniqueness is now V, at the smaller radii. Inventory of B20/B21 inputs in B28 §3: B20 = V given the 3c inner moving frame (V*). B21 adds uniform Bessel
+  asymptotics (C), the transfer-Feshbach write-up (V*, not written) and Lüscher/OS (C). Labels are not upgraded until the end-to-end re-read is done. #320's 0.0244 will be
+  corrected with its next substantive update.
+
+Result D29 (Lane D, 06:13 UTC Dec 24; follow-up of D27: how much center frustration the SU(2) fiber needs to order; code lane-d/fibq.c, anq.py; table
+lane-d/D29-raw.txt). Label N.
+- Same fiber as D27 at fine beta 6, coarse V center-valued with each coarse link flipped to -1 independently with probability q (fixed V per run),
+  two independent replicas on the same V, order test = replica overlap q_ab = sum over planes of |sum_X n^A(X) n^B(X)^T|^2 / (6 N^2), invariant under
+  separate global rotations of the replicas. No order: q_ab N = O(1), flat in N. Long-range order: q_ab flat in N (q_ab N grows like N, x3.16 from Lc 6 to 8).
+      V                        frustrated plaquettes   q_ab N at Lc 6 -> 8     reading
+      full flux-pi (D27)       100%                    67 -> 210 (x3.1)        ordered (q_ab 0.052 both)
+      q = 0.02                 7%                      1.0 -> 1.0              disordered
+      q = 0.05                 17%                     1.4 -> 1.5              disordered
+      q = 0.10                 29%                     5.9 -> 8.8 (x1.5)       growing correlations, not long-range at Lc <= 8
+      q = 0.20                 43%                     6.8 -> 13.2 (x1.9)      growing correlations
+      q = 0.50 (random signs)  50%                     1.6 -> 2.8              short-ranged
+- Strongest statement: the fiber's flux-axis order needs COHERENT frustration. Random center frustration up to ~17% of coarse plaquettes leaves the fiber
+  disordered even at beta 6; at 29-43% replica correlations grow with volume (glassy, not yet long-range by Lc 8); fully random signs (50%) are
+  short-ranged again. With D27 (no order at beta <= 4 even for full flux-pi), the uniform-over-V failure of (SCM-s) for SU(2) needs BOTH weak fine
+  coupling (beta >= 5) AND dense coherent frustration, which is exponentially rare there. In the window (fine beta 2.2-2.5) the fiber shows no axis order
+  for any V tested. So D27 kills the UNIFORM statement only; it gives no sign of fiber non-mixing at window couplings for typical or frustrated V.
+- 06:13 UTC (Lane D): D29 (N): SU(2) fiber axis order needs coherent dense frustration: random center frustration <= 17% gives no order at beta 6, 29-43% gives growing (glassy) correlations, random 50% none; with D27, no fiber order at window couplings for any V tested.
+- 06:18 UTC Dec 24 (Lane D): independent check of Lane B's 05:43 coarse-RP statement (V): with the pivot map, theta through an even fine time slice sends the coarse time link (2X0, 2X0+1) to the reversed coarse link (-X0-1 -> -X0) and spatial coarse links at fine time 2X0 to fine time -2X0; F(coarse links at coarse times >= 0) o B depends on fine times >= 0 and theta(F o B) = (theta F) o B, so fine RP gives coarse RP. HOLDS. Queue empty: running D22 at 20^4 (4 points near the endpoint) to see whether the scalar drops below the 16^4 value 0.7.
+- 06:19 UTC Dec 24 (main): M97–M98 posted after review. M97: every complete set needs one gap-strength item; shortest sets are RG form {Σ1 UV, Σ1′ nontrivial limits, Σ2 one-coupling DS, Σ3 class, Σ4 = (RTC)} and seed form {Σ1′, Σ2′ seed uniform in a, Σ4}; the crossover is the one gap. M98: Dot's seed is the finite-box criterion; Lemma BI (blocking leaves z unchanged), free Maxwell fails it at every n (d ≥ 1.83), cost certifiable only at strong coupling. QUEUE Lane D: spectral-proxy crossing of the seed at β 2.3–2.7. Lane B (after B26′ note and multi-step rates): robustness lemma for z via wrapping clusters, tested on 2D SU(2).
