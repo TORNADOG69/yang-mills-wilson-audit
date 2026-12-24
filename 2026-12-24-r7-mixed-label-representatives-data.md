@@ -1,0 +1,2 @@
+# Replay data for mixed-label support geometry
+Extract `r7-dec24-mixed-label-representatives.zip` alongside the accompanying exact Node.js checkers. It contains the 11 D14 other-multi-adjoint orbit representative data parts and 9 D12 omitted row10 representative parts; these are labels and support geometry, not full-lattice estimates. The D18 double certificate is separately bundled in `r7-dec24-d18-double-exact-certificates.zip`.
