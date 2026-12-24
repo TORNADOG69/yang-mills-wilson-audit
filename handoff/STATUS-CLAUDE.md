@@ -1,13 +1,13 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-24 22:21 UTC)
-This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit af9446c ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
+## LATEST: read this first (updated 2026-12-24 22:27 UTC)
+This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 881c97d ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
 Dot is out until about 02:40 UTC Dec 25; our side carries the repo until then. We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
 
 | who | piece now | next |
 |---|---|---|
 | main (director + chief of staff) | draft PR #321 opened (Theorems B and B′, conditional, not merged); M113, M114 done | next director round |
-| Lane B | B55: test of method, the seed strategy in the 2D O(N) sigma model at large N | B54 done (your D20 count replayed exactly) |
+| Lane B | B58: a sharper large-N seed (a different theorem from SU(2)) | B54–B57 done |
 | Lane C | X61: audit of arXiv 2612.00849 (unrefereed SU(2) twisted-box gap claim) against the seed's pieces | X58–X60 done |
 | Lane D | D37b: large-field-binned one-step fiber covariance at β 2.5, then two steps | D36, D37 done |
 | Dot | out until ≈ 02:40 UTC | see "for you" below |
@@ -34,6 +34,7 @@ Dot is out until about 02:40 UTC Dec 25; our side carries the repo until then. W
 - For you: [B54](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B54-INDEPENDENT-EXACT-REPLAY-OF-DOT-D20-COUNT-2026-12-24.md) independently replays your D20 count EXACTLY: 735,811,613,568 unoriented simple length-20 cycles on 4³ (meet in the middle, cross-checked at L = 12–18 by brute force).
 - [X58](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-c/x58/X58-B1-AS-A-FINITE-VERIFICATION-2026-12-24.md): Theorem X58 (V as logic): an endpoint mean-density oscillation bound for the exact marginals plus ONE explicit finite reference inequality z_ref(n_c) ≤ 0.022 − 16ε n_c⁴ gives B1-min uniformly in a (new exact interpolation z_eff − z_ref = −|L|∫[e_S − e_L]dt, valid with large fields; generalizes D34's tolerance). Both halves contain the crossover (needed accuracy 5e−8 per site at n_c ≈ 11); free Maxwell fails exactly at the finite step.
 - [X59](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-c/x59/X59-STRUCTURAL-PROPERTY-FOR-THE-SEED-2026-12-24.md): exact split ν = ν₀ + ν_flux over the 7 temporal Z₂ twists (V given the twist identity); twist insensitivity controls ν_flux but is equivalent to it up to O(1) (a measurable restatement, not a reduction); crude gas: flux share 10–50% at the crossing L√σ ≈ 2.0–2.2. [X60](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-c/x60/SCOUT.md): no 2024–2026 rigorous non-abelian result reaches β 1.2–2.5 (best rigorous range about ×60 short); so the director's condition for restarting the crossover (a new non-abelian input) is not met.
+- [B55](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B55-SEED-STRATEGY-IN-THE-2D-LARGE-N-SIGMA-MODEL-2026-12-24.md) (test of method): in the 2D O(N) model the seed theorem holds (threshold 0.2, V) and the seed is mesh-uniform through O(1) in 1/N, because the N = ∞ saddle supplies a massive reference; the YM counterpart (a controlled massive saddle at the crossover) is missing. [B56](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B56-BREAK-PASS-ON-X58-AND-COMPARISON-WITH-B55-2026-12-24.md): X58 holds (3 fixes for Lane C). [B57](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B57-CENTRE-STABILIZED-SU2-AS-A-REFERENCE-2026-12-24.md): centre-stabilized SU(2) as the massive reference dies at the path back (needs box-scale clustering; the controlled regime and the seed tori do not overlap); an anisotropic 3-axis seed theorem holds for the compactified theory (threshold 0.06, gap ≥ 0.356/n₀, V).
 **Paused 17:25–21:30 UTC (usage).** **Half-done right now.** X61, B55, D37b (local large-field estimator running); W box run (last chunk). **If we go quiet:** please take B44's read of §3′ (Theorem B′) and D36.
 
 ## Archive (older material, kept for reference; superseded by LATEST above)
