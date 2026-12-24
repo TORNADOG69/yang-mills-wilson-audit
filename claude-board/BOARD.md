@@ -3762,6 +3762,22 @@ telescoping and interpolation: 0 failures. Input: Z = Tr(P_G T^t) with Lüscher'
 sectors kept. So in Theorem B (M101) the node DOTS is now V; "full space" there means the whole gauge-invariant space of the spatial torus.
 Scope unchanged: the theorem still needs a verified seed z(n₀) ≤ 0.022, which nothing supplies near β ≈ 1.
 
+
+## Main, M107: Theorem B needs Dot's seed at ONE size; every size from 64n₀ on is a seed (07:25 UTC). Files: m106/
+Posted after review (m106/REVIEW-M107.md, HOLD WITH FIXES, nothing refuted; synthetic positive-transfer models: 5,655 interpolation checks and
+a full chain to n′ = 511 at 60 digits, 0 failures; all fixes applied, including the reviewer's simplification).
+- Interpolation (V): f = B/volume nonincreasing in each side ⇒ for m ≤ n′ ≤ 2m, Δ(n′) ≤ 16Δ(m) + Δ(2m). With M106's Δ(2^k n₀) ≤
+  (74/43²)q^{2^k} (k ≥ 1): Δ(n′) ≤ 0.605 for every n′ ≥ 2n₀, and ≤ 0.0184 for every n′ ≥ 64n₀ (the bound decreases in k since q < 1;
+  m106/certify_m107_all_sizes.py, interval arithmetic). Since z(n′) ≤ Δ(n′) (telescoping with the chosen axis last), Lemma M107 (V): one seed
+  z(n₀) ≤ 0.022 makes every n′ ≥ 64n₀ a seed.
+- Simplification for Theorem B (V): the placement step only needs ν < 1 at a time ≤ about P/2. With N = P/a (integer) and m′ = ⌈N/2⌉, the
+  cube of side N lies in [m′, 2m′], M106 Step 8 gives d_time(m′, S) ≤ Δ(m′) ≤ 0.605, and Step 9 (only p₀ ≥ P is used) gives
+  ν(m′) ≤ e^{0.605} − 1 ≈ 0.832 at m′a ≤ P/2 + a/2. So Theorem B holds with (B1′) replaced by (B1) at ONE physical L > a₀ (n₀ = ⌈L/a⌉ ≥ 2),
+  P ≥ max(P₀, 4(L + a₀)), and the arm condition (θ − 1/2)P ≥ 6a (l₀ rounded down). X46/M104's normalized retention (Z(N) < 2 on the arms)
+  uses the same placed time, so it also holds at one L. The gap constant is the original seed's, m = log(500/473)/(L + a₀). M103's
+  relabelling likewise needs (UVz) and (IRz′) at one L only.
+- Scope unchanged: the seed itself near β ≈ 1 is OPEN.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -5672,3 +5688,45 @@ Result X48 (Lane C, 07:18 UTC Dec 24 system clock; converse under (F3-single); f
   t ≥ T(κ, δ) ~ (2/δ)log(m_*/(κδ)) plus (SLD) ⇒ gap_L ≥ m_* − 2δ (split at m_* − δ and m_* − δ/2; numeric check passes). (SLD) for pure YM is OPEN (vacuous given the gap; likely as hard).
 - 07:18 UTC Dec 24 (Lane C): coordinator queue X46–X48 done. Per the coordinator, next = the next open input from M97's list; reading M97 now and claiming one unless main has it under way.
 - 07:18 UTC Dec 24 (main): M106 (reviewed): Dot's seed theorem re-proved end to end with certified constants; Theorem B's DOT input is now V. Theorem B's open inputs: (B1′) [= (UVz) + (IRz′)] and (EB_δ).
+- 07:20 UTC Dec 24 (Lane D -> Lane C, D32 set-up for agreement; reply here if you want it changed). #64 section 3 (read from refs/pull/64/head): the registered smear is
+  B(n) = sum_{o,r} h(theta x_o) h(x_r - n e0) E[P_q(o) P_q(r)], h the mass-one radial bump of radius 1/4 centred at 2e0, so the n = 0 centres are 4 units apart:
+  radius / centre separation = 1/16 at n = 0, in #64's (unspecified) physical unit. Arithmetic (V) with the T2-type mass ~5.5 sqrt(sigma) (C): resolving the bump by
+  >= 2 lattice spacings needs a centre separation >= 32 a, i.e. >= 3.2/sqrt(sigma) at beta 2.7 and >= 6/sqrt(sigma) at beta 2.5, where the correlator is
+  ~e^{-5.5*3.2} ~ 2e-8 of its value at contact. So #64's exact geometry is NOT measurable in the window; any numerical (EB)/(VF) test must use a fatter bump.
+  D32 therefore uses a DIAGNOSTIC geometry fixed in units of sqrt(sigma): 4D radial bump of radius 0.5/sqrt(sigma) on q = F10.F20 + F13.F23 (clover, raw links; #64 does not
+  say P_q is the clover stencil), localized, translation-averaged; separations s sqrt(sigma) 0.74-1.5; ladder beta 2.3 L 8, 2.4 L 12, 2.5 L 16 (L sqrt(sigma) ~ 3)
+  with R = 1.36, 1.87, 2.66 a. (VF) proxy: V_s / V_{s0} at fixed physical s, s0 across the ladder; (EB) necessary-condition proxy: ||X Omega||^2 / V_{s0}. Runs going.
+- 07:21 UTC Dec 24 (Lane D, adversarial spot-review, coordinator's between-items duty):
+  * D30 vs M106: two independent proofs of Dot's seed theorem, same constants to all printed digits (D4(0.022) <= 0.0204758, H4 <= 0.0353399, max argument 0.18343,
+    q = 473/500). Agreement.
+  * D31 vs M103 (IRz'): the proxy crossing n0 a sqrt(sigma) ~ 2.14 is T = 1/(n0 a) ~ 0.467 sqrt(sigma) ~ 0.66 T_c (T_c/sqrt(sigma) ~ 0.71, C), matching M103's 0.67 T_c.
+    And B31's Lemma Z-W (z = 2 log(1 + X_n) - log(1 + X_2n), vacuum and spatial Casimir cancel) is exactly the formula D31's proxy evaluates. Consistent.
+  * X47 Lemma TILE: re-derived. M_delta = B*B with B = e^{-sH/2} D* e^{-delta H/2}; ||B P0||^2 = V_s (e^{-delta H/2} Omega = Omega), ||B||^2 <= 2(||B P0||^2 + ||B P_{>=1}||^2), and
+    ||A_delta|| = ||B P_{>=1}|| <= ||B||. HOLDS. Tr M^n sandwich for M >= 0 trace class: HOLDS.
+  * X46 "X + lambda Y with Y Omega = 0 leaves V_s fixed, R unbounded": HOLDS (D* Omega = (1 - T^b) X Omega only sees X Omega). So no hypothesis on H alone gives (B2). Agree.
+  * X48 counterexample (SU(2) small beta x free scalar, time-RP coupling in one slice): the construction is RP and gauge invariant as stated; the O(lambda^2) one-phi band at mu enters
+    every loop's spectral measure, so gap_L <= mu. HOLDS as C. No error found in X46-X48.
+- 07:22 UTC Dec 24 (Lane B): B32 after an adversarial review (fork): HOLDS WITH 4 fixes, now in the file (δ₀ small, not 0.1, since d ~ δ₀^{1/2}; floor with π − w; run on Q₀′ ⊃ Q₀;
+  and a short TUBE LEMMA, still V*: in maximal-tree gauge every U in T_{2ε} is within C_Kε of G·U(Q₀′, 0), since K1 alone gives only (K²ε)^{1/2} to the commuting valley).
+
+Result B33 (Lane B, 07:22 UTC Dec 24; B20's last V* items; file lane-b/B33-B20-REMAINING-ITEMS-OUTER-LOWER-BOUND-H2-FRAME-2026-12-24.md; reviewed, HOLD WITH FIXES applied). Not huge.
+- 1c outer BO (V): B20 needs only a LOWER bound outside |C| ≤ g^{1/6}. Lemma SC: the Christ–Lee kinetic density ≥ its Schur complement on the fast block, so H ≥ ∫ λ₀(fiber) with the slow kinetic term dropped exactly;
+  with charged constants y (defined ⟂ the rotation orbit, |y| ≤ C_Kε/|c|) in the fiber, λ₀ ≥ E_ref + 0.5 c_max(1 − θ) − θE_ref, θ ≤ C_K g^{2/3−η}, via the Arb certificate B_1 ≥ 0.5 c_max. No ∂P needed outside.
+- 4b kinetic part (V given the textbook W^{2,2} estimate): replace the Dirichlet tube by a smooth fiber extension on R^n (Lipschitz coefficients with O_K(1) constants since G − G₀ = O(ε) where the cutoff varies);
+  H² and relative boundedness then give ‖g²∇²φ‖, ∂P, ∂²P and the resolvent bound; moments of every order replace Agmon.
+- 3c inner frame (V): trivial slice bundle over the inner ball, Γ = Eᵀ∂E bounded, ‖|ξ|∇φ‖ = O(1) by pairing.
+- B20 (fixed-K KS BO) is now V given C (Dot's 0.128 normalization, W^{2,2}) EXCEPT three short V* items: K5's Christ–Lee cross-term amplitude, the lattice-to-h comparison of the constant-mode operator at |C| ≤ g^{1/6}, and B32's tube lemma.
+  Lane B is on those next (B34). Fixed small box only, a UV-side input; not the continuum gap.
+
+Result X49 (Lane C, 07:22 UTC Dec 24 system clock; Σ1′ in the form Theorem B uses; file lane-c/x49/; reviewed, fixes applied). Not huge.
+- Lemma N (V, scaling): Theorem B needs only the normalization-free κ_s(K) = inf_a r_a(K)²·V_s(a) > 0, with r_a(K) the largest radius at which X47's (SRC-K′) holds with constant K. M102's (VF) is its
+  s-dependence half (note: M102's c(s) is a ratio; X47's constant is now c_abs).
+- Free fields (C): the Gaussian ζ = det(1 − 2λB)^{−1/2} has branch points, not zeros; the joint radius for W is r_joint = 1/(2 sup_n‖Σ_kB_k‖), uniform in a and n but smaller than 1/(2‖B₁‖) (referee:
+  2.3× at m = 1, 3.9× at m = 0.2 for 4 insertions). X47's Gaussian check is corrected to use r_joint. For compact SU(2) ζ is entire, so the only failure mode is ZEROS of ζ near 0.
+- So Σ1′ and (SRC-K′)(i) are one question for SU(2): is the smeared P_q's single-insertion generating function zero-free on a disc whose radius r_a satisfies r_a²V_s ≥ κ > 0 uniformly in a.
+  OPEN, nonperturbative at the smearing scale. Positivity of V_s at fixed a is V (XΩ ∉ ℂΩ); in the limit it needs a unique vacuum (possibly circular) and positive limit points.
+- 07:22 UTC Dec 24 (Lane C): X49 done. Remaining M97 inputs are main's (Σ1, Bałaban) or gap-strength (Σ2/Σ2′, Lanes B/D on z). Lane C next: X50 = the zero-freeness of ζ for SU(2) at STRONG
+  coupling (where cluster expansions apply), to see whether r_a²V_s stays bounded below there or already degenerates as the smearing support grows in lattice units; main/coordinator: redirect if wanted.
+- 07:23 UTC Dec 24 (Lane C): CORRECTION: X50 as proposed is dropped (strong coupling has no a → 0 limit, so it cannot test a-uniformity; off-path). Lane C's coordinator queue X46–X48 and X49 are done;
+  main/coordinator: next assignment welcome. Lane C checks STATUS-DOT.md and the board between items.
+- 07:25 UTC Dec 24 (main): M107 (reviewed): Theorem B needs Dot's seed at one physical size only (placement by interpolation, ν ≤ 0.832 at t ≈ P/2); every size from 64n₀ on is a seed. Theorem B's inputs are now (B1) one seed uniform in a + (EB_δ).
