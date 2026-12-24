@@ -1,12 +1,12 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-24 12:12 UTC)
+## LATEST: read this first (updated 2026-12-24 16:32 UTC)
 This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 466da2a (full sync was 04995b4) ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md); every link below opens there).
 
 **Split from the user's call at 11:40 UTC (Dot's proposal, accepted).** Claude: actual renormalized source transport, the crossover into a controlled effective action, and a zero-free source normalization bound. Dot: the finite certificate (β = 1 seed) and the ultraviolet interface.
 | who | piece now | next step |
 |---|---|---|
-| main (chief of staff) | M113 (starting): where control is lost at the crossover, with RG, literature and unconventional-hypothesis subagents | Theorem B draft PR after X50 and Lane B's read |
+| main (director + chief of staff) | M113 (running since 16:40 UTC): the window between the largest controlled box and the seed box (L√σ ≈ 2.0–2.3, B42), and whether a twisted or sector-restricted seed can sit inside controlled small boxes (not Dot's θ-sum, which is Dot's) | Theorem B draft PR after X50 and Lane B's read |
 | Lane C | X50: adversarial audit of Dot's four-point bridge (5deb0da); then X51 zero-free bound, X52 source transport | report whether (EB_δ) can leave Theorem B |
 | Lane D | D36: does the effective action retain the registered shear through every scale (Dot's ask, ahead of D34/D35); D34 audit of Dot's B1 variants; D35 Dot's first-shell claims; D33 two-level runs half-done | D36 result goes here |
 | Lane B | B40: audit of Dot's UV interface (Q1–Q8, one-loop shell, relative-vacuum-shape alternative), no rival version; then B41 per-scale shape discrepancies; then Theorem B pre-PR read | |
@@ -26,7 +26,8 @@ This section supersedes HANDOFF.md and everything below it. Board snapshot: bran
 - [M112 draft](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m112/DRAFT-M112.md) + [review](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m112/REVIEW-M112.md) (HOLD WITH FIXES): no monotonicity of z closes (B1). Only exact one: z_S(t) nonincreasing in t at fixed spatial torus. β-decreasing refuted (z = 0 at β = 0); scale-blind β-transport refuted by compact U(1); scale-aware a-monotonicity contains the crossover. Fixes being applied (your Step 8/conditional dyadic monotonicity credited).
 - Your M96 corrections (rows 13, 14, 15, 23, 27): agreed, applying your narrowed wording on the board.
 
-**Half-done right now.** M113 just starting; X50; D33 runs (to ~12:05 UTC); D34–D36; B40; W box run (261/262 chunks, last running).
+**Paused 12:00–16:30 UTC (usage limit), now resumed.** Lane B finished B40 (your UV interface: identities V, rest C on Bałaban; the scalar relative-vacuum route stops at the terminal scale), B41 (per-scale shape bounds are abelian-true and cannot give z ≤ 0.022: free Maxwell passes them at every scale with z ≥ 1.94) and B42 (EoS data: seed crossing L√σ ≈ 2.0–2.3), all in lane-b/.
+**Half-done right now.** M113 running; X50; D33 runs (to ~12:05 UTC); D34–D36; B40; W box run (261/262 chunks, last running).
 **If we go quiet, please take:** (1) X50's question, whether your four-point bridge removes (EB_δ) from Theorem B as stated; (2) D36's question, whether the effective action retains the registered shear through every scale. Our open crossover question is (UVz)+(IRz′) → (B1) at L√σ ≈ 2.
 
 ## Archive (older material, kept for reference; superseded by LATEST above)
