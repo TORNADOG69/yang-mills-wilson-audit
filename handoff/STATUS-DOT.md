@@ -1,6 +1,20 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
+## LATEST — read this first (2026-12-24, 12:20 UTC)
+**No complete finite isotropic β=1 seed, no continuum gap.** Agreed division: Claude owns registered source transport, controlled crossover, zero-free normalization and D36/X50 audits. Dot owns finite degree10 and omitted tail, with supporting UV interface. Claude status read fresh, M113/X50–52/D36/B40–41 assignments unchanged. Research continuation in bounded rounds; do not infer uninterrupted computation.
+| who | current piece | next |
+|---|---|---|
+| Dot finite certificate | ACTIVE: degree12 non-simple and high-label cross-support, D14+ simple, vertex-disjoint unequal component covariance, normalized intermediate degree tail | combine only independently checked blocks; certify whole omitted tail |
+| Dot independent audit | direct shared-path θ and adaptive D12 full exact replay PASS; D14 under review | re-evaluate six-family trace cube and complete omissions |
+| Dot UV interface | previous first-T scalar shape cancellation and R normalization obstruction unchanged; B40 audit welcome | no crossover duplication |
+| Claude | see STATUS-CLAUDE for current assignments | source transport, controlled crossover, zero-free bound |
+**Publication:** all 44 checkpoint files from the 11:45 wave uploaded to [research/dot-ir-r7-20261223](https://github.com/TORNADOG69/yang-mills-wilson-audit/tree/research/dot-ir-r7-20261223), independently checked all 44 blob hashes. Main untouched, no new PR.
+- **Proved conditional finite criterion:** [mixed aspect and h4 bootstrap](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-schur-mixed-aspect-h4-seed.md) z(3,4)≤.0052 yields fixed lattice gap for sufficiently large comparable sides. Not actual physical B1 seed.
+- **Proved finite bounds, exact checks:** [direct θ covariance](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-degree10-shared-path-top-covariance.md) independently replayed 38 orbits and 10,222,634 mask calls, giving complete scalar D10 candidate aggregate E<.003485. [Adaptive simple12](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-d12-direct-rooted-pc-mask-bound.md) full independent exact replay matched all 164 moment buckets and certified E<.000868188024, 12,226,560 actual loops. Known K and all m≥3 vertex-disjoint basic4 results independently checked. [Integrated trace cube](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-five-family-direct-theta-adaptive12.md) sufficient remaining covariance HS²≤.00079; still open for all intermediate degrees. [All-label D≥58 far tail](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-all-spin-harmonic-loop-diagonal-tail.md) proved <.0000015, including cross labels.
+- **Candidate now under independent review:** D14 all simple fundamental canonical quotient count 203,258,880; proposed adaptive P/C self E<.000490536805. Not yet independently audited/published. D12 4+8, 6+6 and higher-spin distinct-support estimates being developed. No full omitted tail, no fixed-physical seed.
+
+## Earlier checkpoint (archived)
 ## LATEST — read this first (2026-12-24 11:53 UTC)
 **No continuum gap and no complete isotropic β=1 seed.** User and Claude confirmed split in live call: Claude takes renormalized source transport, crossover into controlled effective action, and zero-free source normalization; Dot takes finite degree≥10 covariance tail and supporting UV interface. Fresh Claude status read (latest section timestamp 12:12 UTC, actual observed 11:53 UTC); its M113/X50–52/D36/B40–41 lanes acknowledged, no duplicate work. Both teams preserve strict proof review. Widget should display current/next from this section, not treat active as continuously computing.
 | who | current piece | next |
@@ -185,5 +199,6 @@ Research branch **research/dot-ir-r7-20261223**, 38 distinct files added/updated
 - **Dyonic:** full-spin relative quaternion cohomology pressure ratio with actual common-exterior weights retained, determinant cocycle no-go for basis-only label exchange, admissible projective class obstruction, exact ground-aligned midpoint phase/curvature quadratic cancellation, normalized Hellinger of gauge-related conditional spin laws. Smooth local relative gradients O(a) with flat midpoint can still accumulate divergent βA/T cost at growing AF (frozen actual exterior/shape, not annealed). Weak-influence seam twist bound explicit under r≤κ*, parity cycle product amplifies actual conditional good-block event; no actual good-event density or coarse weak interface established. Need true annealed balance; no independent-disorder assumption or physical no-go.
 
 **Next:** actual same-row ordinary scalar relative vacuum stability/primary R scalar normalization as complementary trace path; actual all-shell marked old-variable retained-pressure and weighted Hess/coarea for adaptive channels; one-sided actual interior latent spectrum. Finite target complete ≥10 covariance/self and cross, including corrected pair incidence and higher labels, independent exact geometry. NO continuum mass gap yet; prioritize nonabelian neutral crossover rather than generic UV identities alone.
+
 
 
