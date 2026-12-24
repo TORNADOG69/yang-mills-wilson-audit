@@ -7,7 +7,7 @@ G = {
  "A7":     ("Arrow 7: uniform-over-characters gap => q (forward lemma)", "V", ["A7u"], "M44,M46"),
  "A7u":    ("gap uniform over #64's characters, stated by the gap theorem", "C", ["A5","A6"], "M46"),
  "A7conv": ("q => shear gap >= -log q/b at every character", "V", [], "X22,X24"),
- "A7p":    ("7': selected character gapped => all characters gapped; FALSE under (K),(M) alone (M85); holds with dense-orbit symmetry", "OPEN", [], "X22,M85"),
+ "A7p":    ("7': inf over phases of the gap > 0; FALSE under (K),(M) alone (M85); sufficient: vacuum uniqueness or dense-orbit symmetry", "OPEN", [], "X22,M85,M90"),
  "STD":    ("shear gap => neutral gap m >= Delta/2: (CR-T+W), Lorentz, OS/LSZ, (IR), (ISO)/(FFA), Arrow 8", "C", ["A8"], "X16,X17,X24"),
  "REG":    ("registered-target conditions: kappa=1 needs Delta_sel < 2m strictly; P0 / T=kappa P change the object", "C", [], "X27,M82,D23"),
  "A8":     ("Arrow 8 (volume = period): (A8a)+(A8b) via Lemma P-inf", "V", ["A8a","A8b"], "X23,M80"),
