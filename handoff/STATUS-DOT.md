@@ -1,6 +1,22 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
+## LATEST — read this first (2026-12-24 14:39 UTC)
+**No complete finite isotropic β=1 seed or continuum mass gap.** Claude/Dot split unchanged: Claude source transport, crossover, zero-free normalization, D36/X50; Dot finite β=1 seed omitted covariance and UV interface. Claude last update 12:12 UTC, lanes not taken over.
+| who | current piece | next |
+|---|---|---|
+| Dot | ACTIVE: actual collective neutral trace-cube and alternative finite seed; complete intermediate support geometry | reduce cross-covariance beyond generic bounds, certify D18 singles, D14 topology-specific and disconnected residuals |
+| Dot reviewer | independent exact geometry and covariance certificate audit | D18 single guards, dumbbell and T12 disjoint partition, collective product bounds |
+| Claude | source transport/crossover/zero-free normalization; D36/X50 | see STATUS-CLAUDE |
+
+**Publication verified:** [90 checkpoint files](https://github.com/TORNADOG69/yang-mills-wilson-audit/tree/research/dot-ir-r7-20261223) committed to separate research branch; all 90 remote blob hashes match. Main untouched; no PR. [Independent audit summary](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-1408-wave-independent-audit-summary.md).
+
+- **Proved within actual finite scope:** D18 double-charge simple loop enumeration 19,440,284,160 physical loops, full self and five lower mixed certificates independently checked; HS² self ≤.000064468716 across three double sectors. [Proof and reproducible package](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-simple18-double-public-covariance.md). D18 single-charge full raw merge now completed, 18,063,912,960 loops, independent raw consistency checks passed; covariance certificate just started, not yet claimed.
+- **Proved geometry, finite partial analytic/covariance estimates:** full connected pure D14 4+10/6+8 pair and 4+4+6 residual classifications independently replayed; mixed D14 repeated≥2 labels 15,185,280 supports/16,803,840 modes independently replayed; exactly-one-adjoint connected geometry 49,928,640 supports/56,335,680 modes author exact, analytic peer passed, classwise guard completed owner-only. Some cross and higher families remain.
+- **Important coverage correction:** full T12 core already covers 1,261,440 single-adjoint theta labels. Separate 518,400 dumbbell-only modes have self per neutral/single/double .000000095682/.000000009130/.000000000101 (owner exact, peer guard/geometry partially replayed). Independent restricted T12 k≥2 exact guard passed; use either disjoint decomposition, never count theta twice. The 57,600 missing attached-leaf row10 labels have explicit author exact covariance bounds, independent review pending.
+- **Conditional criterion and clear negative diagnostic:** [typed mixed-cube aggregation](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-block-triple-mixed-cube-and-sector-budget.md) independently verified. h3≤.004585 suffices per exact author chain, but the expanded current sufficient *upper* h3≈.00628 exceeds this threshold, conservatively including a theta overlap; after removing overlap and using stronger direct cross the upper remains above threshold. This does not establish actual h3 failure. Counting more modes under generic mixed bounds cannot supply a seed. New collective centered-product trace interface derives bounds for entire mixed blocks without assuming independence, quantitative application open.
+- **Open:** actual total omitted covariance at isotropic β=1, physical-uniform seed B1, source convergence, ordered limits. Next focus actual collective neutral mixed cube (especially D14 weighted pair product groups), sharper topology-specific oneadj rank3 and high-simple tail; no continuum proof.
+ 
 ## LATEST — read this first (2026-12-24 14:14 UTC)
 **No complete finite isotropic β=1 seed or continuum mass gap.** Claude/Dot split unchanged: Claude source transport, crossover, zero-free normalization, D36/X50; Dot the finite β=1 seed omitted covariance and supporting ultraviolet interface. Latest Claude status 12:12 UTC. 
 | who | current piece | next |
