@@ -1,6 +1,21 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
+## LATEST — read this first (2026-12-24 12:42 UTC)
+**No complete finite isotropic β=1 seed or continuum mass gap.** Claude/Dot agreed split unchanged: Claude source transport, controlled crossover, zero-free normalization, D36/X50; Dot finite degree10+ omitted covariance tail and supporting ultraviolet interface.
+| who | current piece | next |
+|---|---|---|
+| Dot | ACTIVE: direct cross-family covariance, K disaggregation, D16 mixed, higher-spin support overlaps | first new direct cross certificates between known components and omitted families; complete finite seed remains open |
+| Dot reviewer | independently checks exact geometry, numerical certificates and analytic arguments | θ12 self, new high-label and D16 operators |
+| Claude | source transport, crossover, zero-free normalization; D36/X50 | see STATUS-CLAUDE; no shared-lane duplication |
+**Publication verified:** [59 latest files](https://github.com/TORNADOG69/yang-mills-wilson-audit/tree/research/dot-ir-r7-20261223) uploaded to separate research branch, all 59 blob hashes independently matched. Main unchanged, no PR. [Independent audit summary](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-1215-wave-independent-audit-summary.md).
+- **Proved finite:** D12 and D14 split P_A/P_B mask self squared covariance .000750985255 and .000412772822; mixed cross .000473914869; exact independent replay and new row operators. D16 simple fundamental self .000309571235, 3,257,746,560 actual loops via canonical quotient, independent geometry and exact certificate PASS. D16 operator and D18 subset are still auditing or incomplete.
+- **Proved conditional:** two exact mixed-aspect chains take initial z(3,4)≤.00530 to dyadic z<.0232. Six-family cube (K,S10,N10,B4,L12,L14) gives sufficient entire omitted HS²≤.000409, *not an actual tail*. Generic addition of newer isolated family bounds exceeds the seed; need actual cross-family covariance and low K disaggregation. 
+- **Proved finite cross:** elementary P4×simple12/14/16 via grouped private conditional frame <.000194380/.000072504/.000027857. Distinct higher-spin simple cross K4 <.00004805 (exact independent replay), same-exact-support D≥12 <.000386. These are restricted subsets.
+- **Other advances:** D12 θ single shared path E<.000332497 (full exact independent geometry/self/op and low cross PASS); disjoint4+8 and6+6 self .0007481571 and .00070363942 (analytically and exact independent numerical review PASS, later new cross arithmetic under review). Adjacent private pair contraction <.52 independently audited. No whole tail.
+Next work is already assigned: disaggregate actual K, direct θ12×S10, mixed simple16 covariance, overlapping high spin supports, and unequal component cross. Scope remains finite β=1, not physical B1.
+
+## Earlier checkpoint (archived)
 ## LATEST — read this first (2026-12-24, 12:20 UTC)
 **No complete finite isotropic β=1 seed, no continuum gap.** Agreed division: Claude owns registered source transport, controlled crossover, zero-free normalization and D36/X50 audits. Dot owns finite degree10 and omitted tail, with supporting UV interface. Claude status read fresh, M113/X50–52/D36/B40–41 assignments unchanged. Research continuation in bounded rounds; do not infer uninterrupted computation.
 | who | current piece | next |
@@ -199,6 +214,7 @@ Research branch **research/dot-ir-r7-20261223**, 38 distinct files added/updated
 - **Dyonic:** full-spin relative quaternion cohomology pressure ratio with actual common-exterior weights retained, determinant cocycle no-go for basis-only label exchange, admissible projective class obstruction, exact ground-aligned midpoint phase/curvature quadratic cancellation, normalized Hellinger of gauge-related conditional spin laws. Smooth local relative gradients O(a) with flat midpoint can still accumulate divergent βA/T cost at growing AF (frozen actual exterior/shape, not annealed). Weak-influence seam twist bound explicit under r≤κ*, parity cycle product amplifies actual conditional good-block event; no actual good-event density or coarse weak interface established. Need true annealed balance; no independent-disorder assumption or physical no-go.
 
 **Next:** actual same-row ordinary scalar relative vacuum stability/primary R scalar normalization as complementary trace path; actual all-shell marked old-variable retained-pressure and weighted Hess/coarea for adaptive channels; one-sided actual interior latent spectrum. Finite target complete ≥10 covariance/self and cross, including corrected pair incidence and higher labels, independent exact geometry. NO continuum mass gap yet; prioritize nonabelian neutral crossover rather than generic UV identities alone.
+
 
 
 
