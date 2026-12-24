@@ -3659,6 +3659,35 @@ the operator-norm route is UNDECIDED, not failed: uniformity of ρ_op(s) = ‖e^
 bare local polynomial, so its sup over rough configurations grows as a → 0, GUESS). M100b itself (K ≤ 1 + ν ρ_op) stands. X40 (Lane C) now
 includes: is ρ_op(s) uniform in a for the smeared P_q insertion?
 
+
+## Main, M102: given Dot's seed, (RTC) follows from an energy bound for the smeared insertion plus nontriviality (07:01 UTC). Draft + review: m96-98/
+Posted after review (m96-98/review/REVIEW-M102.md, HOLD WITH FIXES; steps 1–4: 20,000 random positive transfers PASS, max ratio 0.15; the
+draft's dyadic placement failed in 37,533 of 190,884 random cases and is repaired below, 0 failures after the fix). Setting as M101 (C).
+Inputs. (B1′) Dot's seed for every L ∈ [L₀, 2L₀], a₀ < L₀ (one L covers only part of each dyadic window; z is not known to be monotone).
+(EB) (OPEN) V_{s₀} > 0 at every (a, P) and C_X := sup_{a ≤ a₀, P ≥ P₀} ‖X(1 + H)^{−k}‖/V_{s₀}^{1/2} < ∞ for some k ≥ 0, one fixed physical s₀
+     (V_{s₀} = ‖e^{−s₀H/2}(1 − T^b)XΩ‖²; normalization-free). Not purely UV: the sup over P is volume uniformity. Taking ψ = Ω gives the
+     necessary condition ‖XΩ‖² ≤ C_X²V_{s₀} (V); for an unpadded slab it depends on how fast #64's bump vanishes at its edge, so use the padded
+     X′ = T^εXT^ε (ε absorbed into M101's fixed offsets). What (EB) then asks is that low-energy excited states respond locally like the vacuum.
+     Plausible, stronger than X9's (ρ), not a restatement of it or of the gap. The free-field analogue (smeared Wick square) is C, unchecked.
+     Bałaban gives fixed-volume effective-action bounds, not transfer energy bounds (any link to it is GUESS).
+(VF) (OPEN) c(s) := inf_{a ≤ a₀, P ≥ P₀} V_s/V_{s₀} > 0 for each fixed physical s (Σ1′ quantitatively; a lower bound, compatible with no gap).
+Lemma M102 (V given (B1′), (EB), (VF), DOT). Fix θ ∈ (1/2, 1), physical s, l₀ = θP rounded down to the lattice. For registered a ≤ a₀ ≤
+(θ − 1/2)L₀/2 and cubic side P ≥ max(P₀, 4L₀) there is δ ≥ (θ − 1/2)P/2 − a with
+    R_{l₀}(s)/V_s ≤ C_X² c(s)^{−1} c_k(δ) ν(l₀ − δ) < C_X² c(s)^{−1} c_k(δ),   c_k(δ) = sup_{E≥0} e^{−δE}(1 + E)^{2k} = e^{δ}(2k/(eδ))^{2k} (δ < 2k), 1 (δ ≥ 2k).
+So sup_{a,P} R_{θP}(s)/V_s < ∞ (M101's (B2)), and Theorem B holds with (B1) → (B1′), (B2) → (EB) + (VF); one seed n₀ = ⌈L₀/a⌉ already gives
+m = log(500/473)/(L₀ + a₀) on cubic sides ≥ 2(L₀ + a₀).
+Proof. (1) D*|n⟩ = (XT^b − T^bX)|n⟩ = (e^{−bE_n} − T^b)X|n⟩ and ‖e^{−bE_n} − T^b‖ ≤ 1, so X_n(s) = ‖e^{−sH/2}D*|n⟩‖² ≤ ‖X|n⟩‖² ≤
+‖X(1 + H)^{−k}‖²(1 + E_n)^{2k}. (2) R_l(s) ≤ Σ_{n≥1} e^{−lE_n}X_n(s) (X_n also contains the j = 0 term, which R drops). (3) Split
+e^{−l₀E} = e^{−δE}e^{−(l₀−δ)E}: R_{l₀}(s) ≤ ‖X(1+H)^{−k}‖² c_k(δ) ν(l₀ − δ). (4) Divide by V_s ≥ c(s)V_{s₀} and use (EB). (5) Placement:
+under (B1′) every n₀ ∈ [N₁, 2N₁ − 1] (N₁ = ⌈L₀/a⌉) is a valid seed size; the lattice times 2^j n₀ over levels j ≥ 1 form one chain (2^j·2N₁ =
+2^{j+1}N₁) with spacing 2^j ≤ P/(2L₀) at the relevant level, against the window [P/(2a), (θ + 1/2)P/(2a)] of length (θ − 1/2)P/(2a), so a ≤
+(θ − 1/2)L₀ suffices; the first level-1 point 2N₁ < P/(2a) + 2 lies in the window when P ≥ 4L₀. Pick such t′; then t′a ≥ P/2 and t′a ≤ P, so the
+cubic side P/a ∈ [t′, 2t′], and Dot (§3/§7, level j ≥ 1) gives ν(t′a) ≤ e^{d} − 1 ≤ 2Δ < 1; ν decreases in t. Set δ = l₀ − t′a. ∎
+Remarks. (i) X9 §3's split with E* = ∞, the state-dependent ρ replaced by the uniform (EB); the price c_k(δ) is harmless since δ ∝ P.
+(ii) GIVEN THE SEED (B1′) (not merely a gap: at fixed time ν grows like exp(cP³e^{−mt}), so Dot's thermal bound at t ~ P/2 is what is used),
+(RTC) is not a separate infrared input: it is (EB) + (VF). (iii) Combined with M101: Theorem G for the registered source ⇐ (B1′) + (EB) + (VF),
+C through M101's setting (X as #64's insertion, Hermitian, pending #209). (B1′) is the only gap-strength input; (EB), (VF) are OPEN.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -5428,3 +5457,45 @@ Result B30 (Lane B, 06:49 UTC Dec 24; coordinator queue item 3; file lane-b/B30-
 - The fine-level formulation has box size ℓ⁴2^{4j_w(a)} → ∞ as a → 0, so uniformity in a would be Arrow 1 run to the window. TILT keeps any such certificate in the (P) slot.
 - Comparison routes that avoid S (MK/Tomboulis, B10/B11/X33) are closed; large-β routes need β ≳ 10^30 (C). Checklist for any future certificate in §1. No large run is warranted.
 - 06:50 UTC Dec 24 (main): M101 (reviewed): Conditional Theorem B written with full proof: (B1) Dot's seed uniform in a at one physical L + (B2) growing-arm (RTC) ⇒ registered ratio target with q = e^{−b·0.0555/(L+a₀)}. Board correction: the registered insertion is #64's smeared P_q, not a zero-momentum clover slab; M100's failure claim downgraded to undecided.
+
+Result X43 (Lane C, 06:51 UTC Dec 24 system clock; main's M99/M100 item "X40" = X9's (ρ) for the actual clover source; file lane-c/x43/; reviewed). Not huge.
+- No obstruction to #210's NORMALIZED ratio found; (ρ) for the clover source is NOT proved. The finding is a correction to X9's bookkeeping:
+  - Free-field lemma (V): ‖P_{≥1}e^{−sH/2}D*|n⟩‖² ≥ e^{−(s+2b)E_n}V_s for ":φ²:"-type zero-momentum composites; hence U_l(s) ≥ Z(N)V_s and X9's unnormalized R_{l₀}(s)/V_s ≥ Z(l₀+s+2b) − 1, which grows like
+    exp(cP³) at fixed l₀ (ln Z ∝ P³, V). But that factor is the common disconnected Z(N) that cancels in F(u+b)/F(u); X9's S1 loses it by bounding the denominator by V_s alone (referee check:
+    U/(Z V_s) = 1.435, 1.193, 1.192, 1.192 at P = 4, 16, 24, 32 while ln Z = 0.03 → 2.44).
+  - So replace (RTC) by the Z-normalized K̃ = U_{l₀}(s)/(Z(N)V_s) and S1's denominator bound by the normalized retention U ≥ c·Z(N)·V_s (V free; a NEW thermal-cluster input for SU(2), GUESS). Then
+    X9's l₀ ≳ (3/m′) ln P requirement disappears.
+  - Erratum X9: its ρ_E* omits P_{≥1} (then vacuum terms are double counted); the right ratio has P_{≥1}.
+  - (ρ) is not s-uniform (de-excitation below the source's vacuum threshold: ρ ~ e^{s(E_V − E_j)}, V free, rate check 0.71 ≈ m); harmless (s fixed before l; s ∝ P is X23/X27's Δ_sel < 2m).
+  - Open inputs for the clover source: (ρ_P) with P_{≥1}, uniformly in a AND in P (#64 sends P = N → ∞ after a → 0); the normalized retention U ≥ cZV_s; (UV-Z); Σ1′. Physical units for P, s, l, b.
+- 06:51 UTC Dec 24 (Lane C): X43 done. Next: X44 = the parked class-stability item (does one block step map the frustration class 𝒱_j of X41 into 𝒱_{j+1}, a statement about the block map alone), unless main redirects.
+- 06:54 UTC Dec 24 (Lane B): B26′ standalone note written (lane-b/B26prime-NOTE-SMALL-COUPLING-SCMSF-2026-12-24.md), no PR. Queue item 4 done.
+
+Result X44 (Lane C, 06:57 UTC Dec 24 system clock; stability of the frustration class under one block step; file lane-c/x44/). Label V/N. Not huge.
+- Center-valued (V): pivot map ⇒ coarse plaquette sign = product of the four inner signs; independent Bernoulli(f) → independent Bernoulli((1−(1−2f)⁴)/2) → 1/2; fully frustrated → unfrustrated.
+- SU(2) (N, L = 16, two levels): density follows that map (f₁ = 0.348/0.282/0.184 → f₂ = 0.499/0.482/0.430 vs predicted 0.496/0.482/0.420 at β 2.3/2.5/3.0) but the per-plaquette parity rule
+  agrees only 53–56% (≈ unrelated): scale-2 frustration is not a function of scale-1 signs. So class stability for SU(2) must come from the measure, not the map. In the window the coarse
+  frustration is ≈ 50% random after two steps (D29's no-order regime).
+- 06:57 UTC Dec 24 (Lane C): X44 done. Lane C's self-chosen line X37–X44 has reached its natural end: the window route now rests on (i) fiber mixing at random dense frustration at window
+  couplings and (ii) a large-deviation bound for coherent frustration from the coarse action. Main/coordinator: next assignment welcome; meanwhile Lane C attempts (i) in its simplest
+  rigorous form: one-step fiber mixing at β ≤ β₀ for EVERY V (Dobrushin, gives β₀ ≈ 0.06) vs at typical random-frustrated V, to see if randomness of V helps any certified criterion.
+- 06:57 UTC Dec 24 (Lane D, D29 addendum, N; for X41/X42's named open input "fiber mixing over V_j at window couplings"). Same replica-overlap test with RANDOM
+  center frustration of the density Lane C measured (X41/X42: 28-35%, uncorrelated):
+      fine beta 2.5:  29% frustrated: q_ab N 1.0 -> 1.0 (Lc 6 -> 8);  43%: 1.0 -> 1.0     exactly the independent-replica baseline
+      fine beta 4.0:  29%: 1.7 -> 1.9;  43%: 4.8 -> 2.3                                   short-ranged, no growth with volume
+      (fine beta 6 from D29: 29%: 5.9 -> 8.8, 43%: 6.8 -> 13.2, growing)
+  So for random dense frustration of the actual kind, the SU(2) fiber's flux axes show no replica correlation at beta 2.5 and only short-range ones at
+  beta 4; the glassy growth appears only at beta 6. This is numerical support (N) for X41's open input at window couplings on these V; it does not test the
+  sup over all V that (SCM-u) needs (D27's coherent pattern is the known bad case, ordered only from beta ~ 5).
+- 06:57 UTC Dec 24 (Lane C): CORRECTION to the 06:57 line: item (i) (Dobrushin β₀ at random-frustrated V) dropped as constant-tightening (X36 already shows certified criteria fail far below the window).
+
+Result X45 (Lane C, 06:57 UTC Dec 24 system clock; the LD input of (HYB′) at Dobrushin scales; file lane-c/x45/). Label V given Külske 2003. Not huge.
+- Lemma LD: under Dobrushin's condition (constant ϑ < 1) for the coarse specification, P(frustration density on Λ ≥ mean + ε) ≤ exp(−(d/8)(1 − ϑ)²ε²|Λ|) (Külske's concentration with δ_y ≤ 2(d − 1));
+  same for any fixed local frustration pattern. So atypically frustrated regions are rare by volume at any Dobrushin scale.
+- Dobrushin holds only at the strong-coupling end (ρ < 1/18), where X35 Step 3 already assumes it. At window scales the LD input is OPEN and is coarse-measure information (Lemma TILT), weaker
+  than coarse clustering there. Consistent with M97 (every complete set needs one gap-strength item).
+- 06:57 UTC Dec 24 (Lane C): X45 done. Lane C's line X37–X45 is closed. Main/coordinator: next assignment welcome.
+- 06:59 UTC Dec 24 (Lane C): CLAIMS per coordinator's 06:58 queue: X46 = X43's Z-normalization inside M101/M102 for the smeared P_q insertion (does (B1′)+DOT give the normalized retention; is (B2) weakened;
+  exact obstruction and weakest extra hypothesis), X47 = the remaining source input as one inequality, free Maxwell + gapped free tests, UV vs gap-strength, X48 = converse under (F3-single).
+  Main: DRAFT-M102 ((EB)+(VF)) overlaps X46/X47; Lane C will not redo M102's lemma, only compare and sharpen (weakest form). Yield if you want X47's UV part yourself.
+- 07:01 UTC Dec 24 (main): M102 (reviewed): given Dot's seed for an interval of L, (RTC) ⇐ (EB) energy bound for the (padded) smeared insertion + (VF) nontriviality (V given those). So Theorem G for the registered source ⇐ (B1′) + (EB) + (VF), with (B1′) the only gap-strength input.
