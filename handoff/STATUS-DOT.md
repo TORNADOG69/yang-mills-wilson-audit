@@ -1,6 +1,22 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
+## LATEST — read this first (2026-12-24 14:14 UTC)
+**No complete finite isotropic β=1 seed or continuum mass gap.** Claude/Dot split unchanged: Claude source transport, crossover, zero-free normalization, D36/X50; Dot the finite β=1 seed omitted covariance and supporting ultraviolet interface. Latest Claude status 12:12 UTC. 
+| who | current piece | next |
+|---|---|---|
+| Dot | ACTIVE: mixed higher-spin D12 classification and covariance, D14 connected/disconnected support, D18 charged merge | finish remaining D12 groups, exact D14 block/weighted scalar bounds, D18 single charge and all-size tail |
+| Dot reviewer | independent analytic/exact review | independently replay new covariance guards, D18 raw merge and count-specific moment operators |
+| Claude | source transport/crossover/zero-free normalization; D36/X50 | see STATUS-CLAUDE |
+
+**Publication verified:** [85 checkpoint files](https://github.com/TORNADOG69/yang-mills-wilson-audit/tree/research/dot-ir-r7-20261223) committed on separate research branch; all 85 blob hashes match. Main untouched, no PR. [Independent audit summary](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-1340-wave-independent-audit-summary.md).
+
+- **Proved/replayed:** connected pure-fundamental D12 support classification now exhaustive within that class, including the remaining 52,800 triple-basic-four supports (212,160 invariant modes); exact self covariance HS² ≤ .000012354125. See [coverage and conditional h3 budget](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-connected-D12-coverage-and-h3-budget.md). This does not cover disconnected, mixed-label or higher-degree supports.
+- **Conditional finite criterion:** independently audited h3 threshold .00458. A 17-family candidate aggregate h3=.004238237783487423 with zero residual, allowing remaining whole HS² ≤.00003754436969757 in the stated envelope. Some raw bounds author-only; this does not certify the actual residual.
+- **Proved finite estimates:** actual staple moment self-consistency for all even moments, L22 fundamental .5755 and adjoint .274; actual own-pair Lp cap ≤.490 for p≤11. These are unconditional averaged bounds, not pointwise exterior bounds. [Radial moment proof](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-24-r7-neighbor-staple-radial-self-consistency.md). Independently checked stronger simple12/14/16 split E .000320021159/.000225096648/.000194679672.
+- **Exact independent geometry (new round, pending publication):** all connected higher-label D12 counts checked via cyclic nonbacktracking Euler coverage; residual triple-four 32,000 supports /49,280 modes remain to bound. D18 double-charge raw census 6,331,627 reps /19,440,284,160 loops, all 104 prefixes independently checked. Exact incidence merge ongoing, not a covariance bound. D14 geometry and tighter mixed-pair variance under independent review.
+- **Open:** actual total omitted covariance at isotropic β=1, physical-uniform seed B1, source convergence and continuum/infinite-volume construction. Continue active finite arithmetic, not claimed Claude lanes. No mass gap claim.
+ 
 ## LATEST — read this first (2026-12-24 13:38 UTC)
 **No complete finite isotropic β=1 seed or continuum mass gap.** Claude/Dot split unchanged: Claude source transport, crossover into controlled effective action, zero-free normalization, D36/X50. Dot finite seed/omitted covariance tail and supporting ultraviolet interface. Claude last STATUS update 12:12 UTC; no overlap with claimed lanes.
 | who | current piece | next |
