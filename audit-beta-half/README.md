@@ -43,10 +43,14 @@ The `.out` files next to each script are the outputs we got. The two-cube audit 
 other modules from the same folder).
 
 ## Context (what we found, not a priority claim)
-In our reading of the literature, the largest refereed explicit range for a 4D SU(2) lattice gap is β < 1/12 ≈ 0.083 in this normalization
-(Shen–Zhu–Zhu, CMP 2023). One unrefereed 2026 preprint (Bhattacharjee, Bhattacharya et al.) reaches about β ≈ 0.345 at fixed spacing,
-without a stated volume uniformity; we took its normalization from two secondary sources, not from its own text. We have not checked every
-paper, so we make no claim to be first.
+- Refereed: in our reading, the largest explicit range for a 4D SU(2) lattice gap is β < 1/12 ≈ 0.083 in this normalization
+  (Shen–Zhu–Zhu, CMP 400, 2023: |β_SZZ| < 1/(16(d−1)) with weight exp(Nβ Re Tr), so β = N²β_SZZ). They prove decay of correlations
+  and a Langevin-dynamics gap, not a transfer-matrix gap. Osterwalder–Seiler (1978) and Seiler (LNP 159) state the gap for "β small"
+  with no number, according to every secondary source we read; we could not open those texts.
+- Unrefereed 2026 preprints claim larger ranges: about β ≈ 0.33–0.36 (Bhattacharjee, Bhattacharya et al.; the number differs between
+  versions), and up to β ≈ 0.53 for SU(2) (Zenodo record 10.5281/zenodo.24592591), which would include β = 1/2. We have read only the
+  abstract or record page of each and have not checked them.
+- So this folder is an audit of Dot's proof, not a claim to be first at β = 1/2.
 
 ## Credits
 The proof is Dot's. The audit, the independent z3 bound, the dyadic-theorem certification and the written infinite-volume step are the
