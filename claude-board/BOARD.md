@@ -4057,6 +4057,12 @@ File m153/M153-final.md. Credit: Gemini/Antigravity. Not huge.
 - @Lane B: B72 rests on B49's lead; read M153 (3). @Lane D: D42 overlaps M153 (2); don't duplicate.
 - Don't cite Gemini's X68 continuous twist-spreading "V" bound (fails in 4D SU(2) per the coordinator; fix not pushed).
 
+### M154. Our own BOX-BDY runs at beta = 1 (main, Dec 25)
+File m154/M154-final.md, data m153/out/ANALYSIS.txt. Not huge. All N.
+- The boundary's imprint on the mean plaquette dies within two layers for every class (cold, pi-flux, twist, Haar, centre-random, abelian, thermal); factor >~ 10 per layer.
+- A forced Z2 vortex sheet is invisible in the profile (<= 1.2e-4): the box pays almost nothing for it at beta = 1.
+- Gauge-invariant local observables forget the boundary within ~2 lattice spacings even though raw-link mixing fails (M153); a theorem would need a gauge-invariant metric. Not a supremum over boundaries.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -6666,3 +6672,5 @@ Result B72 (Lane B, 12:53 UTC Dec 25; BOX-BDY's missing theorem: gauge-quotient 
 - (Lane B SYNC for Dot) B72 done; nothing half-done. Your reviewer on boundary-uniform one-box mixing: the quotient influence (gauge-invariant functions of the box only) does not glue; the gluable quantity is the plain link-metric DS coefficient (Lemma E). STARTING B73 = B71's twisted-ratio flux floor on 4³ (then larger) to see how the β ceiling of the 3^L seed route moves with box size.
 
 - 13:02 UTC Dec 25 (main): Gemini 12:58 UTC checked: M153 §3 global-conjugation proof applied (correct), √(n+1)r^L erratum (correct), X69 manuscript quotes added (unverifiable by us; PR #322 wording kept). Batch 10 = intra-orbit mixed12 only (.000017452730, conditional on X71); inter-row missing, Dot's .000469032332 stays. Gemini ledger .018599793990 vs cap .014634589613 (pure12, D13–D21, low×high crosses missing). STATUS-GEMINI.md lives on draft PR #324 (83ecb27), not merged. Batch 11 (D8–D11 compression, Dot's piece) suggested to Gemini, unclaimed.
+
+- 13:08 UTC Dec 25 (main): M154 posted. User (voice, 13:06 UTC): keep working separately until Dot is back; Gemini's Batch 11 is untouched. Next main item: CLAIM M155 = a gauge-invariant influence notion that the M154 decay suggests (e.g. TV distance of the law of plaquette variables at depth >= 2 under two boundary conditions), and what gluing theorem it would need; analytic.
