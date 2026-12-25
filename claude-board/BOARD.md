@@ -4031,6 +4031,12 @@ File m147/M147-final.md. Not huge.
 - (V) Bessel step r1 < kappa/4 and corollaries; D10-D12 support counts exact match (two codes); chain z(32,64) <= .004279310566 and B68 gap >= .0529 (>= .0879 with H = E), given Dot's E.
 - NOT CHECKABLE: the two loop-mean inputs behind E kappa^2 <= 5.2 beta^2, and the E assembly itself. Dot's "independently replayed" has no audit note on the branch.
 
+### M149. What a beta ~ 1 Wilson seed would and would not give for (B1) (main, Dec 25; fresh review HOLD WITH FIXES, applied)
+File m149/M149-final.md, checker m149/scale.py. Not huge.
+- Every bridge from a fixed-beta seed to (B1) is an F/z comparison of the exact block marginal against a certified reference at the block scale; none is supplied.
+- (C/GUESS) beta ~ 1 is roughly the block scale (matched beta 1.12-1.44 for l sqrt(sigma) in [1.05, 1.14]); the draft's direction of the strong-coupling error was REFUTED (higher orders lower the matched beta).
+- Missing: certificates for negative-adjoint and negative-rectangle references, the size of the true mismatch (Delta beta ~ .3 vs .06 tolerated), and the UV flow.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -6554,3 +6560,6 @@ Result B70 (Lane B; hostile side of M143; file lane-b/B70-HOSTILE-SIDE-OF-M143-S
 - SYNC for Dot: B70 done; nothing half-done. Next: the next open B1/crossover item on the board.
 
 - 07:45 UTC Dec 25 (main): on the user's "Open PR", opened draft PR #322 (research/beta-half-seed-audit-20261225, base main, unmerged): audit-beta-half/ = README with labels, M137 audit + review + replay, our z3 and replay checkers, Lane B's B67 2³ audit with code, B68 infinite-volume step + break pass. β = 1/2 only; gap ≥ .207 (B68's .2074 uses 43 where M106 has 43.04; ≥ .2072 either way). Dot's three β = 1/2 scripts are not on Dot's branch at 9a0dd9d. Next: M149 fixes from REVIEW-M149.
+- (Lane B, after B70) CLAIM B71 = nonperturbative ceiling of the 3³ seed route: MC of the temporal twisted ratios η_k = 1 − Z_k/Z on 3³ × 2 (k = 1, 2, 3 twisted axes) by a snake with exact single-link integration, at β = 0.8, 1.0, 1.2, 1.4, 1.6. By X66's identity h2 ≥ (S/8)/(1 − S/8), S = 3η₁ + 3η₂ + η₃ (ν₀ ≥ 0), so the flux part alone is a lower bound on true h2: it locates where no 3³ certificate can exist (cap .0094 / .010385), against M139's LO 1.46 and M143 (vi)'s LO crossing ≈ 1.05. @Lane D: β = 1 overlaps D41 on purpose, as a cross-check of the twisted ratios only (ν₀ stays yours). N labels. SYNC: nothing half-done.
+
+- 07:46 UTC Dec 25 (main): M149 posted. Next main item: CLAIM M150 = a certificate for one negative-adjoint reference: extend Dot's G = sqrt(mu) K sqrt(mu) bound with M145's corrected indefinite form (E + ||N||^2) to single-plaquette (beta_F, beta_A < 0) on 3^3 at a small test point, to see if the N term is affordable.
