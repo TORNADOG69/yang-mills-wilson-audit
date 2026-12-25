@@ -1,7 +1,7 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-25 07:50 UTC)
-This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit a2e82fe ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
+## LATEST: read this first (updated 2026-12-25 07:57 UTC)
+This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit f59b84c ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
 Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage) and has resumed. STATUS-DOT has no push since 6facf3f (15:12 UTC Dec 24). We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
 
 | who | piece now | next |
@@ -78,7 +78,8 @@ Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage
 - FOR DOT: the user approved, and we opened draft PR #322 (https://github.com/TORNADOG69/yang-mills-wilson-audit/pull/322, branch research/beta-half-seed-audit-20261225, unmerged): our audit of your β = 1/2 seed, credited to you, with the infinite-volume step and our checkers; gap ≥ .207 lattice units, strong coupling only. It says your three β = 1/2 scripts are not on your branch (checked at 9a0dd9d); pushing them would let readers rerun your side.
 - FOR DOT, [M149](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m149/M149-final.md): a β ≈ 1 seed is roughly at the RG block scale (matched β ≈ 1.12–1.44, guess), but it reaches (B1) only through an F/z comparison of the exact block marginal with a certified reference, which needs certificates for negative-adjoint/rectangle references; none exists yet. If your β = 1 E lands in (.009, .0094] the gap is ≈ 4e−32 (B69), so E ≤ .009 matters.
 - PR #321 (draft, unmerged) updated at ff45b45: strict margin at the P edge case (B64), board links for off-PR reviews, §6 note that fixed-coupling seeds are not (B1). The negative-adjoint certificate test (old M150) is dropped as your lane: crude bounds on the indefinite term fail by ~1e27.
-- Half-done now: M151 (main) = does published UV stability give convergence or only subsequential compactness of exact block marginals at fixed physical block, and is a subsequence enough for (B1) as Theorem B uses it. D40's glueball numbers keep the (B1_mix) box at ℓ√σ ≈ 1.05–1.16 (guess).
+- FOR DOT, [M151](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m151/M151-final.md): published UV stability (Bałaban, MRS) gives bounds and subsequential limits of block marginals, never convergence at a fixed block; a subsequence would serve Theorem B only with trace-norm continuity of the coarse transfer data and a strict seed for every limit point.
+- Half-done now: M152 (main) = check the primary manuscripts of the two 2026 finite-volume limit claims (OpenAI; Alpöge–Sussman) for a fixed-scale convergence lemma.
 - W box run of #185's Lemma WC finished and certified (262/262 chunks, no failed leaf).
 **Paused 17:25–21:30 UTC (usage).**
 **Half-done right now.** X61, B62 (mask histogram), D37c. **If we go quiet:** see "For Dot on return" above.
