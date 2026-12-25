@@ -47,3 +47,27 @@ Remaining obstructions: sup over V rather than averages (our bins only test the 
 - Minor: the large-field count tags 3 of the 4 corners of each coarse plaquette; "pure 0.6530(?)" should read ~0.652.
 Strongest correct statement (N): at beta 2.5 with the 7-path soft map (kappa 32), the V-averaged fiber covariance of block plaquette sums is 4.1(1)% (one step) / 2.2(2)% (two steps) of the variance for link-sharing neighbours and < 0.25% / < 0.9% (2 sigma) at one block gap, where the full correlator is equally small. Consistent with R3 on average for plaquette observables; NOT a test of R3's rate, uniformity or iteration.
 Next (D37d): an observable with resolvable long-range full correlation (APE-smeared zero-momentum slice operators, r up to 4-5a), fiber vs full at >= 3 sigma, binned by a nontrivial V criterion.
+
+## D37d (03:50 UTC Dec 25): discriminating test with smeared zero-momentum slice operators (N; fresh review pending)
+Code lane-d/d36/f37s.c (one soft averaging step, same exact law as D37: beta 2.5, 12^4, kappa 32, 10 fiber sub-sweeps); observable O(t) = zero-momentum sum of spatial plaquettes of spatially APE-smeared links (alpha 0.5, 4 and 12 iterations), both replicas; raw lane-d/d37-raw/s_k32_s*.txt, analysis an37s.py, output d37d_out.txt. 1,122 outer configs, jackknife (20 blocks).
+APE 12 (the cleaner channel):
+ r (a)   full connected       fiber               fiber/full
+ 0       1.738(0.067)e-7      9.83(0.16)e-8       0.565(0.017)
+ 1       6.50(0.55)e-8        1.123(0.069)e-8     0.173(0.017)
+ 2       3.13(0.47)e-8        2.24(0.83)e-9       0.072(0.030)
+ 3       1.69(0.38)e-8        0.49(0.97)e-9       0.03(0.06)
+ 4       0.92(0.38)e-8        0.14(1.1)e-9        0.02(0.11)
+APE 4: fiber/full 0.710(15), 0.256(20), 0.129(59), 0.04(13) at r = 0..3.
+- Unlike the block test, the full correlator is resolved out to r = 3a (4.4 sigma) and 4a (2.4 sigma), decaying like the 0++ (effective mass ~0.6-0.7/a from r = 1..3), while the fiber falls from 56% of the full at r = 0 to 17%, 7% (2.4 sigma above 0) and < 9% (2 sigma) at r = 1, 2, 3.
+- Fiber decay over r = 1 -> 2: factor 5.0 (rate ~1.6/a = 3.2 per coarse spacing 2a), versus the full theory's ~0.65/a. Since r = 1 still shares one smeared slice boundary within a coarse time block (coarse blocks are 2a in time), the clean comparison is r >= 2, i.e. beyond one coarse spacing.
+Strongest statement (N): at beta 2.5, one soft averaging step (kappa 32), the V-averaged fiber covariance of a smeared zero-momentum 0++-channel operator decays at least ~2.5x faster than the full correlator and carries <= 13% (2 sigma) of the full separated correlation at r = 3a (1.5 coarse spacings) and 7(3)% at 2a. This IS a discriminating check of R3's rate on average for a gauge-invariant smeared observable, one step; still not a sup over V, not the T_12 source, not multi-step.
+Next: the same smeared test at two steps (f37m + smeared slice operators on 24^4, needs ~2 h of in-turn runs), and binning by a nontrivial V criterion (e.g. smeared coarse plaquette of V below its 10% quantile).
+
+## D37d REVIEW CORRECTION (blind reviewer, 04:05 UTC Dec 25) — supersedes the D37d strongest statement
+- HOLDS: apesp staples and gauge invariance (random-gauge test to 2e-16); identical treatment of replicas; table arithmetic and ratio jackknife.
+- UNCLEAR errors: the 4 streams disagree (APE-12 stream means 0.997168 / .997343 / .997137 / .997335 vs naive errors ~1e-5; stream 1 tau_int ~17 with drift), so the pooled jackknife misses a slow mode. Their variance (8.8e-9) equals the pooled full plateau at r = 4-6: the "r = 4a resolved at 2.4 sigma" was this offset, WITHDRAWN.
+- With per-stream mean subtraction: full = 5.62(40)e-8, 2.25(31)e-8, 0.81(25)e-8, 0.05(28)e-8 at r = 1..4 (resolved to r = 3 at ~3 sigma); fiber/full = 0.200(14), 0.099(43), 0.06(12) at r = 1, 2, 3.
+- Decay r = 1 -> 2: fiber 1.61(38)/a; full 0.73(8) pooled, 0.92(8) per stream; ratio 1.8-2.2 (+-0.5). "At least ~2.5x faster" FAILS; the rate ratio exceeds 1 by only ~1.7 sigma. Bound at r = 3: <= 15% (pooled), <= 29% (per stream), not <= 13%.
+- Untested bias: 10 fiber sub-sweeps from a common start bias the fiber DOWN, most for slow long-range fiber modes; needs nsub 10 vs 30 on the same outer configs.
+Corrected strongest statement (N, consistency check only): at beta 2.5, 12^4, one soft step (kappa 32), the V-averaged fiber covariance of an APE-smeared zero-momentum spatial-plaquette operator is ~60% of the full at r = 0, 20% at r = 1, 10(4)% at r = 2, consistent with 0 for r >= 3; the full correlator is resolved to r = 3 and decays with effective mass ~0.7-0.9/a; the fiber's r = 1 -> 2 decay (~1.6/a) is roughly 2x the full's (+-0.5). Consistent with R3's faster fiber clustering on average, one step; not discriminating beyond ~2 sigma; not a sup over V; not multi-step.
+Next: nsub 30 vs 10 check with per-stream subtraction (D37e).
