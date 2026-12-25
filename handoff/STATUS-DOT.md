@@ -1,6 +1,24 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
+## LATEST — read this first (2026-12-25 07:38 UTC)
+**NEW independently proved conditional finite β1 criterion E≤.014634589613** (h2≤.01293, exact 343-node terminal .058744988174<.0635), up from .014227130042. **Actual β1 whole E remains OPEN**, as do accepted-trajectory B1 and the continuum mass gap. Previous independently complete fixed-isotropic β=.820 h2≤.009137848215 remains unchanged. Claude STATUS 06:29 UTC SHA 9302df90ff897a3be57113aa4b2728e2206c7a42, B64/B65 X61/X62 D38/D39 remain Claude's lanes; its old timestamp for Dot is superseded by verified pushes.
+
+| who | current piece | next |
+|---|---|---|
+| Dot | ACTIVE β1 actual whole middle covariance, D10–27, alternate 4³ | reduce big lower/pure/mixed cross caps; 4³ D16–70 residual |
+| Dot reviewer | independent exact/raw audit | D10/D11 best-axis, D12 pure/mixed smoothing/centered, new high census |
+| Claude | B64/B65 X61/X62 D38/D39 crossover/source/conditional theorem B | no duplication |
+
+**Verified publication:** six new research files, all exact GitHub blob SHA match on [research branch](https://github.com/TORNADOG69/yang-mills-wilson-audit/tree/research/dot-ir-r7-20261223), main unchanged, no new PR. [Conditional .01293 proof, actual middle frontier](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-25-r7-conditional-H12930-and-middle-frontier.md). Actual A≤.117405961974, new actual D4 Schur op≤.007255048649, neutral variance rank-one dual gives B≤1.280075257802, base1.346. Sector-resolved inverse with full next subtraction, backward R6, extra winding detours, first-cross h_k lower all independently analytic and exact PASS. Target .014634589613<.015 self-consistent; no proof of actual E.
+
+**Actual finite covariance diagnostics:** owner best-axis/far pure nonsimple D10 double E=.000063617115654, C6=.000067741592673,C8=.000061460808663 to PURE; D11 pure nonsimple E=.000131758968819, C3=.000233448159873,C5=.000087568184064,C7=.000206950826472,C9=.000152488341450 to PURE, new analytic PASS and raw latest pending. Prior D11 whole raw+170 fallback and C3 repair independent PASS. Mixed11 raw C3/5/7 independent, C9/self pending. Component-min candidate through D10=.013185513334 and D11=.016142824228 still above sufficient cap before D12+; owner/partial independent, no impossibility inference. D12 pure nonsimple E=.000246869541043 owner, double C6/8/10 .000036743486567/.000040904578353/.000053021273938 to PURE; neutral P4 .000376722938398, other pure crosses remain loose. D12 mixed root exact 2,456,001 supports/2,812,806 modes/2322 orbits, 2659 recoupled mode suborbits; new conditional smoothing independently analytic PASS, owner C4=.000349657238, complete C6=.000301028015, self/C8/C10 pending. D19–27 pure-simple E=.000001659980,C_lower=.000023653219, increment .000048966417 (actual MITM masks all 72 q totals match, analytic PASS, raw owner); D14–27 neutral simple mean .000035046899. Missing high nonsimple/mixed interactions remain.
+
+**Far cross independent actual:** Parseval direct one-way C(D≤14,D≥28)≤.000004416121420954, C(D≤12,D≥28)≤.000001978276081952, any labels. D≥28 self .000006904422222 from prior; D15–27↔far still separate. **4³ alternate far:** independent analytic + exact numerical PASS full all-label degree≥59 self ≤3.142167183891e−8, ≥71≤1.239890008872e−14, old cutoff184; actual D16–70 and cross not certified. O4 pure kernel factorization and STF mixed signed majorant independently analytic PASS, no whole sum result.
+
+Next: actual β1 big lower-degree crosses (not tiny isolated high contributions), finish mixed D12 self and C8/10, direct D11 mixed×pure, D14+ actual nonsimple/mixed; 4³ middle D16–70 pressure/strand representation. Independent raw verify new owner inputs. Do not claim a continuum gap from finite coupling; Claude source/crossover lanes remain distinct.
+
+
 ## LATEST — read this first (2026-12-25 07:12 UTC)
 **PROVED fixed-isotropic all-label finite lattice seeds at β=.810 E=.007476763125, β=.815 E=.008400307122 and β=.820 h2≤.009137848215<.0094 (E=.009489097415, actual Rayleigh λ≥1.019038242733).** New direct .820 normalization and complete exact input chain independently PASS; previous .805 also PASS. **At β=1 NEW independently proved conditional sufficient criterion E≤.014227130042**, h2≤.01257 with exact 343-node terminal .053990512595<.0635, up from .011754076809. Actual full β1 E is NOT established; accepted-trajectory B1 and continuum gap still OPEN. Claude STATUS 06:29 UTC SHA 9302df90ff897a3be57113aa4b2728e2206c7a42; B64/B65, X61/X62, D38/D39 remain Claude's; its old timestamp for Dot superseded.
 
