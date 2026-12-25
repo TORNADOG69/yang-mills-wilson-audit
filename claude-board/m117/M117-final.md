@@ -1,11 +1,11 @@
 # M117: the statement missing between D37c's stop scale and X58's form of the seed, and why it is the crossover (main, Dec 25)
-This is X58 §3's first bullet (there n_c ≈ 11–12 at the β 2.5 spacing) re-run at D37c's stop scale 0.25/√σ, with quantifiers fixed.
+This is X58 §3's first bullet (there n_c ≈ 11–12 at the β 2.5 spacing) re-run at a free block scale l (D37c's stop scale 0.25/√σ was WITHDRAWN by Lane D at 02:42 UTC after review: the block test was a contact term, no measured rate; it is no longer an input), with quantifiers fixed.
 Review: REVIEW-M117.md (fresh adversarial reviewer, HOLD WITH FIXES, all applied). Budgets: budgets.txt. Labels V / C / N / GUESS / OPEN. Not huge.
 
 1. Where the pieces meet (labels as stated). D37/D37c (N: one and two soft averaging steps at β 2.5, averaged over coarse fields,
-   plaquette observable): the per-coarse-spacing fiber decay survives two steps. GUESS: the source part of an RG proof stops at
-   a_K ≈ 0.25/√σ. Uniformity in a and in the coarse field, and D36's R4, R5, are OPEN. "RG-controlled below a_K" is GUESS for the source
-   and OPEN for the seed. Taking X58's block l at a_K is a design choice (C).
+   plaquette observable): the per-coarse-spacing fiber decay survives two steps. GUESS, now WITHDRAWN (02:42 UTC, Lane D review: d=1 was a link-sharing
+   contact term): the source part of an RG proof stops at a_K ≈ 0.25/√σ. Uniformity in a and in the coarse field, and D36's R4, R5, are OPEN. "RG-controlled below a_K" is GUESS for the source
+   and OPEN for the seed. The block l is a FREE PARAMETER of (TERM) (C); §7 shows the statement and its obstruction for every l.
 2. The statement (TERM), aspect k ∈ {2, 4}, thresholds e₂ = 0.022, e₄ = 0.1835.
    Data: a fixed normalized, gauge-covariant block kernel, a product over coarse links, torus-independent and independent of a (D37's
    κ = 32 soft map qualifies); block l(a) = ⌊L/(n_c a)⌋ (X58 fix 1), so the physical block drifts with a by at most one fine spacing and
@@ -17,7 +17,7 @@ Review: REVIEW-M117.md (fresh adversarial reviewer, HOLD WITH FIXES, all applied
             16n_c⁴ ε ≤ e₂ − z_ref (aspect 2) or 128n_c⁴ ε ≤ e₄ − z_ref (aspect 4);
    (TERM-b) z_ref(n_c) < e_k strictly.
    Then (B1-min) (M111 §1) holds uniformly in a ≤ a₀ with L₂ ≤ L (V: Lemma BI + identity (2.1), Theorem X58), and with it Theorem B's
-   conclusion (i); for k = 4 the plumbing (B1₄) ⇒ gap is C (M113 §3). With l_K√σ ≤ 0.25 and L√σ ∈ [1.93, 2.3], n_c ∈ {8, 9, 10}:
+   conclusion (i); for k = 4 the plumbing (B1₄) ⇒ gap is C (M113 §3). At the former choice l√σ ≤ 0.25 and L√σ ∈ [1.93, 2.3], n_c ∈ {8, 9, 10}:
    ε ≤ 3.36e−7, 2.10e−7, 1.37e−7 times (1 − z_ref/e_k) at n_c = 8, 9, 10 (aspect 2; aspect 4 gives 3.50e−7 at n_c = 8, no relief). The
    volume form (32n_c⁴) is redundant, since |e_S − e_L| ≤ osc(e).
    Hidden input (C/OPEN): for (TERM-a) to have a chance uniformly in a, the torus-indexed exact block marginals must converge, at a rate,
@@ -46,3 +46,12 @@ Review: REVIEW-M117.md (fresh adversarial reviewer, HOLD WITH FIXES, all applied
 6. Next falsifiable assignment (replacing the draft's non-executable one). Either (a) a two-replica fiber estimator of the endpoint
    J-divergence density between the exact one-step marginal and an explicit reference (Wilson + rectangle, Schwinger–Dyson fitted as in
    M72b) at β 2.6, against the 7e−7 target; or (b) X58 §6(i): z_ref(4) for an explicit reference by Monte Carlo of the reference alone.
+7. General block scale (added after Lane D withdrew the stop scale; V for the formulas, C for the reading).
+   (TERM) is X58 at any integer n_c ≥ 1 with l(a) = ⌊L/(n_c a)⌋; nothing in §2's logic used 0.25/√σ. The budget is
+   ε(n_c) = (e_k − z_ref)/(16n_c⁴) (aspect 2): n_c = 1, 2, 3, 4, 6, 8 give 1.4e−3, 8.6e−5, 1.7e−5, 5.4e−6, 1.06e−6, 3.4e−7 (× (1 − z_ref/e_k)).
+   - n_c = 1 is the seed itself (TERM-b is (B1) on the box, TERM-a asks S_ref to be the exact box marginal to 1.4e−3 per site uniformly in a).
+   - Small n_c (block l√σ ≈ 0.7–2): (TERM-b) is a small finite system, but the block sits at or past the crossover, where the exact
+     marginal is nonlocal and strongly coupled; matching it to 1e−4–1e−5 per site by an explicit action is the crossover problem.
+   - Large n_c (block l√σ ≲ 0.25): the block coupling is smaller, but the budget falls as n_c⁻⁴ and (TERM-b) is a large O(1)-coupling system.
+   The trade-off has no window where both halves are known to be controlled (C/GUESS): the obstruction survives for every stop scale.
+   What D37c's withdrawal changes: no measured scale now supports placing the block anywhere; n_c is a pure design choice.
