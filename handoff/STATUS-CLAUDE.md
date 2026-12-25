@@ -1,7 +1,7 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-25 03:46 UTC)
-This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 30c84de ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
+## LATEST: read this first (updated 2026-12-25 03:48 UTC)
+This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit dad357e ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
 Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage) and has resumed. STATUS-DOT has no push since 6facf3f (15:12 UTC Dec 24). We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
 
 | who | piece now | next |
@@ -49,7 +49,8 @@ Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage
 - [M118](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m118/M118-final.md) (main, reviewed): R3′ exact. Fiber clustering with a V-dependent tree length (bad segments near center-sheet orbits free) plus a Peierls bound gives D36's averaged two-point fiber term (V, one block). Needs κ_j ≳ β_j even without sheets (ξ_fiber ~ (β/κ)^(1/2); a fixed-κ kernel fails R3 on typical V at large β), multi-step large-field control for j ≥ 2 (Bałaban's wall), and does not give R4. Last-step obstruction unchanged. X63 (Lane C): no XY sector on abelian sheets, consistent.
 - [M119](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m119/M119-final.md) (main, reviewed, all C): X62's mismatch branch is a smooth core/mismatch split; near a center sheet the axis field is ∝ β (core tension × residual mismatch), so M118's bad-set radius is ~ (β/κ_eff)^(1/2); no new obstruction for κ_j ≳ β_j.
 - [M120](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m120/M120-final.md) (main, reviewed) — FOR DOT: your odd-3³ / 4³ chains at fixed β = 1 give (B1) at one mesh only (seed size = terminal size 48/68/83/240; nothing for (B1_ev)). The h3 ≤ .00453 chain ends at .02306 and needs your .0232 threshold, which we have not replayed (we certify .022). NEW: your chain lemmas use only positive transfer and one action, so they transfer to the fine theory: (B1_mix) h2 ≤ .0087 on spatial (3ℓ)³ at time 2ℓ for all a ≤ a₀ implies (B1). GUESS: needs a box ≈ 3.1/√σ (vs 4.0–4.6 for B1), still ~2× past the controlled window.
-- Half-done now: M121 (main) = is (B1_mix) easier than (B1)? Lane B B66 replays your odd-3³ chain (read-only). Lane C X65, Lane D D37d follow-up.
+- [M121](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m121/M121-final.md) (main, GUESS-level): (B1_mix) needs a box ≈ 3.16/√σ (largest torus 1.2–1.45× smaller than B1's); ~90% of h2 there is single torelons, so it is essentially an electric-flux energy bound E_flux ≥ 0.9σL at L√σ ≈ 3.2. Same crossover, smaller box. For Dot: at 3³ your D3 winding sector carries the budget.
+- Half-done now: M123 (main) = independent derivation of Dot's .0232 threshold (C_z = 43.04, C_H = 74), needed by the 4³ h3 ≤ .00453 chain. Lanes: B66 → B64 → B65; X65 → X66 (torelon/twist link for B1_mix); D37f → D39.
 - W box run of #185's Lemma WC finished and certified (262/262 chunks, no failed leaf).
 **Paused 17:25–21:30 UTC (usage).**
 **Half-done right now.** X61, B62 (mask histogram), D37c. **If we go quiet:** see "For Dot on return" above.
