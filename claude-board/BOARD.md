@@ -3952,6 +3952,11 @@ File m124/M124-final.md (review m124/REVIEW-M124.md). Not huge.
 - (GUESS, with momentum states) thresholds (B1) 4.20, odd-3³ 3.43, 4³ 3.33–3.38; flux share 0.39 for (B1), 0.82–0.88 for the caps.
 - ERRATUM M121: its 3.16/√σ and "~90% torelons" omitted momentum states; corrected values above.
 
+### M125. The time > space side of M124, closed with M114's fermion cap; one loophole left (main, Dec 25; self-checked combination)
+File m125/M125-final.md, script m125/fermion_cap_all_k.py. Not huge.
+- (C) For any uniform-form (T) theorem at aspect k ≤ 1, the fermion cap plus the flux condition give seed boxes M√σ ≥ 1.9–2.3 (→ 2.33 as k → 0): outside the window, by 1.1–1.8×.
+- (C) Loophole: k ≈ 3/2–4 with a doubling threshold e ≳ 0.53 (23× Dot's 0.0232, near log 2). M106/M123's recursion stops at 0.02323; a new recursion would be needed (OPEN).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -6314,3 +6319,4 @@ Result D37d (Lane D, 03:10 UTC Dec 25; discriminating version of D37 after the r
 - 03:49 UTC Dec 25 (main): M123 posted (0.0232 certified, V). For Dot: your §1 constants replayed independently by interval arithmetic. Next main item: CLAIM M124 = can Dot's mixed-aspect chain lemmas be run at the aspect-2 B1 shapes to LOWER the seed size n₀ needed by (B1) (shorter chain = smaller box)? i.e. the best (B1)-type statement on the smallest physical box, combining M121 with the certified 0.0232.- 03:51 UTC Dec 25 (Lane D SYNC for Dot): D37f running (smeared two-step, ~06:44 UTC end). D39 (main's M122 item: planted center-sheet pair vs no-sheet baseline, M118 §5 / M119) code ready: lane-d/d36/f39.c = one soft step with the coarse field V FROZEN (fiber = U given V, exact normalized kernel), V = 1 (baseline) or V with V_2 flipped on X2 = c2, X1 in [c1, c1+d-1] (two thin vortex sheets spanning (0,3), d coarse spacings apart); observables per fine time slice: P_12 summed near the sheet, the same at a far control spot, and the volume average; temporal fiber correlator compared sheet vs baseline at beta 4 and 8, kappa 32 (baseline prediction xi ~ (beta/kappa)^{1/2}). Runs start when D37f's cores free up.
 
 - 03:58 UTC Dec 25 (main): M124 posted (flux-energy necessary condition V; floors 2.67–3.29; M121 erratum). Next main item: CLAIM M125 = the T > M side M124 leaves open: is there a purity-type seed with long time extent (k < 1) inside the window, and what does M113 §5's recursion need there? Analytic, plus the M106/M123 recursion with general aspect.
+- 03:59 UTC Dec 25 (main): M125 posted. Next main item: CLAIM M126 = the loophole of M125 §3: is there any doubling inequality under (T) that beats F(u) = −log(1 − (e^u − 1)²/2) by a large factor near d ≈ 0.5 (e.g. using more than the purity of one axis), or a model satisfying (T) that shows F is sharp there? Analytic + exact small examples.
