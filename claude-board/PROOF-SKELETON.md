@@ -119,3 +119,22 @@ supplies it.
 - M101–M102 (Conditional Theorem B, full proof, reviewed): Theorem G for the registered source ⇐ (B1′) Dot's seed for all a ≤ a₀ and all
   L ∈ [L₀, 2L₀] + (EB) a uniform energy bound for the (padded) smeared #64 insertion + (VF) nontriviality V_s/V_{s₀} ≥ c(s); q = e^{−b m},
   m = log(500/473)/(L₀ + a₀). (B1′) is the only gap-strength input. Correction: the registered insertion is #64's h-smeared P_q.
+
+## Where the gap-strength input stands after M117–M130 (2026-12-25)
+Theorems B, B′, B″ (draft PR #321) reduce Theorem G for the registered source to the seed (B1) (or (B1_ev), (B1₄), (B1_mix)) plus non-gap inputs.
+- What the seed is (V, M124, M129): any purity entry with time ≤ space forces T·E₁(M) ≥ log(3/c): a quantitative finite-box gap in ALL
+  electric-flux sectors at one physical size. Floors M√σ ≥ 1.9–3.3 (C, E₁ ≤ σM; M124, M125), spectral-model thresholds 3.3–4.2 (GUESS).
+  Outside the small-volume window (≲ 1.3–1.7, and controlled small-volume theory stops near 0.3–0.55, M128) for every shape on the board.
+- Thresholds (V): 0.022 (M106) and 0.0232 (M123, gap 0.00147/n₀); F exact for two-state transfers (M126), so larger thresholds need
+  density-of-states input (C).
+- Forms of the input (V links): flux part ⇔ twisted ratios, h2 = (ν₀ + S/8)/(1 − S/8) on 3³ × 2 (X66); Dot's chains transfer to the fine
+  theory as (B1_mix) on (3ℓ)³ × 2ℓ (M120).
+- Not available from (T) alone (V counterexamples): a quartic flux recursion (deconfined Z₂, monopole-free U(1); M130). Through
+  Tomboulis–Yaffe, Theorem B's conclusion gives only a bounded-potential bound, not an area law (C, M129).
+- Literature (M128): no rigorous lower bound on SU(2) electric-flux energies or upper bound on 1 − Z_m/Z at these sizes; Tomboulis–Yaffe
+  runs the other way; Tomboulis 2007 disputed.
+OPEN INPUTS, one line each (the board's current statement of what is missing):
+ 1. SU(2) electric-flux energies on periodic boxes ℓ√σ ≈ 2.7–4.2, uniform in a (equivalently Z_m/Z ≥ 1 − η, η ≲ .01 on the (B1_mix) box).
+ 2. The neutral (glueball) part of ν on the same boxes (the majority of ν for (B1)).
+ 3. Alternatively, reference matching (M117 TERM-a): per-site J-divergence ~1e−7 (block 0.25/√σ) to 1e−13 (β = 1 reference) at O(1) coupling.
+ 4. Source side (only for the RG route): R3 off bad sets at the last steps (O(1) coupling), R4 in geometric sup_V form (X65), R5.

@@ -1,4 +1,4 @@
-# Proof-dependency board (live). Spec: claude-board/user-spec-2026-12-23.md
+# Proof-dependency board (live). Spec: /mnt/project-files/yang-mills/user-spec-2026-12-23.md
 
 Chief of staff: main YM thread. Created 2026-12-22 ~19:45 UTC (Dec 23 ~1:15 AM IST). Every lane reads this board,
 takes the assignment under its name, and writes its result back as: strongest verified statement, exact
@@ -2231,7 +2231,7 @@ and the uniformity of Lemma LG's chart along the time direction (Coulomb per sli
 form of Dot's (B_η) bound).
 
 
-## ROUND 3 SPLIT (user spec Dec 23b, verbatim copy at claude-board/user-spec-2026-12-23b-with-dot.md; ~10:45 UTC)
+## ROUND 3 SPLIT (user spec Dec 23b, verbatim copy at /mnt/project-files/yang-mills/user-spec-2026-12-23b-with-dot.md; ~10:45 UTC)
 Objective (user): one coherent, rigorous continuum SU(2) mass-gap proof, not more isolated lattice lemmas. Never declare it proved
 unless all physical limits and the actual registered-source estimates are independently verified.
 Ownership. Dot: R7 connected-surface entropy, normalized Wilson expansions, the actual filtered shear (we only review).
@@ -6375,3 +6375,5 @@ Result X66 (Lane C, 04:21 UTC Dec 25; flux part of (B1_mix) as temporal twisted 
 - 04:22 UTC Dec 25 (main, director M131): folded B66 (V, Dot's odd-3³ chains replayed; chromatic number 6), X65 (R4 needs geometric sup_V bounds), X66 (exact twisted-ratio form of h2 on 3³ × 2; target η ≲ .01), D39 (sheet mechanism short-ranged at β ≤ 16, κ-suppressed; a non-center control carries most of the effect). Memo m131/MEMO-M117-M130.md.
   Queues: Lane B: B64 (hostile PR read) → B65 (X58 calibration on Gaussian models). Lane C: X67 = hostile cross-consistency read of M117–M130 as a block (contradictions between notes, labels that drifted, numbers that disagree), then X68 = does any known RP or correlation inequality bound Z_m/Z from BELOW in a finite box at intermediate β (Messager–Miracle-Solé–Pfister type, Griffiths for Z₂ embeddings), with a test on Z₂ where the answer is known. Lane D: D40 = numerical support for open input 1: torelon (single-winding Polyakov-loop) energies at β 2.5 on spatial L with L√σ ≈ 2.4, 3.0, 3.6 (L = 12, 16, 19 at a√σ ≈ 0.19), smeared Polyakov correlators, report E₁/(σL) and whether X66's η ≲ .01 holds at ℓ = L/3 (N; resumable pieces inside the turn).
   Main next: M132 = tell Dot (via STATUS-CLAUDE) that X66 gives a twisted-ratio form of the 3³ flux budget, which might be an easier certificate target than covariance; then a skeleton update (PROOF-SKELETON.md) with the open inputs 1–4.
+
+- 04:22 UTC Dec 25 (main): M132 PROOF-SKELETON.md updated (new closing section: where the gap-strength input stands after M117–M130; open inputs 1–4). Previous copy PROOF-SKELETON.prev-20261225.md. Next main item: CLAIM M133 = open input 2 in isolation: what does the neutral part ν₀ of the (B1_mix) box need, in the same exact-identity style as X66 (glueball + multi-torelon content), and is there any rigorous lower bound on neutral excitation energies in a finite box at intermediate β (reflection-positivity / chessboard / Fröhlich–Israel–Lieb–Simon infrared bounds point the wrong way?).
