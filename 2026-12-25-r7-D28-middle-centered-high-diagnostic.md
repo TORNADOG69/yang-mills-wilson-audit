@@ -1,0 +1,9 @@
+# Updated 4³ fixed-coupling purity diagnostic with D28 middle and centered D14 frames
+
+**Conditional arithmetic, not a finite seed.** The distinct charge-resolved D28 bivariate LP certificate and independent integer dual checks lower the actual pure simple≥20 envelope per charge to [.002652719750,.003932845088,.003911000514,.002766712104]. Huge D28 raw enumeration is owner exact only; D22–D26 raw and W9 independent exact PASS. The one-sided arbitrary-support trace caps and full weighted Schur output independently replay; use R_d only for d=4..18, never extrapolate. New actual K–middle C,p,q caps, centered high D14 and cross estimates enter only this diagnostic, with independent status as recorded in the individual proof notes.
+
+Centered D14 mixed/pure original frame groups have improved E, operator, K cross and mixed-cube caps. Full Q grid certificates independently replayed by integer polynomial arithmetic (not independent raw Q geometry); L core and incidence independent raw matching. The actual C(K,G) for G=middle simple≥20 now uses direct simple low cross plus raw four-pair trace and actual residual high-spin subgroup, owner exact. K and S10 are distinct; K–middle caps are not assigned directly to K+S10. All direct middle D14 cross caps used here refer to the named actual D14 group, not arbitrary high modes; repeated mixed p=Tr(A²B), q=Tr(AB²) orientation is explicitly coded.
+
+Exact conditional typed aggregation (check_r7_h3_D28_centered_high_candidate.js):
+- included 32 lower grouping families only (missing tail set to zero): h3 upper .003654457272109153 versus sufficient .004585, generic whole remaining HS² allowance .000351409316063.
+- add current pure simple≥20 envelope and known direct cross: h3 upper .009780686026302065, fails sufficient threshold. This is not an actual lower bound or proof of failure. Still other high representations and supports omitted. No actual full finite seed, B1, or continuum statement.

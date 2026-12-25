@@ -1,0 +1,76 @@
+# Periodic isotropic β=1 3³ degree-six double-charge full frame
+Status independent analytic and exact replay PASS (reviewer 03:24 UTC). Conditional on prior 3×3 reference transfer with r0≤.038612, single charge rq≤.027419, double rd≤.007868, h3≤.000726, vacuum-reference norm δ≤.0201. This is full D6 double-charge sector but not full D6 neutral or finite seed.
+
+Geometry: for q=(1,1,0) (rotate for others), 126 simple loops, all in xy planes, 42 per z. Each length-six double-winding simple loop must take three x and three y steps; no z steps possible. Additional two length-three winding rings along x and y: 81 pairs, 54 in distinct z slabs (disjoint), 27 in same z plane meeting at one vertex. For disjoint pairs normalized function W_x W_y. For shared vertex define A,B holonomies based there, F0=χ(A)χ(B), F1=(2/√3)(χ(AB)−χ(A)χ(B)/2)=−4/√3 a·b using unit quaternion vectors. Haar A,B independent, χAB norm1 and overlap F0/χAB=.5, so F0/F1 orthonormal. Both multilinear in each link fundamental, sup4 and 2.31. Hence 108 pair features plus126 simple =234. No adjoint-only support carries double center charge. Distinct charge blocks orthogonal exactly. All means zero.
+
+2D plane reference: staple ≤2, r1(2)<.433, r2(2)<.133746. In any shared winding pair choose all three x links plus the y edge between the other two y rows, which does not share any plaquette with selected x-links. This mask conditional product Haar law yields product F0² expectation ≤(1+3r2³)(1+3r2)<1.5. F1²=(16/3)(a·b)² as function A has Haar value (4/3)|b|², and remainder purely spin1 (degree2) with sup≤4|b|²≤4. Conditional x convolution contracts this remainder r2³. Since E|b|²≤(3+3r2)/4, F1²≤1+r2+4r2³<1.5. For simple marks χL reference raw second ≤1+3r2^k with private mask size k. For two marks A,B multilinear on each support, reference covariance=raw correlation bounded by min(M_A M_B r1^kΔ, M_A sqrt(V_B) r1^kA, M_B sqrt(V_A) r1^kB, sqrt(V_A V_B)). k from exact MIS of private links with no plaquette conflict; integration of each selected link multiplies fundamental matrix by at most r1 times unit transporter. Vref pair≤1.5, simple Vref above. This applies to shared F1 as multilinear spin function, not trace of a simple loop. Same-plane reference absolute row bound and exact HS sums computed from 42 X simple and18 Y pair features. Ground state frame perturb D_X≤2√42 δ, D_Y≤δ sqrt(sum M_Y²). Vacuum Gram HS change ≤||X||op||D_Y||HS+||Y||op||D_X||HS+||D_X||HS||D_Y||HS. Same for self. Thermal finite h3 perturb HS ≤2h3 sqrt(sum M_X² sum M_Y²) by probability mixture. Multiply by three planes and r1_hi^12.
+Same plane results: E_X=.00003371669407695344, C_XY=.000019779229999610254 one-way, E_Y=.000014659529292018344.
+Separated X/X planes: charged double mixed vacuum ≤(rd+rd²)*1.4 (single mark vacuum raw bound by actual finite private variance and h3 or reference plus δ), all-Q ≤4h3. Eother .00000007658538514.
+Separated X/Y: if Y shared plane distinct, double charged two mark transfer with vacuum norm≤sqrt(1.4)M_Y; upper (rd+rd²)sqrt(1.4)M_Y+2 M_Y h3. If split pair has one line in X plane, combine multiplication at that slab (sup4), other line vacuum norm≤1.05; single charge mixed ≤(rq+rq²)4*1.05+8h3. If all three planes distinct, charge pattern double/single/single, at most one vacuum transfer; three placements sum≤8(rq²+2rq rd), all-Q≤8h3 via Schatten Hölder. Take min local private mask actual 3D bound, including one-sided conditional Cauchy as above with actual crude V<=sup². Exact separated C=.0000028069862 one-way.
+Y/Y outside same plane: if both shared on distinct planes, mixed ≤(rd+rd²)*1.71 (vacuum ≤sqrt1.5+4δ each), all-Q≤M_A M_B h3. Shared plus split: if shared slab joins one line, combined vacuum norm≤2(sqrt1.5+4δ)<2.62, other line norm1.05; mixed single transfer plus all-Q. If both split and three slabs distinct with one shared mark group carrying double charge, use one vacuum placements sum M_A M_B(rq²+2rq rd) and all-Q. If both split in same two slabs and layout same, each combined mark neutral W W'; same-line vacuum expectation≤1.083, different-row ≤.098 from exact 2D reference winding norm²≤1.000005324 and off≤.014050687, pert bound 2δ||WW'u||+4δ²≤.0821 (||WW'u||≤2 sqrt(1.000005324)). Vacuum feature norm≤2*1.05=2.1, so trace upper product neutral means+(r0+r0²)*4.41+16h3. Reverse layout combined marks double charged, use rd+rd² same norm prod. If three slabs with shared slab same-axis pair neutral, two vacuum placement leaves one rq excited bridge and neutral mean μ, ≤|μ| rq *1.103 (line vac norm product); one vacuum placements ≤16(2r0 rq+rq²); all-Q≤16h3. If three slabs shared marks different axis, all charge nonzero case. In all cases local absolute mask bound can be min'd. Gives E_Y other=.000006107026942864076. 
+Final per charge E=(E_Xsame+E_Xother)+(E_Ysame+E_Yother)+2(C_XYsame+C_XYother) <.000099732269. Three charges total<.000299196807. Exact arithmetic below includes diagnostic older caps before refined sameplane (not used). No neutral charge or whole finite seed claim.
+
+```js
+const id=(x,y,z)=>((x+3)%3)+3*((y+3)%3)+9*((z+3)%3),xyz=v=>[v%3,Math.floor(v/3)%3,Math.floor(v/9)],adj=Array.from({length:27},()=>[]),E=[];
+for(let v=0;v<27;v++)for(let a=0;a<3;a++){let p=xyz(v);p[a]++;let w=id(...p),i=E.length;E.push([v,w,a]);adj[v].push([w,i,a,1]);adj[w].push([v,i,a,-1])}
+let all={};
+for(let L=3;L<=6;L++){let out=[];for(let v=0;v<27;v++){function rec(w,path,es,disp){if(path.length===L){for(let [u,e,a,d]of adj[w])if(u===v&&path[1]<w){let D=disp.slice();D[a]+=d;let q=D.reduce((q,x,i)=>q^((Math.abs(x/3)%2)<<i),0);out.push({path,es:es.concat(e),q})}return}for(let[u,e,a,d]of adj[w])if(u>v&&!path.includes(u)){let D=disp.slice();D[a]+=d;rec(u,path.concat(u),es.concat(e),D)}}rec(v,[v],[],[0,0,0]);}all[L]=out}
+const count=(a,f)=>a.reduce((s,x)=>(s[f(x)]=(s[f(x)]||0)+1,s),{});for(let L in all)console.log("degree",L,count(all[L],x=>x.q),all[L].length);
+let p=[];for(let i=0;i<all[3].length;i++)for(let j=0;j<i;j++){let a=all[3][i],b=all[3][j];if(a.es.some(e=>b.es.includes(e)))throw Error("3 lines shared edge");p.push({q:a.q^b.q,common:a.path.some(v=>b.path.includes(v))})}
+console.log("D6 two line pairs",count(p,x=>x.q+";"+(x.common?"shared":"disjoint")));
+const Q=10n**24n,ce=(a,b)=>(a+b-1n)/b,P=x=>{let[a,b=""]=String(x).split(".");return BigInt(a||"0")*Q+BigInt((b+"0".repeat(24)).slice(0,24))},mul=(a,b)=>ce(a*b,Q),pow=(a,n)=>{let p=Q;while(n--)p=mul(p,a);return p},num=x=>Number(x)/Number(Q),root=a=>{let l=0n,h=Q;while(h*h<a*Q)h*=2n;while(h-l>1n){let k=(h+l)/2n;if(k*k>=a*Q)h=k;else l=k}return h},min=(...x)=>x.reduce((a,b)=>a<b?a:b),sq=x=>mul(x,x);
+let key=(a,b)=>Math.min(a,b)*27+Math.max(a,b),idx=new Map(E.map(([a,b],i)=>[key(a,b),i])),bm=e=>1n<<BigInt(e),mask=es=>es.reduce((m,e)=>m|bm(e),0n),cf=E.map((_,i)=>bm(i));
+for(let v=0;v<27;v++)for(let a=0;a<3;a++)for(let b=a+1;b<3;b++){let x=xyz(v),y=x.slice(),z=x.slice(),w=x.slice();y[a]++;z[b]++;w[a]++;w[b]++;let u=id(...y),t=id(...z),q=id(...w),es=[[v,u],[u,q],[q,t],[t,v]].map(([r,s])=>idx.get(key(r,s))),m=mask(es);for(let e of es)cf[e]|=m}
+let memo=new Map;function mis(m){if(!m)return 0;let z=memo.get(m);if(z!==undefined)return z;let e=m&-m,i=e.toString(2).length-1;z=Math.max(mis(m^e),1+mis(m&~cf[i]));memo.set(m,z);return z}
+for(let l of [3,4,5,6])for(let a of all[l]){a.mask=mask(a.es);a.k=mis(a.mask);a.V=Q+3n*pow(P(".341953"),a.k);if(!a.q&&l===4)a.V-=4n*(P(".24019")**2n/Q);}
+let att=Array.from({length:13},(_,k)=>pow(P(".658048"),k));
+function cov(a,b){if(a.q!==b.q)return 0n;let x=a.mask&~b.mask,y=b.mask&~a.mask,z=x|y;return min(mul(a.V,b.V),sq(4n*att[mis(z)]),4n*mul(sq(att[mis(x)]),b.V),4n*mul(sq(att[mis(y)]),a.V))}
+let perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],ts=[];for(let p of perms)for(let g=0;g<8;g++)for(let t=0;t<27;t++){let sh=xyz(t),f=v=>id(...p.map((a,j)=>sh[j]+((g>>j)&1?-1:1)*xyz(v)[a])),z=E.map(([u,v])=>idx.get(key(f(u),f(v))));ts.push(z)}
+let seen=new Set,rep=[],lookup=new Map(all[6].map(x=>[x.mask,x]));for(let a of all[6]){if(seen.has(a.mask))continue;let m=new Set(ts.map(z=>mask(a.es.map(e=>z[e]))));for(let k of m){if(!lookup.has(k))throw Error("orbit");seen.add(k)}rep.push({a,n:m.size})}
+let self=[0n,0n,0n,0n],cross=[0n,0n,0n,0n];const pop=x=>{let n=0;while(x){x&=x-1;n++}return n}
+for(let {a,n}of rep){let c=pop(a.q);self[c]+=BigInt(n)*all[6].reduce((s,b)=>s+cov(a,b),0n);cross[c]+=BigInt(n)*all[4].reduce((s,b)=>s+cov(a,b),0n)}
+self=self.map((x,k)=>num(mul(pow(P(".2402"),12),x))/([1,3,3,1][k]));cross=cross.map((x,k)=>num(mul(pow(P(".2402"),10),x))/([1,3,3,1][k]));console.log(JSON.stringify({reps:rep.length,self,cross}));
+function thin(a,i){let cs=new Set(a.path.map(v=>xyz(v)[i]));if(cs.size!==2)return null;let lo=[...cs].find(x=>!cs.has((x+2)%3)),hi=(lo+1)%3,te=a.es.filter(e=>E[e][2]===i),x=a.es.filter(e=>E[e][2]!==i&&xyz(E[e][0])[i]===lo),y=a.es.filter(e=>E[e][2]!==i&&xyz(E[e][0])[i]===hi);if(te.length!==2)return null;let uu=te.map(e=>E[e].slice(0,2).find(v=>xyz(v)[i]===lo)),U=xyz(uu[0]),V=xyz(uu[1]),d=U.reduce((s,z,j)=>s+(j===i?0:Number(z!==V[j])),0),base=es=>es.map(e=>{let p=xyz(E[e][0]);p[i]=0;return id(...p)+","+E[e][2]}).sort().join(";"),same=base(x)===base(y);let caps=[0n,0n];
+if(d===1){if(x.length===2&&y.length===2&&same)caps=[P(".126"),P(".126")];else if(x.length===1&&y.length===3)caps=[P(".079"),P(".301")];else if(x.length===3&&y.length===1)caps=[P(".301"),P(".079")];else throw Error("adj geometry")}
+else{if(x.length!==2||y.length!==2)throw Error("diag geom");caps=[P(same?".097":".138"),P(same?".097":".138")]}
+return {lo,caps,hs:P(d===1?".716":".400"),norm:P(d===1?"1.172":".444")}}
+let N=all[6].filter(x=>!x.q&&new Set(x.es.map(e=>E[e][2])).size===3);for(let a of N)a.thin=[0,1,2].map(i=>thin(a,i));if(N.some(a=>a.thin.some(x=>!x)))throw Error("nonplanar thin");
+function transfer(a,b){let best=100n*Q,r=P(".038612"),h2=P(".011179");for(let i=0;i<3;i++){let x=a.thin[i],y=b.thin[i],d=(y.lo-x.lo+3)%3;if(d===0)continue;
+let z=d===1?mul(x.caps[1],y.caps[0])+mul(r,mul(x.caps[0],y.caps[1])):mul(x.caps[0],y.caps[1])+mul(r,mul(x.caps[1],y.caps[0]));z+=mul(r,mul(x.hs,y.hs))+mul(mul(x.norm,y.norm),sq(h2));best=min(z,best)}
+return sq(best)}
+let EN=0n;for(let {a,n} of rep)if(N.includes(a)){let row=N.reduce((s,b)=>s+min(cov(a,b),transfer(a,b)),0n);EN+=BigInt(n)*row;console.log("N row",a.path,n,num(row))}EN=mul(pow(P(".2402"),12),EN);console.log("EN",num(EN));
+
+let Ch=all[6].filter(a=>a.q===3),ChE=0n;for(let {a,n}of rep)if(a.q===3){let row=Ch.reduce((s,b)=>{let z=cov(a,b);if(xyz(a.path[0])[2]!==xyz(b.path[0])[2]){let r=P(".007868"),h3=P(".000323"),V=P("1.4");z=min(z,sq(mul(r+sq(r),V)+4n*h3))}else{let x=a.mask&~b.mask,y=b.mask&~a.mask,k=mis(x|y),t=4n*pow(P(".433"),k)+P(".165");z=min(z,sq(t));}return s+z},0n);ChE+=BigInt(n/3)*row;console.log("charge1 row",num(row))}console.log("charged D6 simple per",num(mul(pow(P(".2402"),12),ChE)));
+
+let Lines=all[3].filter(a=>a.q===1||a.q===2),pair=[];for(let a of Lines)for(let b of Lines)if(a.q===1&&b.q===2){let z=xyz(a.path[0])[2],w=xyz(b.path[0])[2],shared=z===w;pair.push({a,b,q:3,mask:a.mask|b.mask,z,w,M:shared?P("4"):P("4"),shared});if(shared)pair.push({a,b,q:3,mask:a.mask|b.mask,z,w,M:P("2.31"),shared,adj:true})}
+let C=0n,Cother=0n;for(let a of Ch)for(let b of pair){let z=xyz(a.path[0])[2],x=a.mask&~b.mask,y=b.mask&~a.mask,k=mis(x|y),r3=P(".658048"),r2=P(".433"),t=mul(2n*b.M,pow(r3,k)),v=a.V;let bv=mul(b.M,b.M);t=min(t,mul(2n*pow(r3,mis(x)),root(bv)),mul(mul(b.M,pow(r3,mis(y))),root(v)));
+let perturb=mul(4n*b.M,P(".020826"));if(b.z===b.w&&z===b.z)t=min(t,mul(2n*b.M,pow(r2,k))+perturb);
+if(b.z===b.w&&z!==b.z){let r=P(".007868"),h3=P(".000726");t=min(t,mul(r+sq(r),mul(root(P("1.4")),b.M))+mul(2n*b.M,h3))}
+if(b.z!==b.w){let rq=P(".027419"),rd=P(".007868"),h3=P(".000726");if(z===b.z||z===b.w){t=min(t,mul(rq+sq(rq),mul(4n*Q,P("1.05")))+mul(8n*Q,h3))}
+else{let vac=mul(8n*Q,sq(rq)+2n*mul(rq,rd));t=min(t,vac+mul(8n*Q,h3))}}
+if(!(b.shared&&z===b.z))Cother+=sq(t);C+=sq(t)}
+console.log("charged simple-pair separated C",num(mul(pow(P(".2402"),12),Cother)));console.log("charged simple-pair per C",num(mul(pow(P(".2402"),12),C)),pair.length)
+
+let X=Ch.filter(a=>xyz(a.path[0])[2]===0),Y=pair.filter(b=>b.z===0&&b.w===0);
+function refAbs(a,b){let A=a.M||2n*Q,B=b.M||2n*Q,x=a.mask&~b.mask,y=b.mask&~a.mask;let t=mul(mul(A,B),pow(P(".433"),mis(x|y)));let Va=a.M?P("1.5"):Q+3n*pow(P(".133746"),a.k),Vb=b.M?P("1.5"):Q+3n*pow(P(".133746"),b.k);return min(t,mul(mul(A,pow(P(".433"),mis(x))),root(Vb)),mul(mul(B,pow(P(".433"),mis(y))),root(Va)),root(mul(Va,Vb)))}
+let rowOp=(a)=>a.reduce((m,x)=>{let s=a.reduce((s,y)=>s+refAbs(x,y),0n);return s>m?s:m},0n);
+let xop=rowOp(X),yop=rowOp(Y),xy=X.reduce((s,a)=>s+Y.reduce((s,b)=>s+sq(refAbs(a,b)),0n),0n),d=P(".0201"),dx=mul(2n*root(BigInt(X.length)*Q),d),dy=mul(root(Y.reduce((s,b)=>s+sq(b.M),0n)),d);
+let out=root(xy)+mul(root(xop),dy)+mul(root(yop),dx)+mul(dx,dy)+mul(P(".000726"),mul(2n*root(BigInt(X.length)*Q),root(Y.reduce((s,b)=>s+sq(b.M),0n))))*2n;
+console.log("sameplane charge cross",X.length,Y.length,"reference",num(xy),num(xop),num(yop),"actual raw",num(sq(out)), "weighted per3 planes",num(mul(3n*pow(P(".2402"),12),sq(out))));
+
+let yy=Y.reduce((s,a)=>s+Y.reduce((s,b)=>s+sq(refAbs(a,b)),0n),0n);
+let yyfin=root(yy)+2n*mul(root(yop),dy)+sq(dy)+2n*mul(P(".000726"),Y.reduce((s,b)=>s+sq(b.M),0n));
+console.log("sameplane charged pairs E",num(mul(3n*pow(P(".2402"),12),sq(yyfin))),"ref",num(yy));
+
+let ep=0n,cat={};for(let a of pair)for(let b of pair){if(a.shared&&b.shared&&a.z===b.z)continue;let v=mul(a.M,b.M),x=a.mask&~b.mask,y=b.mask&~a.mask,t=mul(v,pow(P(".658048"),mis(x|y))),rq=P(".027419"),rd=P(".007868"),r0=P(".038612"),h=P(".000726"),cl="",w=0n;
+if(a.shared&&b.shared){cl="both-plane";w=mul(rd+sq(rd),P("1.71"))+mul(v,h)}
+else if(a.shared!==b.shared){let sh=a.shared?a:b,sp=a.shared?b:a;if(sh.z===sp.z||sh.z===sp.w){cl="plane-split-two";w=mul(rq+sq(rq),mul(P("2.62"),P("1.05")))+mul(v,h)}else{cl="plane-split-three";w=mul(v,sq(rq)+2n*mul(rq,rd)+h)}}
+else{let u=[a.z,a.w,b.z,b.w],C=new Set(u);if(C.size===2){if(a.z===b.z){cl="split-same";let mx=a.a.mask===b.a.mask?P("1.083"):P(".098"),my=a.b.mask===b.b.mask?P("1.083"):P(".098");w=mul(mx,my)+mul(r0+sq(r0),P("4.41"))+mul(v,h)}else{cl="split-reverse";w=mul(rd+sq(rd),P("4.41"))+mul(v,h)}}else {if(a.z===b.z||a.w===b.w){cl="split-three-even";let same=a.z===b.z?a.a.mask===b.a.mask:a.b.mask===b.b.mask,mu=same?P("1.083"):P(".098");w=mul(mul(mu,rq),P("1.103"))+mul(v,2n*mul(r0,rq)+sq(rq)+h)}else{cl="split-three-odd";w=mul(v,sq(rq)+2n*mul(rq,rd)+h)}}}
+let z=sq(min(t,w));cat[cl]=(cat[cl]||0n)+z;ep+=z}
+console.log("pair E other",num(mul(pow(P(".2402"),12),ep)),Object.fromEntries(Object.entries(cat).map(([k,v])=>[k,num(mul(pow(P(".2402"),12),v))])));
+
+let xx=X.reduce((s,a)=>s+X.reduce((s,b)=>s+sq(refAbs(a,b)),0n),0n),xxfin=root(xx)+2n*mul(root(xop),dx)+sq(dx)+2n*mul(P(".000726"),4n*BigInt(X.length)*Q),xdiff=0n;
+for(let a of Ch)for(let b of Ch)if(xyz(a.path[0])[2]!==xyz(b.path[0])[2])xdiff+=sq(mul(P(".007868")+sq(P(".007868")),P("1.4"))+4n*P(".000726"));
+console.log("simple charged improved E",num(mul(pow(P(".2402"),12),3n*sq(xxfin)+xdiff)),"same",num(mul(3n*pow(P(".2402"),12),sq(xxfin))),"different",num(mul(pow(P(".2402"),12),xdiff)));
+
+```
