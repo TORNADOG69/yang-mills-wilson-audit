@@ -1,0 +1,9 @@
+# Candidate complete fixed isotropic β=5/8 finite seed using parity-resolved Gram triangle
+
+**Author exact result and conditional threshold; independent audit required.** Actual periodic 3³ at fixed β=5/8, all labels and sectors: E≤.009361315806. This is below the new conditional h₂=.0094 template threshold (independent template proof and exact base DAG must both pass). No claim of β=1, physical uniform B1, or continuum gap.
+
+Use exactly the existing full β=.62 trace-bound argument, with rational β=5/8 and exact two-cube normalized partition upper at 2β=5/4, 1.267195999154. D≤3979.261900043010. Exact low covariance and T6/T7 actual trace counts unchanged; only Bessel ratios/weights change. Low D≤7 E≤.005554754086 (with separate even and odd total center parity). Pointwise pin D8, graded mid D9..47, and far ≥48 computed exactly, with w=.061≥r1²4^(55/81). 
+
+Improvement: even and odd total label degree correspond exactly to even/odd total winding-center parity on odd side3. Separate the positive centered sample-space Grams by these orthogonal parity sectors. D8 pin entirely even; mid pin sum even D10,12,..46 and odd D9,11,..47 separately; assign entire tiny ≥48 bound to BOTH to overcount safely. Denote low self estimates E_even,E_odd and high self E'_even,E'_odd. Total centered covariance E≤(sqrt(E_even)+sqrt(E'_even))²+(sqrt(E_odd)+sqrt(E'_odd))² rather than a single less precise triangle. Exact Fraction guard yields E_upper .009361315806 < .0094. This is an all-label finite result conditional on the new H=.0094 theorem, not on omitted families or a continuum assumption.
+
+Replay check_r7_full_isotropic_beta_0625_seed.py and JSON, two-cube rational script at beta5/4; prior verified low geometry and all support censuses. Independent audit of this parity-split assembly and stronger template needed.

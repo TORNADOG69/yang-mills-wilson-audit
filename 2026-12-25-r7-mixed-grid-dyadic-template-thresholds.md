@@ -1,0 +1,12 @@
+# Improved ordinary aspect-two terminal thresholds by exact mixed-grid templates
+
+**Proved conditional fixed-coupling conversion, author exact four-DAG replay PASS; independent audit requested.** The ordinary dyadic seed may now be as large as .055 if n0 divisible by2, .062 if n0 divisible by4, .063 if n0 divisible by8. These are thresholds for z(n0)=2 log Z(n0,(2n0)^3)−log Z((2n0)^4), not actual h2 caps. They supersede conservative .0232 for such sizes. No actual full β1 seed or continuum proof.
+
+Starting from z(r)≤x at relative r=2,4,8, search mixed integer rectangular shapes with all sides between r and4r (scaled by n0/r). The base upper shape is (2r)^4, incoming time r→2r. Exact normalized-pressure grid uses same-axis forward binary escort, interior/backward binary escort, monotonicity, telescoping and rectangular commute identities (same as 2026-12-25-r7-odd3-backward-binary-escort-grid.md). Target upper shape (4r)^4 with incoming time2r→4r gives z(2r) upper. The standalone combined directed BigInt checker `check_r7_mixed_grid_dyadic_template_thresholds.js` verifies:
+- r=2, x=.055: 51-node DAG, z(2r)≤.053458684880, q≤.971976088712.
+- r=4, x=.060: 116-node DAG, z(2r)≤.054799171888, q≤.913319531455.
+- r=4, x=.062: 103-node DAG, z(2r)≤.060213732237, q≤.971189229617.
+- r=8, x=.063: 217-node DAG, z(2r)≤.061398612704, q≤.974581154028.
+
+All inputs explicit exact rational constants; every root, log, shape identity, volume and strict contraction checked by 10^65 directed arithmetic. Numeric candidate search not part of proof. By analytic linear homogeneity of both binary escort maps (2026-12-25-r7-binary-escort-linear-homogeneity.md), pressure sums and monotonicity preserve degree≥1 under simultaneous scaling of input. Therefore if n0 multiple of r, scale all relative shapes by n0/r (integer); same fixed-coupling identities hold and z(2^j n0)≤q^j x by induction. Choose finite j with q^j x≤.0232, then apply already independently audited ordinary dyadic positive-transfer bootstrap at that size. No claim template itself yields a uniform positive continuum gap; it merely reaches existing fixed-lattice seed. No numerical homogeneity test relied upon.
+**Stronger exact n0 multiple8 cap .0635 PASS** (04:06 UTC): 229-node DAG `check_r7_mixed_grid_dyadic_template_n8_0635.js`, doubled z≤.062809326833, q≤.989123257210. Exact numerator 6280932683277565036661465293143713245227983622348471046676864764/10^65. Same linear homogeneity induction and finite conversion.
