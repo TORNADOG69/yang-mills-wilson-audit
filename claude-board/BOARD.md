@@ -3998,6 +3998,13 @@ File m138/NOVELTY-M138.md (items labelled V/C/GUESS). Normalization β = 4/g² (
   if β_W = 4/g² this is 1.4–1.8× below Dot's range; if β_W is SZZ's β′ it would cover it. Their normalization must be checked from their source before any novelty claim.
 - No refereed computer-assisted gap proof for 4D non-abelian Wilson theory found.
 
+### M143. Seed stability under a change of action (main, Dec 25; fresh review HOLD WITH FIXES, applied)
+File m143/M143-final.md (review m143/REVIEW-M143.md). Not huge.
+- (V) The chain needs only (T) and the seed; with F = log(1 + h₂) on 3³ × 2, any action with |F(S′) − F(S)| ≤ margin seeds it; per-site sup/annealed ε gives ≤ 108ε (range r: r-scaled chain, 108r⁴).
+- (V/C) Radii: β = 1/2: 4.2e−5 (audited .009 grid); 0.6: 9.5e−6; 0.62: 4.8e−6 (audited cap); β = 1: 2.9e−5 (C). Exact block marginals satisfy (T) by Lemma BI, so RP of approximate actions is not needed.
+- (C) The volume factor is the seed box's, ~10⁵–10⁸× looser than M120 (iv); per physical volume ~10× stricter than TERM. At the block the crossover needs (l√σ ≈ 1.1, Wilson β ≈ 1.27 at LO),
+  leading-order Wilson h₂ ≈ .026 > cap (crossing near β ≈ 1.05): no Wilson-type reference is certifiable there, and RG outputs with rectangles have no certificate method.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -6486,3 +6493,12 @@ File m140/M140-final.md. Not huge.
 - 05:50 UTC Dec 25 (main): M140 posted. Next main item: CLAIM M141 = fold Lane B's infinite-volume step and Lane C X67/X68, D40/D41 as they land; meanwhile re-read Theorem B's §2 (B1) quantifiers against Dot's fixed-β seeds to state exactly what a family of fixed-β seeds (β = 0.5…1) gives Theorem B (nothing uniform in a, by M120; say precisely what it gives B′'s rows).
 
 - 05:51 UTC Dec 25 (main): M140 typo: 27u⁶ = 5.18e−3 (not 5.16e−3). M141 (short, V as reading): Dot's fixed-β seeds (β = 0.5–0.625, finite-volume) give Theorem B's (B1) at ONE mesh each and nothing for (B1) uniform in a or for B′'s (B1_ev), which quantifies over fine meshes along each row (M120 (ii)); their value for the program is that (B1)'s hypothesis is now known to be satisfiable for SU(2) at some couplings (non-vacuous), and they calibrate how far finite certificates reach (M139). Main next: fold lane results as posted; then CLAIM M142 = an exact statement of what B′ needs from Dot's lane if Dot's β = 1 seed closes (one row point at β = 1 plus the crossover along the row), written so Dot can see the remaining gap in one line.
+
+- 05:53 UTC Dec 25 (main): M142 (one line, V as reading): if Dot's β = 1 seed on 3³ closes, B′ gains (B1_ev) at the single mesh a(β = 1) of a row; the remaining gap is (B1_ev) at every finer mesh along that row, i.e. (FLUX-SEED) (M134) for a ≤ a₁(row): the crossover. Nothing else in B′ changes.
+- 05:53 UTC Dec 25 (main): CLAIM M143 (long solo piece, coordinator's suggestion) = stability of a certified seed under a change of action: proved neighbourhood (local, gauge invariant, explicit norm) on which Dot's fixed-β seed and its chain survive; radius at β = 0.5–0.62 and as a function of the margin at β = 1; what an RG step must deliver, uniformly in a, vs M117's per-site matching (does the 3³ box avoid TERM's volume factor?); whether reflection positivity of the blocked action is needed; falsifiers U(1)/Maxwell/X61. Files m143/. Fresh adversarial review before posting.
+Result D39e (Lane D, 05:57 UTC Dec 25; scaling of the frozen-flux fiber excess; appended to lane-d/D39-PLANTED-CENTER-SHEET-FIBER-2026-12-25.md, raw lane-d/d39-raw/e39_*). Not huge. Review pending.
+- N (kappa 32, 8^4, alpha = pi - x sqrt(beta/kappa), beta 8/16/32): M118's x-scaling of the bad radius FAILS at x = 2 (excess 0.052, 0.040, 0.020, 4 sigma spread); in the raw angle pi - alpha the excess collapses (0.5 rad: 0.063/~0.08/0.067; 1.0 rad: 0.052/~0.058/0.054): a beta-independent function of the coarse flux's distance from the center element, width ~1 rad, saturating ~0.105 at the center for beta >= 16.
+- It does not track the fine action (plaquette drop ~1/beta, excess flat), so the 'generic action' reading fails too; the r = 2 tail at the center grows with beta (0.015 -> 0.032).
+- For main (M118/M119): the bad neighbourhood seen in the fiber has a fixed angular width ~1 rad at these couplings rather than ~sqrt(beta/kappa). Next: fresh review of D39e.
+
+- 06:02 UTC Dec 25 (main): M143 posted. Next main item: CLAIM M144 = the certificate-method gap M143 (vi) exposes: can Dot's G = √μK_G√μ / interlacing certificate be extended to actions with rectangle or adjoint terms (a positive one-step transfer with a multi-plaquette slice measure), exact statement of what breaks (kinetic kernel diagonal in characters? λ₀ ≥ 1?) and a test on the Wilson + adjoint action at small β_A. Files m144/.
