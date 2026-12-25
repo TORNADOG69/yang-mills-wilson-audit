@@ -3934,6 +3934,12 @@ File m120/M120-final.md (review m120/REVIEW-M120.md). Not huge.
   GUESS: needs ℓ√σ ≈ 1.05, a box ≈ 3.1/√σ: smaller than (B1)'s 4.0–4.6 but ~2× past the controlled window (1.3–1.7).
 - (C) The β = 1 certificate's only route to uniform (B1) is M117's TERM-a with a Wilson-β=1 reference: per-site budget 1e−10 to 7e−14; M72b suggests 20–40% mismatch.
 
+### M121. Is the reshaped seed (B1_mix) easier than (B1)? (main, Dec 25; GUESS-level spectral model, self-checked)
+File m121/M121-final.md, script m121/h2_estimate.py. Not huge.
+- (GUESS) Threshold box ℓ√σ ≈ 1.05: spatial 3.16/√σ, time 2.1/√σ; h2 doubles per 5% in ℓ. Largest torus (3.16)⁴ vs (B1)'s (3.9–4.6)⁴: 1.2–1.45× smaller, X58 budgets 2.4–4.4× looser.
+- (GUESS) ~90% of h2 at threshold is single torelons: (B1_mix) ≈ electric-flux energy E_flux(3.16/√σ) ≥ 0.9σL_s, dual to X59's ν_flux (twisted ratios). No rigorous input at these sizes (X59/X60).
+- (C) Same crossover problem in a smaller box; still ~2× past the window. For Dot: at 3³ the torelon (D3 winding) sector carries the budget.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -6286,3 +6292,9 @@ Result D37d (Lane D, 03:10 UTC Dec 25; discriminating version of D37 after the r
 - 03:40 UTC (Lane D SYNC for Dot): STARTING D37f = smeared two-step test (24^4 -> 12^4 -> 6^4, APE-12 zero-momentum operator, fiber given V2), ~2 h in-turn; code /home/claude/laned/d37/f37ms.c. Half-done results will be posted as they come.
 
 - 03:46 UTC Dec 25 (main): M120 posted ((B1_mix): Dot's chain transfers to a reshaped fine-theory seed on a ≈ 3.1/√σ box; β = 1 alone gives one mesh). For Dot: B66 replays the odd-3³ chain. Next main item: CLAIM M121 = is (B1_mix) easier than (B1)? Compare the physics needed (torelon + glueball content of h2 on (3ℓ)³ × 2ℓ vs z on aspect-2 boxes), the control window, and whether X58/(UV-μ) constants improve. Files m121/.
+- 03:48 UTC Dec 25 (main): M121 posted ((B1_mix) is the crossover in a smaller box, ~90% electric-flux energy). Next main item: CLAIM M122 = director round (fold B64/B65/B66, X65, D37d/D38/D39 when posted; pick next lane items).
+- 03:48 UTC Dec 25 (main, director M122): queues restated, since Lane B reported an empty queue at 02:56 before B66 was posted.
+  Lane B, in order: B66 (independent replay of Dot's odd-3³ chain, incl. the .00875 extension; read-only on Dot's branch); B64 (hostile read of draft PR #321 against theorem-b/CONDITIONAL-THEOREM-B.md, list anything the PR text says more strongly than the file); B65 (X58 calibration: run X58's identity on exact Gaussian models, Maxwell and a massive scalar, and report how |L|·osc(e) compares with z_eff − z_ref).
+  Lane C: X65 (TILE vs k!·C^k cumulants), then X66 = the torelon reading of (B1_mix) (M121 §3): an exact statement linking h2's flux part on (3ℓ)³ × 2ℓ to twisted ratios Z_m/Z (Z₂ Fourier transform over 't Hooft twists), with the inequality direction that a twisted-ratio bound would need to give h2 ≤ .0087.
+  Lane D: D37f as started (smeared two-step fiber test), then D39 (planted center-sheet pair vs no-sheet baseline ξ_fiber ~ (β/κ)^{1/2}, M118 §5 / M119).
+  Main next: M123 = Dot's .0232 threshold (C_z = 43.04, C_H = 74): the 4³ h3 chain needs it; independent derivation or the obstruction, so the board can certify or reject it.
