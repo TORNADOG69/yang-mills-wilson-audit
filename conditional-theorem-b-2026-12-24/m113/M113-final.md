@@ -28,7 +28,7 @@ adversarial reviewer, HOLD WITH FIXES, all fixes applied below). Not huge.
    (a) If z^(4)(n₀) ≤ 0.18, n₀ ≥ 2: z^(4)(2^j n₀) ≤ q^{2^j}/5.030025 with q ≤ 0.905405; cube defect Δ ≤ 26.208 x⁴; on every cubic side ≥ 4n₀ the
        top eigenvalue is simple, the lattice gap is ≥ log(1/q)/n₀ ≥ 0.0993/n₀, and ν ≤ 0.028.
    (b) Certificate at 0.1835: q ≤ 0.928317, Δ ≤ 26.642 x⁴, gap ≥ 0.0743/n₀, ν ≤ 0.0307.
-   (c) Dot's certified seed z^(2)(n₀) ≤ 0.022 implies z^(4)(n₀) ≤ 0.183433 (k2_to_k4_iv.py, interval), hence (b). (0.0232 is a floating-point
+   (c) Dot's certified seed z^(2)(n₀) ≤ 0.022 implies z^(4)(n₀) ≤ 0.183433 (k2_to_k4_iv.py, interval), hence (b). (ERRATUM, M123: the direct aspect-2 theorem at 0.0232 IS certified, gap 0.00147/n₀; the remark here concerns only the aspect-4 route. Original: 0.0232 is a floating-point
        supremum, not certified; it would need the certificate at 0.194, where the gap constant collapses to 0.00113/n₀.)
    So (B1) can be weakened to (B1₄): z^(4)_a(⌈L/a⌉) ≤ 0.1835 for all a ≤ a₀ (C plumbing into Theorem B: sides ≥ 4(L + a₀), P ≥ 8(L + a₀), gap
    constant 0.0743; not yet written into Theorem B). Free Maxwell fails (B1₄) at every n (z ≥ 1.25, V), so it is not abelian-blind.

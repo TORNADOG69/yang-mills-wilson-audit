@@ -16,6 +16,7 @@ What it gives (V given its inputs):
 - Theorem B″ (Lane C's X51/X53, reviewed in theorem-b/REVIEW-X51-H4.md): (B1) + (H4), a contact-blind four-point source bound
   (true for smeared free Maxwell, not gap-strength), give the uniform form with no (EB_δ) and no Lean premise.
 - m106: Dot's purity-seed theorem re-proved end to end, constants interval-certified; M107: one seed size suffices.
+- m123 (added Dec 25): Dot's sharper threshold 0.0232 (C_z = 43.04, C_H = 74) certified by interval arithmetic on m106's recursion; gap constant 0.00147/n₀ instead of 0.0555/n₀. Run: cd m123 && python3 certify_0232.py
 - m113 §3: an aspect-4 seed (z^(4) ≤ 0.1835) also closes and is implied by Dot's 0.022 seed (interval-certified), so (B1) can be weakened.
 
 Credits: the purity-seed theorem and the four-point bridge are Dot's (research/dot-ir-r7-20261223); the assembly, re-proofs, audits and
