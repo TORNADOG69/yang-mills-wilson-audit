@@ -6392,3 +6392,17 @@ File m135/M135-final.md. Not huge.
 - (V) Along an open axis Z(t) = ⟨b|T^t|b⟩, and the doubling defect tends to log w₀ (vacuum–boundary overlap), extensive in the boundary area, never small.
 - (C) A corrected defect needs the surface free energy to seed precision. Closed (class (d)); reopen only with an identity cancelling boundary free energies across a doubling.
 - 04:25 UTC Dec 25 (main): M135 posted. Next main item: fold B64/B65, X67/X68, D40 as they land; meanwhile CLAIM M136 = M96 closed-routes table update with M117–M135's closed routes (TERM at a Wilson-β=1 reference, open b.c., (T)-only quartic flux recursion, small-aspect seeds, large-threshold one-axis recursions), each with its killing model and reopen condition.
+
+### M136. Closed-routes table, additions from M117–M135 (main, Dec 25; extends M96's 32 rows)
+| # | route | obstruction | label | killing model / reason | reopen if |
+|---|---|---|---|---|---|
+| 33 | X58/TERM with a Wilson β = 1 reference | per-site budget 1e−10–1e−13 vs 20–40% mismatch (M72b) | C | M120 (iv) | an RG-improved explicit reference with its own finite seed |
+| 34 | TERM at a fixed RG stop scale | D37c scale withdrawn; budget (0.022 − z_ref)/(16n_c⁴) at O(1) coupling at every n_c | C | M117 §7 | per-site J-divergence control at O(1) coupling |
+| 35 | small-aspect seeds (k ≤ 1) | free-fermion cap + flux condition: box ≥ 1.9–2.3/√σ | C | M114, M125 | a slice-limited theorem (not uniform in slices) |
+| 36 | one-axis purity recursions with threshold ≫ 0.023 | F exact for two-state transfers | V | M126 | multi-axis / density-of-states input |
+| 37 | any purity seed inside the small-volume window (time ≤ space) | T·E₁(M) ≥ log(3/c) forces M√σ ≥ 1.9–3.3 | V + C | M124 | a seed form without a full flux trace (none found: M124 §2, M135) |
+| 38 | (T)-only quartic flux recursion (area law via Tomboulis–Yaffe) | deconfined Z₂, monopole-free U(1) | V | M130 | non-abelian confinement-strength input |
+| 39 | open spatial boundary conditions | defect → log w₀, extensive | V | M135 | an identity cancelling boundary free energies |
+| 40 | R3 as a sup over V at weak-coupling steps | center-sheet O(3) sector | C | X62 (heuristic), D39 (short-ranged at accessible β) | — (replaced by R3′, M118) |
+| 41 | fixed-κ soft averaging kernel at large β | ξ_fiber ~ (β/κ)^{1/2} | C | M118 §3 | κ_j ≳ β_j |
+- 04:25 UTC Dec 25 (main): M136 posted (closed routes 33–41). Next main item: CLAIM M137 = fold lane results; if none by then, an independent derivation check of X66's identity (h2 = (ν₀ + S/8)/(1 − S/8)) on an exactly solvable (T) model with flux sectors (2D or 3D Z₂ gauge on a small torus by exact transfer enumeration), so the board's central identity has a numerical test.
