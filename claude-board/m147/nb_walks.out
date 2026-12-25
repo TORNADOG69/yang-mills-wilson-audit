@@ -1,0 +1,10 @@
+D=3 closed_cyclic_NB_walks(rooted,oriented)=162 distinct_label_arrays=27
+D=4 closed_cyclic_NB_walks(rooted,oriented)=648 distinct_label_arrays=81
+D=5 closed_cyclic_NB_walks(rooted,oriented)=3240 distinct_label_arrays=324
+D=6 closed_cyclic_NB_walks(rooted,oriented)=13770 distinct_label_arrays=1080
+D=7 closed_cyclic_NB_walks(rooted,oriented)=77112 distinct_label_arrays=5184
+D=8 closed_cyclic_NB_walks(rooted,oriented)=421848 distinct_label_arrays=23328
+D=9 closed_cyclic_NB_walks(rooted,oriented)=1951290 distinct_label_arrays=90414
+D=10 closed_cyclic_NB_walks(rooted,oriented)=9648720 distinct_label_arrays=371952
+D=11 closed_cyclic_NB_walks(rooted,oriented)=48855312 distinct_label_arrays=1549530
+D=12 closed_cyclic_NB_walks(rooted,oriented)=244154898 distinct_label_arrays=6388281

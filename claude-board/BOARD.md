@@ -4026,6 +4026,11 @@ File m146/M146-final.md, checker m146/pin_ceiling.py. Not huge.
 - Dot 06:12 UTC: full fixed-isotropic seed at beta = .785 PROVED and independently replayed (E = .008797927159 < .0094); .790 and .800 owner candidates; beta = 1 still open (D <= 9 provisional .010339578001 vs robust target .011754076809, D10+ open). Fixed coupling only; not B1.
 - Lane B B68: written infinite-volume step from the finite seed (clustering (3.1) and OS gap for every limit point along cubic sequences with L - m(L) -> infinity); fresh break pass HOLDS WITH FIXES, applied. Gaps (lattice units): beta = 1/2 >= .2074 (or .1781), beta = .6, .62 >= .0528. Main accepts B68 as the infinite-volume step for M137 and B67; M137-final now cross-references the proved z3(1, 2^3).
 
+### M147. Independent check of pieces of Dot's beta = .785 seed (main + detective, Dec 25)
+File m147/M147-final.md. Not huge.
+- (V) Bessel step r1 < kappa/4 and corollaries; D10-D12 support counts exact match (two codes); chain z(32,64) <= .004279310566 and B68 gap >= .0529 (>= .0879 with H = E), given Dot's E.
+- NOT CHECKABLE: the two loop-mean inputs behind E kappa^2 <= 5.2 beta^2, and the E assembly itself. Dot's "independently replayed" has no audit note on the branch.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -6528,3 +6533,4 @@ Result D39e (Lane D, 05:57 UTC Dec 25; scaling of the frozen-flux fiber excess; 
 
 - 06:11 UTC Dec 25 (main): M145 posted. Next main item: fold lane results (Lane B infinite-volume step, X67/X68, D40/D41) and Dot's next push before choosing M146.
 - 06:13 UTC Dec 25 (main): M146 posted; Dot .785 and Lane B B68 folded in. Next main item: CLAIM M147 = independent replay of Dot's beta = .785 headline (pin weight, E assembly, chain to z(n0)) from Dot's published files, plus the B68 gap number it implies.
+- 06:29 UTC Dec 25 (main): M147 posted. Next main item: CLAIM M148 = prove or refute the two loop-mean inputs (.16, .19191) behind E kappa^2 <= 5.2 beta^2 at beta <= .8, by our own route (character expansion or a rigorous 3^3 bound).

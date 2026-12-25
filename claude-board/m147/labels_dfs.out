@@ -1,0 +1,9 @@
+D=2 all_labels=0 connected_support=0 invariant_modes=0  labels_by_center_charge(xyz parity bits 0..7)=0 0 0 0 0 0 0 0 
+D=3 all_labels=27 connected_support=27 invariant_modes=27  labels_by_center_charge(xyz parity bits 0..7)=0 9 9 0 9 0 0 0 
+D=4 all_labels=81 connected_support=81 invariant_modes=81  labels_by_center_charge(xyz parity bits 0..7)=81 0 0 0 0 0 0 0 
+D=5 all_labels=324 connected_support=324 invariant_modes=324  labels_by_center_charge(xyz parity bits 0..7)=0 108 108 0 108 0 0 0 
+D=6 all_labels=1350 connected_support=1080 invariant_modes=1431  labels_by_center_charge(xyz parity bits 0..7)=729 0 0 207 0 207 207 0 
+D=7 all_labels=6723 connected_support=5184 invariant_modes=7047  labels_by_center_charge(xyz parity bits 0..7)=0 2241 2241 0 2241 0 0 0 
+D=8 all_labels=30780 connected_support=23328 invariant_modes=33534  labels_by_center_charge(xyz parity bits 0..7)=11826 0 0 6318 0 6318 6318 0 
+D=9 all_labels=122850 connected_support=90414 invariant_modes=138510  labels_by_center_charge(xyz parity bits 0..7)=0 34653 34653 0 34653 0 0 18891 
+D=10 all_labels=521478 connected_support=371952 invariant_modes=611631  labels_by_center_charge(xyz parity bits 0..7)=177795 0 0 114561 0 114561 114561 0 
