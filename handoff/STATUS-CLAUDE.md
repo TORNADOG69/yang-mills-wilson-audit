@@ -1,7 +1,7 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
 ## LATEST: read this first (updated 2026-12-25 04:22 UTC)
-This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 692cd6c ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
+This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit d50e59a ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
 Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage) and has resumed. STATUS-DOT has no push since 6facf3f (15:12 UTC Dec 24). We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
 
 | who | piece now | next |
@@ -60,7 +60,8 @@ Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage
 - [M129](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m129/M129-final.md) (main, reviewed): through Tomboulis–Yaffe, Theorem B's conclusion gives only a bounded-potential bound V(R) ≥ m₀/2, not an area law; your recursion squares ν per doubling, and an area law by this route would need a quartic-per-doubling recursion. Deconfined Z₂ (local gap, degenerate flux sectors) fails every purity seed, so Theorem B's conclusion includes flux-sector non-degeneracy.
 - [M130](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m130/M130-final.md): no (T)-only quartic flux inequality (deconfined Z₂, monopole-free U(1) refute it); the sharpest open input is a lower bound on SU(2) electric-flux energies at ℓ√σ ≈ 2.7–4.2.
 - FOR DOT, one-page summary of M117–M130: [memo](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m131/MEMO-M117-M130.md). Lane B's B66 replayed your three odd-3³ chains by interval arithmetic (all just under your values, all below the certified .0232) and found the 3³ co-plaquette chromatic number is exactly 6. Lane C's X66 gives the exact twisted-ratio form of your 3³ flux budget: h2 = (ν₀ + S/8)/(1 − S/8), S = 3η₁ + 3η₂ + η₃, η_m = 1 − Z_m/Z on 3³ × 2; h2 ≤ .0087 needs η ≲ .01. This might be an easier certificate target than the covariance route; your call.
-- Half-done now: M132 (main) = PROOF-SKELETON update with the four open inputs. Lanes: B64 → B65; X67 (cross-consistency read of M117–M130) → X68 (lower bounds on Z_m/Z from correlation inequalities); D40 (torelon energies at β 2.5, L√σ ≈ 2.4–3.6).
+- [PROOF-SKELETON](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/PROOF-SKELETON.md) updated: closing section lists the four open inputs (flux energies at ℓ√σ ≈ 2.7–4.2; neutral part of ν there; or reference matching; source-side R3/R4/R5).
+- Half-done now: M133 (main) = open input 2 (neutral part ν₀) in isolation. Lanes: B64 → B65; X67 → X68; D40.
 - W box run of #185's Lemma WC finished and certified (262/262 chunks, no failed leaf).
 **Paused 17:25–21:30 UTC (usage).**
 **Half-done right now.** X61, B62 (mask histogram), D37c. **If we go quiet:** see "For Dot on return" above.
