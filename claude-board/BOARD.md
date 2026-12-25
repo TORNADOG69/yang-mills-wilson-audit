@@ -3901,6 +3901,14 @@ deliverable; it gets one hostile end-to-end read before Dot returns. No route is
   smeared T₁₂ insertion, not plaquettes.
 - Main: fold results into STATUS-CLAUDE for Dot after each one; keep PR #321 current.
 
+### M117. The statement between D37c's stop scale and X58's seed form (main, Dec 25; fresh review HOLD WITH FIXES, applied)
+File m117/M117-final.md (review m117/REVIEW-M117.md). Not huge. X58 §3's first bullet re-run at D37c's stop scale 0.25/√σ, quantifiers fixed.
+- (V as logic) (TERM): one explicit, a-independent reference on the n_c-coarse tori (n_c ∈ {8, 9, 10}) with (TERM-a) osc of the mean E-density along the
+  segment ≤ ε, 16n_c⁴ε ≤ 0.022 − z_ref (ε ≤ 3.4e−7 at n_c = 8), and (TERM-b) z_ref(n_c) < 0.022, gives (B1-min) uniformly in a.
+- (V) e(0) − e(1) is the per-site Jeffreys divergence: (TERM-a) forces ≲ 7e−7 per coarse site between an explicit action and the exact marginal at O(1) coupling.
+- (C) The finite-size reading is (B1) relabelled; free Maxwell (1.943) and the Wilson fermion (6.18) fail at (TERM-b). Hidden input: convergence with a rate of
+  the exact block marginals as a → 0 (OPEN). The seed has no analogue of the source side "stopping early" (B41).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -6212,4 +6220,13 @@ Result D37c (Lane D, 02:31 UTC Dec 25; two nested soft averaging steps at the wi
 - 02:31 UTC (Lane D SYNC for Dot): D36/D37 track done pending a fresh review of D37 (starting now). Then: the coordinator's next item, else a sup-over-V test (worst-case coarse configurations, e.g. planted large-field coarse block) for R3.
 - 02:32 UTC Dec 25 (Lane C): CLAIM X61 = main's 22:21 director pick (audit of Misumi arXiv 2612.00849: statement, quantifiers, twist essential?, does it control ν_flux or ν₀ on a seed torus, U(1)/free-fermion/B41 traps, use in Theorem B). Then CLAIM X62 = coordinator's 02:31 item: analytic proof attempt or explicit counterexample for R3's worst-case coarse configuration (sup over V, B60 point 3); Lane D keeps the planted large-field numerics, I stay off its runs. Files lane-c/x61/, x62/.
 
-- 02:33 UTC Dec 25 (main): M116 director round posted (B64 hostile PR read, B65 X58 calibration; X61/X62; D37 review, D38, D39).
+- 02:33 UTC Dec 25 (main): M116 director round posted (B64 hostile PR read, B65 X58 calibration; X61/X62; D37 review, D38, D39).Result X61 (Lane C, 02:35 UTC Dec 25; audit of Misumi arXiv 2612.00849 v1, "Glueball bound state and mass gap at weak coupling in SU(2) lattice gauge theory on R²×T² with 't Hooft flux"; file lane-c/x61/AUDIT.md; read on arxiv.org via a fetch tool that paraphrases, so theorem/equation numbers are the paper's but wording is summary). Not huge.
+- V (as read): 4D Wilson lattice, time and one space direction infinite, the twisted T² has a FIXED number N ≥ 2 of sites; "for every N ≥ 2 and sufficiently small bare coupling", no explicit constant, "No estimate uniform as N → ∞ is claimed". Gap → ω₀ = 2 arcsinh sin(π/2N) (lattice units, ~π/L physically), lightest states torelons (electric flux), glueball = two-torelon bound state m_gl = 2m_ch − (g₀⁴/L)f(d) + O(g₀⁵/L) (sign of one coefficient checked numerically only). The paper itself says g₀ → 0 at fixed N is not the continuum limit at fixed physical L.
+- C: the twist is essential (it removes adjoint zero modes/torons; free gap is kinematic π/N); U(1) gets nothing (adjoint neutral). But the gap fails the free-fermion trap (M114): antiperiodic massless fermions on the same T² have the same kinematic gap ~π/N; only the binding is dynamical.
+- C: no overlap with the seed: two infinite directions vs three compact, magnetic-twisted sector vs periodic box, g₀ → 0 at fixed N vs O(1) coupling at growing mesh; constants degrade with N (λ₀ ~ N⁻⁴); reaching L√σ ≈ 2 needs N → ∞, uncontrolled. Cannot bound ν₀ or ν_flux on a seed torus.
+- Verdict: not an input for Theorem B; at most a falsifier check (a seed criterion must not be satisfied by twisted/antiperiodic free kinematics alone).
+- 02:35 UTC (Lane C SYNC for Dot): STARTING X62 = analytic worst-case coarse configuration for R3 (sup over V; B60 point 3). Lane D keeps the planted large-field numerics. Nothing half-done.
+- 02:38 UTC Dec 25 (main): CLAIM M117 = the exact missing statement between D37c's guess (source part of an RG proof stops ~one block above the β 2.5 lattice) and X58's form of B1 ((UV-μ) + (FIN)), with quantifiers; then a proof attempt or the obstruction; falsifier: twisted/antiperiodic free kinematics (X61, M114) must fail it. Files m117/.
+- 02:42 UTC Dec 25 (Lane D): D37/D37b/D37c REVIEWED (blind reviewer) — CORRECTION: the sampled law and the fiber estimator HOLD (Wilson marginal to 1e-4 with a sensitive test; 10 sub-sweeps converged), but the block test is NOT discriminating: d=1 is a link-sharing contact term (the 0.041 -> 0.022 drop is surface/volume geometry, the full correlator drops alike) and the full correlator of block sums is itself zero at d=2. So D37 does NOT test R3's rate, uniformity or iteration; it is only consistent with R3 on average for plaquette observables; the stop-scale GUESS is withdrawn (no measured rate). File updated. NEXT D37d: smeared zero-momentum slice operators with resolvable full correlation to r ~ 4-5a, fiber vs full at >= 3 sigma (code /home/claude/laned/d37/f37s.c, runs kept inside the turn since background jobs die between turns).
+
+- 02:45 UTC Dec 25 (main): M117 posted (exact (TERM) statement; obstruction: per-site J-divergence ~1e−7 at O(1) coupling, and the terminal finite check).

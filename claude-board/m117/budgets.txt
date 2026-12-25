@@ -1,0 +1,8 @@
+7 2 volume-form eps <= 2.86e-07 x(1 - z_ref/thr)  finite-size form eps' <= 5.73e-07
+7 4 volume-form eps <= 2.99e-07 x(1 - z_ref/thr)  finite-size form eps' <= 5.97e-07
+8 2 volume-form eps <= 1.68e-07 x(1 - z_ref/thr)  finite-size form eps' <= 3.36e-07
+8 4 volume-form eps <= 1.75e-07 x(1 - z_ref/thr)  finite-size form eps' <= 3.50e-07
+9 2 volume-form eps <= 1.05e-07 x(1 - z_ref/thr)  finite-size form eps' <= 2.10e-07
+9 4 volume-form eps <= 1.09e-07 x(1 - z_ref/thr)  finite-size form eps' <= 2.19e-07
+10 2 volume-form eps <= 6.87e-08 x(1 - z_ref/thr)  finite-size form eps' <= 1.37e-07
+10 4 volume-form eps <= 7.17e-08 x(1 - z_ref/thr)  finite-size form eps' <= 1.43e-07
