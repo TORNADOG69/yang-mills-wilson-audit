@@ -328,9 +328,9 @@ def chord_residual_mean_cap(res_edges):
             if 2 * m > sum(sp):
                 return 0.0
 
-    # 2. Bridge (cut-edge) check: any bridge with k_e >= 1 kills the entire spin-network space!
-    if has_bridge(v_spins.keys(), edge_list):
-        return 0.0
+    # 2. NOTE (Batch 13 erratum): Even-spin bridges (k_e in {2,4,...}) do NOT vanish
+    #    in SU(2) gauge theory; odd-spin bridges are already killed by vertex parity above.
+    #    Therefore no bridge-elimination shortcut is applied here.
 
     # 3. Maximum-weight spanning forest F (by descending k_e, minimizing prod_{c in C} (k_c + 1))
     parent = {v: v for v in v_spins}

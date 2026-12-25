@@ -62,43 +62,10 @@ def chordal_residual_cap(res_edges):
             return 0.0  # fails SU(2) parity or triangle admissibility -> exact 0
 
     # 2. Fast Tarjan bridge check (any cut-edge with k >= 1 forces exact 0 by Haar invariance)
-    disc = {}
-    low = {}
-    timer = [0]
-    has_bridge = [False]
-    for start in v_adj:
-        if start in disc:
-            continue
-        # Iterative Tarjan DFS
-        stack = [(start, -1, 0)]
-        disc[start] = low[start] = timer[0]
-        timer[0] += 1
-        while stack:
-            u, pe, idx = stack[-1]
-            inc = v_adj[u]
-            if idx < len(inc):
-                stack[-1] = (u, pe, idx + 1)
-                w, e, _ = inc[idx]
-                if e == pe:
-                    continue
-                if w not in disc:
-                    disc[w] = low[w] = timer[0]
-                    timer[0] += 1
-                    stack.append((w, e, 0))
-                else:
-                    if disc[w] < low[u]:
-                        low[u] = disc[w]
-            else:
-                stack.pop()
-                if stack:
-                    parent = stack[-1][0]
-                    if low[u] < low[parent]:
-                        low[parent] = low[u]
-                    if low[u] > disc[parent]:
-                        has_bridge[0] = True
-                        break
-        if has_bridge[0]:
-            return 0.0
+    # 2. NOTE (Batch 13 erratum): Even-spin bridges (k_e in {2, 4, ...}) do NOT vanish
+    #    in SU(2) gauge theory (e.g., adjoint dumbbell Tr(U_P1 U_e U_P2 U_e^-1) != 0).
+    #    Odd-spin bridges are already eliminated by vertex parity in Step 1.
+    #    Therefore no bridge-elimination shortcut is applied here.
 
     # 3. Max-weight spanning forest F (Kruskal sorted by descending k_e) -> minimizes prod_{c in C} (k_c + 1)
     parent_uf = {v: v for v in v_adj}
