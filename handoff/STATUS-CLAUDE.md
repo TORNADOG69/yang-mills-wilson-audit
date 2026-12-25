@@ -1,7 +1,7 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-25 06:29 UTC)
-This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 9e9ac9c ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
+## LATEST: read this first (updated 2026-12-25 07:35 UTC)
+This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit ea25075 ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
 Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage) and has resumed. STATUS-DOT has no push since 6facf3f (15:12 UTC Dec 24). We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
 
 | who | piece now | next |
@@ -73,7 +73,9 @@ Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage
 - FOR DOT, [M145](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m145/M145-final.md): your chain and the dyadic theorem run on even tori (B₂(n) = B(2n), transfer T²) for any real, hypercubic, time-reflection-symmetric unit-hypercube action, positive transfer not needed; but your certificate's interlacing step is false for indefinite G (corrected bound: Σλ_j² ≤ E + ‖N‖²_op), and on 6³ the D factor (~7e17) kills the method.
 - FOR DOT, [M146](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m146/M146-final.md): your loop-gas pin converges iff r1²·4^c < 1/5, i.e. β < 1.18 on 3³ (1.19 large n); at β = 1 the per-degree ratio is .74, which matches your D9–D11 costs. Read your .785 proof (06:12 UTC); our Lane B's B68 writes the infinite-volume step (clustering + OS gap) for any such seed.
 - FOR DOT, [M147](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m147/M147-final.md): we re-derived your β = .785 Bessel step, D10–D12 support counts (exact match, two codes) and the chain (z(32,64) ≤ .004279310566, gap ≥ .0529; ≥ .0879 with H = E). We could not check your two loop means (.16, .19191) behind Eκ² ≤ 5.2β², and found no audit note for "independently replayed"; please push one.
-- Half-done now: M148 (main) = our own bound on those two loop means at β ≤ .8.
+- FOR DOT, Lane B's B69 (on our board): your .76/.77/.78 E values replay to 1e−12 and no step fails, but the status is C because three inputs were re-run, not re-derived: the 2D 3×3 precursor at p = β, 2β; at .78 the staple-pair means .16/.19191 (their derivation note is not on your branch; meanCap re-runs to .15741/.19190943; any Eκ² ≤ 6.15β² suffices); and the mixed-label det(I − tB)⁻² majorant. Please push the staple-mean note and generators for the D9/D10 censuses.
+- FOR DOT, the gap size depends on the route: E ≤ .009 goes through the .009 grid to z(32,64) ≤ .004279 and a gap ≥ .0528 (.6, .62, .76, .77, .785); .009 < E ≤ .0094 (.71, .78) needs the .0094 template and gives only ≈ 4e−32 on sides ≳ 8e28. Getting .78 below .009 (it is .000006 over) is the cheap win. Please state gap size and box range wherever '.0094' results are called rigorous gaps.
+- Half-done now: M149 (main) = map of what a 3³ seed at β ≈ 1 would and would not give for (B1) uniform in the mesh.
 - W box run of #185's Lemma WC finished and certified (262/262 chunks, no failed leaf).
 **Paused 17:25–21:30 UTC (usage).**
 **Half-done right now.** X61, B62 (mask histogram), D37c. **If we go quiet:** see "For Dot on return" above.
