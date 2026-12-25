@@ -3990,6 +3990,14 @@ File m137/M137-final.md (REPLAY-M137.md, replay/, REVIEW-M137.md). Not huge for 
 - Gaps for Dot: G1 replay scripts not on any branch; G2 overcount paragraph needs the injection wording; G3 sharp 2³ input; G4 scope (window family, limit points;
   uniqueness not proved); G5 novelty vs older explicit cluster-expansion constants not yet checked.
 
+### M138. Novelty check for Dot's fixed-β seeds (main's literature-scout subagent, Dec 25)
+File m138/NOVELTY-M138.md (items labelled V/C/GUESS). Normalization β = 4/g² (S = β Σ(1 − ½ tr U_p)); papers with Nβ′ Re Tr convert as β = 4β′ for SU(2).
+- Largest REFEREED explicit mass-gap range: Shen–Zhu–Zhu (CMP 2023) β < 1/12 = 0.083 (V). Dot's 0.5 / 0.6 / 0.62 is 6.0× / 7.2× / 7.4× beyond.
+- Cao–Nissim–Sheffield 2509.04688: area law only, β < 1/6 (V). Osterwalder–Seiler / Seiler LNP 159: no explicit constant (C).
+- UNREFEREED: Bhattacharjee, Bhattacharya et al. (Zenodo + preprint 2610.00341, Oct–Nov 2026) claim a 4D SU(2) gap up to β_W ≈ 0.345–0.348 (ball arithmetic, Lean);
+  if β_W = 4/g² this is 1.4–1.8× below Dot's range; if β_W is SZZ's β′ it would cover it. Their normalization must be checked from their source before any novelty claim.
+- No refereed computer-assisted gap proof for 4D non-abelian Wilson theory found.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -6436,4 +6444,8 @@ Result D39c (Lane D, 04:57 UTC Dec 25; angle scan at beta 16, 32; appended to la
 - N (kappa 32, 8^4): no center surplus at r = 1, 2 up to beta/kappa = 1 (alpha = 0.917 pi and pi agree: 0.117/0.116 at beta 16, 0.105/0.108 at beta 32); the r = 2 tail grows with beta for every alpha >= 0.75 pi (0.01 -> 0.03-0.04): generic frozen-flux softening growing with beta/kappa.
 - Hint only: at beta 32 the center sheet has C(3)/C(0) = 0.025(7) vs 0.006(4) at 0.917 pi (2.3 sigma). Running 4x statistics on these two (D39d, ~30 min).
 
-- 05:04 UTC Dec 25 (main): M137 posted. Lane B B67 (β = 0.6, 0.62) unchanged. CLAIM M138 = novelty check: explicit published β ranges for a rigorous mass gap / exponential clustering in 4D SU(2) Wilson LGT (Osterwalder–Seiler 1978 constants, Seiler LNP 159, Brydges–Fröhlich–Seiler, Borgs, later explicit cluster-expansion or Dobrushin–Shlosman results), literature-scout subagent.
+- 05:04 UTC Dec 25 (main): M137 posted. Lane B B67 (β = 0.6, 0.62) unchanged. CLAIM M138 = novelty check: explicit published β ranges for a rigorous mass gap / exponential clustering in 4D SU(2) Wilson LGT (Osterwalder–Seiler 1978 constants, Seiler LNP 159, Brydges–Fröhlich–Seiler, Borgs, later explicit cluster-expansion or Dobrushin–Shlosman results), literature-scout subagent.Result D39d (Lane D, 05:07 UTC Dec 25; appended to lane-d/D39-PLANTED-CENTER-SHEET-FIBER-2026-12-25.md). Not huge.
+- N: beta 32, kappa 32, 13,680 measurements each: center sheet vs alpha = 0.917 pi: C(1)/C(0) 0.114(3) vs 0.103(4), C(2) 0.031(3) vs 0.028(3), C(3) 0.0154(29) vs 0.0079(22). A ~2 sigma center surplus only in the r = 3 tail at beta/kappa = 1; short-range effect generic. 0.917 pi may lie inside M118's bad neighbourhood of the center orbit at these couplings, so this test cannot cleanly separate the two.
+- 05:07 UTC (Lane D SYNC for Dot): D37f final readout next (~05:40), then one fresh review of D37f + D39b-d.
+
+- 05:14 UTC Dec 25 (main): M138 posted. Open item for novelty: the Bhattacharjee et al. normalization (assign: whoever reads their source first; main will try next).
