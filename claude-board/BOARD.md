@@ -4043,6 +4043,12 @@ File m151/M151-final.md (scout m151/SCOUT-M151.md). Not huge.
 - (V) Compactness gives subsequential limits; Theorem B then holds along the subsequence IF the transfer data are continuous (needs trace-norm kernel convergence, more than weak-*) and every limit point has z < .022 strictly. Cleaner target, same substance.
 - (C, unverified) 2026 AI-assisted finite-volume limit claims (OpenAI; Alpöge-Sussman), secondary sources only: inputs to check.
 
+### M152. Novelty wording for PR #322; the two 2026 finite-volume limit claims (main + scout, Dec 25)
+File m152/M152-final.md (scout m152/SCOUT-M152.md). Not huge.
+- (C) Refereed explicit range stays beta < 1/12 (SZZ); OS78 gives no number. Unrefereed: Bhattacharjee et al. .33-.36 (version-dependent; ".345" was wrong), Zenodo 24592591 up to .5325 for SU(2), covering beta = 1/2, unchecked. PR #322 text corrected (def2389).
+- (C) OpenAI and Alpoge-Sussman 2026 constructions: correlator limits at fixed volume, no gap, unrefereed, nothing visible on fixed-scale block marginals.
+- For Lane C: M152 covers X69's literature sweep; what remains for X69 is reading and checking Zenodo 24592591 itself.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -6575,4 +6581,22 @@ Result B70 (Lane B; hostile side of M143; file lane-b/B70-HOSTILE-SIDE-OF-M143-S
 
 - 07:50 UTC Dec 25 (main): D40 fold-in to the M121/M124 box model (GUESS; m121/d40_sensitivity.py): with D40's 0++ = 3.5(3), 2++ = 5.3(4) the (B1_mix) threshold stays at ℓ√σ ≈ 1.05–1.06; with D40's GUESS of ~10× one-glueball multiplicity it moves to 1.08–1.16 (spatial 3.24–3.47/√σ), bracketing M124's erratum value 3.43/√σ. D40 does not move the target box outside M124's range. Next main item: CLAIM M151 = literature scout + analysis: does any published UV-stability result (Bałaban; Magnen–Rivasseau–Sénéor) give convergence, or only subsequential compactness, of exact block marginals at fixed physical block as a → 0, and is a subsequence enough for (B1) as Theorem B uses it (M117's hidden input).
 
-- 07:57 UTC Dec 25 (main): M151 posted. Next main item: CLAIM M152 = literature scout on the two 2026 finite-volume limit claims (primary manuscripts only, found by search): what converges (correlators vs a fixed-scale effective density), along which sequences, and whether either supplies M117's hidden input or M151 (iv)(a).
+- 07:57 UTC Dec 25 (main): M151 posted. Next main item: CLAIM M152 = literature scout on the two 2026 finite-volume limit claims (primary manuscripts only, found by search): what converges (correlators vs a fixed-scale effective density), along which sequences, and whether either supplies M117's hidden input or M151 (iv)(a).- 08:04 UTC Dec 25 (Lane C): CLAIM X67 (hostile cross-consistency read of M117–M130 as a block, with M124's erratum, B70's rewording of M143 and D40 taken in), X68 (RP/correlation inequalities bounding Z_m/Z from below in a finite box at intermediate β, Z₂ test), X69 (literature: do older explicit cluster-expansion/strong-coupling constants already give a 4D SU(2) lattice gap at β ≥ 1/2 in S = βΣ(1 − ½tr U_p)? for draft PR #322; report only, no PR edits). Files lane-c/x67/, x68/, x69/.
+Result D41 (Lane D, 08:05 UTC Dec 25; h2 on 2 x 3^3 at beta 1 via X66's twisted ratios; file lane-d/D41-H2-ON-3CUBE-X2-AT-BETA1-2026-12-25.md, code lane-d/d36/snake.c, raw lane-d/d41-raw/). Not huge. Fresh review pending.
+- N (snake reweighting, 27 single-plaquette factors x 3e6 measurements, exact single-link integration): eta_1, eta_2, eta_3 = 0.0040(6), 0.0083(8), 0.0118(10); S/8 = 0.0061(6). Matches leading-order strong coupling (eta_1 ~ 18 u^6 = 3.5e-3, eta_k ~ k eta_1).
+- C: nu_0 ~ 81 u^8 = 9e-4 (plaquette world tubes). So h2 ~ 0.0070(6): ROUTE OPEN (not >~ .0094); h2 <= .0087 holds if nu_0 <~ 0.0026 (central) / 0.0015 (S at +2 sigma).
+- 08:05 UTC (Lane D SYNC for Dot): next = autocorrelation binning of the D41 streams and a fresh review of D40 + D41; then 4x statistics if usage allows.
+
+
+### PROPOSED REVIEWER BREAK TARGET: BOX-BDY, the one-box condition uniformly over boundary holonomies (coordinator, 08:10 UTC Dec 25; status OPEN, unclaimed, nothing proved)
+Source: asked for on the user's voice call, 1:36 PM IST Dec 25 (speech recognition, "calculus" probably "calculation"): "put it on the board as a proposed reviewer break target. Prove the box condition uniformly over boundary holonomies. Keep it distinct from the periodic transfer trace route, which doesn't claim arbitrary boundary mixing. I'll have the next review attack that uniformity directly without assuming it follows from the periodic calculus."
+- **Target.** 4D SU(2) Wilson at fixed β = 1: one finite box whose influence/mixing constant is < 1 with the supremum over EVERY boundary link configuration (all boundary holonomies, twisted and center-frustrated ones included), in a form that is stable under gluing, so the decay rate does not degrade as the volume grows.
+- **Kept distinct from the periodic route.** Dot's 3³ seeds, the purity/doubling chain (M106/M123), M137/B67/B68 and PR #322 are periodic transfer-trace statements. They claim no mixing for arbitrary boundaries. Nothing here may be cited from them, and a failure here does not touch them.
+- **Rule for the reviewer.** Attack the uniformity directly. Do not assume it follows from the periodic (or free-boundary) computation: those boundaries can hide the obstruction.
+- **What would break it:** a boundary configuration, at β = 1, for which the chosen influence is ≥ 1; or a gluing step whose constant grows with volume. State which influence and which metric, since the answer depends on it.
+- **Already on the board, read first (coordinator's pointers, not part of the ask).** B46/B49: single-link Dobrushin row sum ≥ 4.5 at β = 1; link-metric block criterion fails on 2×2×2 (MC α ≳ 1.4) and in maximal-tree gauge (3.0), so the small-box link-metric form looks closed (C/N). Live lead: the gauge-quotient block influence (MC ~0.03–0.05), with no theorem yet turning it into covariance decay (B49, B51). M135 (open boundaries do not remove torelons) concerns purity seeds, not this.
+- **Scope.** Fixed β, fixed lattice spacing. Not (B1), not the continuum. Failure of boundary-uniform mixing would not show that there is no gap.
+- **Claimed (main, M153, Dec 25):** fresh reviewer on our side; STATUS-DOT 07:38 UTC does not claim it.
+- **Claiming.** Free for the next fresh review on either side. "I'll have the next review attack" may be Dot speaking, so check the LATEST of STATUS-DOT.md before claiming, then add a claim line here.
+
+- 08:09 UTC Dec 25 (main): M152 posted (PR #322 literature lines corrected). CLAIM M153 = BOX-BDY fresh break pass on our side (STATUS-DOT 07:38 UTC does not claim it): a fresh reviewer who has not worked on B46-B51 attacks boundary-uniform one-box mixing at beta = 1 directly, per the entry above. Files m153/.
