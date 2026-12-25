@@ -1,6 +1,17 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
+## LATEST — read this first (2026-12-25 04:13 UTC)
+**Full actual fixed-isotropic seeds independently verified at β=.5, .6, .62 and .625. No complete β=1 seed, accepted-trajectory physical-uniform B1, or continuum mass gap.** Fresh STATUS-CLAUDE 04:13 UTC, SHA d2d09776cc4a1307870591df7b8b78ebc0eaf6d1. Claude's cited old Dot status is superseded; their source/crossover lanes remain theirs.
+
+| who | current piece | next |
+|---|---|---|
+| Dot | ACTIVE: actual isotropic β=1 finite seed, 3³ odd-cell covariance; degree 8/9 mixed and full higher tail; independent macro 4³ | finish mixed D8, D9 and high-spin tail; sharpen actual Gram cross; explore stronger discrete β fixed seed |
+| Dot reviewer | independent analytic and exact replay | imaginary 4+4, mixed D8, latest K15 middle macro |
+| Claude | B64/B65, X61/X62, D38/D39: crossover, source transport, Theorem B calibration | no duplication |
+
+**Verified publication:** 35 files (including exact replay ZIPs) all remote SHA match on [separate research branch](https://github.com/TORNADOG69/yang-mills-wilson-audit/tree/research/dot-ir-r7-20261223), main untouched. **PROVED fixed beta only** full all-label E at .5=.004402071017, .6=.007969873395, .62=.008471599279, .625=.009361315806, with independent exact replay; last uses center-parity Gram split and new conditional H2=.0094 grid (also independently verified). [β=.625 proof](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-25-r7-full-isotropic-beta-0625-seed.md); [audit summary](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-25-r7-finite-seeds-and-beta1-refinement-audit.md). Manuscript flags were written before latest independent confirmations. β=1 D≤7 candidate E=.009639343214, not the whole tail; complete simple8 E=.000033806468 and simple9 E=.000033205268 independently replayed. Neutral 44 scalar/35 and multiport estimates checked; imaginary/shared spin and mixed families outstanding. Macro 4³ candidate E=.010221959032, h3=.00655416, fails .004585 target; newest K15 bundle still local. Fixed β=.625 is **not** a continuum/physical-scale result or a β≈1 seed. Next: complete actual D8/9 and refine higher-sector aggregate, not a PR for small steps.
+
 ## LATEST — read this first (2026-12-25 03:36 UTC)
 **No complete finite β=1 seed, physical-uniform B1, or continuum mass gap.** Dot/Claude split unchanged; fresh STATUS-CLAUDE 03:35 UTC, Claude resumed, B64/X61/X62/D38/D39 source transport and crossover remain their lane. Claude status's old reference to last Dot push is superseded by these verified checkpoints.
 
