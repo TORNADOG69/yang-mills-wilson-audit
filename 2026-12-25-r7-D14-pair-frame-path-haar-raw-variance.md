@@ -1,0 +1,42 @@
+# D14 pair-covered rank3/rank4: actual collapsed-path Haar second tensor improves raw variance
+
+**Scope:** finite actual normalized Wilson law at beta=1, spatial 4^3. No complete finite seed, B1, or continuum claim. Proved frame variance bounds and author exact geometry; independent audit requested.
+
+## Rank3 class1
+Use the independently audited connected pair-covered rank3 geometry: four collapsed fundamental paths from u/v to the shared quartic junction w, one adjoint connector. In normalized singlet/triplet basis at w, d_0=1, d_1=3, P_j orthogonal projectors, and
+  phi_j = 4 sqrt(3) Tr(X P_j) / sqrt(d_j),
+where X has Hilbert–Schmidt square 1/3 and operator norm at most 1/3 after contracting normalized endpoint triplet maps and fixed outer unitary paths. Pointwise sum of mode squares is at most16, as before.
+
+Fix every raw link but one in one collapsed fundamental path (either u–w or v–w). Under Haar integration of its unit quaternion U, a normalized matrix element is of form Tr[(U tensor I)Y], with
+  E_Haar |Tr[(U tensor I)Y]|^2 = ||Tr_2 Y||_HS^2 / 2.
+Absorb frozen path unitaries into X and into the orthogonal projector by conjugation with a tensor product unitary; singular values of X and the scalar reduced trace Tr_2 P_j=(d_j/2) I are unchanged. The map T_j(Y)=Tr_2(Y P_j) has adjoint T_j*(Z)=(Z tensor I)P_j; hence T_j T_j*=d_j I/2. Therefore the conditional one-path Haar average of sum(phi_j^2) is at most
+  12 sum_j ||X P_j||_HS^2=4.
+This is not an unjustified division of the pointwise frame bound by4: the scalar reduced projector trace proves the conditional Haar estimate. It remains true whichever tensor leg is varied, either side of X and either orientation.
+
+For Haar-independently varying both collapsed paths on the same side, product orthogonality gives E|Tr[(U tensor V)XP_j]|^2=||XP_j||_HS^2/4. The normalized frame average is ≤12[||XP_0||_HS^2+||XP_1||_HS^2/3] ≤20/9, because ||XP_0||^2≤1/9 and ||X||HS²=1/3. The same formulas hold if one moves all selected product rotations on the right by cyclicity.
+
+For actual Wilson singleton laws, take any face-disjoint set of selected raw links in these two collapsed paths. Condition all remaining raw links. Each arm holonomy has quaternion second tensor equal to (1−R)I_4/4+R vv^T, R product of r2(kappa_e) over selected links in this arm; the arms are conditionally independent. Every phi_j is real-linear up to phase in each arm quaternion, so its absolute square can be evaluated using only these second tensors. Positive mixture of both Haar, one Haar, no Haar bounds gives
+   B1 <=20/9 +(16/9)(R_A+R_B)+(92/9)R_A R_B.
+No independence of the exterior fields. For p,q selected links per arm, use actual unconditional Holder P(k)=c_ceil(k/2)^k with c actual r2 L^(2m) upper [216,228,239,246,252,257,262,266,269,272,274,275,277]/1000, P(0)=1. Then
+   V1 <=20/9 +(16/9)(P(p)+P(q))+(92/9)P(p+q).
+All coefficients positive. If only one arm chosen, q=0 gives 4+12P(p). Optimize among the exact legal independent masks on each same-side pair of collapsed paths; no mixing between sides is presumed.
+
+## Rank4 class2
+Two degree4 shared junctions w1,w2 with two middle fundamental paths and four outer paths connecting endpoints. The audited normalized modes are
+  phi_jk=8 sqrt(3) Tr(X P_j U P_k)/sqrt(d_j d_k)
+where U is tensor product of the two middle arm unitaries; X has HS²=1/3, including reversed-arm regrouping. Traces of every projector P_j over either arm satisfy Tr_1 P_j=Tr_2 P_j=(d_j/2)I. Pointwise sum phi²≤64 as before. Fix exterior except one middle path, write the Haar integral with Y=P_k X P_j, and fixed tensor product unitary factors on its left and right; the resulting Y still lives between two projectors unitarily rotated by tensor product unitaries, with scalar reduced traces. The right-projector partial-trace norm bound is d_j/2 and left-projector bound d_k/2; hence
+   E_Haar sum_jk phi² <=48 sum_jk ||P_k X P_j||HS² / max(d_j,d_k) <=48 ||X||HS²=16.
+There is no assumption that regrouping preserved the operator norm of X. Both middle paths Haar also has frame second≤16 by orthogonality (HS partial trace with any one arm suffices). Select a legal compatible singleton mask across the two middle paths. The actual quaternion second tensors have mixture parameters R_A,R_B. Whenever at least one arm is Haar the frame second moment ≤16; if neither, ≤64. Therefore
+  V2 <=16+48 P(p+q).
+This works for same-order and reversed-order outer arms because the proof uses only HS-isometry and the two middle projector reductions.
+
+## Exact geometry and guard scope
+Source geometry input r7_d14_oneadj_all_geometry_export.js, already independently checked exhaustive D14 connected oneadj count. Independent exact geometry code cls12_path_haar_geometry.js decomposes each pair-covered label into 4 or6 maximal bivalent paths, checks all occupied 12 fundamental links used, counts every orbit, and optimizes the above rational caps over all compatible singleton masks on either side (class1) or middle pair (class2). The integer-scaling 10^24 products and final .001 upward tier ensure no floating decisions. Class1: 789 orbit representatives,2,257,920 labels, all chosen p,q>=1, maximum V<=3.468; worst neutral 3.468, single2.811, double2.655. Class2:45 reps86,400 labels, max V<=26.368, 35,712 labels have at least two selected middle links. No high-frame support omitted or duplicated. Centered covariance variance ≤ raw second moment. These caps replace ONLY the actual raw variance tiers of cls1/2; F remains16/64. Do not multiply all previous mixed covariance bounds by variance ratio alone: terms involving F unchanged. Exact self and translation guard replays in progress. No full seed or continuum claim.
+
+### Exact output and independently checked status
+Rank2 earlier owner-only actual harmonic guards now independently replayed: 15,012 orbit representatives; 44,300,160 labels; raw 216 groups3354 moments; 1494 canonical LP grids all nfail0 and independent no-LP Python exact check PASS. Theta E (6649391,3250144,959997,13396)e-12; barbell (1029695,286222,15017,96)e-12. Translation exact PASS 960768 checks; theta eta .000974911427/.000574950844/.000275264705/.000030793351; barbell .000235741749/.000113000386/.000027104791/.000002129853.
+
+New cls1/2 path-Haar exact raw 834 reps, 2,344,320 labels,128 groups1690 moments; exact 745/51 LP grids nfail0 and separate Python exact dual verification PASS. Class1 E [.000000195119,.000000089779,.000000009066]; eta [.000140064322,.000084548595,.000023497328]. Class2 E [.000000077764,.000000004112,.000000000115]; eta [.000087422416,.000014424327,.000001925521]. Values are numerical upper caps, not measured actual covariance. New conditional Haar proof independently reviewed analytically (see verification note; raw independent replay requested).
+
+### Stronger cls2 outer-arm operator bound (independent analytic PASS)
+The actual contracted triplet intertwiners are V D^1(g) V*/3=(g tensor g)P_sym/3 up to fixed local dual unitary identifications. Same-arm-order regrouping leaves the original matrix cut and op≤1/3. Reversed grouping realigns original I to |vec I><vec I| (op 2) and original swap to a permutation (op1). Since P_sym=(I+swap)/2, realigned normalized op≤(2+1)/6=1/2. All four external path unitary factors remain one-leg row/column unitary factors after this regrouping, so singular values preserved. Thus E00=||P0 X P0||HS²≤1/9 or1/4, sum E_jk=1/3. Pointwise frame bound 192[E00+(1/3−E00)/3]=64/3+128E00 gives F_same=320/9, F_reversed=160/3. Previous one-middle-Haar proof yields same expression/4. Actual V bound F/4+3F P(p+q)/4. Independent analytic audit PASS, exact geometry same-arm 24 reps40,320 labels; reversed21 reps46,080 labels. Exact self 93 canonical grids PASS E [35512,2340,60]e−12; exact translation eta [.000060292279,.000010887898,.000001387694]. All author numerical replays, independent geometry requested/confirmed earlier; no false scale on cross upper caps. Revised whole connected aggregate with previous direct interclass C kept and each min new self Cauchy: E [.000032389172,.000009798658,.000001725594,.000000018754]; eta [.001889995777,.000884078723,.000344879518,.000034442204]; T [.000000053139202,.000000007431876,.000000000533654,.0000000000005841]. K C,p,q neutral .000319492034/.000010009042/.000000587595; single .000058741824/.000000633999/.000000050617; double .000003562802/.000000002935/.000000001180. Exact aggregate depends on previous scope-specific high inputs; no omitted-tail closure.
