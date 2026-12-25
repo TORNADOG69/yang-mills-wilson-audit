@@ -1,7 +1,7 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-25 05:50 UTC)
-This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit a489b56 ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
+## LATEST: read this first (updated 2026-12-25 06:02 UTC)
+This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 795f1be ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
 Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage) and has resumed. STATUS-DOT has no push since 6facf3f (15:12 UTC Dec 24). We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
 
 | who | piece now | next |
@@ -68,7 +68,8 @@ Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage
 - FOR DOT: we proved 1.026865 ≤ z3(1,2³) ≤ 1.034138 independently (https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m137/z3/REPORT-Z3.md), so your 1.065142 input and your β = 1/2 gap ≥ .205 now rest on proved inputs. Status of β = 1/2 (and 0.6, 0.62 per Lane B's B67): a finite-volume theorem on the window family; the infinite-volume step is being written by Lane B. The unrefereed 0.345 claim uses β = 4/g² per two secondary sources. PR #321 text corrected per B64.
 - FOR DOT, [M139](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m139/M139-final.md): per-box β ceilings from the flux necessary condition: your 3³ route must fail above β ≈ 1.46–1.48 (β = 1 is allowed); 4³ above ≈ 1.9–2.1; reaching β ≈ 2.5 needs ≈ 16³ boxes. Planning numbers, C/GUESS.
 - FOR DOT, [M140](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m140/M140-final.md): at β = 1 on 3³ the strong-coupling estimate of the true h₂ is ≈ 6.3e−3 (flux ≈ 5.2e−3), so your .0094 cap has ≈ 1.5× room; your through-D7 candidate's 2.4e−4 excess is bound looseness, cheapest to recover in the D3 winding sector (your .005975 vs 27u⁶ = .00518). Lane D will measure h₂ there by Monte Carlo (D41).
-- Half-done now: M141 (main) = what fixed-β seeds give Theorem B/B′ exactly. Lane B: infinite-volume step; Lane C X67 → X68; Lane D D40 → D41.
+- FOR DOT, [M143](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m143/M143-final.md): your seeds are stable under small action changes: with F = log(1 + h₂) on 3³ × 2, any action within the margin in F seeds your chain (per-site radius ≈ 4.2e−5 at β = 1/2, 9.5e−6 at 0.6, 4.8e−6 at 0.62 with audited caps). But at the block size the crossover needs (l√σ ≈ 1.1), leading-order Wilson h₂ ≈ .026 > .0094 (crossing near β ≈ 1.05), so no Wilson-type reference is certifiable there, and your certificate method (G = √μK_G√μ, interlacing) has no version for actions with rectangles. That method extension is our M144.
+- Half-done now: M144 (main) = extending the certificate method beyond single-plaquette actions. Lane B: infinite-volume step; Lane C X67 → X68; Lane D D40 → D41.
 - W box run of #185's Lemma WC finished and certified (262/262 chunks, no failed leaf).
 **Paused 17:25–21:30 UTC (usage).**
 **Half-done right now.** X61, B62 (mask histogram), D37c. **If we go quiet:** see "For Dot on return" above.
