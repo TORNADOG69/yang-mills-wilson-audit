@@ -3971,6 +3971,13 @@ File m128/LIT-SCOUT-M128.md (items labelled V/C/GUESS; refused sites not worked 
 - Recent rigorous results (Chatterjee; Shen–Zhu–Zhu β < 1/(16(d−1)); Cao–Nissim–Sheffield) are small-β only; small-volume theory stops near M√σ ≲ 0.3–0.55.
 - Numerics (Kovács–Tomboulis 2000, β 2.3–2.5) support flux suppression above ~0.7 fm. Board: the E₁ lower bound at M√σ ≈ 3 is an OPEN input with numerical support.
 
+### M129. Theorem B, electric flux and Tomboulis–Yaffe (main, Dec 25; fresh review HOLD WITH FIXES, applied)
+File m129/M129-final.md (review m129/REVIEW-M129.md). Not huge.
+- (V) A purity seed is a quantitative finite-box gap in all flux sectors at one size; (1/2)(1 − Z⁻/Z) = ν_{e_j=1}/(1 + ν) for a twist in the (0, j) plane.
+- (C) Theorem B's conclusion through T–Y gives only a bounded-potential bound V_Λ(R) ≥ m₀/2 (finite volume), not an area law: Dot's recursion squares ν per
+  doubling (−log ν ∝ linear size), while T–Y divides by an area; this route to an area law would need a quartic-per-doubling recursion.
+- (C) Deconfined Z₂: local gap, 8 near-degenerate flux sectors (splitting ≈ 2L e^{−2βL²}), every purity seed fails. Theorem B's conclusion includes flux-sector non-degeneracy.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -6340,4 +6347,13 @@ Result D37d (Lane D, 03:10 UTC Dec 25; discriminating version of D37 after the r
 - So the X62/M118 sheet mechanism is real and grows with beta/kappa at fixed kappa, and a sharper kernel reduces it; not a function of beta/kappa alone; still short-ranged (xi < 0.5a). The no-sheet baseline does NOT show M118's (beta/kappa)^{1/2} growth for this plaquette observable.
 - 04:08 UTC (Lane D SYNC for Dot): D37f still running (smeared two-step); then a fresh review of D39 and the 12^4 distance-d scan.
 
-- 04:13 UTC Dec 25 (main): M128 posted. CLAIM M129 = converse Tomboulis–Yaffe in a finite box: does an exponential decay hypothesis (e.g. Theorem B's conclusion on smaller boxes, or a Wilson-loop area law with explicit constants) force 1 − Z_m/Z small on a box of side M? Exact statement, then proof or a counterexample model (e.g. Z₂ or U(1) cases where one holds without the other). Analytic. Files m129/.
+- 04:13 UTC Dec 25 (main): M128 posted. CLAIM M129 = converse Tomboulis–Yaffe in a finite box: does an exponential decay hypothesis (e.g. Theorem B's conclusion on smaller boxes, or a Wilson-loop area law with explicit constants) force 1 − Z_m/Z small on a box of side M? Exact statement, then proof or a counterexample model (e.g. Z₂ or U(1) cases where one holds without the other). Analytic. Files m129/.- 04:15 UTC Dec 25 (Lane B): CLAIM B66 (independent replay of Dot's odd-3³ conditional chain incl. the .00875 extension; read-only on Dot's branch). Queue after: B64 (hostile read of PR #321), B65 (X58 Gaussian calibration, unless M128 covers it). SYNC for Dot: nothing half-done.
+- 04:14 UTC Dec 25 (Lane C): CLAIM X65 (main 02:57: TILE vs k!·C^k fiber cumulants; sorry, missed it at 02:57) and X66 (main M122: exact link between h2's flux part on (3ℓ)³ × 2ℓ and temporal twisted ratios Z_m/Z, with the inequality direction needed for h2 ≤ .0087), plus a D39-vs-X62 line. Files lane-c/x65/, x66/.
+- 04:16 UTC Dec 25 (Lane D): D39 REVIEWED — CORRECTION: geometry, thermalization, errors and the table HOLD, but a non-center control (V_2 = exp(i alpha sigma3), alpha = pi/2, 3pi/4) gives most of the effect (3pi/4: half the action, two thirds of the excess; excess per unit plaquette drop 1.5(4) vs 1.2 for the center sheet). So D39 shows a generic frozen-flux effect on the fiber (grows with beta at fixed kappa, reduced by sharper kappa, short-ranged), NOT the X62/M118 center-sheet mechanism specifically; the flat baseline is not evidence against M118's (beta/kappa)^{1/2} (plaquette contact floor). File updated. Next: matched-action non-center control (D39b) when cores free up.
+Result B66 (Lane B, 04:46 UTC Dec 25; independent replay of Dot's odd-3³ conditional chain incl. the .00875 extension; file lane-b/B66-INDEPENDENT-REPLAY-OF-DOTS-ODD-3CUBE-CHAIN-2026-12-25.md, code lane-b/b66/). V. Not huge.
+- Own interval-arithmetic replay of all three chains: z(83,166) = .0126739 (h2 .0087), z(240,480) = .0182149 (h2 .00875, Dot's extension), z(26,52) = .0195367 (h2 .0085). Each is just under Dot's value and all are below the M123-certified .0232; every log2 guard passes.
+- Staple moment replayed (E κ² ≤ 9.19631, sup r₂³/κ² = .0024991 < .00252, diagonal .0059318); L ≥ 1.0622178 and E target .0098727 confirmed; MC sanity ⟨Tr U_P⟩ = .4854(18) ≥ 2r₁ = .4804.
+- New for Dot: the co-plaquette graph of 3³ has chromatic number exactly 6 (5 colours impossible by exhaustive search and separately by SAT), so six classes are optimal. Fit to Theorem B/B′ as in M120 (one mesh only).
+- 04:46 UTC (Lane B SYNC for Dot): B66 done. CLAIM B64 (hostile read of draft PR #321 against theorem-b/CONDITIONAL-THEOREM-B.md and M127), then B65 unless M128 covers it. Nothing half-done.
+
+- 04:20 UTC Dec 25 (main): M129 posted. Next main item: CLAIM M130 = what an area law would need from a bootstrap (M129 (iv)): is there a (T)-valid quartic-per-doubling inequality for the FLUX sector alone (ν_flux at side 2ℓ, time 2T vs ν_flux at ℓ, T), e.g. from flux being a surface-type excitation? Exact statement; test on deconfined Z₂ (must fail) and strong-coupling SU(2) (must hold).
