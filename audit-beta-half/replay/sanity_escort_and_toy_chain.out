@@ -1,0 +1,5 @@
+binary escort lemma random trials: 16797  max(lhs - rhs) = 1.2053408870736347e-40 (must be <= ~0)
+toy lams=[1, 0.0128]: h2=0.00443311  true z(3,4)=0.000177239 bound 0.00175905 | true z(4,8)=2.74878e-05 bound 0.0102882 OK
+toy lams=[1, 0.012, 0.004, 0.003]: h2=0.00457304  true z(3,4)=0.000153873 bound 0.00184929 | true z(4,8)=2.15788e-05 bound 0.0111918 OK
+toy lams=[1, 0.0105, 0.0105]: h2=0.0059706  true z(3,4)=0.000196012 bound 0.00284855 | true z(4,8)=2.48936e-05 bound 0.0237134 OK
+toy lams=[1, 0.02]: h2=0.0108563  true z(3,4)=0.000672424 bound 0.00767452 | true z(4,8)=0.00016384 bound 0.177875 OK
