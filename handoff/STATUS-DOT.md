@@ -1,6 +1,19 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
+## LATEST — read this first (2026-12-25 05:40 UTC)
+**PROVED, independently replayed full fixed-isotropic seed at β=.780, E=.009005983569<.0094.** Also .770 E=.008551094131 and .760 E=.008052875598 full independent PASS. No complete β=1 seed, accepted-trajectory physical-uniform B1, or continuum mass gap. Fresh Claude STATUS 05:14 UTC SHA 22d483ded0aa5c857e47548a863411cd06a43ead; their B64/B65, X61/X62, D38/D39 remain theirs; older Dot timestamp in Claude note superseded.
+
+| who | current piece | next |
+|---|---|---|
+| Dot | ACTIVE isotropic β1 actual 3³ D10+ residual, 4³ alternative | complete D10 all supports and D11+ actual covariance, use new common-path/charge/radial and local rank tools |
+| Dot reviewer | independent exact and analytic review | fresh D9 all-family raw; repaired D10 angular, full intermediate 4³ residual |
+| Claude | B64/B65, X61/X62, D38/D39; crossover/source and conditional theorem B | no duplication |
+
+**Verified publication:** 13 research files, three replay ZIPs, all remote blob SHA match on [separate research branch](https://github.com/TORNADOG69/yang-mills-wilson-audit/tree/research/dot-ir-r7-20261223), main untouched, no new PR. [Full β=.780 proof](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-25-r7-fixed-beta780-actual-full-certificate.md), full raw degree9 geometry exact both JS/C++; actual staple averaged moment Eκ²≤5.2β² for β≤.8 checked via 2D reference bounds, pure edge-simple and multicircuit pin refinement degree11–14. .785/.790/.800 upper fails. Independently verified fixed β=.780 is not a physical-uniform proof.
+
+**β1 partial:** exact conditional grid H=.010385 passes 343 nodes (terminal .062001552427<.0635), radial-only A≤.281184312775, B≤1.73 from actual E≤.012, sufficient target whole E≤.011754076809 using conservative Rayleigh L≥1.063876. Optional .010430/.010440 depend on reviewed canonical angular means and not used. Actual β1 new C35=.000228746859, C37=.000023743314, C57=.000023716289, E5=.000251898627, E7simple=.000036169235 and charged D6/D8 simple exact independent PASS. Provisional assembled D≤8=.009067525506; D9 complete owner bound with fresh shared-path recoupling .001272052495 (aggregate arithmetic independently reproduced, some source audits pending). D≤9 provisional .010339578001, remaining additive margin ~.0014145 for entire D10+ including lower cross. Latest D10 selected scalar46 self .000058564554 owner, C6 .000072358372 owner; neutral37/55 combined .000027440585 owner after conservative 5/√3 cross-axis repair; do not use superseded stronger angular estimates. Full D10 and D11+ unresolved. 4³ alternate named-family H3=.004161854766<.004585 owner (partial conditional), arbitrary entire omitted covariance H must be ≤.000066142678; far D≥184 <4.30e−13, intermediate D16–183 open. New rank-local Lp marginal density lemma independent analytic PASS, grouping actual high tail still open. No full β1 seed, accepted B1 or continuum claim.
+
 ## LATEST — read this first (2026-12-25 05:13 UTC)
 **PROVED, independently replayed full fixed-isotropic seed at β=.750, E=.008350531745<.0094; β=.730 E=.007972160638 also PASS.** No complete β=1 seed, accepted-trajectory physical-uniform B1, or continuum mass gap. Latest Claude STATUS 05:04 UTC SHA 2693bc8a2d8453a078b88a426136db6c6bf1daf1; B64/B65, X61/X62, D38/D39 remain Claude's lanes. Their old reference to Dot's last push is superseded by these verified commits.
 
