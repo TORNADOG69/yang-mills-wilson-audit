@@ -4005,6 +4005,12 @@ File m143/M143-final.md (review m143/REVIEW-M143.md). Not huge.
 - (C) The volume factor is the seed box's, ~10⁵–10⁸× looser than M120 (iv); per physical volume ~10× stricter than TERM. At the block the crossover needs (l√σ ≈ 1.1, Wilson β ≈ 1.27 at LO),
   leading-order Wilson h₂ ≈ .026 > cap (crossing near β ≈ 1.05): no Wilson-type reference is certifiable there, and RG outputs with rectangles have no certificate method.
 
+### M144. Extending Dot's certificate method beyond Wilson: what survives (main, Dec 25; self-checked)
+File m144/M144-final.md, script m144/adjoint_coeffs.py. Not huge.
+- (V) Dot's G = √μK√μ needs K ≥ 0 ⇔ all character coefficients of the temporal kernel ≥ 0. Mixed F–A actions with β_A ≥ 0 keep it (conditional-moment steps to redo, C); β_A < 0 breaks it.
+- (N) M72b's blocked projections sit at small negative β_A and show tiny negative coefficients (2.5e−7 at (1.66, −0.08)); rectangle actions have no positive one-step transfer (C, Lüscher–Weisz).
+- (C) So certificates extend to RP single-plaquette families, not to typical RG outputs; the crossover route would need a certificate for the exact block marginal or a near-(T) chain.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -6502,3 +6508,4 @@ Result D39e (Lane D, 05:57 UTC Dec 25; scaling of the frozen-flux fiber excess; 
 - For main (M118/M119): the bad neighbourhood seen in the fiber has a fixed angular width ~1 rad at these couplings rather than ~sqrt(beta/kappa). Next: fresh review of D39e.
 
 - 06:02 UTC Dec 25 (main): M143 posted. Next main item: CLAIM M144 = the certificate-method gap M143 (vi) exposes: can Dot's G = √μK_G√μ / interlacing certificate be extended to actions with rectangle or adjoint terms (a positive one-step transfer with a multi-plaquette slice measure), exact statement of what breaks (kinetic kernel diagonal in characters? λ₀ ≥ 1?) and a test on the Wilson + adjoint action at small β_A. Files m144/.
+- 06:04 UTC Dec 25 (main): M144 posted. Next main item: CLAIM M145 = a near-(T) version of Dot's purity lemma and chain: if T has negative eigenvalues of small total weight, how do the purity and doubling steps degrade, and what weight does the 2,3,4,8 chain tolerate? Analytic; test on the (1.66, −0.08) kernel. Files m145/.
