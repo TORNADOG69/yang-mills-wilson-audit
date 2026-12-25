@@ -1,32 +1,30 @@
-# X63: the abelian V_p = −1 sheet: easy-axis, giving a Z₂ (Ising) fiber sector; and a correction to X62's U(1) control (Lane C, 25 Dec 2026)
-Open check from X62's review. Labels V / C / N / GUESS. Same setting and kernel as X62.
+# X63: the abelian V_p = −1 sheet is easy-axis with a field: a gapped sector, no extra R3 failure (Lane C, 25 Dec 2026)
+Open check from X62's review. Labels V / C / N / GUESS. Same setting and kernel as X62. REWRITTEN after the adversarial review
+(REVIEW.md: REJECT of the first draft's conclusions, which claimed an ordered Ising sector and a U(1) failure; both were wrong).
 
-## 1. Setting
-V abelian along σ₃ (V_ℓ = e^{iθ_ℓσ₃}), with a sheet of coarse plaquettes V_p = −1 (isolated sheet or sheet pair, as in X62). Stabilizer
-{e^{iφσ₃}} = U(1) (V, as in X62 §1(b)). On the sheet the fiber flux realizing −1 has an axis n ∈ S² (X62 §1(c)).
+## Result
+- (C, effective model; V for its algebra) For V abelian along σ₃ with a V_p = −1 sheet, the inter-slice bond is J[1 − n·Ad(V)n′], an O(3)
+  model coupled to an SO(2) background whose holonomy is a rotation by 2Θ₃₄ about e₃. If the background is curved, R fixes only ±e₃ and
+  n ⊥ e₃ is frustrated: EASY-AXIS, strength ~J·curv² (C).
+- (C) Curvature also makes the in-slice energy axis-dependent: writing staple holonomies as unit quaternions q_k, Re tr(V†A) is axis-blind
+  but |A|² = Σ q_k·q_l is not; a core staple q_c = (0, n) on the same coarse link as a curved plaquette q_b = (cos α, sin α e₃) gives
+  q_c·q_b = sin α·n₃, a term LINEAR in n₃ through N(κ|A|). So the sector is easy-axis plus a field: a unique minimum, gapped. No easy-plane
+  XY sector arises by this mechanism.
+- (V) The Z₂ n ↦ −n (conjugation by iσ₁) maps V to V⁻¹, so it is a fiber symmetry only when every V_ℓ = ±1, i.e. center V, where Ad V = 1,
+  the background is flat, the stabilizer is all of SU(2), and the sector is X62's O(3), not Ising. "Curved" and "Z₂-symmetric" exclude
+  each other (up to special reflection-combined symmetries, C).
+- U(1) (X62's control stands, with one addition): holonomy −1 has two degenerate spread minima ±π (V), with a domain-wall cost ∝ β
+  between slices (C); charge conjugation is a fiber symmetry only for real (center) V. A 2D Ising model at large coupling is in its GAPPED
+  low-temperature phase: in each pure phase, and for sign-even observables (plaquettes, T₁₂-type insertions) in any state, connected
+  correlations decay at a rate ∝ β. Only sign-odd observables in the symmetric finite-volume state show a plateau (two coexisting
+  phases, not slow decay). So U(1) gives no slow mode for the insertions R3 is about.
+- Conclusion (C): the slow fiber mode of X62 needs the CONTINUOUS stabilizer of center V (nonabelian). Abelian curved V and U(1) give
+  fast clustering. X62's nonabelian attribution stands; the first draft's "worse failure" and "R3 fails for U(1)" were wrong (withdrawn).
+- Useful corollary (C): near-center abelian V carries anisotropy ~J·curv², so ξ_eff ~ min(ξ_O(3), 1/curv), matching X62's B_j
+  neighbourhood.
+- R3's reading: it concerns fiber cumulants of sign-even gauge-invariant insertions (P_q), so the U(1)/real-V coexistence plateau is not a
+  failure of it.
 
-## 2. Effective model on the sheet (C, given X62 §2's mapping)
-X62's inter-slice argument with transports no longer ≈ 1: adjacent slices are related through the pinned abelian transports, so the
-bond energy is J[1 − n(x)·R(x, y)n(y)] with R(x, y) ∈ SO(2) rotations about e₃ (the adjoint of the V-transport). So the sheet carries an
-O(3) model coupled to an SO(2) background connection whose curvature is the holonomy of V in the planes along the sheet.
-- Flat background (V pure gauge along the sheet): gauge it away; isotropic O(3) as in X62.
-- Curved background (some loop on the sheet with R_loop ≠ 1): n = ±e₃ satisfies every bond at zero cost (R fixes e₃), while n ⊥ e₃
-  is frustrated on that loop. So the anisotropy is EASY-AXIS (V for the effective model: R fixes exactly ±e₃), with strength ~ J·(curvature
-  angle)². The residual degeneracy is n ↦ −n: e^{iπσ₃/4} versus e^{−iπσ₃/4} per fine plaquette, both total −1, distinct
-  configurations exchanged by the fiber symmetry that conjugates by e^{iπσ₁/2} when V is also invariant (e.g. V real), C otherwise.
-- So the sector is a 2D Ising-type model with coupling ∝ J ∝ β: at large β it is ORDERED (Peierls; C via the mapping), i.e. the fiber
-  has long-range order along the sheet and its covariance does not decay at all in infinite volume. That is a worse failure of R3's
-  sup over V than X62's O(3) case (which, by Mermin–Wagner, has no order, only a long ξ). Easy-plane does not occur by this mechanism.
-
-## 3. Correction to X62 §3's U(1) control (C)
-X62 said U(1) "has no axis, no slow mode". That is wrong: for U(1), holonomy −1 = e^{iπ} is realized by spread flux of total +π or −π
-(e.g. ±π/4 per fine plaquette), two distinct degenerate minima exchanged by charge conjugation when V is real. Adjacent slices prefer
-the same sign (a sign change costs a domain wall ∝ β), so a U(1) fiber on a −1 sheet also carries a 2D Ising sector, ordered at large β.
-So R3's sup over V fails at weak coupling for U(1) as well. The NONABELIAN feature of X62 is only the type of the sector (continuous
-O(3), no order, asymptotically free ξ, for center-valued V) versus Z₂ (order) for abelian V and for U(1); it is not the failure itself.
-Consequence (C): the R3 → R3′ restriction (exclude a neighbourhood of vortex-sheet coarse fields) is needed for U(1) and SU(2) alike;
-nothing in the fiber-clustering condition distinguishes them, consistent with M99's no-go for U(1)-shared schemes.
-
-## 4. Next falsifiable step
-Lane D's planted test: plant a coarse V_p = −1 sheet pair with (i) center V, (ii) abelian curved V, and in U(1); measure the fiber
-covariance of plaquettes along the sheet. Prediction (C): (i) slow, decaying; (ii) and U(1): a plateau (order) at large β, at β 2.5 GUESS.
+## Falsifiable contrast for Lane D's planted test
+(i) center SU(2) sheet pair: slow decay of plaquette / T₁₂-type fiber covariance ALONG the sheet; (ii) curved abelian SU(2) sheet, and U(1):
+short-ranged, shrinking as β grows; odd observables plateau only with real V and symmetric b.c.

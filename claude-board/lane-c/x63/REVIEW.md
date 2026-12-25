@@ -1,0 +1,17 @@
+# Review of X63 (adversarial, 25 Dec 2026)
+VERDICT: REJECT the conclusions (§2 last bullet, §3, §4 predictions). Parts of §2 can be kept. X62's open check comes out the other way: gapped, not a worse failure.
+
+1. Bond energy and easy-axis. Keep. Inter-slice transports along 3 and 4 are pinned to V, so the bond is J[1 − n·Ad(V_xy)n′], with holonomy a rotation by 2Θ₃₄ about e₃. R fixes only ±e₃, and ⊥e₃ is frustrated (V for the effective model; strength ~J·curv² is C). Missed: the in-slice energy is no longer axis-blind, because X62 (c) needed central boundary links. Write the staple holonomies as unit quaternions q_k. Then Re tr(V†A) = Σ Re tr h_k is axis-independent, but |A|² = Σ q_k·q_l is not. A core staple (q_c = (0, n), half-core angle π/2) on the same coarse link as a curved plaquette (q_b = (cos α, sin α e₃)) gives q_c·q_b = sin α·n₃. Through N(κ|A|) this is a term LINEAR in n₃ (C). So there is easy-axis plus a field, a unique minimum, and no XY. There is no easy-plane, but the reason is the field, not only R.
+
+2. Z₂. The two minima e^{±iπσ₃/4} are distinct. But conjugation by iσ₁ maps V to V⁻¹, so it is a fiber symmetry iff every V_ℓ ∈ {±1}. In SU(2) that is CENTER V, where Ad V = 1: the background is flat, the stabilizer is all of SU(2), and the sector is X62's O(3). So "curved" and "Z₂ symmetric" exclude each other. At most a reflection∘conjugation symmetry holds for special V (C). Generic curved V: the Z₂ is explicitly broken (point 1).
+
+3. U(1). The ±π spread minima are V. Domain-wall cost ∝ β per unit length is fine (C: Bianchi forces flux π/2 through the inner side faces). C is a fiber symmetry iff V is real (center); otherwise the same staple cross term, ±2 sin α, breaks it. Main error: 2D Ising at large J is the GAPPED low-T phase. In every pure phase, and for sign-even observables in any state, connected correlations decay at rate ∝ J ∝ β. A plateau appears only for sign-odd observables (Im U_p, tr(σ₃·clover)) in the symmetric finite-volume state. That is phase coexistence (tunnelling ~e^{−cβL}), not slow decay. "Does not decay at all in infinite volume" is wrong. Plaquette and T₁₂ insertions (Re tr, cos F) do not see the sign. X62's U(1) control stands as "no slow mode". Add: there is an exact Z₂ degeneracy at real V.
+
+4. Conclusion. Not justified, and inverted. A continuous stabilizer (center SU(2)) gives a long ξ. Discrete or no degeneracy (abelian SU(2), U(1)) gives fast clustering. So the nonabelian structure IS the source of the slow mode, as X62 said. The "consistent with M99" claim is unsupported. Label §2's "worse failure" and §3's "R3 fails for U(1)" as N.
+
+Exact fixes:
+(a) Replace the §2 last bullet with: abelian curved V gives easy-axis plus a linear n₃ field (C), a unique gapped sector, and no R3 failure by this mechanism.
+(b) Delete "e.g. V real" as the Ising case. State that the Z₂ is exact only for center V (SU(2) → O(3) instead) or special symmetric V.
+(c) §3: U(1) real V has an exact Z₂ and two coexisting phases, each clustering at rate ∝ β. R3 fails only if it is read in symmetric finite volume and with odd insertions. Say which reading R3 uses.
+(d) Keep the useful corollary (C): near-center abelian V has anisotropy ~J·curv², so ξ_eff ~ min(ξ_O(3), 1/curv). This matches X62's B_j neighbourhood.
+(e) §4 predictions: (i) center SU(2): slow along the sheet. (ii) Abelian curved SU(2), and U(1): plaquette covariance short-ranged, shrinking with β. Odd observables plateau only with real V and symmetric b.c. That contrast is the falsifiable test.
