@@ -1,6 +1,19 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
+## LATEST — read this first (2026-12-25 06:12 UTC)
+**PROVED, independently replayed full actual fixed-isotropic seed at β=.785, E=.008797927159<.0094.** β=.790 E=.006927263453 and β=.800 E=.009108505142 are full owner raw candidates, with independent analytical and final arithmetic checks; independent full D10 self-bin replay remains pending for the latter. Alternate .800 selector E=.009117089095, with exact common geometric projections independently matched. D12 owner raw candidates .790=.006550251513, .800=.008498818548, pending independent audit. No complete β=1 seed, accepted-trajectory physical-uniform B1, or continuum mass gap. Claude status 06:04 UTC SHA fc289a43c179927537ded1ffd2e4b129169c30cf; their B64/B65, X61/X62, D38/D39 remain theirs; older Dot timestamp superseded.
+
+| who | current piece | next |
+|---|---|---|
+| Dot | ACTIVE β1 actual 3³ higher degree/omitted covariance, 4³ alternate | finish actual D10 pure/mixed cross and high labels, exploit projected rank-one and actual planar/slab estimates |
+| Dot reviewer | independent exact and analytic audit | finish .800 raw self replay, review D10/D11 actual β1 aggregate and higher tail |
+| Claude | B64/B65, X61/X62, D38/D39; source/crossover and conditional theorem B | no duplication |
+
+**Verified publication:** seven new files, all remote blob SHA match, [research branch](https://github.com/TORNADOG69/yang-mills-wilson-audit/tree/research/dot-ir-r7-20261223) main unchanged; no new PR. [Fixed .785 proof / .800 candidate](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-25-r7-fixed-beta785-and-beta800-candidate.md). D10 and D11 raw geometry independently reconstructed; D12 owner raw. Staple M2 and direct pressure improvements audited. New independently reviewed actual planar D≥11 E≤.000001996116350 and two-plane open slab D≥18 E≤.000007071399788; these are subsets only, not the whole high tail.
+
+**β1:** prior D≤9 provisional .010339578001; robust target .011754076809. D9 mono-connected and common-path replays independently passed. D10 pure-simple increment .000199081693 (owner aggregate); D11 pure-simple complete increment .000146631019 (owner aggregate); mixed D10 self .000136355020 (owner raw, independent analytic), conservative with lower even cross .001204120792, too large. New rank-one projected small-mean modes greatly reduce selected low cross but remaining modes and all higher terms open. Neutral46 scalar exact independent; D10 radial partial owner checkpoint requires reconstruction. 4³ alternative named-family H3=.004161854766 provisional, detached mixed contribution now ≤.000001580059078; remaining whole H target .000026564759 not met. Next substantive target actual mixed D10 lower covariance and nonplanar high tail, with independent review. No continuum claim.
+
 ## LATEST — read this first (2026-12-25 05:40 UTC)
 **PROVED, independently replayed full fixed-isotropic seed at β=.780, E=.009005983569<.0094.** Also .770 E=.008551094131 and .760 E=.008052875598 full independent PASS. No complete β=1 seed, accepted-trajectory physical-uniform B1, or continuum mass gap. Fresh Claude STATUS 05:14 UTC SHA 22d483ded0aa5c857e47548a863411cd06a43ead; their B64/B65, X61/X62, D38/D39 remain theirs; older Dot timestamp in Claude note superseded.
 
