@@ -1,10 +1,10 @@
 # Conditional Theorems B, B′ and B″: the registered SU(2) shear target from open inputs (assembled from reviewed M101, M102, M104–M108; audits M110, B37, X50, B45 applied)
 
 Status labels: V proved; C argued (an identification or a step not written in full); OPEN nobody has it. This is NOT a proof of the mass
-gap (§6). It is the shortest complete conditional statement the Claude board has, with every implication written out. Reviews: m96-98/review/
+gap (§6). It is the shortest complete conditional statement the Claude board has, with every implication written out. Reviews (on the board branch, not in this PR): [m96-98/review/](https://github.com/TORNADOG69/yang-mills-wilson-audit/tree/research/claude-board-20261223/claude-board/m96-98/review)
 REVIEW-M101.md, REVIEW-M102.md, REVIEW-M103.md; m106/REVIEW-M106.md, REVIEW-M107.md; cold end-to-end audit theorem-b/AUDIT-M110.md (HOLD WITH
 FIXES, nothing refuted, all fixes applied); Lane B's independent audit lane-b/B37 (4 fixes applied); Lane C's audit of Dot's four-point bridge
-lane-c/x50 (ACCEPT WITH FIXES, gives §3′); Lane B's pre-PR read lane-b/B45 (13 fixes applied); Theorem B″ from Lane C's X51/X53 with review theorem-b/REVIEW-X51-H4.md. Previous versions: CONDITIONAL-THEOREM-B.pre-M110.md,
+lane-c/x50 (ACCEPT WITH FIXES, gives §3′); Lane B's pre-PR read lane-b/B45 (13 fixes applied); Theorem B″ from Lane C's X51/X53 with review theorem-b/REVIEW-X51-H4.md. Previous versions (on the board branch, [claude-board/theorem-b/](https://github.com/TORNADOG69/yang-mills-wilson-audit/tree/research/claude-board-20261223/claude-board/theorem-b)): CONDITIONAL-THEOREM-B.pre-M110.md,
 .pre-B37.md, .pre-X50.md, .pre-B45.md.
 
 ## 1. The object (C, as #64/#209/#210 state it)
@@ -67,7 +67,8 @@ liminf_a Freg > 0 (not along a joint or diagonal (N, p) sequence, not uniformly 
 dictionary: the registered arity-r smear equals Tr(T^{n₁}X₁⋯T^{n_r}X_r)/Tr T^{P/a} with thick slabs of padding τ, one normalization per
 insertion, and X* = X since the mesh 1/D_N has D_N odd and P_q is even about its anchor's site plane (Lemma X55, C on standard
 Lüscher/Osterwalder–Seiler transfer facts; #209 assumes this identity).
-Choice of r: r is a FIXED aligned value independent of P (r ∈ bℕ, e.g. r = 2b), and P ≥ max(4(L + a₀), 2(u + 2d) + r). This is load-
+Choice of r: r is a FIXED aligned value independent of P (r ∈ bℕ, e.g. r = 2b), and P ≥ max(4(L + a₀), 2(u + 2d) + r + a₀) (strict margin a₀: at P = 2(u + 2d) + r the long arm is 0, the two insertions touch and (A4)
+does not apply; Lane B's B64). This is load-
 bearing: (A4) controls only fixed-separation limits, so Creg is bounded by (A4) for fixed r, not for r ~ η.
 Conclusion: for every fixed aligned u, along each row that (B1_ev) covers, with m = log(500/473)/(L + a₀):
 limsup_P limsup_a F(u + b)/F(u) ≤ e^{−bm}; hence #210's sufficient hypothesis holds in #210's own quantifier order (late extracted periods,
@@ -144,6 +145,9 @@ hypotheses) the registered-shear route itself gives m/2, not m.
   spatial torus of side ≥ 2(L + a₀). The reverse needs more (finite-volume spectral and density-of-states control, M103). (EB_δ) is an open
   source-regularity bound. Neither is known for SU(2)
   on any registered sequence a → 0, and every route on the board to (B1) runs into the β ≈ 1 crossover.
+- Fixed-coupling seeds are not (B1) (added Dec 25). Dot's fixed-β finite-volume seeds (audited at β = 1/2 in draft PR #322, with the
+  infinite-volume step) are lattice theorems at one coupling. Every known bridge from such a seed to (B1) is an F/z comparison of the exact
+  block marginal with a certified reference at the block scale, and none is supplied (board M143, M149; certificate scope M144, M145).
 - Not the existence of a continuum theory. Theorems B and B″ construct and assume no continuum limit of any Schwinger function (at fixed period, in
   infinite volume, or along a subsequence); (ii) is a statement about finite-(a, P) ratios only. Theorem B′ assumes the ordered mesh-then-period
   limits (A4) and the positivity (P), and constructs none.
