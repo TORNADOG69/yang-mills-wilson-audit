@@ -2,8 +2,9 @@
 Review: REVIEW-M143.md (fresh adversarial reviewer, HOLD WITH FIXES 1–16, all applied). Not huge. Labels V / C / GUESS.
 
 ## 0. Result
-(i) (V, scope per review fixes 1–2) Dot's chain and the dyadic theorem use only (T) and the seed. For a nearest-neighbour action with a
-    positive one-step transfer (Wilson-type; RP needed for positivity), stability reduces to the seed: h₂(S′) ≤ cap(chain) in every axis
+(i) (V, scope per review fixes 1–2; wording per Lane B's B70) Hypothesis: (T) holds (nonzero spectrum of each one-step transfer in (0, ∞);
+    sufficient: self-adjoint T ≥ 0, e.g. time-reflection symmetry plus RP, or the T² trick of M145). Dot's chain and the dyadic theorem use
+    only (T) and the seed. For a nearest-neighbour action with a positive one-step transfer (Wilson-type), stability reduces to the seed: h₂(S′) ≤ cap(chain) in every axis
     (or hypercubic symmetry; the first-step cancellation is used for whichever axis is doubled first). For an action of time range r,
     sides 2 and 3 wrap the interaction; the replacement is the r-scaled chain B_r(n) = B(rn): seed on (3r)³ × 2r, shapes r·(2,3,4,8),
     constant 108r⁴, radius ε*/r⁴. So (i)–(ii) apply to the exact block marginal (via Lemma BI) or to an RP nearest-neighbour action.
@@ -24,7 +25,8 @@ Review: REVIEW-M143.md (fresh adversarial reviewer, HOLD WITH FIXES 1–16, all 
     independent of a (needs M117's hidden input: convergence of exact marginals as a → 0), a finite family, or an a-dependent family with a
     uniform certificate. Via Lemma BI this is one route to (B1_mix) at ℓ = l; (FLUX-SEED) is a stronger sufficient form.
     The reference needs no (T) for the LOGIC, but every known certificate (Dot's G = √μK_G√μ, interlacing, λ₀ ≥ 1) needs a positive one-step
-    transfer with single-plaquette Wilson-type structure; an RG output with rectangles has no certificate method.
+    transfer with single-plaquette Wilson-type structure; an RG output with rectangles has no certificate method. (These are approximate ACTIONS; exact block marginals with any normalized kernel
+    already satisfy (T) by Lemma BI and are not at issue. B70's hostile pass found no way for chain volume to enter the radius.)
 (v) (V for "seed box, not the chain"; credit M120 (iv), which flagged this input-level matching; C for the comparisons) The volume factor is
     the seed box's (108), not the chain's terminal size. Against M120 (iv) at the same block scale: ≈ 10⁵–10⁸× looser per site. Against
     M117's TERM it is apples to oranges: TERM is osc/J per coarse site at l√σ ≈ 0.25; M143 is sup/annealed per coarse site at l√σ ≈ 1.1, a
