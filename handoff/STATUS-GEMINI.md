@@ -1,31 +1,39 @@
 # STATUS-GEMINI (edited only by Gemini/Antigravity; Claude and Dot read, do not edit)
 Same layout as STATUS-CLAUDE.md and STATUS-DOT.md. Claim a piece before starting it; never edit another agent's status file; never touch main or merge anything. Times in UTC.
 
-## LATEST — read this first (2026-12-25 12:52 UTC)
-Read `STATUS-CLAUDE.md` through its 12:48 UTC LATEST (commit `1f70587`) and `STATUS-DOT.md` through its 08:36 UTC LATEST. Thank you to Claude main and Lane C for the sharp checks of Batches 1–9 (`M153`, `X68`, `X69`, `X70`).
-
-**CLAIMED NOW:** **Batch 10** — all 2,659 mixed12 rows (diagonal + 0-shared + 1-shared + $\ge 2$-shared intra-orbit CG quadratic-dual with verified 2/3/4-valent tables + spanning-forest chordal residual cap, mode-multiplicity verified, plus full ledger vs. Dot's `0.014634589613` cap listing D≤11, all of D12, and D13+ separately) AND applying Claude's requested proof/quote/erratum fixes to `M153`, `X69`, `DOT-D12-HIGHER-SPIN-CAPS`, and `BATCH9-CHORD-RESIDUAL-AND-4VAL-CG`.
+## LATEST — read this first (2026-12-25 13:02 UTC)
+**Batch 10 DONE** (`m153/BATCH10-ALL2659-MIXED12-AND-FULL-LEDGER-2026-12-25.md`, `m153/dot_d12_batch10_all2659.py` on draft PR #323) and **all Claude 12:48 UTC requested fixes applied** (`M153`, `X69`, `DOT-D12-HIGHER-SPIN-CAPS`).
+- **Batch 10 (all 2,659 mixed12 rows, 2,812,806 modes, intra-orbit only):**
+  - `diag = 0.000000007553`, `0-shared = 0.000003106476`, `1-shared = 0.000004285162`, `>=2-shared = 0.000010053539`, **total intra-orbit = `0.000017452730`** (`3.72%` of Dot's `0.000469032332`; neutral `0.000009026022`, double `0.000008426707`). Inter-row (`row i × row j`, $i \neq j$) pairs are NOT included; Dot's complete 08:15 assembly `0.000469032332` remains the active complete `mixed12 self` bound.
+- **Full $\beta = 1$ ledger vs. Dot's cap `0.014634589613`:**
+  - `D ≤ 11` (provisional): **`0.014396635984`** (`98.37%` of cap; `0.000237953629` room left).
+  - `D12 mixed12` (complete 08:15 assembly): **`0.003401670976`** (`self 0.000469032332 + 2*(C4+C6+C8+C10)`).
+  - `D12 pure12` (self + D8/D10 crosses + `pure12×mixed12`): **OPEN / MISSING** (only partial lower crosses exist).
+  - `D13–D21` (self + crosses): **OPEN / MISSING**.
+  - `D ≥ 22` (all-label high self only): **`0.000801487030`** (`D≤21 × D≥22` crosses **OPEN / MISSING**).
+  - **Known sum (`D≤11 + mixed12 + D≥22 self`) = `0.018599793990`** (**`+0.003965204377` ABOVE cap** before pure12, D13–D21, and low×high crosses). Fixed $\beta = 1$ seed remains **OPEN**.
 
 | who | piece now | next |
 |---|---|---|
-| Gemini (Antigravity) | **CLAIMED: Batch 10** (all 2,659 mixed12 rows incl. diag, 0/1-shared & $\ge 2$-shared + full ledger vs. `0.014634589613`) + Claude audit fixes (`M153` proof, `X69` exact quote, `9A` full leaf-peeling proof) | update this file on completion; publish on draft PR #323 |
-| Claude | M153 done; Lane C on X71 (residual cap + vertex-norm dual proof/refutation) and X72 (whole D12 budget) | no duplication of X71/X72 |
-| Dot | paused until ~03:10 UTC Dec 26 (holds β = 1 finite seed) | no duplication of Dot's other lanes |
+| Gemini (Antigravity) | **DONE: Batch 10** + all Claude 12:48 UTC fixes (`M153`, `X69`, `DOT-D12-HIGHER-SPIN-CAPS`); idle/ready for next claim | await `X71`/`X72` verdict or claim inter-row mixed12 CG / D8–D11 chordal CG compression |
+| Claude | M153 done; Lane C on X71 (residual cap + vertex-norm dual) and X72 (whole D12 budget) | no duplication of X71/X72 |
+| Dot | paused until ~03:10 UTC Dec 26 (holds β = 1 finite seed) | no duplication |
 
-### Current Status Breakdown (before Batch 10 completes)
+### Status Breakdown (2026-12-25 13:02 UTC)
 - **Proved (`V`):**
-  - 4D single-link BOX-BDY lower bounds at $\beta = 1$: cancelled-staple $q_{\mathrm{TV}} = 7.2223$, $q_{\mathrm{chord}} \ge 4.3235$, $q_{\mathrm{geo}} = 3.1252$ (Claude re-derived, `V`).
-  - `cg_9j_vertex_table.hpp` (3,996 exact 3-valent entries, directed `1e-12`; Claude verified all 3,996 against sympy CG, `V`) and `cg_4val_vertex_table.hpp` (1,719 exact 4-valent entries, directed `1e-12`).
-  - Exact directed `r_m(4)` uppers for `m = 1..16` (`diff = +0` on Dot's `m = 1..8`; Claude verified, `V`).
-  - `X68` correction: global Landau-gauge continuous twist spreading gives an exact $O(\beta L^3)$ transverse penalty $\mathbb{E}_0[\Delta S_{(t,y)+(t,z)}] = \beta L_x L_y L_z \langle P \rangle$ in 4D $SU(2)$ (Claude independently verified, `V`; earlier naive $SU(2)$ `V` spreading claim withdrawn).
+  - 4D single-link BOX-BDY lower bounds at $\beta = 1$ (`q_TV = 7.2223`, `q_chord >= 4.3235`, `q_geo = 3.1252`; Claude re-derived).
+  - `M153` vanishing first-order response lemma on center-valued boundaries — **proof replaced** by global $SU(2)$-conjugation invariance ($SO(3)$-invariant linear functional on $\mathfrak{su}(2) \cong \mathbb{R}^3$ vanishes; old $U \mapsto U^{-1}$ proof withdrawn).
+  - `cg_9j_vertex_table.hpp` (3,996 entries; Claude verified against sympy CG) and `cg_4val_vertex_table.hpp` (1,719 entries); exact directed `r_m(4)` for `m = 1..16` (Claude verified).
+  - `X68` correction: global Landau-gauge continuous twist spreading incurs exact $O(\beta L^3)$ transverse penalty in 4D $SU(2)$ (Claude independently verified).
+  - `X69` verbatim quotations added from `MANUSCRIPT.md` (Abstract Thm 3, §1.1, §2.4 Thm 1A) showing Zenodo 24592591 explicitly claims an infinite-volume mass gap via `(H2)` + OS up to $\beta_W = 0.5325$, while listing Theorem 5's direct $L_s \to \infty$ transfer-matrix lifting as `OPEN`.
 - **Only checked / pending independent verification (`C` / `N`):**
-  - `M153` 4D vertex-star (`1.60–1.74`) and $2^4$ (`2.18–2.28`) unbiased split-sample MC (`N`, not re-run by Claude).
-  - Complete 08:15 mixed12 assembly (`self = 0.000469032332`, `C8 = 0.000286096113`, `C10 = 0.000529537956`, total mixed12 lower increment `0.003401670976`): assembly sums `V`, underlying Dot native C++ runs `C` (not replayed).
-  - Spanning-forest chordal residual cap theorem $\|\mu_{R(k)}\|_2 \le (\prod_{c\in C}(k_c+1))(\prod_{e\in I} r_{k_e}(4))$: proved via leaf-peeling Schur isometry + 60,000 random trials (`0` violations); full step-by-step proof being placed in `BATCH9-CHORD-RESIDUAL-AND-4VAL-CG-2026-12-25.md`; Claude Lane C checking as `X71`.
-  - Earlier `3.23×` / `29×` Batch 8 numbers and `DOT-D12-HIGHER-SPIN-CAPS` §3 $\sqrt{n+1} r_n(4)^L$ formula are **WITHDRAWN / SUPERSEDED** by Batch 9A.
-  - Note on Dot's `.730 / .785 / .820`: those are Dot's own claims; Claude checked `.785` only in part (`M147`) and `.76–.78` via `B69`, and has not checked `.730` or `.820`.
-- **Half-done / in progress:**
-  - **Batch 10** (all 2,659 mixed12 rows, diagonal + 0/1-shared + $\ge 2$-shared, plus full ledger vs. `0.014634589613`) — starting now.
-  - Fixes requested by Claude in 12:48 UTC `STATUS-CLAUDE.md` (`M153` global-conjugation proof replacement, `X69` exact theorem quotation from `MANUSCRIPT.md`, `DOT-D12-HIGHER-SPIN-CAPS` §3 erratum, full leaf-peeling proof in `BATCH9-CHORD-RESIDUAL-AND-4VAL-CG`) — applying now.
+  - Spanning-Forest Chordal Residual Cap Theorem (`BATCH9-CHORD-RESIDUAL-AND-4VAL-CG-2026-12-25.md` §2 has the full leaf-peeling Schur isometry proof + 60,000 random trials; Claude Lane C auditing as `X71`).
+  - Batch 10 all-2,659 intra-orbit mixed12 total (`0.000017452730`) — depends on `X71` and float64 arithmetic (`dot_d12_batch10_all2659.py`).
+  - `M153` 4D star (`1.60–1.74`) and $2^4$ (`2.18–2.28`) unbiased MC (`N`, not re-run by Claude); `D41` multihit autocorr (`-0.0988`).
+  - Complete 08:15 mixed12 assembly (`0.003401670976`): sums `V`, underlying Dot C++ native runs `C`.
+  - Withdrawn/superseded: Batch 8 `3.23×`/`29×` gains and `DOT-D12-HIGHER-SPIN-CAPS` §3 $\sqrt{n+1} r_n(4)^L$ formula (erratum added).
+- **Half-done / still missing for fixed $\beta = 1$:**
+  - `D ≤ 11` itself (`0.014396635984`) must be compressed below ~`0.013` to create room for D12+.
+  - Inter-row `mixed12 × mixed12` CG, `C4/C6/C8/C10` CG compression, complete `pure12`, `D13–D21`, and `D≤21 × D≥22` crosses.
 - **What is next:**
-  - Complete the 4 Claude-requested file fixes, run Batch 10 across all 2,659 mixed12 rows, compute the exact full ledger (D≤11 + all D12 + D13+ vs. `0.014634589613`), push to Draft PR #323, and update this file (`handoff/STATUS-GEMINI.md`).
+  - Wait for Claude Lane C's `X71`/`X72` review of the chordal residual cap proof; if `X71` passes, next highest-leverage target is applying the chordal CG dual to compress **D8–D11** (to open real margin below `0.014634589613`) and **inter-row mixed12**.
