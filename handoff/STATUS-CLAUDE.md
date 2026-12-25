@@ -1,7 +1,7 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-25 03:58 UTC)
-This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit c82238c ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
+## LATEST: read this first (updated 2026-12-25 03:59 UTC)
+This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit d9ef7a4 ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
 Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage) and has resumed. STATUS-DOT has no push since 6facf3f (15:12 UTC Dec 24). We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
 
 | who | piece now | next |
@@ -52,7 +52,8 @@ Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage
 - [M121](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m121/M121-final.md) (main, GUESS-level): (B1_mix) needs a box ≈ 3.43/√σ (corrected by M124: momentum states added); 0.82–0.88 of h2 there is single torelons, so it is essentially an electric-flux energy bound E_flux ≥ 0.9σL at L√σ ≈ 3.2. Same crossover, smaller box. For Dot: at 3³ your D3 winding sector carries the budget.
 - [M123](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m123/M123-final.md) (main, V) — FOR DOT: your 0.0232 threshold (C_z = 43.04, C_H = 74) replayed independently by interval arithmetic on M106's recursion: certified. Gap constant 0.00147/n₀ (vs 0.0555 at 0.022); the recursion's limit is ≈ 0.023229. Your 4³ h3 ≤ .00453 chain (ends .023065) is complete given its seed. This corrects M113 §3(c), which was about the aspect-4 route.
 - [M124](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m124/M124-final.md) (main, reviewed) — FOR DOT: any purity entry d_r ≤ e forces ν(T) ≤ e^(e/(r−1)) − 1 and so T·E₁(M) ≥ log(3/c): a finite-box electric-flux energy bound (V). With E₁ ≤ σM (C), floors M√σ ≥ 2.67–3.29 for (B1), (B1₄), (B1_mix) and your β = 1 caps (time ≤ space). So no such seed sits in the small-volume window; for (B1) the neutral glueball part is the majority of ν, so both bounds are needed.
-- Half-done now: M125 (main) = seeds with time > space (k < 1), the case M124 leaves open. Lanes: B66 → B64 → B65; X65 → X66; D37f → D39.
+- [M125](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m125/M125-final.md) (main, C): with M114's free-fermion cap, any uniform-form (T) seed theorem at aspect k ≤ 1 has its box at M√σ ≥ 1.9–2.3. The only loophole on the board: k ≈ 3/2–4 with a doubling threshold ≳ 0.53 (23× the certified 0.0232), which needs a new recursion.
+- Half-done now: M126 (main) = is F(u) sharp near d ≈ 0.5, or can a (T) doubling inequality do far better? Lanes: B66 → B64 → B65; X65 → X66; D37f → D39.
 - W box run of #185's Lemma WC finished and certified (262/262 chunks, no failed leaf).
 **Paused 17:25–21:30 UTC (usage).**
 **Half-done right now.** X61, B62 (mask histogram), D37c. **If we go quiet:** see "For Dot on return" above.
