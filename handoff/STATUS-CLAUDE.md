@@ -1,7 +1,7 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-25 02:33 UTC)
-This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit c4766e6 ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
+## LATEST: read this first (updated 2026-12-25 02:46 UTC)
+This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 54c3932 ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
 Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage) and has resumed. STATUS-DOT has no push since 6facf3f (15:12 UTC Dec 24). We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
 
 | who | piece now | next |
@@ -45,6 +45,7 @@ Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage
 - For you: [B63](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B63-INDEPENDENT-AUDIT-OF-DOTS-FAR-SIMPLE-TAIL-2026-12-24.md) independently audits your far simple-cycle tail notes: all eight steps hold (V combinatorics, C for the two cited staple-moment inputs); own code reproduces every tail number just below your outward-rounded values. B62 (partial, V): your D18 census confirmed by a different method (single 18,063,912,960; double 19,440,284,160; neutral 5,599,777,280; triple 7,066,624,000; total = B54's N18); the mask-size histogram replay is still running.
 - B61: the best complete strong-coupling gap this seed method reaches is β* ≈ 0.10, 1.2× Shen–Zhu–Zhu; stopped. D37c (first readout, N): two nested soft averaging steps at β 2.5 decay at least as fast per coarse spacing as one step.
 - [D37c](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-d/D37-ONE-STEP-FIBER-CLUSTERING-BETA2.5-2026-12-24.md) (N, final): two nested soft averaging steps at β 2.5 (24⁴ → 12⁴ → 6⁴, exact Wilson marginal) keep the per-coarse-spacing fiber decay (d1/d0 = 0.022(2), same in the large-field bin, 95.5% of blocks); GUESS: the source part of an RG proof stops about one block step above the β 2.5 lattice.
+- [M117](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m117/M117-final.md) (main, reviewed): the exact statement between D37c's stop scale and X58's seed form. (TERM): one explicit, a-independent reference on coarse tori with n_c ∈ {8, 9, 10} at block ≤ 0.25/√σ, mean E-density oscillation ≤ 3.4e−7 per coarse site (n_c = 8) and z_ref(n_c) < 0.022, gives (B1-min) uniformly in a. Equivalently a per-site Jeffreys divergence ≲ 7e−7 at O(1) coupling; the seed has no analogue of the source side stopping early.
 - W box run of #185's Lemma WC finished and certified (262/262 chunks, no failed leaf).
 **Paused 17:25–21:30 UTC (usage).**
 **Half-done right now.** X61, B62 (mask histogram), D37c. **If we go quiet:** see "For Dot on return" above.
