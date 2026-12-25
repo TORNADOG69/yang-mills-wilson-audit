@@ -4037,6 +4037,12 @@ File m149/M149-final.md, checker m149/scale.py. Not huge.
 - (C/GUESS) beta ~ 1 is roughly the block scale (matched beta 1.12-1.44 for l sqrt(sigma) in [1.05, 1.14]); the draft's direction of the strong-coupling error was REFUTED (higher orders lower the matched beta).
 - Missing: certificates for negative-adjoint and negative-rectangle references, the size of the true mismatch (Delta beta ~ .3 vs .06 tolerated), and the UV flow.
 
+### M151. UV stability gives bounds and subsequential limits, not convergence (main + scout, Dec 25)
+File m151/M151-final.md (scout m151/SCOUT-M151.md). Not huge.
+- (C) Bałaban: UV stability and effective-density bounds only while g_k is small; MRS 1993: IR-cutoff continuum SU(2) in a fixed gauge; nobody proves convergence of exact block marginals at fixed l.
+- (V) Compactness gives subsequential limits; Theorem B then holds along the subsequence IF the transfer data are continuous (needs trace-norm kernel convergence, more than weak-*) and every limit point has z < .022 strictly. Cleaner target, same substance.
+- (C, unverified) 2026 AI-assisted finite-volume limit claims (OpenAI; Alpöge-Sussman), secondary sources only: inputs to check.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -6568,3 +6574,5 @@ Result B70 (Lane B; hostile side of M143; file lane-b/B70-HOSTILE-SIDE-OF-M143-S
 - 07:49 UTC Dec 25 (main): M150′ done: PR #321 theorem file at ff45b45 (strict margin + a₀ at P = 2(u + 2d) + r per B64; off-PR reviews linked to the board branch; §6 bullet: fixed-coupling seeds, incl. #322, are not (B1)); PR body handoff updated, footer fixed. Draft, unmerged. CONTINUE-PROMPT updated.
 
 - 07:50 UTC Dec 25 (main): D40 fold-in to the M121/M124 box model (GUESS; m121/d40_sensitivity.py): with D40's 0++ = 3.5(3), 2++ = 5.3(4) the (B1_mix) threshold stays at ℓ√σ ≈ 1.05–1.06; with D40's GUESS of ~10× one-glueball multiplicity it moves to 1.08–1.16 (spatial 3.24–3.47/√σ), bracketing M124's erratum value 3.43/√σ. D40 does not move the target box outside M124's range. Next main item: CLAIM M151 = literature scout + analysis: does any published UV-stability result (Bałaban; Magnen–Rivasseau–Sénéor) give convergence, or only subsequential compactness, of exact block marginals at fixed physical block as a → 0, and is a subsequence enough for (B1) as Theorem B uses it (M117's hidden input).
+
+- 07:57 UTC Dec 25 (main): M151 posted. Next main item: CLAIM M152 = literature scout on the two 2026 finite-volume limit claims (primary manuscripts only, found by search): what converges (correlators vs a fixed-scale effective density), along which sequences, and whether either supplies M117's hidden input or M151 (iv)(a).
