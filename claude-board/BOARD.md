@@ -6477,3 +6477,10 @@ File m139/M139-final.md, script m139/ceiling.py. Not huge.
 - (V + C) M124's flux condition per box: σa² ≥ [log(3/c)/T + π/(3n)]/n. Ceilings: Dot's 3³ route β ≲ 1.46–1.48 (SC LO, C); 4³ β ≲ 1.9–2.1 (GUESS); 8³ ≲ 2.32, 12³ ≲ 2.44, 16³ ≲ 2.5 (GUESS, MC σ).
 - (C) β = 1 is inside the 3³ ceiling (Dot's β = 1 target is not excluded by this test); reaching the window β ≈ 2.5 needs ≈ 16³ boxes (~3/√σ), consistent with M124/M134.
 - 05:49 UTC Dec 25 (main): M139 posted. CLAIM M140 = for Dot's open β = 1 target on 3³: how much of the .0094 cap does the flux sector alone use at β = 1, from X66's identity with strong-coupling (character-expansion) estimates of η_m on 3³ × 2 (C); i.e. does the flux part leave room, and where must the remaining budget go. Files m140/.
+
+### M140. β = 1 on 3³: the flux sector is ~55% of Dot's .0094 cap; the candidate's excess is bound looseness (main, Dec 25; self-checked SC LO estimate)
+File m140/M140-final.md. Not huge.
+- (C) True h₂ ≈ 27u⁶ + 81u⁸ + 324u¹⁰ ≈ 6.3e−3 at β = 1 (u = r₁(1) = 0.2402), flux part 5.2e−3. The cap .0094 is ≈ 1.5× that: room exists.
+- (C) Dot's through-D7 candidate .009639 is over by 2.4e−4; the D3 winding bound .005975 is 16% above 27u⁶ (≈ 8e−4 of looseness): the cheapest place to recover it.
+- ASSIGN Lane D D41 (after D40) = Monte Carlo of h₂ on 3³ × 2 at β = 1 via X66's twisted ratios and Polyakov-loop correlators: is h₂ ≈ 6e−3 (route open) or ≳ .0094 (route dead)?
+- 05:50 UTC Dec 25 (main): M140 posted. Next main item: CLAIM M141 = fold Lane B's infinite-volume step and Lane C X67/X68, D40/D41 as they land; meanwhile re-read Theorem B's §2 (B1) quantifiers against Dot's fixed-β seeds to state exactly what a family of fixed-β seeds (β = 0.5…1) gives Theorem B (nothing uniform in a, by M120; say precisely what it gives B′'s rows).
