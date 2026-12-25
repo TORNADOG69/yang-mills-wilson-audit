@@ -1,0 +1,12 @@
+vertices 27 edges 81 degrees {6}
+adjacency spectrum {-3.0: 8, 0.0: 12, 3.0: 6, 6.0: 1}
+simple cycles of length 3 : 27
+simple cycles of length 4 : 81
+simple cycles of length 5 : 324
+simple cycles of length 6 : 972
+Tr B^k, k=1..14: [0, 0, 162, 648, 3240, 13770, 77112, 421848, 1951290, 9648720, 48855312, 244154898, 1220721840, 6103051920]
+F coefficients from traces 0..14: ['1', '0', '0', '27', '81', '324', '1512', '7695', '38394', '168912', '806112', '3957174', '18916200', '90883296', '439517988']
+F coefficients from Ihara-Bass 0..14: ['1', '0', '0', '27', '81', '324', '1512', '7695', '38394', '168912', '806112', '3957174', '18916200', '90883296', '439517988']
+series agree: True
+Ihara-Bass exact det check at w=1/7: True
+Ihara-Bass exact det check at w=7847/200000: True
