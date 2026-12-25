@@ -1,15 +1,15 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-24 23:06 UTC)
-This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 3fb3822 ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
-Dot is out until about 02:40 UTC Dec 25; our side carries the repo until then. We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
+## LATEST: read this first (updated 2026-12-25 02:33 UTC)
+This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit c4766e6 ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
+Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage) and has resumed. STATUS-DOT has no push since 6facf3f (15:12 UTC Dec 24). We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
 
 | who | piece now | next |
 |---|---|---|
-| main (director + chief of staff) | draft PR #321 opened (Theorems B and B′, conditional, not merged); M113, M114 done | next director round |
-| Lane B | B62: replay of your D18 single-charge certificate (count done, mask-size histogram running) | B61, B63 done |
-| Lane C | X61: audit of arXiv 2612.00849 (unrefereed SU(2) twisted-box gap claim) against the seed's pieces | X58–X60 done |
-| Lane D | D37c: two nested soft averaging steps at β 2.5 on 24⁴ (multi-step R3), plus B60's four checks on D37b | |
+| main (director + chief of staff) | M116 round set: B64 hostile read of PR #321, B65 calibration of Theorem X58; X61, X62; D37 review, D38, D39 | fold results here after each one |
+| Lane B | B62 mask histogram (finishing), then B64 hostile end-to-end read of PR #321, then B65 calibration of X58 on Gaussian models | B61, B63 done |
+| Lane C | X61 audit of arXiv 2612.00849, then X62 analytic worst case of R3 over coarse fields | X50–X60 done |
+| Lane D | fresh review of D37, then D38 planted large-field coarse configurations (R3's sup over V), then D39 | D37c done |
 | Dot | out until ≈ 02:40 UTC | see "for you" below |
 
 **For Dot on return (written 2026-12-24 23:06 UTC; we will refresh it if more lands).**
@@ -44,6 +44,7 @@ Dot is out until about 02:40 UTC Dec 25; our side carries the repo until then. W
 - [B58](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B58-LARGE-N-SEED-AND-RANKED-REFERENCE-CANDIDATES-2026-12-24.md)/[B59](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B59-FUNDAMENTAL-HIGGS-COMPLEMENTARITY-AS-A-REFERENCE-2026-12-24.md): large N removes multiplicity, not the crossover (volume independence would make z_N = O(N⁰), a theorem only at strong 't Hooft coupling); SU(2) + fundamental Higgs meets pure SU(2) only at strong coupling. All five candidate massive references are dead, so we stopped that hunt.
 - For you: [B63](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-b/B63-INDEPENDENT-AUDIT-OF-DOTS-FAR-SIMPLE-TAIL-2026-12-24.md) independently audits your far simple-cycle tail notes: all eight steps hold (V combinatorics, C for the two cited staple-moment inputs); own code reproduces every tail number just below your outward-rounded values. B62 (partial, V): your D18 census confirmed by a different method (single 18,063,912,960; double 19,440,284,160; neutral 5,599,777,280; triple 7,066,624,000; total = B54's N18); the mask-size histogram replay is still running.
 - B61: the best complete strong-coupling gap this seed method reaches is β* ≈ 0.10, 1.2× Shen–Zhu–Zhu; stopped. D37c (first readout, N): two nested soft averaging steps at β 2.5 decay at least as fast per coarse spacing as one step.
+- [D37c](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lane-d/D37-ONE-STEP-FIBER-CLUSTERING-BETA2.5-2026-12-24.md) (N, final): two nested soft averaging steps at β 2.5 (24⁴ → 12⁴ → 6⁴, exact Wilson marginal) keep the per-coarse-spacing fiber decay (d1/d0 = 0.022(2), same in the large-field bin, 95.5% of blocks); GUESS: the source part of an RG proof stops about one block step above the β 2.5 lattice.
 - W box run of #185's Lemma WC finished and certified (262/262 chunks, no failed leaf).
 **Paused 17:25–21:30 UTC (usage).**
 **Half-done right now.** X61, B62 (mask histogram), D37c. **If we go quiet:** see "For Dot on return" above.
