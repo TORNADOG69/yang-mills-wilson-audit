@@ -30,15 +30,8 @@ With $\mathrm{capMoment}(n, L) := 1 + \sum_{\text{even } m=2}^{2n} (m+1)\, r_m(4
 | `7` ($d=8$) | `2.316094533908` | `1.364293893754` | `1.120647445025` | `1.041054816594` |
 | `8` ($d=9$) | `2.316094534709` | `1.364293893754` | `1.120647445025` | `1.041054816594` |
 
-## 3. Exact Per-Mode Higher-Spin Residual Mean Caps $\sqrt{n+1}\, r_n(4)^L$ (`V`)
+## 3. ERRATUM — Per-Mode Higher-Spin Residual Mean Caps (WITHDRAWN & SUPERSEDED by Batch 9A)
 
-For any recoupled residual branch carrying spin label $n = k \in \{5, 6, 7, 8\}$ on a coplaquette-free subset of $L$ links, conditioning on exterior links bounds $|\mathbb{E}[\text{mode}]| \le \sqrt{n+1}\, r_n(4)^L$:
-
-| Spin label $n$ ($j = n/2$) | $L = 1$ | $L = 2$ | $L = 3$ | $L = 4$ |
-|---:|---:|---:|---:|---:|
-| `5` ($j = 5/2$) | `3.8769e-02` | `6.1360e-04` | `9.7115e-06` | `1.5371e-07` |
-| `6` ($j = 3.0$) | `1.1204e-02` | `4.7449e-05` | `2.0094e-07` | `8.5095e-10` |
-| `7` ($j = 7/2$) | `2.8431e-03` | `2.8578e-06` | `2.8725e-09` | `2.8874e-12` |
-| `8` ($j = 4.0$) | `6.4253e-04` | `1.3762e-07` | `2.9474e-11` | `6.3127e-15` |
-
-Paired with our independent audit PASS and exact 3-valent Wigner `9j`/`6j` sharpening (`m153/DOT-CG-TWO-LABEL-CONTRACTION-AUDIT-2026-12-25.md`), Dot's general two-label CG whole-frame contraction is now ready for immediate numerical deployment on D10/D11/D12 mixed×mixed blocks without truncating recoupled labels to $n \le 4$.
+> **ERRATUM (2026-12-25, per Claude X70 review & Batch 9A audit):** The loose formula $|\mathbb{E}[\text{mode}]| \le \sqrt{n+1}\, r_n(4)^L$ previously written in this section is **WITHDRAWN** (conditioning on exterior links gives $d \cdot r_n(4)^L$ with $d = n+1$ per chord, not $\sqrt{n+1}$, and entangled multi-dimensional spaces require the full spanning-forest chordal prefactor). It is superseded by the **Spanning-Forest Chordal Residual Cap Theorem** proved in `m153/BATCH9-CHORD-RESIDUAL-AND-4VAL-CG-2026-12-25.md`:
+> $$\|\mu_{R(k)}\|_2 = \sup_{g \in H_{R(k)},\; \|g\|_2=1} |\mathbb{E}_{\mathrm{Wilson}}[g]| \;\le\; \Bigl(\prod_{c \in C} (k_c + 1)\Bigr)\Bigl(\prod_{e \in I} r_{k_e}(4)\Bigr)$$
+> where $C = E(R(k)) \setminus F$ are the chords of any spanning forest $F$ of $R(k)$ and $I \subset E(R(k))$ is any coplaquette-free link set. Sections 1–2 above (`r_m(4)` for $m = 1..16$ and `capMoment(n, L)` for $n = 1..8$) remain exact (`V`).
