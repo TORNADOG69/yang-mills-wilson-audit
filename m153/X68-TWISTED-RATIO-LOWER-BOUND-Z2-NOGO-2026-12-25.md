@@ -42,16 +42,14 @@
 
 ---
 
-## Addendum: Exact Continuous-Twist Spreading Bound & The $\mathbb{Z}_2$ / $U(1)$ / $SU(2)$ Hierarchy (`V`)
+## Addendum (Corrected per Batch 9B Audit): Continuous-Twist Spreading in $U(1)$ vs. Non-Abelian Transverse Obstruction in $SU(2)$ (`V` + `N`)
 
-Why does the naive Jensen bound $Z_m/Z \ge e^{-2\beta L_y L_z \langle P \rangle}$ fail exponentially in area $L_y L_z$ for $\mathbb{Z}_2$, whereas continuous gauge groups ($U(1)$ and $SU(2)$) avoid area-law collapse?
+Why does the naive Jensen bound $Z_m/Z \ge e^{-2\beta L_y L_z \langle P \rangle}$ fail exponentially in area $L_y L_z$ for $\mathbb{Z}_2$, and what happens under continuous twist spreading in $U(1)$ versus $SU(2)$?
 
-**Proposition (Exact Continuous-Spreading Lower Bound, `V`).** For 4D $SU(2)$ (or $U(1)$) Wilson gauge theory on $L_t \times L_x \times L_y \times L_z$ at **any** $\beta > 0$, apply the Haar-measure-preserving change of variables $U_{(t,x,y,z), x} \mapsto e^{i \frac{\pi t}{L_t L_x} \sigma_3} U_{(t,x,y,z), x}$ (with periodic wrap absorbed into the $\mathbb{Z}_2$ twist stack $\Sigma_m$). Every $(t, x)$ plaquette rotates uniformly by $\delta = \pi / (L_t L_x)$. By $\mathbb{E}_0[u_3] = 0$ and Jensen's inequality,
+**Proposition (Exact Abelian Spreading in 4D $U(1)$, `V`):** For 4D $U(1)$ Wilson gauge theory on $L_t \times L_x \times L_y \times L_z$ at any $\beta > 0$, the Landau-gauge shift $U_{(t,x,y,z),x} \mapsto e^{i\frac{\pi t}{L_t L_x}} U_{(t,x,y,z),x}$ (with $U_{(L_t-1,x,y,z),t} \mapsto e^{-i\frac{\pi x}{L_x}} U_t$) commutes with all $U_y, U_z$ links, leaves all transverse plaquettes $(x,y), (x,z), (t,y), (t,z), (y,z)$ **identically invariant**, and shifts every $(t,x)$ plaquette uniformly by $\delta = \pi/(L_t L_x)$, yielding the exact $O(1)$ lower bound:
 $$
-\frac{Z_m(\beta)}{Z(\beta)} \;\ge\; \exp\!\left( -\beta\, L_t L_x L_y L_z\, \langle P \rangle \left(1 - \cos\frac{\pi}{L_t L_x}\right) \right) \;\ge\; \exp\!\left( -\frac{\pi^2}{2}\, \beta\, \frac{L_y L_z}{L_t L_x}\, \langle P \rangle \right).
+\frac{Z_m^{U(1)}(\beta)}{Z^{U(1)}(\beta)} \;\ge\; \exp\!\left( -\beta\, L_t L_x L_y L_z\, \langle P \rangle \left(1 - \cos\frac{\pi}{L_t L_x}\right) \right) \;\ge\; \exp\!\left( -\frac{\pi^2}{2}\, \beta\, \frac{L_y L_z}{L_t L_x}\, \langle P \rangle \right).
 $$
 
-This establishes a sharp **three-group hierarchy** for the twist free energy $F_m = -\log(Z_m/Z)$ on a symmetric box $L^4$:
-1. **4D $\mathbb{Z}_2$ (discrete):** No continuous spreading $\implies F_m \sim O(L^2)$ in the deconfined phase ($\beta > 0.4407$).
-2. **4D $U(1)$ (continuous abelian):** Continuous abelian spreading caps $F_m \le \frac{\pi^2}{2}\beta \langle P \rangle = O(1)$ uniformly in $L$, reflecting the massless Coulomb photon ($E_{\mathrm{flux}} \sim 1/L$), **not** $\eta \lesssim 10^{-2}$.
-3. **4D $SU(2)$ (continuous non-abelian):** Inherits the exact $O(1)$ abelian spreading bound above (e.g. $Z_1/Z \ge 0.307$ on $L^4$ at $\beta = 1$, independent of $L$), **but** pushing $F_m$ from $O(1)$ down to $O(e^{-\sigma L^2})$ ($\eta \lesssim 10^{-2}$ as required by `X66` for `(B1_mix)`) strictly requires **non-abelian** input beyond both $\mathbb{Z}_2$ inequalities and abelian twist spreading.
+**Non-Abelian Transverse Obstruction in 4D $SU(2)$ (`V` + `N`, see `m153/BATCH9-SU2-NONABELIAN-TWIST-MECHANISM-2026-12-25.md`):**
+In 4D $SU(2)$, the **exact same** global Landau-gauge shift $U_\mu \mapsto e^{i A_\mu \hat n \cdot \vec\sigma} U_\mu$ **FAILS to leave transverse plaquettes invariant** because $e^{i A_\mu \hat n \cdot \vec\sigma} \notin Z(SU(2))$ does not commute with thermal links $U_y, U_z$. By local gauge invariance of $U_y, U_z$ on $S^3$, each transverse plaquette suffers an exact mean shift $\mathbb{E}_0[u_{p,0} - u'_{p,0}] = \sin^2(A_\mu)\langle P \rangle$, producing an **$O(\beta L^3)$** penalty $\mathbb{E}_0[\Delta S_{(t,y)+(t,z)}] = \beta L_x L_y L_z \langle P \rangle$ — nearly **$6\times$ worse** than naive unspread $\mathbb{Z}_2$ Jensen (`F_full = 44.2` vs `F_Z2 = 7.77` on $4^4$ at $\beta = 1$). Even ignoring this transverse penalty, the idealized $(t,x)$-only $S^2$-averaged bound stays $O(1)$ in $L$ and decays exponentially in $\beta$ (`0.0052` at $\beta = 2.5$). Thus global fixed-frame continuous twist spreading does **not** supply a useful $SU(2)$ lower bound on $Z_m/Z$; any viable $SU(2)$ lower bound must be genuinely gauge-covariant / configuration-dependent (thick vortex spreading adapting to the local non-abelian background).
