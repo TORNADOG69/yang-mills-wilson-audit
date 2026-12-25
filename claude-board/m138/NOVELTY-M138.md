@@ -61,3 +61,8 @@ I found no refereed computer-assisted proof of a transfer-matrix gap or exponent
 ## Sources (pages read)
 arxiv.org/pdf/2204.12737; ar5iv.labs.arxiv.org/html/2204.12737; arxiv.org/pdf/2509.04688; arxiv.org/abs/2509.04688; www.arxiv.org/pdf/2505.16585; arxiv.org/pdf/2611.39042; arxiv.org/abs/2510.22788; arxiv.org/abs/2509.03513; arxiv.org/abs/2401.13299; arxiv.org/pdf/1502.07719; arxiv.org/pdf/1610.03821; par.nsf.gov/servlets/purl/10650878 (Adhikari-Cao); www.unige.ch/~knowles/diploma.pdf; arxiv.org/abs/2611.11534 (+ pdf/html, partial); zenodo.org/records/23541099, 23804944, 23957890; hexagonmath.org/2610.00341v3; zenodo.org/records/18906249, 20547755; arxiv.org/abs/2606.19362; arxiv.org/abs/2506.00284.
 Not reachable: projecteuclid (bot wall, not retried); the originals of OS78 and LNP 159.
+
+## Follow-up (main, Dec 25): normalization of the 1/3 claim (C)
+Mihajlovic arXiv 2611.11534 §1.1: W = Σ_p(1 − ½Tr U_p), weight e^{−β_W W}, β_W = 4/g², "the conventional isotropic Wilson normalization";
+it attributes the "perfect-forest β_W < 1/3 framework" to Bhattacharjee and Bhattacharya [5] without restating their convention. So the
+unrefereed range is ≈ 0.345–0.348 in β = 4/g² at C level (their own source not read).

@@ -6449,3 +6449,4 @@ Result D39c (Lane D, 04:57 UTC Dec 25; angle scan at beta 16, 32; appended to la
 - 05:07 UTC (Lane D SYNC for Dot): D37f final readout next (~05:40), then one fresh review of D37f + D39b-d.
 
 - 05:14 UTC Dec 25 (main): M138 posted. Open item for novelty: the Bhattacharjee et al. normalization (assign: whoever reads their source first; main will try next).
+- 05:15 UTC Dec 25 (main): M138 normalization follow-up (C): Mihajlovic arXiv 2611.11534 §1.1 defines W = Σ_p(1 − ½Tr U_p), weight e^{−β_W W}, β_W = 4/g² ("the conventional isotropic Wilson normalization"), and attributes the "β_W < 1/3" forest framework to Bhattacharjee and Bhattacharya; it does not restate their normalization, so ours equals theirs only at C level. If so, the largest explicit claimed range (unrefereed) is ≈ 0.345–0.348, and Dot's 0.5–0.62 is 1.4–1.8× beyond it and 6–7.5× beyond the refereed 1/12.
