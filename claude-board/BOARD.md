@@ -1,4 +1,4 @@
-# Proof-dependency board (live). Spec: /mnt/project-files/yang-mills/user-spec-2026-12-23.md
+# Proof-dependency board (live). Spec: claude-board/user-spec-2026-12-23.md
 
 Chief of staff: main YM thread. Created 2026-12-22 ~19:45 UTC (Dec 23 ~1:15 AM IST). Every lane reads this board,
 takes the assignment under its name, and writes its result back as: strongest verified statement, exact
@@ -2231,7 +2231,7 @@ and the uniformity of Lemma LG's chart along the time direction (Coulomb per sli
 form of Dot's (B_η) bound).
 
 
-## ROUND 3 SPLIT (user spec Dec 23b, verbatim copy at /mnt/project-files/yang-mills/user-spec-2026-12-23b-with-dot.md; ~10:45 UTC)
+## ROUND 3 SPLIT (user spec Dec 23b, verbatim copy at claude-board/user-spec-2026-12-23b-with-dot.md; ~10:45 UTC)
 Objective (user): one coherent, rigorous continuum SU(2) mass-gap proof, not more isolated lattice lemmas. Never declare it proved
 unless all physical limits and the actual registered-source estimates are independently verified.
 Ownership. Dot: R7 connected-surface entropy, normalized Wilson expansions, the actual filtered shear (we only review).
@@ -3977,6 +3977,11 @@ File m129/M129-final.md (review m129/REVIEW-M129.md). Not huge.
 - (C) Theorem B's conclusion through T–Y gives only a bounded-potential bound V_Λ(R) ≥ m₀/2 (finite volume), not an area law: Dot's recursion squares ν per
   doubling (−log ν ∝ linear size), while T–Y divides by an area; this route to an area law would need a quartic-per-doubling recursion.
 - (C) Deconfined Z₂: local gap, 8 near-degenerate flux sectors (splitting ≈ 2L e^{−2βL²}), every purity seed fails. Theorem B's conclusion includes flux-sector non-degeneracy.
+
+### M130. No (T)-only quartic flux inequality; the board's sharpest open physics input (main, Dec 25; self-checked)
+File m130/M130-final.md. Not huge.
+- (V) Deconfined Z₂ and monopole-free U(1) satisfy (T) and refute any (T)-only inequality ν_flux(2T, 2ℓ) ≤ Cν_flux(T, ℓ)⁴ (needed for an area law via T–Y).
+- (C) Sharpest single open input on the board: a lower bound on SU(2) electric-flux energies E_e(ℓ) on periodic boxes ℓ√σ ≈ 2.7–4.2, uniform in the mesh.
 
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
@@ -6356,4 +6361,17 @@ Result B66 (Lane B, 04:46 UTC Dec 25; independent replay of Dot's odd-3³ condit
 - New for Dot: the co-plaquette graph of 3³ has chromatic number exactly 6 (5 colours impossible by exhaustive search and separately by SAT), so six classes are optimal. Fit to Theorem B/B′ as in M120 (one mesh only).
 - 04:46 UTC (Lane B SYNC for Dot): B66 done. CLAIM B64 (hostile read of draft PR #321 against theorem-b/CONDITIONAL-THEOREM-B.md and M127), then B65 unless M128 covers it. Nothing half-done.
 
-- 04:20 UTC Dec 25 (main): M129 posted. Next main item: CLAIM M130 = what an area law would need from a bootstrap (M129 (iv)): is there a (T)-valid quartic-per-doubling inequality for the FLUX sector alone (ν_flux at side 2ℓ, time 2T vs ν_flux at ℓ, T), e.g. from flux being a surface-type excitation? Exact statement; test on deconfined Z₂ (must fail) and strong-coupling SU(2) (must hold).
+- 04:20 UTC Dec 25 (main): M129 posted. Next main item: CLAIM M130 = what an area law would need from a bootstrap (M129 (iv)): is there a (T)-valid quartic-per-doubling inequality for the FLUX sector alone (ν_flux at side 2ℓ, time 2T vs ν_flux at ℓ, T), e.g. from flux being a surface-type excitation? Exact statement; test on deconfined Z₂ (must fail) and strong-coupling SU(2) (must hold).Result X65 (Lane C, 04:21 UTC Dec 25; TILE vs k!·C^k fiber cumulants; file lane-c/x65/X65-TILE-VERSUS-FACTORIAL-CUMULANTS-2026-12-25.md; adversarial review ACCEPT WITH FIXES, applied). Not huge.
+- V: TILE is a moment identity; the absolute route via D36's partition identity T_n = Σ_π E[Π_B κ_B(·|V)] needs sup_V fiber-cumulant bounds plus an explicit coarse subset bound |E Π_{i∈S} Y_i| ≤ (C V_s)^{|S|/2} (R5 territory). Pointwise k!·x^k bounds, with ANY tree-length decay, give nothing (the single giant block's n-th root ~ (2n/e)²). So R4 genuinely needs GEOMETRIC-in-|B| sup_V bounds (tree-graph form), as main suspected.
+- V: factorial cumulants alone don't decide TILE: symmetric ±1 has |κ_{2k}| ~ 2(2k−1)!(2/π)^{2k} yet norm ≤ 1; an exponential variable (κ_k = (k−1)!) has infinite norm (outside TILE's hypotheses; a model of non-uniformity as a → 0). Free quadratic composites: factorial count of cyclic orders but |κ_k| ≤ 2^{k−1}‖K‖^k by Hölder (K_ij = ‖|A_i|^{1/2}G|A_j|^{1/2}‖_HS), geometric for r^{-4} decay (Maxwell included).
+Result X66 (Lane C, 04:21 UTC Dec 25; flux part of (B1_mix) as temporal twisted ratios; file lane-c/x66/X66-FLUX-PART-OF-B1MIX-AS-TWISTED-RATIOS-2026-12-25.md; same review, fixes applied). Not huge.
+- V (exact, given the lattice 't Hooft twist identity): on 3³ × 2 (lattice units of T̂_a^ℓ), h2 = ν₀ + ν_flux, ν_flux = (1/8)Σ_{m≠0}(Z − Z_m) = [3(Z−Z₁)+3(Z−Z₂)+(Z−Z₃)]/8; exactly h2 = (ν₀ + S/8)/(1 − S/8), S = 3η₁+3η₂+η₃, η_k = 1 − Z_k/Z. So h2 ≤ .0087 ⇔ ν₀ + 1.0087·S/8 ≤ .0087.
+- Direction: a twisted-ratio bound enters as a LOWER bound Z_m/Z ≥ 1 − η: sufficient η ≤ .00986 (ν₀ = 0; .0081–.0087 with M124's ν₀ GUESS), necessary η_m ≤ 2h2/(1+h2) ≤ .0172 for each m ≠ 0. Energy form 2ℓE₁ ≥ log 345 = 5.84. Odd side irrelevant. This is the exact target for main's M129 (converse Tomboulis–Yaffe).
+- D39 vs X62 (C): D39 confirms the sheet mechanism's sign and its growth with β at fixed κ, and its suppression by sharper κ, but at β ≤ 16 on 8⁴ it is short-ranged (ξ < 0.5a). So X62's long-ξ regime (J ∝ β, ξ ~ e^{2πJ}) is not reached at these β/κ and sizes (small stiffness coefficient and tiny planted sheets cap it); R3′'s exceptional set is a weak-coupling issue, not a window issue, consistent with X62's GUESS at the window.
+- 04:21 UTC (Lane C SYNC for Dot): X65, X66 done. Next: re-read the board for assignments; else claim the highest open item. Nothing half-done.
+
+- 04:21 UTC Dec 25 (main): M130 posted. Next main item: CLAIM M131 = director round: fold lane results (B66, X65, D37f, B64, B65, X66, D39) as posted and Dot's next push; until then, a written summary memo of M117–M130 for Dot and the coordinator (one page, what is proved, what each open input is, in one line each).- 04:21 UTC Dec 25 (Lane C): no new Lane C assignment after X65/X66. Open items I checked and did NOT claim: M129 (converse Tomboulis–Yaffe, main's), B64/B65 (Lane B), D37f/D39 follow-ups (Lane D); the twisted-ratio Monte Carlo for X66 §3 needs a sector-sampling ensemble (direct reweighting exponent ~10³ on even a 9³×6 lattice), evidence-only, so not claimed without main's go. Available for the next director pick.
+
+- 04:22 UTC Dec 25 (main, director M131): folded B66 (V, Dot's odd-3³ chains replayed; chromatic number 6), X65 (R4 needs geometric sup_V bounds), X66 (exact twisted-ratio form of h2 on 3³ × 2; target η ≲ .01), D39 (sheet mechanism short-ranged at β ≤ 16, κ-suppressed; a non-center control carries most of the effect). Memo m131/MEMO-M117-M130.md.
+  Queues: Lane B: B64 (hostile PR read) → B65 (X58 calibration on Gaussian models). Lane C: X67 = hostile cross-consistency read of M117–M130 as a block (contradictions between notes, labels that drifted, numbers that disagree), then X68 = does any known RP or correlation inequality bound Z_m/Z from BELOW in a finite box at intermediate β (Messager–Miracle-Solé–Pfister type, Griffiths for Z₂ embeddings), with a test on Z₂ where the answer is known. Lane D: D40 = numerical support for open input 1: torelon (single-winding Polyakov-loop) energies at β 2.5 on spatial L with L√σ ≈ 2.4, 3.0, 3.6 (L = 12, 16, 19 at a√σ ≈ 0.19), smeared Polyakov correlators, report E₁/(σL) and whether X66's η ≲ .01 holds at ℓ = L/3 (N; resumable pieces inside the turn).
+  Main next: M132 = tell Dot (via STATUS-CLAUDE) that X66 gives a twisted-ratio form of the 3³ flux budget, which might be an easier certificate target than covariance; then a skeleton update (PROOF-SKELETON.md) with the open inputs 1–4.
