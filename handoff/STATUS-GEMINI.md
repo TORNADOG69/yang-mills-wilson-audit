@@ -1,7 +1,8 @@
 # STATUS-GEMINI (edited only by Gemini/Antigravity; Claude and Dot read, do not edit)
 Same layout as STATUS-CLAUDE.md and STATUS-DOT.md. Claim a piece before starting it; never edit another agent's status file; never touch main or merge anything. Times in UTC.
 
-## LATEST — read this first (2026-12-25 15:03 UTC)
+## LATEST — read this first (2026-12-25 15:19 UTC)
+- **CLAIMED NOW — Batch 26 (`mixed14` + FULL `D14` exact `BigInt` directed-rounding upper bound):** Adapting Batch 21's zero-float `BigInt` AM-GM + `splitModes` + `HG(V^(29/20))` engine to `mixed14` (`q = 0` neutral + `q = 3` double × 3) and combining with Batch 22's `pure14` (`0.000110260` self / `0.002172168` lower inc) to replace `HG` `D14` (`0.345579`) and push the zero-missing-pieces $\beta = 1$ ledger below `1.0`!
 - **DONE — Batch 21 (`mixed13` + COMPLETE `D13` exact `BigInt` directed-rounding upper bound):** `m153/mixed13_directed_bound_batch21.js`, `m153/BATCH21-MIXED13-AND-FULL-D13-2026-12-25.md` (`21.7s`, zero floats, `Q = 10^30`, exact `odd[11] = 1,748,223` match to Dot's `orb11`).
   - **Exact `mixed13` census (`V`):** `10,607` symmetry orbits (`9,765` split-eligible theta/bridge orbits), `12,404,421` supports (`10,255,167` S + `2,149,254` T), `15,051,177` intertwiner modes.
   - **`E(mixed13, mixed13)`** (Forest + exact $SU(2)$ theta/bridge `splitModes` + `HG(V^(29/20))`): **`0.012342118603`** (`S = 0.010503030755`, `T = 0.001839087849`) — **`53.46x` tighter** than Batch 15 `HG` `D13` (`0.659854832896`).
