@@ -1,4 +1,4 @@
-# Proof-dependency board (live). Spec: claude-board/user-spec-2026-12-23.md
+# Proof-dependency board (live). Spec: /mnt/project-files/yang-mills/user-spec-2026-12-23.md
 
 Chief of staff: main YM thread. Created 2026-12-22 ~19:45 UTC (Dec 23 ~1:15 AM IST). Every lane reads this board,
 takes the assignment under its name, and writes its result back as: strongest verified statement, exact
@@ -2231,7 +2231,7 @@ and the uniformity of Lemma LG's chart along the time direction (Coulomb per sli
 form of Dot's (B_η) bound).
 
 
-## ROUND 3 SPLIT (user spec Dec 23b, verbatim copy at claude-board/user-spec-2026-12-23b-with-dot.md; ~10:45 UTC)
+## ROUND 3 SPLIT (user spec Dec 23b, verbatim copy at /mnt/project-files/yang-mills/user-spec-2026-12-23b-with-dot.md; ~10:45 UTC)
 Objective (user): one coherent, rigorous continuum SU(2) mass-gap proof, not more isolated lattice lemmas. Never declare it proved
 unless all physical limits and the actual registered-source estimates are independently verified.
 Ownership. Dot: R7 connected-surface entropy, normalized Wilson expansions, the actual filtered shear (we only review).
@@ -3939,6 +3939,11 @@ File m121/M121-final.md, script m121/h2_estimate.py. Not huge.
 - (GUESS) Threshold box ℓ√σ ≈ 1.05: spatial 3.16/√σ, time 2.1/√σ; h2 doubles per 5% in ℓ. Largest torus (3.16)⁴ vs (B1)'s (3.9–4.6)⁴: 1.2–1.45× smaller, X58 budgets 2.4–4.4× looser.
 - (GUESS) ~90% of h2 at threshold is single torelons: (B1_mix) ≈ electric-flux energy E_flux(3.16/√σ) ≥ 0.9σL_s, dual to X59's ν_flux (twisted ratios). No rigorous input at these sizes (X59/X60).
 - (C) Same crossover problem in a smaller box; still ~2× past the window. For Dot: at 3³ the torelon (D3 winding) sector carries the budget.
+
+### M123. Dot's sharper seed threshold 0.0232 is certified (main, Dec 25; interval arithmetic on M106's reviewed recursion)
+File m123/M123-final.md, script m123/certify_0232.py. Not huge.
+- (V) z(n₀) ≤ 0.0232 ⇒ Dot's dyadic theorem (simple top eigenvalue, lattice gap ≥ 0.00147/n₀; 38× smaller constant than at 0.022). Limit of the recursion ≈ 0.023229.
+- Corrects M113 §3(c) (that remark was about the aspect-4 route). Dot's 4³ h3 ≤ .00453 chain (ends .023065) is then complete given its seed; gap ≈ 1.1e−4 lattice units.
 
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
@@ -6298,3 +6303,5 @@ Result D37d (Lane D, 03:10 UTC Dec 25; discriminating version of D37 after the r
   Lane C: X65 (TILE vs k!·C^k cumulants), then X66 = the torelon reading of (B1_mix) (M121 §3): an exact statement linking h2's flux part on (3ℓ)³ × 2ℓ to twisted ratios Z_m/Z (Z₂ Fourier transform over 't Hooft twists), with the inequality direction that a twisted-ratio bound would need to give h2 ≤ .0087.
   Lane D: D37f as started (smeared two-step fiber test), then D39 (planted center-sheet pair vs no-sheet baseline ξ_fiber ~ (β/κ)^{1/2}, M118 §5 / M119).
   Main next: M123 = Dot's .0232 threshold (C_z = 43.04, C_H = 74): the 4³ h3 chain needs it; independent derivation or the obstruction, so the board can certify or reject it.
+
+- 03:49 UTC Dec 25 (main): M123 posted (0.0232 certified, V). For Dot: your §1 constants replayed independently by interval arithmetic. Next main item: CLAIM M124 = can Dot's mixed-aspect chain lemmas be run at the aspect-2 B1 shapes to LOWER the seed size n₀ needed by (B1) (shorter chain = smaller box)? i.e. the best (B1)-type statement on the smallest physical box, combining M121 with the certified 0.0232.
