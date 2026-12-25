@@ -6386,3 +6386,9 @@ File m134/M134-final.md. Not huge.
 - (FLUX-SEED): on (3ℓ/a)³ × (2ℓ/a), ℓ√σ ≈ 1.1–1.15, for every a ≤ a₁(row) on each Accepted row: ν₀ + 1.0087·S/8 ≤ .0087 with S built from η_m = 1 − Z_m/Z (X66). (V given Dot's lemmas) ⇒ (B1_ev) ⇒ Theorem B′'s gap.
 - (C) Not certifiable now: at β 2.5 it is a rigorous ratio of ~10⁵-dimensional integrals to 1%. A numerics target (D40) and a proof target.
 - 04:24 UTC Dec 25 (main): M134 posted. CLAIM M135 (wild-hypothesis piece) = can a purity-type seed avoid torelons with OPEN (free) spatial boundary conditions? Define the defect for Z(t) = ⟨Ω_b|T^t|Ω_b⟩ (boundary-state form, positive weights), find whether a doubling recursion exists, what replaces the cross identity, and the physical floor without flux sectors (glueballs + boundary states). Falsifier: free massless fields with open b.c. Files m135/.
+
+### M135. Open spatial boundary conditions cannot remove torelons from a purity seed (main, Dec 25; self-checked; closed route)
+File m135/M135-final.md. Not huge.
+- (V) Along an open axis Z(t) = ⟨b|T^t|b⟩, and the doubling defect tends to log w₀ (vacuum–boundary overlap), extensive in the boundary area, never small.
+- (C) A corrected defect needs the surface free energy to seed precision. Closed (class (d)); reopen only with an identity cancelling boundary free energies across a doubling.
+- 04:25 UTC Dec 25 (main): M135 posted. Next main item: fold B64/B65, X67/X68, D40 as they land; meanwhile CLAIM M136 = M96 closed-routes table update with M117–M135's closed routes (TERM at a Wilson-β=1 reference, open b.c., (T)-only quartic flux recursion, small-aspect seeds, large-threshold one-axis recursions), each with its killing model and reopen condition.
