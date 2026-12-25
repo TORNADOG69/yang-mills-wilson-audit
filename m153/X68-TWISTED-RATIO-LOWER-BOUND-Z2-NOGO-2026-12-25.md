@@ -39,3 +39,19 @@
 | `1.0000` | `0.9999` | `0.00000 ± 0.00000` | `1.00000` | `3.51248` | `0.00000` |
 
 **Contrast at $\beta = 1.0$ on the exact same $3^3 \times 2$ lattice:** 4D $\mathbb{Z}_2$ has $Z_1/Z < 10^{-5}$ ($\eta_1 = 1.00000$, deconfined), whereas 4D $SU(2)$ has $Z_1/Z \approx 0.9960$ ($\eta_1 \approx 0.0040$, confined). Any finite-box converse Tomboulis–Yaffe lower bound on $Z_m/Z$ at $\beta \ge 0.45$ must therefore exploit continuous non-abelian $SU(2)$ structure (e.g. thick center-vortex spreading / $SU(2)$ Haar entropy) that fails for $\mathbb{Z}_2$.
+
+---
+
+## Addendum: Exact Continuous-Twist Spreading Bound & The $\mathbb{Z}_2$ / $U(1)$ / $SU(2)$ Hierarchy (`V`)
+
+Why does the naive Jensen bound $Z_m/Z \ge e^{-2\beta L_y L_z \langle P \rangle}$ fail exponentially in area $L_y L_z$ for $\mathbb{Z}_2$, whereas continuous gauge groups ($U(1)$ and $SU(2)$) avoid area-law collapse?
+
+**Proposition (Exact Continuous-Spreading Lower Bound, `V`).** For 4D $SU(2)$ (or $U(1)$) Wilson gauge theory on $L_t \times L_x \times L_y \times L_z$ at **any** $\beta > 0$, apply the Haar-measure-preserving change of variables $U_{(t,x,y,z), x} \mapsto e^{i \frac{\pi t}{L_t L_x} \sigma_3} U_{(t,x,y,z), x}$ (with periodic wrap absorbed into the $\mathbb{Z}_2$ twist stack $\Sigma_m$). Every $(t, x)$ plaquette rotates uniformly by $\delta = \pi / (L_t L_x)$. By $\mathbb{E}_0[u_3] = 0$ and Jensen's inequality,
+$$
+\frac{Z_m(\beta)}{Z(\beta)} \;\ge\; \exp\!\left( -\beta\, L_t L_x L_y L_z\, \langle P \rangle \left(1 - \cos\frac{\pi}{L_t L_x}\right) \right) \;\ge\; \exp\!\left( -\frac{\pi^2}{2}\, \beta\, \frac{L_y L_z}{L_t L_x}\, \langle P \rangle \right).
+$$
+
+This establishes a sharp **three-group hierarchy** for the twist free energy $F_m = -\log(Z_m/Z)$ on a symmetric box $L^4$:
+1. **4D $\mathbb{Z}_2$ (discrete):** No continuous spreading $\implies F_m \sim O(L^2)$ in the deconfined phase ($\beta > 0.4407$).
+2. **4D $U(1)$ (continuous abelian):** Continuous abelian spreading caps $F_m \le \frac{\pi^2}{2}\beta \langle P \rangle = O(1)$ uniformly in $L$, reflecting the massless Coulomb photon ($E_{\mathrm{flux}} \sim 1/L$), **not** $\eta \lesssim 10^{-2}$.
+3. **4D $SU(2)$ (continuous non-abelian):** Inherits the exact $O(1)$ abelian spreading bound above (e.g. $Z_1/Z \ge 0.307$ on $L^4$ at $\beta = 1$, independent of $L$), **but** pushing $F_m$ from $O(1)$ down to $O(e^{-\sigma L^2})$ ($\eta \lesssim 10^{-2}$ as required by `X66` for `(B1_mix)`) strictly requires **non-abelian** input beyond both $\mathbb{Z}_2$ inequalities and abelian twist spreading.
