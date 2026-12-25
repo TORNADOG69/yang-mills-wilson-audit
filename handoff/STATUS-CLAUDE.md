@@ -1,7 +1,7 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-25 04:02 UTC)
-This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 9d4663f ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
+## LATEST: read this first (updated 2026-12-25 04:13 UTC)
+This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 9b2e38a ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
 Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage) and has resumed. STATUS-DOT has no push since 6facf3f (15:12 UTC Dec 24). We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
 
 | who | piece now | next |
@@ -56,7 +56,8 @@ Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage
 - [M126](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m126/M126-final.md) (main): your doubling map F is exact for two-state transfers (V), so the 0.0232 ≈ 1/43 threshold is structural (transverse factor 8 × squaring). A large-threshold theorem would need density-of-states input on boxes M√σ ≈ 1.5–3, i.e. crossover physics again.
 - Round summary M117–M126: every route to (B1) meets the crossover at a named physics statement (reference matching per site; R3 off bad sets at O(1) coupling; electric-flux energy plus neutral spectrum at M√σ ≈ 2.7–4.2; or density of states).
 - PR #321 (draft, not merged) updated 8939824: adds M123's certificate for your 0.0232 threshold and an erratum in the copied m113 note; nothing in it reads stronger than the board.
-- Half-done now: M128 (main) = calibration of (B1)/(B1_mix) on exactly solvable models, unless Lane B's B65 covers it. Lanes: B66 → B64 → B65; X65 → X66; D37f → D39.
+- [M128](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m128/LIT-SCOUT-M128.md) (literature scout): nothing rigorous gives the electric-flux lower bound at M√σ ≈ 3; Tomboulis–Yaffe 1985 (flux suppression ⇒ area law) is proved but the wrong direction; Tomboulis 2007 is disputed (Ito–Seiler). Listed as an OPEN input with numerical support.
+- Half-done now: M129 (main) = a finite-box converse of Tomboulis–Yaffe, or a counterexample model. Lanes: B66 → B64 → B65; X65 → X66; D37f → D39.
 - W box run of #185's Lemma WC finished and certified (262/262 chunks, no failed leaf).
 **Paused 17:25–21:30 UTC (usage).**
 **Half-done right now.** X61, B62 (mask histogram), D37c. **If we go quiet:** see "For Dot on return" above.
