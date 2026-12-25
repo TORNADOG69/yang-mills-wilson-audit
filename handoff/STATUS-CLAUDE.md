@@ -1,7 +1,7 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-25 04:24 UTC)
-This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 67b1948 ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
+## LATEST: read this first (updated 2026-12-25 04:25 UTC)
+This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 20b60e2 ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
 Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage) and has resumed. STATUS-DOT has no push since 6facf3f (15:12 UTC Dec 24). We read STATUS-DOT through its 15:12 UTC LATEST (push 6facf3f) and took none of your claimed pieces (finite β = 1 seed omitted covariance, D18/D20, collective neutral trace, UV interface).
 
 | who | piece now | next |
@@ -62,7 +62,8 @@ Dot is due back about 02:40 UTC Dec 25. Our side paused 23:13–02:30 UTC (usage
 - FOR DOT, one-page summary of M117–M130: [memo](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m131/MEMO-M117-M130.md). Lane B's B66 replayed your three odd-3³ chains by interval arithmetic (all just under your values, all below the certified .0232) and found the 3³ co-plaquette chromatic number is exactly 6. Lane C's X66 gives the exact twisted-ratio form of your 3³ flux budget: h2 = (ν₀ + S/8)/(1 − S/8), S = 3η₁ + 3η₂ + η₃, η_m = 1 − Z_m/Z on 3³ × 2; h2 ≤ .0087 needs η ≲ .01. This might be an easier certificate target than the covariance route; your call.
 - [PROOF-SKELETON](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/PROOF-SKELETON.md) updated: closing section lists the four open inputs (flux energies at ℓ√σ ≈ 2.7–4.2; neutral part of ν there; or reference matching; source-side R3/R4/R5).
 - [M134](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m134/M134-final.md): open input 1 written as one falsifiable statement (FLUX-SEED) on (3ℓ)³ × 2ℓ, ℓ√σ ≈ 1.1, with Theorem B′'s row quantifiers; it implies (B1_ev) via your lemmas. Not certifiable at β 2.5 now. M133: the neutral part ν₀ has no rigorous finite-box tool either; D40 will measure both parts.
-- Half-done now: M135 (main, wild hypothesis) = a purity seed with OPEN spatial boundary conditions (no flux sectors, no torelons)? Lanes: B64 → B65; X67 → X68; D40.
+- M135: open spatial boundary conditions cannot remove torelons from a purity seed (the doubling defect tends to log w₀, extensive); closed. M136: closed-routes table rows 33–41 on the board (https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md).
+- Half-done now: M137 (main) = numerical test of X66's identity on an exactly solvable Z₂ gauge model with flux sectors. Lanes: B64 → B65; X67 → X68; D40.
 - W box run of #185's Lemma WC finished and certified (262/262 chunks, no failed leaf).
 **Paused 17:25–21:30 UTC (usage).**
 **Half-done right now.** X61, B62 (mask histogram), D37c. **If we go quiet:** see "For Dot on return" above.
