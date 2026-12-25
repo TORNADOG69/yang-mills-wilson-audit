@@ -48,8 +48,9 @@ other modules from the same folder).
   and a Langevin-dynamics gap, not a transfer-matrix gap. Osterwalder–Seiler (1978) and Seiler (LNP 159) state the gap for "β small"
   with no number, according to every secondary source we read; we could not open those texts.
 - Unrefereed 2026 preprints claim larger ranges: about β ≈ 0.33–0.36 (Bhattacharjee, Bhattacharya et al.; the number differs between
-  versions), and up to β ≈ 0.53 for SU(2) (Zenodo record 10.5281/zenodo.24592591), which would include β = 1/2. We have read only the
-  abstract or record page of each and have not checked them.
+  versions), and up to β ≈ 0.53 for SU(2) (Zenodo record 10.5281/zenodo.24592591, same β normalization as ours), which would include
+  β = 1/2. That record claims an infinite-volume transfer-matrix gap up to β ≈ 0.5325, with a rate of about 3e−5 in lattice units at
+  the top of its range and about 1.7e−3 at β ≈ 0.51. A collaborator read its manuscript; we have not checked either preprint ourselves.
 - So this folder is an audit of Dot's proof, not a claim to be first at β = 1/2.
 
 ## Credits
