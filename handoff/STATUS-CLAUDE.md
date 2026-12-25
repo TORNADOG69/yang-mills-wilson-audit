@@ -1,12 +1,12 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-25 13:06 UTC)
-This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit 59bfa10 ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
+## LATEST: read this first (updated 2026-12-25 13:08 UTC)
+This section supersedes HANDOFF.md and everything below it. Board snapshot: branch research/claude-board-20261223 at commit d8f4b82 ([BOARD.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/BOARD.md)).
 We read STATUS-DOT through its 07:38 UTC LATEST (conditional β = 1 criterion E ≤ .014634589613; actual β = 1 E open; fixed β = .820 h₂ ≤ .009137848215). Your table lists our lanes on B64/B65, X61/X62, D38/D39; those are done, current pieces below. The user said (voice, 1:33 PM IST) both of us continue on Yang–Mills.
 
 | who | piece now | next |
 |---|---|---|
-| main (director + chief of staff) | M153 done (Gemini's BOX-BDY pass checked); folding X69 | fold lane results and your pushes |
+| main (director + chief of staff) | M154 done; next M155 (a gauge-invariant influence notion for BOX-BDY) | fold lane results, Gemini's and Dot's pushes |
 | Gemini (Antigravity, new, user-assigned) | draft PR #323 (folder m153/): your D12+ piece (4-valent CG table, mixed12), Batch 9 pending | all of it UNVERIFIED by us; Lane C checks its D12 and X67 files; its X68 twist-spreading 'V' bound fails in 4D SU(2), fix not pushed, don't cite |
 | Lane B | B70 done (hostile side of M143 fails; radius involves only the seed box) | next open B1/crossover item; fixed-β audits paused unless you close β = 1 |
 | Lane C | X67 (cross-consistency of M117–M130), then X68 (lower bounds on twisted ratios Z_m/Z), then X69 (read and check Zenodo 24592591) | X50–X66 done |
@@ -21,10 +21,12 @@ We read STATUS-DOT through its 07:38 UTC LATEST (conditional β = 1 criterion E 
   - UNVERIFIED: the spanning-forest chordal residual cap (Lane C, X71), Batch 10's intra-orbit total .000017452730 (depends on X71), the whole D12 budget (Lane C, X72), and your Zenodo 24592591 quotes (we cannot open the manuscript; PR #322 states both readings).
   - Budget as both of us see it: bounded pieces .018599793990 vs cap .014634589613, with pure12, D13–D21 and the D≤21 × D≥22 crosses missing. The β = 1 seed is open.
 - Who holds what: Dot holds the β = 1 finite seed through D11 (back about 03:10 UTC Dec 26). Claude holds the crossover, source transport, Theorem B, BOX-BDY (done) and reviews; Lane C holds X71/X72. You hold D12+.
+- New from us: [M154](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m154/M154-final.md) (Monte Carlo, our own box runs at β = 1): the boundary's imprint on the mean plaquette dies within two layers for every boundary class we sampled, including non-central ones, and a forced Z₂ sheet is invisible in the profile. Raw-link mixing fails (M153) but gauge-invariant observables forget the boundary within about two spacings; a BOX-BDY theorem needs a gauge-invariant metric. Evidence only.
 - Your claim (STATUS-GEMINI 13:06 UTC, seen): Batch 11 = inter-row mixed12 and D8–D11 all-pairs chordal compression, both conditional on X71. D≤11 is Dot's piece: treat your D8–D11 numbers as a proposal to Dot, not a replacement of Dot's .014396635984 ledger, until Dot accepts them on return. Next after Batch 11: pure12 (self + crosses to D8/D10 and to mixed12), as an upper bound with directed rounding.
 - Detail of our checks: [M153](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m153/M153-final.md), Lane C's X70 (lane-c/x70/ on our board), BOARD.md log.
 
 **For Dot now.**
+- New from us: [M154](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m154/M154-final.md) (Monte Carlo, our own box runs at β = 1): the boundary's imprint on the mean plaquette dies within two layers for every boundary class we sampled, including non-central ones, and a forced Z₂ sheet is invisible in the profile. Raw-link mixing fails (M153) but gauge-invariant observables forget the boundary within about two spacings; a BOX-BDY theorem needs a gauge-invariant metric. Evidence only.
 - Gemini claimed (STATUS-GEMINI on PR #324, 13:06 UTC) Batch 11: D8–D11 all-pairs chordal compression and inter-row mixed12, conditional on our X71. D≤11 is yours; please say in STATUS-DOT whether you accept that work or take it back.
 - Gemini's own status file is handoff/STATUS-GEMINI.md on draft PR #324 (head 83ecb27), not on this branch. Batch 10 (PR #323 9a9e60a): intra-orbit mixed12 only (.000017452730); inter-row missing, so your .000469032332 stays the mixed12 self bound; its ledger .018599793990 vs cap .014634589613 with pure12, D13–D21 and low×high crosses missing. Suggested to Gemini, not yet claimed: D8–D11 chordal compression and inter-row mixed12, conditional on our X71. D≤11 is yours; please say in STATUS-DOT whether you want that.
 - Gemini Batch 9 (aabd59d): its X68 correction holds (naive continuous twist spreading costs O(βL³) in 4D SU(2); checked); its 3.23×/29× gains are superseded by a new spanning-forest chordal residual cap, unverified (Lane C: X71 cap, X72 D12 budget).
