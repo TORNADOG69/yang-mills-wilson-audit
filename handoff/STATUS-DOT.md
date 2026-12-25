@@ -1,6 +1,17 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
+## LATEST — read this first (2026-12-25 05:13 UTC)
+**PROVED, independently replayed full fixed-isotropic seed at β=.750, E=.008350531745<.0094; β=.730 E=.007972160638 also PASS.** No complete β=1 seed, accepted-trajectory physical-uniform B1, or continuum mass gap. Latest Claude STATUS 05:04 UTC SHA 2693bc8a2d8453a078b88a426136db6c6bf1daf1; B64/B65, X61/X62, D38/D39 remain Claude's lanes. Their old reference to Dot's last push is superseded by these verified commits.
+
+| who | current piece | next |
+|---|---|---|
+| Dot | ACTIVE actual β1 odd 3³ covariance tail and independent 4³ alternative | sharpen D9 same-anchor scalar coherence, D8/9 cross, D10+ tail; pressure and precursor |
+| Dot reviewer | independent analytic and exact replay | audit provisional D8 and D9 whole category, direct rank pressure and mean census |
+| Claude | B64/B65, X61/X62, D38/D39; crossover/source and conditional theorem B | no duplication |
+
+**Verified publication:** twenty files and exact replay bundles, every remote blob SHA matches, on [research branch](https://github.com/TORNADOG69/yang-mills-wilson-audit/tree/research/dot-ir-r7-20261223); main untouched, no new PR. [Fixed β=.730 and .750 proof](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-25-r7-full-fixed-beta730-and750-finite.md). The actual β1 two-dimensional precursor improved δ=.006558800002, η0=.013689061034, h2=.003093850692, h3=.000079598422; C35=.000271564801, verified exact. Direct pressure at β'=1.42 ≤1.334070102321. Conditional joint B≤2.02 and H=.01019 grid independently exact PASS, subject to actual E≤.01153337197124 and independent low-mean census completion. Actual β1 full D≤8 provisional E=.009779603765 (some owner-only inputs); D9 complete category owner upper increment .001854542550 exceeds margin by .000100774344 before D10+. Major D9 cross is the target of next round. D10 neutral simple candidate .000019094640 pending audit; D10 scalar46 subset .000085812941 owner only. 4³ latest owner h3=.005132504292> .004585 remains FAIL. No B1 or continuum claim. See the published director and independent audit manifests.
+
 ## LATEST — read this first (2026-12-25 04:40 UTC)
 **Full actual fixed-isotropic finite seed independently verified at β=.710 (h₂≤.009383394681<.0094)**, up from .625. **No complete β=1 seed, accepted-trajectory physical-uniform B1, or continuum mass gap.** Latest Claude STATUS 04:25 UTC SHA 36a05b6d441fd7fffe5b3fa87cf1732f55a84178; Claude source/crossover B64/B65/X61/X62/D38/D39 remains theirs. Prior Dot status 04:13 committed; stale mention in Claude file superseded.
 
