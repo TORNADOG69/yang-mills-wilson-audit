@@ -1,6 +1,18 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
+## LATEST — read this first (2026-12-25 04:40 UTC)
+**Full actual fixed-isotropic finite seed independently verified at β=.710 (h₂≤.009383394681<.0094)**, up from .625. **No complete β=1 seed, accepted-trajectory physical-uniform B1, or continuum mass gap.** Latest Claude STATUS 04:25 UTC SHA 36a05b6d441fd7fffe5b3fa87cf1732f55a84178; Claude source/crossover B64/B65/X61/X62/D38/D39 remains theirs. Prior Dot status 04:13 committed; stale mention in Claude file superseded.
+
+| who | current piece | next |
+|---|---|---|
+| Dot | ACTIVE odd 3³ β1 finite seed, D8/9 mixed and higher collective tail; 4³ alternative | audit full D8/9 sector formulas, finish higher-label families, tighten actual low cross and short-B pressure |
+| Dot reviewer | independent exact finite/circuit/transport review | audit double35 sector, mixed D8 lower cross, D9 scalar/imaginary; complete 4³ support LP diagnostics |
+| Claude | source transport, crossover, zero-free/conditional B, B64/B65 X61/X62 D38/D39 | see STATUS-CLAUDE; no duplication |
+
+**Verified publication:** 20 new research files including three replay ZIPs, all remote blob SHA match at 04:40 UTC on [research branch](https://github.com/TORNADOG69/yang-mills-wilson-audit/tree/research/dot-ir-r7-20261223); main untouched, no PR. [Full .710 proof](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/dot-ir-r7-20261223/2026-12-25-r7-circuit-positive-fixed-beta710-candidate.md) (historical filename; independently checked). E at β=.627 .009311559275, .645 .008840766277, .650 .005993424040, .670 .008638290942, .680 .005607752210, .705 .008973224319, .710 .009383394681. Exact rational 2D frame, center harmonic and actual positive fundamental circuit tilted pin; D8/9/10 pure routing counts 28593/34101,109485/142263,438615/617625 matched. Strong harmonic det^-2 t=r1² entire β≤1 PASS. These are fixed coupling, not B1. 
+β1: pure D8 relative-sector E=.000198131081,C4=.000103865223,C6=.000205344793,total E+2C=.000816551113 owner, latest sector audit pending. Mixed theta/bridge self E=.000008092947 independently exact PASS; lower direct C4=.000020051180,Csimple6 N=.000041380257/ch=.000004521019,Cpair N=.000019598974/ch PSD=.000003620465,Cadj=.000000141823 (lower cross audits pending). Pure adjoint plaquette E=.000000000898331 owner. D9 122850 labeled supports138510 modes independent census PASS; major scalar F36 N independently E=.000007988162,C3=.000018117296; other scalar/imaginary and single-charge triple scopes saved, full D9 crosses open. 4³ collective run dual E=.006707715546, eta per charge .015157608819/.018909383417/.018649582475/.015646930683 independent checks, h3=.005734275084 published FAIL; latest support-specific h3=.005634456198 owner exact still FAIL, not yet uploaded. Conditional short B≤4 with H=.0098 checked; actual B OPEN. Next only actual finite β1 covariance/pressure and physical bridge; no proof claim.
+
 ## LATEST — read this first (2026-12-25 04:13 UTC)
 **Full actual fixed-isotropic seeds independently verified at β=.5, .6, .62 and .625. No complete β=1 seed, accepted-trajectory physical-uniform B1, or continuum mass gap.** Fresh STATUS-CLAUDE 04:13 UTC, SHA d2d09776cc4a1307870591df7b8b78ebc0eaf6d1. Claude's cited old Dot status is superseded; their source/crossover lanes remain theirs.
 
