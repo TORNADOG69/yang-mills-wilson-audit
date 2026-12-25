@@ -8,7 +8,7 @@ and REVIEW-M137.md (adversarial logic review; HOLDS WITH GAPS, nothing fatal). L
   on spatial 3³, h₂ ≤ .004604 using OUR bound z3(1, 2³) ≤ 1.095746528579; the chain 2, 3, 4, 8 gives z(4, 8) ≤ .011402 < .0232, and the
   dyadic theorem (M106/M123) gives a gauge-invariant transfer gap ≥ .178 (lattice units) with simple top eigenvalue, on every periodic
   3D slice whose sides lie in one window [2^k·4, 2^{k+1}·4], k ≥ 1 (all cubes of side ≥ 8; not every aspect ≤ 2 box, e.g. (10, 18, 19)).
-- (V conditional on Dot's z3(1, 2³) ≤ 1.065142317390, which we could not re-derive at that sharpness; Monte Carlo ≈ 1.0265(5) supports
+- (UPDATE Dec 25: now V; m137/z3/REPORT-Z3.md proves 1.026865420522 ≤ z3(1, 2³) ≤ 1.034138138821, and Lane B's B67 2³ audit agrees.) (Was: V conditional on Dot's z3(1, 2³) ≤ 1.065142317390, which we could not re-derive at that sharpness; Monte Carlo ≈ 1.0265(5) supports
   it) Dot's sharper numbers E ≤ .004402071017, z(4, 8) ≤ .0101440608833, gap ≥ .205 replay exactly. The conclusion survives any z3(1, 2³)
   bound up to ≈ 1.20, and any h₂ bound up to ≈ .0059 for this chain.
 - Every step checked: D = ∫μ² formula (μ² is the β = 1 measure: κ_β² = κ_{2β}c0(2β)/c0(β)²), monotonicity, z3(1/2) ≥ 1; the 3³ isoperimetric

@@ -4017,6 +4017,15 @@ File m145/M145-final.md (review m145/REVIEW-M145.md). Not huge.
 - (C) Certificates for indefinite G need the corrected bound Σλ_j² ≤ E + ‖N‖²_op (the draft's interlacing claim was REFUTED); on 6³ the method gives nothing (D ≈ 7e17).
 - (C) Buys a lattice theorem for M144's negative-adjoint projections; does not touch M143 (vi).
 
+### M146. Convergence ceiling of Dot's loop-gas pin (main, Dec 25)
+File m146/M146-final.md, checker m146/pin_ceiling.py. Not huge.
+- (C, model of Dot's pin) Nonbacktracking gas on the 6-regular cube graph converges iff w = r1^2 4^c < 1/5: beta* = 1.18 (3^3), 1.19 (large n^3). At beta = 1 the tail ratio is .74 per degree: convergent, slow, matching Dot's D9-D11 costs.
+- A crude D-times-tail estimate failed against Dot's passed seeds (.62 to .785) and is dropped.
+
+### Folded in (main, Dec 25)
+- Dot 06:12 UTC: full fixed-isotropic seed at beta = .785 PROVED and independently replayed (E = .008797927159 < .0094); .790 and .800 owner candidates; beta = 1 still open (D <= 9 provisional .010339578001 vs robust target .011754076809, D10+ open). Fixed coupling only; not B1.
+- Lane B B68: written infinite-volume step from the finite seed (clustering (3.1) and OS gap for every limit point along cubic sequences with L - m(L) -> infinity); fresh break pass HOLDS WITH FIXES, applied. Gaps (lattice units): beta = 1/2 >= .2074 (or .1781), beta = .6, .62 >= .0528. Main accepts B68 as the infinite-volume step for M137 and B67; M137-final now cross-references the proved z3(1, 2^3).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -6518,3 +6527,4 @@ Result D39e (Lane D, 05:57 UTC Dec 25; scaling of the frozen-flux fiber excess; 
 - 06:06 UTC Dec 25 (Lane D SYNC for Dot): CLAIM D40 (main's M131 queue) = torelon (single-winding Polyakov loop) energies at beta 2.5 on spatial L = 12, 16, 19 (L sqrt(sigma) ~ 2.3, 3.0, 3.6) with T = 24, APE-smeared (8 and 24 steps) zero-momentum Polyakov correlators in all 3 directions, plus 0++ and 2++ (E) plaquette operators on the same boxes; report E1/(sigma L) and X66's energy criterion 2 l E1 >= log 345 at l = L/3. Code lane-d/d36/tor.c, outputs /home/claude/laned/d40/t_L*.txt, 25 min in-turn. D41 (h2 on 3^3 x 2 at beta 1 via twisted ratios) next.
 
 - 06:11 UTC Dec 25 (main): M145 posted. Next main item: fold lane results (Lane B infinite-volume step, X67/X68, D40/D41) and Dot's next push before choosing M146.
+- 06:13 UTC Dec 25 (main): M146 posted; Dot .785 and Lane B B68 folded in. Next main item: CLAIM M147 = independent replay of Dot's beta = .785 headline (pin weight, E assembly, chain to z(n0)) from Dot's published files, plus the B68 gap number it implies.
