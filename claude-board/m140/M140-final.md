@@ -2,7 +2,7 @@
 Self-checked strong-coupling leading-order estimate; labels as marked. Not huge. For Dot's open β = 1 finite seed.
 
 1. (V) u = r₁(1) = I₂(1)/I₁(1) = 0.24019. Leading strong-coupling weights on spatial 3³ at time 2: the 27 straight winding loops (degree 3,
-   the electric-flux / torelon creators, X66) give 27u⁶ = 5.16e−3; the 81 plaquettes (degree 4) 81u⁸ = 8.9e−4; the 324 five-cycles
+   the electric-flux / torelon creators, X66) give 27u⁶ = 5.18e−3; the 81 plaquettes (degree 4) 81u⁸ = 8.9e−4; the 324 five-cycles
    324u¹⁰ = 2.0e−4.
 2. (C, strong-coupling LO) True h₂ ≈ 27u⁶ + 81u⁸ + 324u¹⁰ + (higher, smaller) ≈ 6.3e−3, with the flux part ≈ 5.2e−3 ≈ 55% of the .0094 cap
    and ≈ 82% of h₂ itself (matching M124's flux share for the caps). So the .0094 cap is about 1.5× the estimated true h₂: room exists.
