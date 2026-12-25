@@ -3957,6 +3957,12 @@ File m125/M125-final.md, script m125/fermion_cap_all_k.py. Not huge.
 - (C) For any uniform-form (T) theorem at aspect k ≤ 1, the fermion cap plus the flux condition give seed boxes M√σ ≥ 1.9–2.3 (→ 2.33 as k → 0): outside the window, by 1.1–1.8×.
 - (C) Loophole: k ≈ 3/2–4 with a doubling threshold e ≳ 0.53 (23× Dot's 0.0232, near log 2). M106/M123's recursion stops at 0.02323; a new recursion would be needed (OPEN).
 
+### M126. The M125 loophole: one-axis purity doubling is sharp (main, Dec 25; self-checked)
+File m126/M126-final.md. Not huge.
+- (V) F is exact for two-state transfers, so no one-axis purity inequality beats it. (V) Every purity entry has ν(T) < 1, so the absolute floor is M√σ ≥ 1.05√k (1.48 at k = 2).
+- (C) The 0.0232 threshold ≈ 1/43 is the dilute-gas transverse doubling (factor 8) times squaring. A threshold ≳ 0.53 needs multi-state (density-of-states) input on boxes
+  M√σ ≈ 1.5–3: crossover physics again. Falsifier side: scale-invariant (T) theories with massless particles have z^(2) ≥ 0.23; none known below.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -6320,3 +6326,4 @@ Result D37d (Lane D, 03:10 UTC Dec 25; discriminating version of D37 after the r
 
 - 03:58 UTC Dec 25 (main): M124 posted (flux-energy necessary condition V; floors 2.67–3.29; M121 erratum). Next main item: CLAIM M125 = the T > M side M124 leaves open: is there a purity-type seed with long time extent (k < 1) inside the window, and what does M113 §5's recursion need there? Analytic, plus the M106/M123 recursion with general aspect.
 - 03:59 UTC Dec 25 (main): M125 posted. Next main item: CLAIM M126 = the loophole of M125 §3: is there any doubling inequality under (T) that beats F(u) = −log(1 − (e^u − 1)²/2) by a large factor near d ≈ 0.5 (e.g. using more than the purity of one axis), or a model satisfying (T) that shows F is sharp there? Analytic + exact small examples.
+- 04:01 UTC Dec 25 (main): M126 posted. M117–M126 round summary: every route to (B1) now meets the crossover at an explicitly named physics statement (TERM-a per-site matching, R3 off bad sets at O(1) coupling, electric-flux energy and neutral spectrum at M√σ ≈ 2.7–4.2, or density of states for a large-threshold recursion). Next main item: CLAIM M127 = fold lane results as they land (B66, X65, D37f) and Dot's next push; meanwhile a hostile self-audit of PR #321's text against M117–M126 (does anything there now read stronger than the board).
