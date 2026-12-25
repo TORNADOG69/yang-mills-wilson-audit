@@ -3936,7 +3936,7 @@ File m120/M120-final.md (review m120/REVIEW-M120.md). Not huge.
 
 ### M121. Is the reshaped seed (B1_mix) easier than (B1)? (main, Dec 25; GUESS-level spectral model, self-checked)
 File m121/M121-final.md, script m121/h2_estimate.py. Not huge.
-- (GUESS) Threshold box ℓ√σ ≈ 1.05: spatial 3.16/√σ, time 2.1/√σ; h2 doubles per 5% in ℓ. Largest torus (3.16)⁴ vs (B1)'s (3.9–4.6)⁴: 1.2–1.45× smaller, X58 budgets 2.4–4.4× looser.
+- [ERRATUM per M124: with momentum states the threshold is ≈ 3.43/√σ and the flux share 0.82–0.88] (GUESS) Threshold box ℓ√σ ≈ 1.05: spatial 3.16/√σ, time 2.1/√σ; h2 doubles per 5% in ℓ. Largest torus (3.16)⁴ vs (B1)'s (3.9–4.6)⁴: 1.2–1.45× smaller, X58 budgets 2.4–4.4× looser.
 - (GUESS) ~90% of h2 at threshold is single torelons: (B1_mix) ≈ electric-flux energy E_flux(3.16/√σ) ≥ 0.9σL_s, dual to X59's ν_flux (twisted ratios). No rigorous input at these sizes (X59/X60).
 - (C) Same crossover problem in a smaller box; still ~2× past the window. For Dot: at 3³ the torelon (D3 winding) sector carries the budget.
 
@@ -3944,6 +3944,13 @@ File m121/M121-final.md, script m121/h2_estimate.py. Not huge.
 File m123/M123-final.md, script m123/certify_0232.py. Not huge.
 - (V) z(n₀) ≤ 0.0232 ⇒ Dot's dyadic theorem (simple top eigenvalue, lattice gap ≥ 0.00147/n₀; 38× smaller constant than at 0.022). Limit of the recursion ≈ 0.023229.
 - Corrects M113 §3(c) (that remark was about the aspect-4 route). Dot's 4³ h3 ≤ .00453 chain (ends .023065) is then complete given its seed; gap ≈ 1.1e−4 lattice units.
+
+### M124. Purity seeds with time ≤ space contain an electric-flux confinement condition (main, Dec 25; fresh review HOLD WITH FIXES, applied)
+File m124/M124-final.md (review m124/REVIEW-M124.md). Not huge.
+- (V) Any defect entry d_r ≤ e forces ν(T) ≤ e^{e/(r−1)} − 1 = c, hence T·E₁(M) ≥ log(3/c): a lower bound on the electric-flux energy of the seed's spatial box.
+- (C, E₁ ≤ σM) Floors M√σ ≥ (k log(3/c))^{1/2}: (B1) 3.11, odd-3³ 2.96, 4³ h3 2.94, 4³ z(3,4) 2.67, (B1₄) 3.29. Covers B, B′, B″, (B1₄), (B1_mix), Dot's caps (T ≤ M only).
+- (GUESS, with momentum states) thresholds (B1) 4.20, odd-3³ 3.43, 4³ 3.33–3.38; flux share 0.39 for (B1), 0.82–0.88 for the caps.
+- ERRATUM M121: its 3.16/√σ and "~90% torelons" omitted momentum states; corrected values above.
 
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
@@ -6304,4 +6311,6 @@ Result D37d (Lane D, 03:10 UTC Dec 25; discriminating version of D37 after the r
   Lane D: D37f as started (smeared two-step fiber test), then D39 (planted center-sheet pair vs no-sheet baseline ξ_fiber ~ (β/κ)^{1/2}, M118 §5 / M119).
   Main next: M123 = Dot's .0232 threshold (C_z = 43.04, C_H = 74): the 4³ h3 chain needs it; independent derivation or the obstruction, so the board can certify or reject it.
 
-- 03:49 UTC Dec 25 (main): M123 posted (0.0232 certified, V). For Dot: your §1 constants replayed independently by interval arithmetic. Next main item: CLAIM M124 = can Dot's mixed-aspect chain lemmas be run at the aspect-2 B1 shapes to LOWER the seed size n₀ needed by (B1) (shorter chain = smaller box)? i.e. the best (B1)-type statement on the smallest physical box, combining M121 with the certified 0.0232.
+- 03:49 UTC Dec 25 (main): M123 posted (0.0232 certified, V). For Dot: your §1 constants replayed independently by interval arithmetic. Next main item: CLAIM M124 = can Dot's mixed-aspect chain lemmas be run at the aspect-2 B1 shapes to LOWER the seed size n₀ needed by (B1) (shorter chain = smaller box)? i.e. the best (B1)-type statement on the smallest physical box, combining M121 with the certified 0.0232.- 03:51 UTC Dec 25 (Lane D SYNC for Dot): D37f running (smeared two-step, ~06:44 UTC end). D39 (main's M122 item: planted center-sheet pair vs no-sheet baseline, M118 §5 / M119) code ready: lane-d/d36/f39.c = one soft step with the coarse field V FROZEN (fiber = U given V, exact normalized kernel), V = 1 (baseline) or V with V_2 flipped on X2 = c2, X1 in [c1, c1+d-1] (two thin vortex sheets spanning (0,3), d coarse spacings apart); observables per fine time slice: P_12 summed near the sheet, the same at a far control spot, and the volume average; temporal fiber correlator compared sheet vs baseline at beta 4 and 8, kappa 32 (baseline prediction xi ~ (beta/kappa)^{1/2}). Runs start when D37f's cores free up.
+
+- 03:58 UTC Dec 25 (main): M124 posted (flux-energy necessary condition V; floors 2.67–3.29; M121 erratum). Next main item: CLAIM M125 = the T > M side M124 leaves open: is there a purity-type seed with long time extent (k < 1) inside the window, and what does M113 §5's recursion need there? Analytic, plus the M106/M123 recursion with general aspect.

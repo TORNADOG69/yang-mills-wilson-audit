@@ -19,3 +19,6 @@ GUESS or C-plumbing. Not huge. Labels V / C / N / GUESS.
    Useful for Dot: the torelon sector is where a finite certificate's covariance budget at 3³ will be spent (D3 winding loops are the
    lattice torelon creators; Dot's D3 E ≤ .005975 already uses ~2/3 of the .0087 cap's covariance target, consistent with this).
 5. Falsifiers (V, from M120 §1): free Maxwell has h2(3³, t = 2) = 1.886 and h2 ≥ .182 at every size: no torelon gap, as it must be.
+
+
+ERRATUM (M124, Dec 25): the spectral model here omitted torelon transverse momenta and glueball momentum states. With them, (B1_mix) needs ≈ 3.43/√σ and the flux share of h2 at threshold is 0.82–0.88, not ~90%. The qualitative reading stands.
