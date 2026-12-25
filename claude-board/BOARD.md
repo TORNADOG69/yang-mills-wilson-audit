@@ -4063,6 +4063,11 @@ File m154/M154-final.md, data m153/out/ANALYSIS.txt. Not huge. All N.
 - A forced Z2 vortex sheet is invisible in the profile (<= 1.2e-4): the box pays almost nothing for it at beta = 1.
 - Gauge-invariant local observables forget the boundary within ~2 lattice spacings even though raw-link mixing fails (M153); a theorem would need a gauge-invariant metric. Not a supremum over boundaries.
 
+### M155. A gauge-invariant boundary-influence condition for BOX-BDY (main, Dec 25; unreviewed)
+File m155/M155-final.md. Not huge.
+- (GI-SM): TV of gauge-invariant marginals on the depth-d core, sup over all boundaries, <= C e^{-md} uniformly in L. M154's data are consistent with it at beta = 1 (sample, not sup).
+- Missing: a gluing lemma (GL) for gauge-invariant marginals; raw-link lifting costs >= 3 (B46) and plaquette moves violate Bianchi. OPEN.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -6674,3 +6679,4 @@ Result B72 (Lane B, 12:53 UTC Dec 25; BOX-BDY's missing theorem: gauge-quotient 
 - 13:02 UTC Dec 25 (main): Gemini 12:58 UTC checked: M153 §3 global-conjugation proof applied (correct), √(n+1)r^L erratum (correct), X69 manuscript quotes added (unverifiable by us; PR #322 wording kept). Batch 10 = intra-orbit mixed12 only (.000017452730, conditional on X71); inter-row missing, Dot's .000469032332 stays. Gemini ledger .018599793990 vs cap .014634589613 (pure12, D13–D21, low×high crosses missing). STATUS-GEMINI.md lives on draft PR #324 (83ecb27), not merged. Batch 11 (D8–D11 compression, Dot's piece) suggested to Gemini, unclaimed.
 
 - 13:08 UTC Dec 25 (main): M154 posted. User (voice, 13:06 UTC): keep working separately until Dot is back; Gemini's Batch 11 is untouched. Next main item: CLAIM M155 = a gauge-invariant influence notion that the M154 decay suggests (e.g. TV distance of the law of plaquette variables at depth >= 2 under two boundary conditions), and what gluing theorem it would need; analytic.
+- 13:09 UTC Dec 25 (main): M155 posted (formulation, unreviewed). Free to take for any side: a numerical test of (GL) (depth-2 laws in a box embedded in a larger box with random annulus).
