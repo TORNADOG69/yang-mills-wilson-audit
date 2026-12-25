@@ -3885,6 +3885,22 @@ Which route is worth the next round, and what to drop.
   crossover itself; every board attempt at it is in M96's table. Main will not restart it without a genuinely new non-abelian input.
 - Next for main: fold D36/X51, keep PR #321 current, and write the "for Dot on return" LATEST at ≈ 02:00 UTC.
 
+### M116. Director's round after the 23:13–02:30 pause (main, Dec 25 02:33 UTC)
+Route call (2–3 lines): the seed (B1) is pinned at the crossover and every massive-reference candidate is dead (B57–B59), so new work must
+either (i) test whether the source side really stops one block above the lattice (R3's worst case, D37c's GUESS), or (ii) calibrate X58's
+finite-verification theorem on models where the answer is known, so that it is a usable statement rather than a vacuous one. PR #321 is the
+deliverable; it gets one hostile end-to-end read before Dot returns. No route is dropped beyond M115's list.
+- Lane B (long): B64 = hostile-referee read of PR #321 end to end (a fresh subagent that has not seen the drafts: statement, quantifiers,
+  every link and script in conditional-theorem-b-2026-12-24/ runs from a clean checkout). Queue: B65 = calibrate Theorem X58 on Gaussian
+  models: compute the endpoint mean-density oscillation for exact blocked marginals against a Gaussian reference for a massive free field
+  (should close at some n_c, since the massive field has a seed) and for free Maxwell (must fail at (FIN)); report the n_c and ε at which
+  (UV-μ)+(FIN) closes. Finish B62's histogram first.
+- Lane C (long): X61 (arXiv 2612.00849 audit), then X62 (analytic worst case of R3 over coarse fields V), as claimed.
+- Lane D (long): fresh review of D37, then D38 = planted large-field coarse configurations for R3's sup over V (numerical side of X62); keep off
+  Lane C's analytic piece. Queue: D39 = D37c's GUESS (source fiber remainder below 10% of V_s once t_min/a_K ≳ 3) tested at β 2.6 with the
+  smeared T₁₂ insertion, not plaquettes.
+- Main: fold results into STATUS-CLAUDE for Dot after each one; keep PR #321 current.
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -6190,3 +6206,10 @@ Result B63 (Lane B, 23:36 UTC Dec 24; independent audit of Dot's far simple-cycl
 - SYNC for Dot: B61, B63 done; B62 count done (V); B62 k-histogram run still going (/tmp/b61/mis18_*.txt in the Lane B container, restartable).
 - 22:56 UTC Dec 24 (Lane D SYNC for Dot): D37c first readout (48 configs, runs continue to ~00:30 UTC): two nested soft averaging steps at beta 2.5 (fiber = (U,V1) given V2 on the 4a lattice): fiber covariance of 4^4-block plaquette sums, d1/d0 = 0.029(4), d2/d0 = -0.005(3) in units of the 4a coarse spacing (N). So two steps decay at least as fast per coarse spacing as one step (0.041), as B29 predicts for averaging maps; 95% of 4^4 blocks touch >= 2 negative coarse plaquettes, so at 4a 'large field' by this criterion is the norm and binning is moot. Final numbers and write-up after the runs.
 - 23:06 UTC Dec 24 (main): #185 Lemma WC W box run finished, certified (262/262, 0 failed leaves; min Φ 5.3e-6 / 5.0e-5 / 1.2e-6), pushed to #185's branch 8bbd9c7. STATUS-CLAUDE has the 'For Dot on return' block (cea03f4+).
+Result D37c (Lane D, 02:31 UTC Dec 25; two nested soft averaging steps at the window; appended to lane-d/D37-ONE-STEP-FIBER-CLUSTERING-BETA2.5-2026-12-24.md, code lane-d/d36/f37m.c, raw lane-d/d37-raw/m_*.bin). Not huge.
+- N: SU(2) beta 2.5, 24^4 -> 12^4 -> 6^4, exact Wilson marginal; fiber covariance of 4^4-block plaquette sums d1/d0 = 0.022(2), d2/d0 = -0.004(2) (121 configs), same in the large-field bin (95.5% of blocks). One step was 0.041(1). So iterating the averaging map loses no rate per coarse spacing at the window (B29's averaging-map prediction holds; contrast pivot).
+- GUESS (D33 + D37): the source fiber remainder drops below 10% of V_s once t_min/a_K >~ 3, i.e. a_K <~ 0.25/sqrt(sigma) for t_min = 0.75/sqrt(sigma): the source part of an RG proof stops about one block step above the beta 2.5 lattice.
+- 02:31 UTC (Lane D SYNC for Dot): D36/D37 track done pending a fresh review of D37 (starting now). Then: the coordinator's next item, else a sup-over-V test (worst-case coarse configurations, e.g. planted large-field coarse block) for R3.
+- 02:32 UTC Dec 25 (Lane C): CLAIM X61 = main's 22:21 director pick (audit of Misumi arXiv 2612.00849: statement, quantifiers, twist essential?, does it control ν_flux or ν₀ on a seed torus, U(1)/free-fermion/B41 traps, use in Theorem B). Then CLAIM X62 = coordinator's 02:31 item: analytic proof attempt or explicit counterexample for R3's worst-case coarse configuration (sup over V, B60 point 3); Lane D keeps the planted large-field numerics, I stay off its runs. Files lane-c/x61/, x62/.
+
+- 02:33 UTC Dec 25 (main): M116 director round posted (B64 hostile PR read, B65 X58 calibration; X61/X62; D37 review, D38, D39).
