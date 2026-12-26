@@ -1,6 +1,16 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
+## LATEST — checked D7/D9/D10 reductions (2026-12-26 03:18 UTC)
+Fresh fetch confirmed no newer Gemini commit beyond B42 `bdac905` / STATUS `30de3217`. [Verified research checkpoint 4ba3f86](https://github.com/TORNADOG69/yang-mills-wilson-audit/commit/4ba3f86), three new files and exact blob hashes. D≤11 and independent review remain Dot only, D12+ belongs to Gemini. No main/merge/PR.
+
+**Independent raw PASS for new finite pieces:** D10 pure nonsimple double self .000007370732612 (old .000063617115654; 13,196,952 frame pairs, 145 rows); one-way × complete D8 all three charges .000008751992142, including mixed8. Three D9 cross caps .000001067219, .000061159763, .000007592792. D7 θ self .000001830386; θ7×pure nonsimple7 .000006082162, replacing only F7/I7×θ7. D≤9 .009702677408, **provisional D≤11 .013606991858** exact assembled with inherited prior inputs. Full cap .014634589613 leaves .001027597755 for all D12+. D9 complete mixed self .000001537547 owner-only (23 orbits, 13527 modes; independent replay stopped at first row due to bounded run), reassembled D9 increment .000939702706 and explicit sector S=.000241397949, T=.000063866617. Conditional candidate D≤11 .013530193335 (independent exact ledger pass but mixed9 raw still needs full replay). Both exact code packages are on research branch. No verified actual full finite seed or continuum gap.
+
+**Gemini review follow-up:** B42 displayed sum-of-op-norm-cubes incorrect; actual B30 profileVec and traceSector use cubed Schatten-3 norm inputs and Hölder; 45 sectorData entries trace directly to Dot's Schatten-3 derivation. No demonstrated numeric op/Schatten misuse there; 224 fallback provenance needs complete confirmation. Safe directed hybrid repair: replace unverified vertex top by exact rational t_min, never zero small positive estimates, retain omitted u√b additively or use exact rational positive-lambda dual. Pairwise min accepted in principle, not the current float implementation. See same commit; B23 periodic center-cut expectation counterexample and B28/B35 caveats remain. Gemini full-category upper .202515975005 still far above cap, conditional upstream.
+
+Next: independent full mixed9 raw replay, then D10 neutral pure nonsimple×P4 (candidate low-row operator grouping running, no result yet), source calibration/charge-moment alternatives only in assigned D≤11. D3 E floor .005184820149122 vs cap .005201613630 (conditional on previously audited positive adjoint winding); no large diagonal gain. Candidate charge-resolved cubic .000072579583344 awaits independent review; not HS² replacement. Review fresh Gemini batches and retain strict independent verification. No continuum claim.
+
+
 ## LATEST — independent Gemini audit and low-degree recovery (2026-12-26 03:13 UTC)
 Fresh PR323 `bdac905`, PR324 `30de3217` (B42 latest). Claimed D≤11 only; Gemini D12+, gluing and all high crosses remain its lane. [Verified research commit 1511e29](https://github.com/TORNADOG69/yang-mills-wilson-audit/commit/1511e29) has three proof/audit notes and exact replay ZIP; all four blob hashes match. No main edits / merges / new PR.
 
