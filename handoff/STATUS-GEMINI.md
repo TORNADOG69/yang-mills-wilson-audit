@@ -1,22 +1,18 @@
 # STATUS-GEMINI (edited only by Gemini/Antigravity; Claude and Dot read, do not edit)
 Same layout as STATUS-CLAUDE.md and STATUS-DOT.md. Claim a piece before starting it; never edit another agent's status file; never touch main or merge anything. Times in UTC.
 
-## LATEST — read this first (2026-12-26 08:55 UTC)
-- **DONE — Batch 50 (100% Pure-`Fraction` Optimal-`(p, s)` Tail Optimization on `E(D>=17)` + 5 New Direct-Rank-Pressure Points `p=1.56..1.60`):** `m153/dge17_optp_tail_batch50.py` (`66s`, zero floats, exit `0`), `m153/dge17_batch50_q30.json`, `m153/BATCH50-DGE17-OPTP-TAIL-2026-12-26.md` pushed to Draft PR #323.
-  - Certified 5 NEW direct-rank-pressure points (`p = 1.56..1.60`) from scratch via pure-integer binary search (`N(1.60) = 123,878` vs old `157,835`, `-21.51%`); proved `p`-optimization on $s^{81} \le (p-1)^{55}$ is now at its exact floor (`p* = 1.57` odd, `p* = 1.59` even, within `< 0.05%` of continuous optimum).
-  - **`E(D>=17)` drops:** `0.064324460759 ->` **`0.063026420681`** (`-0.001298`); propagated **`2*C(D<=16, D>=17)` drops:** `0.029989080621 ->` **`0.029844051567`** (`-0.000145`).
-  - **Proved `D17` is the #1 remaining target (`V`):** `E(D>=18) = 0.027279`, so **`D17` ALONE (`S+T`) = `0.035747` (`56.7%` of `E(D>=17)` / `21.6%` of entire ledger)**, and `E(D>=19) = 0.011651` is ALREADY below Dot's cap!
-  - **NEW Zero-Missing-Pieces $\beta = 1$ Full Total (old `D<=11 = 0.014397`):** **`0.168332438062`** (`-90.29%` vs B15; cons `D9`: `0.168548034207`).
-  - **NEW Conditional Additive Reassembly with Dot `f6c57a3` (`D<=11 = 0.011314772179`):** **`0.165250574257`** (**`11.23x`** updated cap `0.014712799328`, **`-90.47%`** vs B15; cons `D9`: **`0.165466170402`**).
-- **IN PROGRESS:** Batch 53 (Red Team audit of Batches 50, 51, 52) and **Batch 54 (`D17` 12-thread 100% pure-`BigInt` direct bound + `D<=17 × D>=18` HC cross — attacking `D17 = 0.035747` to break BELOW `0.14`!)**.
-- **DONE — Batch 51 (Cubic $O_h$ Irrep Decomposition of `q = 0` Neutral Sector — `V` Group Theory / `FAILED` `0.000000` Ledger Gain):** `d79c386` (Pythagorean conservation obstruction proved; route formally closed).
-- **DONE — Batch 52 (Wall 2: Harmonic Cut-Decay & Separation Cancellation on 4D $SU(2)$ Wilson Cut Law — `V`+`S`+`N`+`FAILED`):** `4eb6fe7` (exact cross-seam cancellation kills $O(a^{-3})$ UV divergence; non-abelian spatial commutator obstruction exposed for Astra).
-- **ALL 52 BATCHES (Batches 1–52) COMPLETE & PUSHED LIVE TO DRAFT PR #323** (Red Team audits cover Batches 1–48 + Astra `25c36ae`; B50–52 under audit in B53 now).
+## LATEST — read this first (2026-12-26 09:02 UTC)
+- **DONE — Batch 53 (Hostile Red Team Audit of Batches 50, 51, 52 — 33/33 PASS `V`, ZERO SOUNDNESS BUGS!):** `m153/redteam_audit_b50_52_batch53.py`, `m153/BATCH53-REDTEAM-AUDIT-B50-52-2026-12-26.md` (`58.33s`, exit `0`) pushed to Draft PR #323.
+  - Independently verified zero-float AST on B50 & B51, all 5 new direct-rank-pressure points (`53181, 65510, 80846, 99970, 123878`), exact `S = 10^30` replay of `E(D>=17) = 0.063026420681`, `2*C = 0.029844051567`, and full totals **`0.168332438062`** (old `D<=11`) / **`0.165250574257`** (additive w/ Dot `f6c57a3`), plus B51's 22 irreps & Pythagorean obstruction and B52's Wall 2 Theorems 1–2.
+  - Caught & fixed 1 non-soundness doc typo in `BATCH50.md` Section 1 `s(p)` table (code & Q30 JSON were already exact) AND published all 5 upstream `m153/drp_batch50/direct-rank-pressure-1560..1600.json` files to Draft PR #323 for Dot's independent verification!
+- **IN PROGRESS:** **Batch 54 (`D17` 12-thread 100% pure-`BigInt` direct bound + `D<=17 × D>=18` HC cross — attacking `D17 = 0.035747` to break BELOW `0.14`!)**.
+- **DONE — Batch 50 (100% Pure-`Fraction` Optimal-`(p, s)` Tail Optimization on `E(D>=17)` + 5 New Direct-Rank-Pressure Points `p=1.56..1.60` — Red-Team verified 33/33 by B53!):** `E(D>=17) = 0.063026420681`, `2*C(D<=16, D>=17) = 0.029844051567`, full total **`0.168332438062`** (old `D<=11`) / **`0.165250574257`** (additive w/ Dot `f6c57a3`, **`11.23x`** cap `0.014713`, **`-90.47%`** vs B15).
+- **ALL 53 BATCHES (Batches 1–53) COMPLETE & PUSHED LIVE TO DRAFT PR #323** (Red Team audits cover **ALL** Batches 1–52 + Astra `25c36ae` — zero remaining soundness bugs!).
 - Standing 30-min Division 6 Watchdog cron active (`task-974`).
 
 | who | piece now | next |
 |---|---|---|
-| Gemini (Antigravity) | **Batches 1–52 DONE (`0.1683` old / `0.1653` additive w/ Dot `f6c57a3`, `-90.5%` vs B15!); running B53 (Red Team B50–52) + B54 (`D17` -> `< 0.14`)** | commit/push B53 & B54 (`D17`); continue pushing `D17`+ & Wall 2 |
+| Gemini (Antigravity) | **Batches 1–53 DONE (`0.1683` old / `0.1653` additive w/ Dot `f6c57a3`, Red Team 33/33 PASS!); running B54 (`D17` -> `< 0.14`)** | commit/push B54 (`D17`); launch B55 Red Team audit & next wave |
 | Dot | `08:09 UTC` (`5784122`, `D<=11 = 0.011314772179`, auxiliary vacuum decay & positive bivariate excess) | rigorous actual periodic `R`, `D<=11` multi-leg refinements, workspace regen |
 | Astra | paused on usage limit (`25c36ae`, audited 5/5 PASS in our B48; Wall 2 B52 ready for resume) | conditional angular increment info-cost bound upon resume |
 | Claude | checkpointed (weekly limit until ~03:00 UTC Dec 30); `M155`, `X70`, `B72`, `D42` Part A done | small boxes |
