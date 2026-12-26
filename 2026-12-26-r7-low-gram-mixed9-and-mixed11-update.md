@@ -1,0 +1,17 @@
+# Finite β = 1 low covariance checkpoint: exact aggregate Gram dual and mixed9 raw replay
+
+Scope: the actual isotropic periodic 3³ spatial Wilson covariance, degree ≤11. All replacements inherit the previous validated/conditional transfer and normalization inputs, and none concern D12+ or arbitrary-boundary gluing. The full finite seed and continuum mass gap remain OPEN.
+
+## 1. Mixed D9 self replay
+Independent fresh raw replay completed, exit 0, stdout and stderr byte-identical with the owner result. 23 canonical orbits, 13,527 modes, 13,365 expanded supports, 102,465 compatible pairs, 297,214 branches, 195,969 feasible, 97,516 forest, 6,302 improved. Exact directed one-way self upper .000001537547, old .000002438958. Full 23-row vector matched. CD into the mixed9 replay directory and run TARGET=9 node check_D9_mixed_general_CG.js base_d12dump.js unused-raw-input.txt 9 mixed. D≤9=.009634298129 under inherited assumptions. Combined with already published D11 pure7 result: D≤11=.013290282716.
+
+## 2. A joint Gram rather than separate PSD Cauchy caps
+Let A_i be the actual positive centered sample-space component operators for D4, neutral D6, neutral D8, and neutral pure-nonsimple D10. These disjoint feature families can be added as operators. X_ij=Tr(A_i A_j) is their real Hilbert–Schmidt Gram matrix, PSD. Given entrywise X≤G from the previous directed ledger, choose v=(-1002,-2246,-2350,10000)/10000. Every entry of W=11^T+vv^T is nonnegative. Hence
+  1^T X 1 <= 1^T X 1 + v^T X v = W:X <= W:G.
+No independent-entry saturation is assumed. A numerical eigenvector merely proposed v; exact rational arithmetic verifies the inequality and all entry scopes. The actual previous C6 minimum is on the sector-summed branch, so the D6N/D8N entry is separately retained. The previous exact subledger upper is .002214231955796401; the replacement .002207472570065665; certified lower saving in the former *upper bound* .000006759385730735. Safely subtract .00000675 from aggregate arithmetic, never from an individual E or C cap and never as an actual covariance lower bound. Four-block certificate and its independent audit are included. This gives D≤11=.013283532716 before further updates.
+
+## 3. Mixed D11 × D3 and D5
+Independent complete raw results, all 477 source-orbit rows byte identical: one-way .000021997425 and .000017772805, replacing .000022297699 and .000024732445. The exact combined symmetric reduction .000014519828. See independent audit and raw source bundle. New provisional D≤11=.013269012888, still conditional on inherited prior bounds and excluding all D12+.
+Separate conditional sector refinement for mixed11 × whole D9: E11S=.000075127317 and E11T=.000001173299 are complete source sectors (inherited OWNER exact, prior independent analytic/census only). E9S=.000241397949 and E9T=.000063866617. Positive Gram by orthogonal center charge gives C≤sqrt(E11S E9S)+sqrt(E11T E9T)≤.000143324888 vs previous .000152480953. This does not require per-charge equality or assigning the aggregate to a single sector. Candidate combined .013250700759 if inherited sector split is accepted; keep owner-only qualifier. Independent directed arithmetic and provenance review PASS.
+
+Do not mechanically substitute these low-degree bounds into Gemini's full-category estimate, as its high-low crosses may use other low-sector inputs. No continuum-gap or full beta-one certificate.
