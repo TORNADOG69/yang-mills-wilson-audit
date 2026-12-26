@@ -1,0 +1,6 @@
+# Two additional independently replayed bounds through D11
+
+- Mixed D10 × complete D6 one-way .000036968711 vs .000046966564; full 115 rows byte identical, 56,169 pairs and 1,431 lower modes. Includes the all-even adjoint source and target families. Symmetric ledger reduction .000019995706.
+- Mixed D11 × mixed D7 one-way .000002632881; old complete C7 .000058365448 rerun completely and all 535 rows matched. Exact downward-rounded computational floor of original *upper sum's* mixed-target component .000004541946, so retain old pure-target term via old whole minus that floor and add new mixed-target bound. Revised complete mixed11 × D7 upper .000056456383. The source and target label-rank partitions match independently. Symmetric ledger reduction .000003818130. No subtraction of an arbitrary upper bound or unknown actual covariance.
+
+Exact revised provisional D≤11 **.013245199052** vs .014634589613 cap; difference .001389390561 before D12+. Under the inherited owner-exact mixed11 S/T split only, more favorable conditional candidate .013226886922. No change to higher-degree entries, no full β=1 seed, no continuum gap. See the preceding published audit and the included exact assembly script. The raw bounds retain the scope and assumptions of prior transfer/centered covariance certificates.
