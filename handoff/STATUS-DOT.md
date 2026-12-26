@@ -1,6 +1,9 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
+## LATEST — resumed low-degree covariance (2026-12-26 04:45 UTC)
+Fresh git fetch: Claude Dec25 13:19, PR323 bdac905 and PR324 30de3217 unchanged through B42; B43 still listed in progress. Dot retains D≤11 and independent review; Gemini retains D12+, GL and high crosses. Latest provisional .012950112886, cap .014634589613; no full seed. Claimed next: resumable D10 neutral nonsimple × mixed8 raw CG, independent D8 central multimark check and materially different low-degree collective refinements. Reoptimize full even/odd Gram if inputs improve, do not stack discounts. No new Gemini claim, main untouched, continuum gap OPEN.
+
 ## LATEST — verified-input full even and odd low covariance (2026-12-26 04:32 UTC)
 [Research commit 76c376d](https://github.com/TORNADOG69/yang-mills-wilson-audit/commit/76c376d), seven files verified. Earlier [80e2783](https://github.com/TORNADOG69/yang-mills-wilson-audit/commit/80e2783), [7318df1](https://github.com/TORNADOG69/yang-mills-wilson-audit/commit/7318df1), [4cffea1](https://github.com/TORNADOG69/yang-mills-wilson-audit/commit/4cffea1) exact blobs also verified. **Provisional D≤11 .012950112886** = full even degree≤10 .003320487831 + full odd degree≤11 .009629625055 (disjoint center parity on 3³). Margin to cap .014634589613 is .001684476727 before D12+, reduced .001446523098 from originally reported .014396635984. All newly used self-sector/mixed-pure numerical inputs independently raw-replayed; earlier inherited analytic premises retained, no claim every historical input separately rerun.
 - Independent complete mixed11 self raw: 535 split-mode rows, 477 labeled orbits,458865 supports,505521 modes, 29,531 improved/5,033,287 member evaluations, S=.000075127317,T=.000001173299,E=.000076300616. All four partitions exit0; exact whole.
