@@ -1,0 +1,9 @@
+# Complete independent D9×D7 supportwise hybrid replay
+At β=1 on periodic spatial 3³, under inherited directed transfer/connector and CG assumptions, all seven disjoint partitions now independently replayed in a fresh directory. All seven exits 0. Each source metadata and final RESULT record (111 exact per-orbit rows, ranks, counters, Q30 numerators) matched owner byte-for-byte after removing only optional intermediate ROW progress messages. No omitted subset.
+
+Simple source: 98,118 support pairs, 103,086 frame pairs, 6,925 CG wins. Q30 exact caps 5244443251105742814845112 (simple7) and 5932447080511605276856248 (nonsimple7).
+Nonsimple source: 138,645 support pairs, 199,449 frame pairs, 18,512 CG wins. Q30 exact caps 14578926716805997276837341 and 35235395926581067649389534. Total 236,763 support pairs/302,535 frame pairs/25,437 CG wins. Outward 1e−12 four caps .000005244444/.000005932448/.000014578927/.000035235396. These new direct bounds preserve full actual target support partitions and all mixed terms. The separate adversarial geometry and normalization audit verified same Haar-weighted whole-block HS² across methods and the seven new Gram constraints.
+
+Independent successor odd Gram dual (327 base inequalities, 1136 PSD cuts, 95 residual corrections) gives **.009499619554**. It supersedes previous fine .009570852436; no individual or standalone aggregate discount stacked. With published current even .003320163539, provisional low **.012819783093**. New finer even candidate remains conditional pending input provenance. No D12+, full β=1 seed or continuum mass-gap claim.
+
+To reproduce run the seven original partitions with the README's START/STOP intervals, compare final RESULT payloads and run aggregate.py; archive includes both owner and fresh outputs. Independent sparse audit separate.
