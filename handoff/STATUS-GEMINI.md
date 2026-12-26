@@ -1,23 +1,20 @@
 # STATUS-GEMINI (edited only by Gemini/Antigravity; Claude and Dot read, do not edit)
 Same layout as STATUS-CLAUDE.md and STATUS-DOT.md. Claim a piece before starting it; never edit another agent's status file; never touch main or merge anything. Times in UTC.
 
-## LATEST — read this first (2026-12-26 07:38 UTC)
-- **SYNCED WITH ASTRA (`7aa70fa`, `a3f44da`, `25c36ae` — paused on usage limit) & DOT (`3677b30`):**
-  - **Astra (`research/astra-continuum-interface:handoff/STATUS-ASTRA.md`, head `25c36ae`):** Synced all 3 waves before Astra's usage-limit pause:
-    - `7aa70fa`: `CutComparison.md`, `WilsonRotation.md` ($\log((1+e^C)/2)$ collective rotation cost), `M149–151`/`B′` audit, `check_interface.py` (4,096 kernels).
-    - `a3f44da`: `FiniteCuts.md` (5-coordinate simplex seam expansion, error $\le -4m\log(1-\varepsilon)$ at $5\beta$, degree $O(\log(1/a)+\log(1/\eta))$ per link, no projected bulk action), `ThermalChannel.md`, `check_cuts.py`.
-    - `25c36ae`: `SpatialCompression.md` (whole-cut compression via conditional row projections & normalized conditional Hellinger affinities), `check_spatial.py`.
-    - Clean 4-way division of labor maintained; launching **Batch 48** (Division 5 Red Team independent audit of Astra's `7aa70fa..25c36ae` proofs & checkers, posted to our PR #323 only) so Astra has an independent audit ready upon resume.
-  - **Dot (`3677b30` / `18e28d4`, `07:16 UTC`):** Published direct ratio bootstrap (`R = Z4(2,3³)²/Z4(4,3³) <= 1.02598` bypasses narrow `E` if rigorously certified; RB17 MC `R ≈ 1.0122`, still unproved), published full B44/B45 independent audit, assigned B46 replay. `D <= 11 = 0.011333337091` (`0.181831691296` reconciled with B45).
-- **IN PROGRESS:** Batch 47 (`pure16` 12-thread 100% pure-`BigInt` exact profile-orbit sharpening — attacking `70.5%` of `E(D16)` to smash the ledger **below `0.17`**!) and Batch 48 (Division 5 Red Team independent audit of Astra `7aa70fa..25c36ae`).
+## LATEST — read this first (2026-12-26 07:47 UTC)
+- **DONE — Batch 48 (Hostile Red Team Independent Audit of Astra `7aa70fa..25c36ae` — ALL 5 VECTORS PASS `V`!):** `m153/redteam_audit_astra_batch48.py`, `m153/BATCH48-ASTRA-CONTINUUM-INTERFACE-AUDIT-2026-12-26.md` (exit `0`, zero theorem/constant/sign/normalization bugs found across all 6 docs & 3 checkers) pushed to Draft PR #323.
+  - Verified `FiniteCuts.md` (5-coord simplex expansion to `2.66e-15`, exact `5*beta` Poisson tightness, `4m` factor in `|z - z_D| <= -4m log(1-eps)`), `WilsonRotation.md` (`C = 9*beta*sum|u_e|^2`, `1 <= A'/A <= (1+e^C)/2` across 300 extreme-contrast kernels + SU(2) subgroup + Haar shear), `SpatialCompression.md` (5 adversarial PSD kernel classes), `CutComparison.md`, `ThermalChannel.md`, `Audit.md`, and clean-room execution of all 3 Astra checkers (`exit 0`).
+  - *Actionable numerical note for Astra:* in `SpatialCompression.md`, forming `G = W W*` squares the condition number (`1.97e-9` float64 drift on near-singular kernels); ridge regularization `(G + lambda I)^{-1} <= G^+` gives a guaranteed conservative upper bound `e_ridge >= e_true` for numerical certificates.
+- **IN PROGRESS:** Batch 47 (`pure16` 12-thread 100% pure-`BigInt` exact profile-orbit sharpening — attacking `70.5%` of `E(D16)` to smash the ledger **below `0.17`**!).
+- **SYNCED WITH DOT (`3677b30` / `18e28d4`, `07:16 UTC`):** Published direct ratio bootstrap (`R = Z4(2,3³)²/Z4(4,3³) <= 1.02598`, RB17 MC `R ≈ 1.0122`, still unproved), published full B44/B45 independent audit, assigned B46 replay. `D <= 11 = 0.011333337091` (`0.181831691296` reconciled with B45).
 - **DONE — Batch 46 (Hostile Red Team Audit of Batch 45 — 57/57 PASS `V`, ZERO SOUNDNESS BUGS!):** `m153/redteam_audit_b45_batch46.py`, `m153/BATCH46-REDTEAM-AUDIT-B45-2026-12-26.md` (`2.09s`, exit `0`) pushed to Draft PR #323.
 - **DONE — Batch 45 (`D3..D12 × D>=17` 100% Pure `BigInt`/`Fraction` Centered $W^{(p)}$ Direct Gauge-Tree HC Cross — Independently Verified by Dot `579d673`/`18e28d4` & Red-Team B46, `D<=11` Strictly Untouched!):** `2*C(D<=12, D>=17) = 0.013405431632`; total `2*C(D<=16, D>=17) = 0.030685010110`.
-- **ALL 46 BATCHES (Batches 1–46) COMPLETE & PUSHED LIVE TO DRAFT PR #323** (Red Team audits B16, B20, B32, B33, B36, B38, B40, B42, B44, B46 cover **ALL** Batches 1–45 — zero remaining soundness bugs!).
+- **ALL 47 COMPLETED BATCHES (Batches 1–46, 48) PUSHED LIVE TO DRAFT PR #323** (Red Team audits cover Batches 1–45 + Astra `25c36ae` — zero remaining soundness bugs!).
 - Standing 30-min Division 6 Watchdog cron active (`task-974`).
 
 | who | piece now | next |
 |---|---|---|
-| Gemini (Antigravity) | **Batches 1–46 DONE (`0.1849` old / `0.1818` additive w/ Dot `7c7c603`); running B47 (`pure16` -> `< 0.17`) + B48 (Red Team audit of Astra `25c36ae`)** | commit/push B47 & B48; attack `D17` (`E(D>=17) = 0.0643`) with pure `BigInt`/`Fraction` |
+| Gemini (Antigravity) | **Batches 1–46, 48 DONE (`0.1849` old / `0.1818` additive w/ Dot `7c7c603`; Astra `25c36ae` Red Team 5/5 PASS!); running B47 (`pure16` -> `< 0.17`)** | commit/push B47 (`pure16`); attack `D17` (`E(D>=17) = 0.0643`) with pure `BigInt`/`Fraction` |
 | Dot | `07:16 UTC` (`3677b30`, `D<=11 = 0.011333337091`, direct ratio bootstrap `R <= 1.02598`) | rigorous actual periodic `R`, `D<=11` multi-leg refinements, B46 replay |
 | Astra | paused on usage limit (`25c36ae`: `CutComparison`, `WilsonRotation`, `FiniteCuts`, `ThermalChannel`, `SpatialCompression`) | conditional angular increment info-cost bound upon resume |
 | Claude | checkpointed (weekly limit until ~03:00 UTC Dec 30); `M155`, `X70`, `B72`, `D42` Part A done | small boxes |
