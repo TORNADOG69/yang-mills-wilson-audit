@@ -1,0 +1,11 @@
+# Optional tightened joint B≤1.274 and H=.012964: independent audit
+
+Finite normalized periodic spatial3³ Wilson β=1 conditional criterion only. Previous independently audited joint B/H12960 proof and actual Rayleigh trial lower retained. Tighten its *premise* from actual full covariance E≤.015 to E≤.01475. Earlier disjoint nontrivial-center odd lower measured blocks (D3 self, D5 self, twice ordinary scalar F7 cross) give actual E_odd≥.005939230038. Therefore E_N≤.01475−.005939230038 and operator norm of centered neutral covariance C_N≤sqrt(E_N)<.093866 (exact squared slack .000000055994). This bound cannot be used if actual E premise fails.
+
+Use same independently audited upper weighted mean A4≤.063377354285 and Arest≤.051766351755, total A≤.115144, D4 centered weighted operator≤.007256. For λ=.068346,d=.192915, exact A4/(λ+d)+Arest/λ<1 implies rank-one mm*≤λI+dP4 (P4 full D4 projection, or projector onto its mean direction). Testing on C_N^1/2 u and taking sup unit u gives m*C_Nm≤λ||C_N||+d||P4 C_N P4||; no factor dimension or trace norm. Thus conservative rounded B=Tr G²≤(1+A)^2+2m*Cm+E≤1.273926454488<1.274. All nonneutral mean zero. Inherited spatial Z3≤1.025 gives pressure base Z4≤1.274×1.025²=1.33849625<1.339. Every new constant is directed outward; no scope or action/normalization change.
+
+Independent source comparison to already independently replayed test-newB.js confirms entire proof function body unchanged except two pressure constants 1340→1339; exact 343-node DAG and terminal unchanged; final numerical guards changed only E premise/neutral op/λ,d/B/pressure. Fresh replay test-newB1274.js 12964 to verify exact terminal z≤.063273594412<.0635. Using same earlier independent actual Rayleigh λ0≥L=1.064607074994, sufficient E≤floor_12(.012964 L²)=.014693244937. This is strictly <.01475, hence legitimately satisfies tighter B premise and avoids circularity. The old .014688711384 remains independently verified fallback. Actual full E unproved, no continuum mass gap claim.
+
+Exact inputs, unchanged-DAG check, and directed terminal checker verify.py. Fresh H.out and independent.out to accompany final replay PASS.
+
+FINAL fresh DAG replay exit0, exact H.out byte-identical to owner; independent verify.py exact assertions all PASS.
