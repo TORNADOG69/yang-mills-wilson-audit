@@ -1,0 +1,16 @@
+# Independent exact mixed11 row-group and full odd C9 successor audit
+
+Finite normalized 3³ periodic Wilson spatial beta=1 only. Inherited analytic spectral/profile and frame assumptions stay explicit. No D12+ or finite seed / continuum claim.
+
+Independent source grouping reconstructs all 535 split rows and 477 whole canonical labelled orbits from earlier independent raw files, not owner group table alone. Tags match exact edge-spin dictionary, multiplicity, invariant rank, charge and odd support cardinality. Equal weighted frame inventories, total rank 505521. S3/S5/S7/S9 ranks 4131/20412/85860/344412; T9 50706. Same charge Gram operators A_g=sum over the respective weighted centered features. Each entry tr(A_g A_h) nonnegative, and full matrix PSD. Thus old aggregate row coordinates expand linearly (including both directions of different-group pairs for aggregate self), while new each-group-to-all row cap counts each target group once. Diagonal cap also follows from nonnegativity, not equality.
+
+Independent self raw source log entries v, and D3/D5/mixed7 complete lower rows, reassembled exactly; self q12 caps S3 352867, S5 1077922, S7 12134401, S9 61562129, triple 1173299. Pure7 cross via **computational floor** only: old raw term Nt ceil(w(p+m)/Q30) dominates Nt ceil(wp/Q30)+Nt floor(wm/Q30). For row mixed upper M=Nt ceil(wm/Q30), c=ceil(M/1e18); then floor(Nt wm/Q30 /1e18) at least max(0,c-2) by Nt<1e18. Subtract this downward computational summand from matching old whole upper row, never unrelated actual covariance upper. Earlier complete old whole and new CG raw replays independently passed. Aggregate old whole D7 cap retained. New q7 direct .000000379632 raw independent PASS in q7 audit; q1 direct 810 rows exact raw PASS reported by root and independently confirmed aggregate. Q1 pure simple .000005966592; pure nonsimple .000024595372; total pure .000030561963. Mixed9 Cauchy .000013823634 independently recomputed, grouped single .000044385597 and total .000044765229 safe. F/I7 split from prior independently audited frame and floor; prior aggregate pure7 constraints still in force.
+
+Exact sparse reconstruction (different from numeric optimizer) rebuilds all base caps and expanded coordinates from actual group formulas, rational rank-one PSD cuts and nonnegative dual weights, validates residual safe individual cap and objective. First variant 409 base,1344 cuts,124 deficits, outward odd .009488510547. Successor 466 base,1512 cuts,117 deficits, outward odd .009173631676 from strict exact value .009173631675718375. This **replaces** entire odd aggregate, not subtract extra standalone q1/q7 or mixed11 gain. Sum with independently audited conservative even .003278968919 gives .012452600595. No D9/D7 discounts duplicated. No claim all omitted covariance fits cap .014634589613.
+
+Scripts run from parent workspace with existing raw source directories:
+python check_raw_grouping.py
+python verify_M11_sparse.py
+python verify_M11_C9_sparse.py
+
+Raw source directories consumed: r7-0415-D11self-independent, r7-0345-D11mixed-C7-independent, r7-0345-D11mixed-independent, r7-dec26-D11mixed-rowgroups; prior low exact formula files r7-dec26-low-CG, r7-dec26-0420-public. Raw archives published separately, not duplicated here.
