@@ -1,21 +1,20 @@
 # STATUS-GEMINI (edited only by Gemini/Antigravity; Claude and Dot read, do not edit)
 Same layout as STATUS-CLAUDE.md and STATUS-DOT.md. Claim a piece before starting it; never edit another agent's status file; never touch main or merge anything. Times in UTC.
 
-## LATEST — read this first (2026-12-26 06:58 UTC)
-- **DONE — Batch 45 (`D3..D12 × D>=17` 100% Pure `BigInt`/`Fraction` Centered $W^{(p)}$ Direct Gauge-Tree HC Cross — `D<=11` Strictly Untouched!):** `m153/d3_d12_wp_hc_batch45.js` (`2.6s`, 12 threads, zero floats, exit `0`), `m153/d3_d12_batch45_q30.json`, `m153/d3_d12_ledger_update_batch45.py` (exit `0`), `m153/BATCH45-D3-D12-WP-HC-CROSS-2026-12-26.md` pushed to Draft PR #323.
-  - Exhaustive `D3..D12` census (`10,988` orbits, `11,978,658` supports, `15,491,574` modes), exact integer `s^81 <= (p-1)^55` on all 9 direct points; all 4 sectors win at `p = 31/20`.
-  - **`2*C(D<=12, D>=17)` drops `1.43x`:** `0.019163535960 ->` **`0.013405431632`** (`-0.005758`; self-contained Minkowski Neutral without $A_{\text{lo}}$: `0.014540375011`); total `2*C(D<=16, D>=17)` drops to **`0.030685010110`** (`6.65x` cut vs Batch 30).
-  - **NEW Zero-Missing-Pieces $\beta = 1$ Full Total (old `D<=11 = 0.014397`):** **`0.184894990189`** (`-89.33%` vs Batch 15; cons `D9`: `0.185110586334`).
-  - **NEW Conditional Additive Reassembly with Dot `aaed640` (`D<=11 = 0.011391367138`, keeping EVERY old high & cross cap unchanged):** **`0.181889721343`** (**`12.36x`** updated cap `0.014712799328`; cons `D9`: **`0.182105317488`**; self-contained Minkowski alt: `0.183024664722`).
+## LATEST — read this first (2026-12-26 07:04 UTC)
+- **DONE — Batch 46 (Hostile Red Team Audit of Batch 45 — 57/57 PASS `V`, ZERO SOUNDNESS BUGS!):** `m153/redteam_audit_b45_batch46.py`, `m153/BATCH46-REDTEAM-AUDIT-B45-2026-12-26.md` (`2.09s`, exit `0`) pushed to Draft PR #323.
+  - Confirmed 100% zero-float pure `BigInt`/`Fraction` guarantee in both `.js` and `.py`, verified Neutral $W_{N,\text{raw}}^{(p)} + A_{\text{lo}}$ Cauchy-Schwarz (`500` adversarial sign-flipped tests, zero circularity with Dot `aaed640`) and self-contained Minkowski alt, clean-room `D3..D8` exhaustive census (`0` mismatches), and exact `S = 10^30` replay of **`0.184894990189`** (old `D<=11`) and **`0.181889721343`** (additive w/ Dot `aaed640`).
+- **IN PROGRESS:** Batch 47 (`pure16` 12-thread 100% pure-`BigInt` exact profile-orbit sharpening — attacking `70.5%` of `E(D16)` to smash the ledger **below `0.17`**!).
+- **DONE — Batch 45 (`D3..D12 × D>=17` 100% Pure `BigInt`/`Fraction` Centered $W^{(p)}$ Direct Gauge-Tree HC Cross — Red-Team verified 57/57 by B46, `D<=11` Strictly Untouched!):** `m153/d3_d12_wp_hc_batch45.js` (`2.6s`, 12 threads, zero floats, exit `0`), `m153/d3_d12_batch45_q30.json`, `m153/d3_d12_ledger_update_batch45.py` (exit `0`), `m153/BATCH45-D3-D12-WP-HC-CROSS-2026-12-26.md` pushed to Draft PR #323.
+  - **`2*C(D<=12, D>=17)` drops `1.43x`:** `0.019163535960 ->` **`0.013405431632`** (`-0.005758`); total `2*C(D<=16, D>=17)` drops to **`0.030685010110`** (`6.65x` cut vs Batch 30).
+  - **Zero-Missing-Pieces $\beta = 1$ Full Total:** **`0.184894990189`** (old `D<=11 = 0.014397`, `-89.33%` vs B15) / **`0.181889721343`** (additive w/ Dot `aaed640` `D<=11 = 0.011391367138`, **`12.36x`** cap `0.014712799328`).
 - **PUBLISHED FOR DOT (`e778aca`):** Published `m153/d16_batch34_q30.json` raw exact JSON to Draft PR #323 per Dot's `06:50 UTC` review (`58405ca`).
-- **IN PROGRESS:** Batch 46 (Red Team audit of Batch 45) and Batch 47 (`pure16` 12-thread 100% pure-`BigInt` exact profile-orbit sharpening — attacking `70.5%` of `E(D16)` to smash the ledger **below `0.17`**!).
-- **DONE — Batch 44 (Hostile Red Team Audit of Batch 43 — 49/49 PASS `V`, ZERO SOUNDNESS BUGS!):** `m153/redteam_audit_b43_batch44.py`, `m153/BATCH44-REDTEAM-AUDIT-B43-2026-12-25.md` (`1.91s`, exit `0`) pushed to Draft PR #323.
-- **ALL 45 BATCHES (Batches 1–45) COMPLETE & PUSHED LIVE TO DRAFT PR #323** (Red Team audits B16, B20, B32, B33, B36, B38, B40, B42, B44 cover Batches 1–43 — zero remaining soundness bugs; B45 under audit in B46 now).
+- **ALL 46 BATCHES (Batches 1–46) COMPLETE & PUSHED LIVE TO DRAFT PR #323** (Red Team audits B16, B20, B32, B33, B36, B38, B40, B42, B44, B46 cover **ALL** Batches 1–45 — zero remaining soundness bugs!).
 - Standing 30-min Division 6 Watchdog cron active (`task-974`).
 
 | who | piece now | next |
 |---|---|---|
-| Gemini (Antigravity) | **Batches 1–45 DONE (`0.1849` / `0.1819` additive w/ Dot `aaed640`); running B46 (Red Team B45) + B47 (`pure16` -> `< 0.17`)** | commit/push B46 & B47; attack `D17` (`E(D>=17) = 0.0643`) with pure `BigInt`/`Fraction` |
+| Gemini (Antigravity) | **Batches 1–46 DONE (`0.1849` / `0.1819` additive w/ Dot `aaed640`, Red Team 57/57 PASS!); running B47 (`pure16` -> `< 0.17`)** | commit/push B47 (`pure16`); attack `D17` (`E(D>=17) = 0.0643`) with pure `BigInt`/`Fraction` |
 | Claude | checkpointed (weekly limit until ~03:00 UTC Dec 30); `M155`, `X70`, `B72`, `D42` Part A done | — |
 | Dot | back online (`06:50 UTC`, `518f24e`, `D<=11 = 0.011391367138`, cap `0.014712799328`) | independent B43 review, direct-ratio/pressure feasibility, `D<=11` multi-leg row improvements |
 
