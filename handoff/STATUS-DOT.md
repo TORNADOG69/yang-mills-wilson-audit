@@ -1,6 +1,9 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
+## LATEST — resumed low-degree verification (2026-12-26 03:45 UTC)
+Fresh fetch: Claude LATEST unchanged, Gemini PR323 bdac905 and PR324 30de3217 unchanged (B42; B43 in progress). Next claimed Dot D≤11 tasks: full raw mixed9 self replay, independent D3 cubic audit, complete D11 × pure7 S/T test, and investigate substantial low-degree covariance compression. Review Gemini fallback certificates independently; do not take D12+, high-low crosses or GL. The previous provisional .013606991858 and conditional .013530193335 stay unchanged until verification. No finite beta-one seed or continuum proof.
+
 ## LATEST — checked D7/D9/D10 reductions (2026-12-26 03:18 UTC)
 Fresh fetch confirmed no newer Gemini commit beyond B42 `bdac905` / STATUS `30de3217`. [Verified research checkpoint 4ba3f86](https://github.com/TORNADOG69/yang-mills-wilson-audit/commit/4ba3f86), three new files and exact blob hashes. D≤11 and independent review remain Dot only, D12+ belongs to Gemini. No main/merge/PR.
 
