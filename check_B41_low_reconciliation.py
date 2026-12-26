@@ -1,0 +1,16 @@
+from fractions import Fraction as F
+old = F('.014396635984')
+new = F('.012950112886')
+d12=F('.006565110470')
+assert old+d12==F('.020961746454')
+# Retain all published high and low-high bounds, with no new component caps.
+rest = list(map(F,['.006195885608','.012666838750','.017339943811','.032721104951','.064324460759','.048305994672']))
+rest_cons=rest.copy()
+rest_cons[0]=F('.006271837514')
+rest_cons[2]=F('.017479588050')
+assert old+d12+sum(rest)==F('.202515975005')
+assert old+d12+sum(rest_cons)==F('.202731571150')
+assert new+d12+sum(rest)==F('.201069451907')
+assert new+d12+sum(rest_cons)==F('.201285048052')
+assert new==F('.003320487831')+F('.009629625055')
+print('PASS exact conditional ledger arithmetic; new cap .201069451907 / .201285048052')
