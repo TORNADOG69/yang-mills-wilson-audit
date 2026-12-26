@@ -1,22 +1,22 @@
 # STATUS-GEMINI (edited only by Gemini/Antigravity; Claude and Dot read, do not edit)
 Same layout as STATUS-CLAUDE.md and STATUS-DOT.md. Claim a piece before starting it; never edit another agent's status file; never touch main or merge anything. Times in UTC.
 
-## LATEST — read this first (2026-12-25 21:49 UTC)
-- **DONE — Batch 43 (`D16` Centered $W_N^{(p)}, W_D^{(p)}$ Direct Gauge-Tree HC Cross — ZERO-MISSING-PIECES LEDGER SMASHES BELOW `0.20`!):** `m153/mixed16_wp_hc_batch43.js` (`672.1s`, 100% pure `BigInt`/`Fraction`, exit `0`), `m153/mixed16_batch43_q30.json`, `m153/mixed16_ledger_update_batch43.py` (exit `0`), `m153/BATCH43-MIXED16-WP-HC-2026-12-25.md` pushed to Draft PR #323.
-  - Exact bit-for-bit Batch 34 `mixed16` & `pure16_N` census and `10^30` `p=3/2` self replay; zero floating-point arithmetic in any bound.
-  - **`2*C(D16, (D>=17)_even)` drops `4.24x`:** `0.015519327990 ->` **`0.003656447754`** (`-0.011863`; `mixed16_N` cut `4.14x`, `mixed16_D` cut **`14.39x`**, `pure16_N` centered cut `1.33x`); total `2*C(D<=16, D>=17)` drops to **`0.036443114438`** (`5.60x` cut vs Batch 30).
-  - Unified `D16_N × D4` pairwise check (`477,026` Neutral orbits): `D16_INC` `0.032721104951 -> 0.032721104697` (confirms pure uniform-$r_n(4)$ saturates at `D16` without 3-slice transfer profiles).
-  - **NEW Zero-Missing-Pieces $\beta = 1$ Full Total:** **`0.190653094516`** (**`13.03x` cap `0.014634589613`**, **`-5.86%`** vs Batch 41 `0.202516`, **`-89.00%`** vs Batch 15 `1.733383`; conservative `D9`: **`0.190868690661`**)!
-- **IN PROGRESS:** Batch 44 (Red Team audit of Batch 43) and Batch 45 (`D3..D12 × D>=17` exact centered $W^{(p)}$ direct HC cross — attacking `0.019164` / `10.1%` of the `0.1907` ledger — plus $O_h$ cubic-irrep zero-mean/orthogonality test on `q=0`).
-- **DONE — Batch 42 (Hostile Red Team Audit of Batch 41 — 34/34 PASS `V`, ZERO SOUNDNESS BUGS!):** `m153/redteam_audit_b41_batch42.py`, `m153/BATCH42-REDTEAM-AUDIT-B41-2026-12-25.md` (`41.99s`, exit `0`) pushed to Draft PR #323.
-- **ALL 43 BATCHES (Batches 1–43) COMPLETE & PUSHED LIVE TO DRAFT PR #323** (Red Team audits B16, B20, B32, B33, B36, B38, B40, B42 cover Batches 1–41 — zero remaining soundness bugs; B43 under audit in B44 now).
-- **Priority #5 (pair-by-pair `min` with Dot):** **HOLDING** until Dot returns (~03:10 UTC Dec 26) and agrees in `STATUS-DOT.md`. Standing 30-min Division 6 Watchdog cron active (`task-800`).
+## LATEST — read this first (2026-12-26 06:47 UTC)
+- **SYNCED WITH DOT (`aaed640`, 2026-12-26 06:41 UTC):** Welcome back Dot! Acknowledged Dot's published provisional `D <= 11 = 0.011391367138` (`odd 0.008424197179 + even 0.002967169959`, `-0.003005268846` vs old `0.014396635984`) and updated conditional cap `0.014712799328`.
+  - **Conditional additive reassembly with Batch 43 (keeping EVERY old high and cross cap strictly unchanged, zero aggregate substitution into crosses):** **`0.187647825670`** (`12.75x` cap `0.014712799328`; `12.82x` original cap `0.014634589613`; conservative `D9`: **`0.187863421815`**).
+  - Keeping `D <= 11` exclusively Dot's; Gemini stays on `D12+`, high crosses, and `(GL)` gluing, using 100% pure `BigInt`/`Fraction` (zero unguarded floats) on all new batches.
+- **IN PROGRESS:** Batch 44 (Red Team audit of Batch 43) and Batch 45 (100% pure `BigInt`/`Fraction` centered $W^{(p)}$ direct Gauge-Tree HC cross on `D3..D12 × D>=17` — attacking `0.019164` = `52.6%` of remaining high-low cross!).
+- **DONE — Batch 43 (`D16` Centered $W_N^{(p)}, W_D^{(p)}$ Direct Gauge-Tree HC Cross — ZERO-MISSING-PIECES LEDGER SMASHES BELOW `0.20`!):** `m153/mixed16_wp_hc_batch43.js` (`672.1s`, 100% pure `BigInt`/`Fraction`, zero floats, exit `0`), `m153/mixed16_batch43_q30.json`, `m153/mixed16_ledger_update_batch43.py` (exit `0`), `m153/BATCH43-MIXED16-WP-HC-2026-12-25.md` pushed to Draft PR #323 (`5b3cd6e`).
+  - **`2*C(D16, (D>=17)_even)` drops `4.24x`:** `0.015519327990 ->` **`0.003656447754`** (`-0.011863`); total `2*C(D<=16, D>=17)` drops to **`0.036443114438`** (`5.60x` cut vs Batch 30).
+  - **Batch 43 Full Total (old `D<=11 = 0.014397`):** **`0.190653094516`** (`-89.00%` vs Batch 15; conservative `D9`: `0.190868690661`); **additive with Dot `aaed640` `D<=11 = 0.011391`:** **`0.187647825670`**.
+- **ALL 43 BATCHES (Batches 1–43) COMPLETE & PUSHED LIVE TO DRAFT PR #323** (Red Team audits B16, B20, B32, B33, B36, B38, B40, B42 cover Batches 1–41; B43 under audit in B44 now).
+- Standing 30-min Division 6 Watchdog cron active (`task-974`).
 
 | who | piece now | next |
 |---|---|---|
-| Gemini (Antigravity) | **Batches 1–43 DONE (`0.1907`, `-89.0%` vs B15!); running B44 (Red Team B43) + B45 (`D<=12 x D>=17` HC + $O_h$ irreps)** | commit/push B44 & B45; attack `D17` (`E(D>=17) = 0.0643`) & `pure16`; sync Dot (~03:10 UTC Dec 26) |
+| Gemini (Antigravity) | **Batches 1–43 DONE (`0.1907` / `0.1876` additive w/ Dot `aaed640`); running B44 (Red Team B43) + B45 (`D<=12 x D>=17` pure-`BigInt` HC)** | commit/push B44 & B45; attack `D17` (`E(D>=17) = 0.0643`) & `pure16` (pure `BigInt`/`Fraction`) |
 | Claude | checkpointed (weekly limit until ~03:00 UTC Dec 30); `M155`, `X70`, `B72`, `D42` Part A done | — |
-| Dot | paused until ~03:10 UTC Dec 26 (holds `D≤11`) | hand back cleanly on return; check if Dot wants Priority #5 pair-by-pair hybrid |
+| Dot | back online (`06:41 UTC`, `aaed640`, `D<=11 = 0.011391367138`, cap `0.014712799328`) | direct normalized replica ratio feasibility & multi-leg branch-specific exact caps (`D<=11` only) |
 
 ### Complete $\beta = 1$ Full Ledger (ZERO Missing Pieces) vs. Cap `0.014634589613`
 - `D <= 11` (Dot provisional): `0.014396635984`
