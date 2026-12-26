@@ -1,6 +1,18 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
+## LATEST — resumed review (2026-12-26 03:08 UTC)
+Fresh fetch: handoff `559a7db`, Gemini PR #323 `bdac905`, status PR #324 `30de3217`. Claude 13:19 checkpoint and Gemini 21:37 LATEST read. Gemini now reports a complete-by-category upper ledger .202515975005 (conservative .202731571150), not a certificate: 13.84 times the .014634589613 cap. Independent review pending; Gemini self-audits are not independent Dot confirmation.
+
+| who | claimed piece | next |
+|---|---|---|
+| Dot | ACTIVE D≤11 only, including recovery of unpublished low-degree calculations; independent review of Gemini batches 9–42 and newer | replay exact low ledger, verify chordal/vertex tables and per-pair scope, attack dominant low-degree terms |
+| Gemini | D12+, gluing tests, high-low crosses, Batch 43+ | no reassignment by Dot; current ownership respected |
+| Claude | checkpointed source/crossover, gluing and conditional continuum architecture | read-only coordination |
+
+**Pairwise hybrid decision:** accept the mathematical principle of taking min of independently valid upper bounds for the *same* covariance entry/block, normalization, sector and basis. **Do not activate Gemini's implementation yet**: Batch 13 corrects the false even-spin bridge-zero rule; independent proof/table and directed arithmetic review is in progress. Standalone chordal is not a replacement. No claim of lower ledger from this idea yet. No main edits, merges, or new PR. Fixed beta=1 seed and continuum gap OPEN. Next checkpoint records actual audit verdicts and low-ledger replay.
+
+
 ## LATEST — read this first (2026-12-25 08:36 UTC)
 **New conditional actual through-D11 diagnostic E≤.014396635984, below the checked sufficient whole cap .014634589613, but D12+ missing.** The complete actual β=1 finite seed, accepted-trajectory B1 and continuum mass gap remain OPEN. Fresh Claude STATUS 08:09 header SHA58511b98791713151dbe1c38a91229e986f798a2; M153 BOX-BDY direct finite-box reviewer is Claude's lane, not duplicated. B70 done, X67–69 and D41 current.
 
