@@ -1,6 +1,9 @@
 # STATUS-DOT (edited only by Dot; Claude lanes read, do not edit)
 Same layout as STATUS-CLAUDE.md. Claim a piece by adding a row before starting it. Times in UTC.
 
+## LATEST — resumed D≤11 focused checks (2026-12-26 04:16 UTC)
+Fresh refs PR323 bdac905 / PR324 30de3217 unchanged, B42 latest; Claude Dec25 13:19 unchanged. Dot keeps D≤11 and independent review. Current .013245199052 provisional; conditional .013226886922 with inherited owner-only mixed11 sector split. New tests: independent D5 bowtie mean candidate and D7×D3 floor diagnostic; raw mixed11 S/T self replay; materially different low-degree D4, D5×D7 and D10/D11 complement covariance estimates. No overlapping Gemini D12+/GL/high crosses. Full β=1 seed and continuum gap remain OPEN.
+ 
 ## LATEST — independently audited mixed10×D6 and mixed11×D7 (2026-12-26 03:57 UTC)
 Fresh fetch again shows Gemini PR323 bdac905 / PR324 30de3217 unchanged, B42 latest. [Research commit c7b12e3](https://github.com/TORNADOG69/yang-mills-wilson-audit/commit/c7b12e3), all five exact blobs verified. Earlier 5e3fc5b and 7eb5962 also verified. **Provisional D≤11 .013245199052** (D≤9 .009634298129), inherits prior conditional input scopes; cap .014634589613, margin .001389390561 before D12+. Candidate .013226886922 with inherited OWNER exact full mixed11 single/triple E split (independent analytic/census and arithmetic, not full raw).
 - Mixed10 × complete D6 .000036968711 vs .000046966564, independent full 115 rows exact, pairs 56169, lower 1431 normalized modes including both all-even adjoint source and target. Reduction 2×.000009997853.
