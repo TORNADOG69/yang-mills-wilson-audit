@@ -49,3 +49,17 @@ physical L*, and (SC) gives the seed (hence (B1) through the seed route and Theo
 statement (in principle provable; X75 checks the literature), a compact-window statement (the crossover, open) and a strong end (seed or
 LB at one scale, open). It does not make the gap easier. The honest value is the split: the small-volume end (X75) and (SS) are finite-dimensional statements about
 one coupling; (SC) is not, and it is where the full nonabelian effective action has to enter.
+
+## 7. Where (SC) sits relative to the seed route (V as logic, C for the inputs)
+The chain is (SS) ⇒ (∃ L*: u(L*) ≥ u_c) ⇒(SC) B1 at scale L* ⇒(Theorem B, PR #321) the target.
+- B1 alone already gives the target (Theorem B), so (SS) is used only to produce the scale L*. Its whole value is to replace "find a
+  scale where the seed holds" by "show one coupling grows step by step".
+- The middle statement is cheap given the gap: in any scheme with u → ∞ (or saturating above u_c) in a confining theory it holds. So
+  the gap-strength content of the chain is (SC) itself: a large renormalized coupling at one physical scale forces the lattice seed
+  uniformly in the mesh. That is B1 in disguise unless (SC) can be proved from u alone.
+- Can (SC) be proved from u alone? Not for SF or TPL as defined: each is one expectation of one observable, while the seed bounds a
+  mixing quantity of the blocked measure over a whole box (h₂ ≤ E with Dot's 3³ template). We know of no inequality bounding the
+  latter by the former, and the M157 filter does not forbid one. This is the precise open question M159 leaves (C).
+Conclusion: M159 is not a restatement of the gap (the perturbative window and (SS) are new, weaker-looking statements), but it does not
+bypass B1: it moves the gap-strength content into (SC). Next: look for a scheme whose large value bounds the seed by an inequality
+(candidate: a coupling defined from the seed quantity itself on a box of side L, with (P) checked at one loop), or show none exists.
