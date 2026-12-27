@@ -63,3 +63,31 @@ The chain is (SS) ⇒ (∃ L*: u(L*) ≥ u_c) ⇒(SC) B1 at scale L* ⇒(Theorem
 Conclusion: M159 is not a restatement of the gap (the perturbative window and (SS) are new, weaker-looking statements), but it does not
 bypass B1: it moves the gap-strength content into (SC). Next: look for a scheme whose large value bounds the seed by an inequality
 (candidate: a coupling defined from the seed quantity itself on a box of side L, with (P) checked at one loop), or show none exists.
+
+## 8. The seed coupling itself: (SC) disappears, by renaming (V for the logic, C/GUESS for the small-L physics)
+Take u to be Dot's purity defect itself, in its continuum form (Theorem B §2, M103): z(L) := lim_a z_a(⌈L/a⌉) with
+z_a(n) = max_i[2 log Z_a(axis i = n, others 2n) − log Z_a(all sides 2n)] = max_i[2 log(1 + ν_i(L)) − log(1 + ν_i(2L))] on spatial side 2L
+(λ₀ cancels exactly; ν(t) = Σ_{k≥1} e^{−tE_k} over the gauge-invariant spectrum, all flux sectors kept, M124 §1). Existence of the limit is
+(UVz), open. Then:
+(a) (V) (SC) becomes a tautology: "z(L*) < 0.022" IS (IRz′), and (UVz) + (IRz′) ⇒ (B1) (Theorem B §2, M103 relabelling). Nothing is gained:
+    the seed coupling removes (SC) only by renaming it into the step-scaling statement for z.
+(b) (V as logic) Existence form: (∃ L*: z(L*) < 0.022) ⇔ (B1) given (UVz) (Theorem B §2, up to strictness). (B1) implies the gap (Theorem B)
+    and, by M124 (i), a finite-box electric-flux bound T·E₁ ≥ log(3/c); so the existence statement is at least "gap + finite-box flux
+    confinement at one physical size", strictly stronger than the gap alone. Conversely the gap plus finite-volume convergence plus a
+    flux-energy lower bound (E_e(2L) → ∞ fast enough) gives z(L) → 0 (C). So for this coupling every iterable target is gap-strength plus
+    confinement-strength; there is no weaker one-step version hiding inside.
+(c) (SS) for z, decreasing form: z(2L) ≤ z(L) − δ on a window, is a monotone strengthening of (IRz′). It passes M157's filter: for any
+    scale-invariant comparator (free Maxwell with zero modes removed, compact U(1)₄ in its Coulomb phase at long distance, 5D SU(2) at weak
+    coupling in the IR-free regime) z(L) tends to a constant, so a strict decrease fails (C for U(1) and 5D, V for free Maxwell, where
+    z(2L) = z(L) exactly by scale invariance of the massless spectrum on the side-2L torus).
+(d) (C/GUESS) Small-L sign: in small periodic boxes the low spectrum is the constant-mode (toron) effective Hamiltonian with levels
+    E ∝ g^{2/3}(1/L)/L (Lüscher 1983, from memory). With a level count N(E) ~ (E L / g^{2/3})^k the estimate ν(t) ~ Γ(k+1)(2L/(t g^{2/3}))^k
+    gives z(L) ≈ k log(c/g^{2/3}(1/L)) + O(1): z → ∞ as L → 0 and z decreases as g² grows, so the sign matches asymptotic freedom. The
+    window rate per doubling is ≈ (k/3)·2b₀ log 2·g² → 0 as L → 0: (SS) for z needs only a rate of order g², not a constant δ, at small L.
+(e) (GUESS, M124 (iii)) z crosses 0.022 near L√σ ≈ 4.2 (2L ≈ 8.4/√σ on the spatial side). From the end of the small-volume window
+    (L√σ ≈ 0.5–1, van Baal; C) that is two or three doublings, each a statement about the continuum theory at one physical size. This is
+    the crossover; it is not reduced by the change of coupling.
+Verdict for M159 (C): no single-coupling step-scaling inequality removes the gap-strength content. With an ordinary scheme (SF, TPL) it
+sits in (SC); with the seed coupling (SC) is trivial and the content sits in (SS) on two or three doublings across the crossover, plus
+(UVz). The useful output is a sharp, finite statement of what the crossover needs: z(2L) < z(L) for L√σ ∈ [≈ 0.7, ≈ 4.2] (GUESS for the
+endpoints), uniformly in the mesh, plus the small-L start from X75. A proof of any one doubling at one physical size would be new.
