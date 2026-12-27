@@ -1,0 +1,20 @@
+== n4 hot dbin .5
+  d=[0.5,1.0) pairs     48 mean(M2-N2) +1.084e-08 +- 7.2e-07 (naive 5.6e-07) -> rms 0.00010 | cross-half +4.250e-07  noise rms/pair 0.00218
+  d=[1.0,1.5) pairs    288 mean(M2-N2) +1.115e-06 +- 1.7e-07 (naive 2.4e-07) -> rms 0.00106 | cross-half +1.264e-06  noise rms/pair 0.00164
+  d=[1.5,2.0) pairs   3384 mean(M2-N2) +4.647e-08 +- 1.1e-07 (naive 4.7e-08) -> rms 0.00022 | cross-half -3.500e-08  noise rms/pair 0.00164
+== n4 vmf1 dbin .5
+  d=[0.5,1.0) pairs     48 mean(M2-N2) +2.955e-07 +- 9.9e-07 (naive 5.7e-07) -> rms 0.00054 | cross-half +3.311e-08  noise rms/pair 0.00221
+  d=[1.0,1.5) pairs    288 mean(M2-N2) +8.676e-07 +- 1.9e-07 (naive 2.2e-07) -> rms 0.00093 | cross-half +8.798e-07  noise rms/pair 0.00165
+  d=[1.5,2.0) pairs   3384 mean(M2-N2) +4.178e-08 +- 9.4e-08 (naive 4.7e-08) -> rms 0.00020 | cross-half +6.195e-08  noise rms/pair 0.00164
+== n4 naflux1.5708 dbin .5
+  d=[0.5,1.0) pairs     48 mean(M2-N2) +2.087e-08 +- 8.4e-07 (naive 6.8e-07) -> rms 0.00014 | cross-half -4.619e-07  noise rms/pair 0.00215
+  d=[1.0,1.5) pairs    288 mean(M2-N2) +1.072e-06 +- 2.6e-07 (naive 2.5e-07) -> rms 0.00104 | cross-half +1.061e-06  noise rms/pair 0.00159
+  d=[1.5,2.0) pairs   3384 mean(M2-N2) +1.425e-08 +- 1.1e-07 (naive 4.6e-08) -> rms 0.00012 | cross-half +3.402e-08  noise rms/pair 0.00164
+== n4 axis dbin .5
+  d=[0.5,1.0) pairs     48 mean(M2-N2) +3.746e-07 +- 1.1e-06 (naive 6.8e-07) -> rms 0.00061 | cross-half -1.133e-07  noise rms/pair 0.00217
+  d=[1.0,1.5) pairs    288 mean(M2-N2) +1.034e-06 +- 2.8e-07 (naive 2.1e-07) -> rms 0.00102 | cross-half +6.135e-07  noise rms/pair 0.00162
+  d=[1.5,2.0) pairs   3384 mean(M2-N2) +5.670e-08 +- 7.8e-08 (naive 4.9e-08) -> rms 0.00024 | cross-half +5.324e-08  noise rms/pair 0.00164
+== n4 hot dbin 1
+  d=[0.0,1.0) pairs     48 mean(M2-N2) +1.084e-08 +- 7.2e-07 (naive 5.6e-07) -> rms 0.00010 | cross-half +4.250e-07  noise rms/pair 0.00218
+  d=[1.0,2.0) pairs   3672 mean(M2-N2) +1.302e-07 +- 9.3e-08 (naive 4.8e-08) -> rms 0.00036 | cross-half +6.692e-08  noise rms/pair 0.00164
+  d=[2.0,3.0) pairs  38304 mean(M2-N2) -3.809e-09 +- 2.7e-08 (naive 1.0e-08) -> rms -0.00006 | cross-half +1.209e-08  noise rms/pair 0.00135

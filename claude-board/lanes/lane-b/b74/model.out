@@ -1,0 +1,22 @@
+m = 0.0
+  T=   5 R_low=0.34734 (<= (T/(T+b))^(29/4)=0.26665? False) R_full=0.27835 R_complement=0.16826 (<= e^-bc=0.3679? True)  e^-bm=1.00000
+  T=  10 R_low=0.49937 (<= (T/(T+b))^(29/4)=0.50108? True) R_full=0.49456 R_complement=0.24534 (<= e^-bc=0.3679? True)  e^-bm=1.00000
+  T=  20 R_low=0.68841 (<= (T/(T+b))^(29/4)=0.70207? True) R_full=0.68841 R_complement=0.30510 (<= e^-bc=0.3679? True)  e^-bm=1.00000
+  T=  40 R_low=0.82452 (<= (T/(T+b))^(29/4)=0.83609? True) R_full=0.82452 R_complement=0.33782 (<= e^-bc=0.3679? True)  e^-bm=1.00000
+  T=  80 R_low=0.90649 (<= (T/(T+b))^(29/4)=0.91387? True) R_full=0.90649 R_complement=0.35341 (<= e^-bc=0.3679? True)  e^-bm=1.00000
+  T= 160 R_low=0.95167 (<= (T/(T+b))^(29/4)=0.95583? True) R_full=0.95167 R_complement=0.36081 (<= e^-bc=0.3679? True)  e^-bm=1.00000
+  T= 320 R_low=0.97561 (<= (T/(T+b))^(29/4)=0.97763? True) R_full=0.97561 R_complement=0.36442 (<= e^-bc=0.3679? True)  e^-bm=1.00000
+  delta=0.25: low-band fraction 4.455e-10 <= (3e^2/7)delta^3 = 4.948e-02: True
+  delta=0.5: low-band fraction 9.039e-08 <= (3e^2/7)delta^3 = 3.958e-01: True
+  delta=1.0: low-band fraction 1.457e-05 <= (3e^2/7)delta^3 = 3.167e+00: True
+m = 0.3
+  T=   5 R_low=0.36701 (<= (T/(T+b))^(29/4)=0.26665? False) R_full=0.30577 R_complement=0.16692 (<= e^-bc=0.3679? True)  e^-bm=0.74082
+  T=  10 R_low=0.52714 (<= (T/(T+b))^(29/4)=0.50108? False) R_full=0.52453 R_complement=0.23922 (<= e^-bc=0.3679? True)  e^-bm=0.74082
+  T=  20 R_low=0.65479 (<= (T/(T+b))^(29/4)=0.70207? True) R_full=0.65479 R_complement=0.29389 (<= e^-bc=0.3679? True)  e^-bm=0.74082
+  T=  40 R_low=0.70563 (<= (T/(T+b))^(29/4)=0.83609? True) R_full=0.70563 R_complement=0.32385 (<= e^-bc=0.3679? True)  e^-bm=0.74082
+  T=  80 R_low=0.72515 (<= (T/(T+b))^(29/4)=0.91387? True) R_full=0.72515 R_complement=0.33834 (<= e^-bc=0.3679? True)  e^-bm=0.74082
+  T= 160 R_low=0.73344 (<= (T/(T+b))^(29/4)=0.95583? True) R_full=0.73344 R_complement=0.34530 (<= e^-bc=0.3679? True)  e^-bm=0.74082
+  T= 320 R_low=0.73724 (<= (T/(T+b))^(29/4)=0.97763? True) R_full=0.73724 R_complement=0.34873 (<= e^-bc=0.3679? True)  e^-bm=0.74082
+  delta=0.25: low-band fraction 6.902e-05 <= (3e^2/7)delta^3 = 4.948e-02: True
+  delta=0.5: low-band fraction 5.499e-04 <= (3e^2/7)delta^3 = 3.958e-01: True
+  delta=1.0: low-band fraction 4.328e-03 <= (3e^2/7)delta^3 = 3.167e+00: True

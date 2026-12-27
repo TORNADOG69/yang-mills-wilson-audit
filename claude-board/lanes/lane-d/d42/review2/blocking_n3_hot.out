@@ -1,0 +1,9 @@
+batches 300 x 200 sweeps-of-3, faces 216, boundary links 648
+block    200 sweeps: err ratio vs 200-sweep batches: plaquette means 1.000  covariances (median) 1.000
+block    400 sweeps: err ratio vs 200-sweep batches: plaquette means 0.995  covariances (median) 1.000
+block   1000 sweeps: err ratio vs 200-sweep batches: plaquette means 0.990  covariances (median) 0.996
+block   2000 sweeps: err ratio vs 200-sweep batches: plaquette means 0.979  covariances (median) 0.990
+block   6000 sweeps: err ratio vs 200-sweep batches: plaquette means 0.967  covariances (median) 0.966
+block  12000 sweeps: err ratio vs 200-sweep batches: plaquette means 0.899  covariances (median) 0.919
+implied 2*tau_int(plaq) ~ -13.1 sweeps-of-3 (ratio^2 x 1 batch-of-200 is ~ independent)
+10-batch error / 300-batch error on covariances: median 0.966, 5-95% 0.614-1.366
