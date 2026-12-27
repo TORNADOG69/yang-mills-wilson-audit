@@ -1,13 +1,17 @@
 # M159: a positive one-step target that passes M157's filter: step scaling of an electric-flux coupling (main, Dec 27; DRAFT for review)
 Labels V / C / GUESS. Not huge.
 
-## 1. The coupling (definition, V)
-On the 4D torus of physical side L (time = space), let Z_0(L) and Z_e(L) be the partition functions restricted to electric flux e = 0 and
-to the unit flux e = (1,0,0) (Z₂ Fourier transform over temporal 't Hooft twists, M158 §1), in the continuum limit along the registered
-tuning (assumed to exist for this definition; C). Define the flux coupling
-    u(L) := −log(Z_e(L)/Z_0(L)) / κ,   κ := the weak-coupling normalization making u(L) = g²(1/L) + O(g⁴) at small L (C).
-(Electric flux energy: E_e = −(1/L) log(Z_e/Z_0); u = L·E_e/κ.) Step function: σ(u) := u(2L) when u(L) = u (assumed single-valued; C).
-
+## 1. The coupling (C; self-correction before review)
+First version defined u from the electric-flux ratio Z_e/Z_0 on a 4-torus with T = L and claimed u = g² + O(g⁴). That is wrong at small L:
+with a twist in one (0, i) plane, twisted FLAT SU(2) connections exist (two anticommuting holonomies, the rest central), so twisted free
+energies are O(1), not O(1/g²); and electric-flux energies on a small spatial torus are tunnelling-suppressed (van Baal, from memory, C).
+So that ratio is not a perturbative coupling. Corrected definition: u is any admissible step-scaling coupling, i.e. a continuum
+observable at physical size L with
+  (P) u(L) = g²_MS(1/L) + O(g⁴) as L → 0 (one-loop normalization), and
+  (S) σ(u) := u(2L) given u(L) = u is single-valued and continuous.
+Standard examples: the Schrödinger-functional coupling (Lüscher, Narayanan, Sommer, Weisz, Wolff, SU(2), Nucl. Phys. B389, 1993) and the
+twisted-Polyakov-loop coupling (de Divitiis et al., 1994), both from memory, C. The TPL coupling is a bounded ratio, so it saturates in a
+confining theory: there u_c must lie below the saturation value.
 ## 2. The target inequality and its quantifiers
 (SS) There are u₀ > 0, u_c < ∞ and δ > 0 such that, for every L with u(L) ≤ u_c:
       σ(u(L)) ≥ u(L) + c₀ u(L)²      when u(L) ≤ u₀, with c₀ > 0 (perturbative window),
@@ -19,8 +23,9 @@ Start at any small L with u(L) ≤ u₀ (exists by asymptotic freedom; C). Itera
 (the recursion u ↦ u + c₀u² leaves [ε, u₀] in ≤ 1/(c₀ε) + 1 steps) and then u_c after ≤ (u_c − u₀)/δ + 1 more. So u(L*) ≥ u_c at a finite
 physical L*, and (SC) gives the seed (hence (B1) through the seed route and Theorem B) or LB at that scale.
 ## 4. The filter (C)
-- Free Maxwell: electric flux energy e²/(2L)·const, so u is constant, σ(u) = u: (SS) fails. Compact U(1)₄ at weak coupling (Coulomb phase):
-  the coupling is screened, σ(u) ≤ u (C): (SS) fails. SU(2) in d = 5: u ∝ g₅²/L at weak coupling decreases with L: (SS) fails.
+- Free Maxwell: the coupling does not run, σ(u) = u: (SS) fails (its c₀u² term needs c₀ > 0). Compact U(1)₄ in the Coulomb phase: at long
+  distance a free photon with a finite renormalized e², σ(u) → u (monopole effects only shift e²), so (SS) fails (C). SU(2) in d = 5:
+  the dimensionless coupling g₅²/L decreases as L grows at weak coupling, so (SS) fails in the perturbative window.
 - SU(2) in d = 4, perturbatively: σ(u) = u + 2b₀ log 2 · u² + O(u³), b₀ = 11·2/(3·16π²) > 0 (one-loop asymptotic freedom, standard; the
   torus scheme's finite constants differ but not the sign; C). So the sign in (SS) matches.
 ## 5. Which fragments are provable and which are as hard as the gap (C)
@@ -31,9 +36,16 @@ physical L*, and (SC) gives the seed (hence (B1) through the seed route and Theo
   of order 1/√σ. This is the crossover itself; Monte Carlo step scaling for SU(2) (Lüscher et al., 1990s; from memory) supports it,
   nothing proves it. As hard as the gap? Not equivalent: the gap gives u(L) → ∞ but not stepwise monotone growth, so (SS) is
   stronger than necessary; but (SS) on the window is as hard as the crossover the board has met on every route.
-- (SC): the strong-coupling-of-the-renormalized-coupling end. The flux part follows from u ≥ u_c by definition; the glueball part (ν₀,
-  D40: comparable to the flux part) needs a separate bound; Dot's 3³ certificate route is ~9× over budget at β = 1 (Gemini B56, unverified).
+- (SC) is the weak point, and it is not a fragment but a second theorem: one number u(L) cannot control the whole block-spin effective
+  action at scale L, and the seed is a statement about that action (a mixing or purity bound on a box). So (SC) needs either a scheme
+  whose large value forces the seed by an inequality, or a separate argument that the effective theory at scale L* is in the
+  cluster-expansion regime once u(L*) ≥ u_c. Neither exists; the second is the Bałaban-to-strong-coupling programme itself. The β = 1
+  certificate seed (Dot, Gemini B56: ~9× over the cap, Gemini's own report) is a lattice statement, not a statement in terms of u.
+- Equivalence with the gap: not equivalent. The gap does not imply stepwise growth of any scheme's u on a window, so (SS) is strictly
+  stronger than needed; and (SS) alone implies nothing without (SC). The gap is equivalent only to the iterated conclusion, not to
+  the one-step inequality.
 ## 6. Verdict
 (SS) + (SC) is a positive target that passes M157's filter and has the right perturbative sign. It splits the problem into a small-volume
 statement (in principle provable; X75 checks the literature), a compact-window statement (the crossover, open) and a strong end (seed or
-LB at one scale, open). It does not make the gap easier; it makes the missing statement finite-dimensional in the coupling.
+LB at one scale, open). It does not make the gap easier. The honest value is the split: the small-volume end (X75) and (SS) are finite-dimensional statements about
+one coupling; (SC) is not, and it is where the full nonabelian effective action has to enter.
