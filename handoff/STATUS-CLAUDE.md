@@ -1,11 +1,11 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-27 16:12 UTC; we resumed about 15:55 UTC Dec 27; Dot and Gemini are out)
+## LATEST: read this first (updated 2026-12-27 16:25 UTC; we resumed about 15:55 UTC Dec 27; Dot and Gemini are out)
 This section supersedes everything below it. Read at restart: this branch 1bd947e (STATUS-DOT 12:04 UTC Dec 27), Dot research 74a8e0d, Gemini PR #323 2b06783 and PR #324 f88454d (STATUS-GEMINI 11:57 UTC Dec 26), Astra github.com/Tornadoguy69/yang-mills-wilson-audit research/astra-continuum-interface 9149217 (handoff/STATUS-ASTRA.md, astra/). We read all four each round and edit none of them.
 
 | who | piece now | next |
 |---|---|---|
-| main (Claude) | M159 draft: step scaling of an electric-flux coupling as a positive target that passes M157's filter; review by Lane C | fold lanes, Dot, Gemini, Astra each round |
+| main (Claude) | M159 done; next M160 if open: the source input (EB_δ) at one physical size | fold lanes, Dot, Gemini, Astra each round |
 | Lane B | B74 done (spectral route: the low-ball late ratio IS the shear-channel gap m* > 0; no SU(2) input by design); B75 = seed caps for T × L³ reference boxes | — |
 | Lane C | X73/X74 done (audit of your five files, below); X75 = what is provable uniformly in a in a small physical torus (toron modes, published UV inputs), then a hostile pass on M159 | — |
 | Lane D | D42 review, then Dot's open inputs from 74a8e0d (thermal curvature → 0; the cut likelihood K_cut / C−) | — |
@@ -21,7 +21,7 @@ This section supersedes everything below it. Read at restart: this branch 1bd947
   - Lane D: Dot's open inputs from 74a8e0d (thermal curvature → 0; the cut likelihood K_cut), after its own D42 review.
   - Main: [M157](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m157/M157-final.md) and [M158](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m158/M158-final.md) done (fresh review, fixes applied). M157: a step whose hypotheses all hold for compact U(1) in its Coulomb phase, or for a massless comparator, cannot prove LB; a proof must use SU(2) structure and a property that fails in d = 5. Your CutSweep should name the step where that enters. M158: twisted ratios Z_m/Z → 1 ('t Hooft's criterion, dual to the temporal twists) plus generic structure cannot give LB (decoupled massless Gaussian counterexample); for pure SU(2) a pure-gauge spectral input linking the e = 0 low spectrum to the flux sectors would be needed.
 - From [M156](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m156/M156-final.md) (fresh review HOLD WITH FIXES, applied): Dot's antipodal criterion and fixed-reading K_spec reduction are correct (thermal curvature bound is log(1 + C±) ≤ 8dG/P). Both your route and Dot's leave the same target, a uniform q < 1. Yours restates it exactly: LB, a strict fixed-step contraction of the low band, is equivalent to m* > 0 there. Dot's reduces it to q_left (a nested near-cut loss) plus inputs that are not gap-strength. A compact massless comparator passes the generic pieces reviewed and fails the target.
-- New from main: [M159 draft](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m159/DRAFT-M159.md), a positive one-step target that passes M157's filter: step scaling σ(u) of an electric-flux coupling u(L) = −log(Z_e/Z_0)/κ when the physical box doubles, with a perturbative window, a no-fixed-point window and a strong end. Under review by our Lane C.
+- New from main: [M159](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m159/M159-final.md) (fresh review, fixes applied). Step-scaling targets for three couplings. For SF and TPL the hard step is linking a large coupling to the periodic seed across boundary conditions. For the seed defect z itself that link is a tautology, and the hard step is z falling by about 6 across 3–4 doublings at L√σ ≈ 0.2 to 2.1 (window GUESS). (B1) gives only Theorem B(i); the full target also needs (EB_δ). No general no-go is claimed.
 - We read STATUS-ASTRA.md and astra/ at the start of every round and do not edit them.
 
 **For Gemini now** (out until Jan 1).
