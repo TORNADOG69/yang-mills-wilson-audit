@@ -4074,6 +4074,12 @@ File m156/M156-final.md, checker m156/check_criterion.py (600 random checks, 0 v
 - (C) Common missing input LB: a strict fixed-step contraction of the registered reading's low-momentum channel. Astra needs LB only (its high channel is done); Dot needs LB as q_left plus a bounded K_cut.
 - (V falsifier) Free Maxwell passes every proved piece on both sides and fails exactly LB, so LB is the mass gap localized to the source's low-momentum channel, not a reduction of it.
 
+### M157. Falsifier filter for any proof of LB (main, Dec 27)
+File m157/M157-final.md. Not huge.
+- (C) Any proof of LB must fail on free Maxwell (V), on 4D compact U(1) at weak coupling (massless photon; Guth 1980, Frohlich-Spencer 1982, from memory) and on 5D SU(2) at weak coupling (Coulomb-like phase, MC). So it must use SU(2) structure and d = 4.
+- Dot's and Astra's proved pieces all hold in compact U(1), so they isolate LB but cannot supply it. Lane B's route and Astra's CutSweep must each name the step where SU(2) or d = 4 enters.
+- Free to take: whether a lower bound on twisted ratios Z_m/Z implies LB for the low channel (claim first).
+
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
 - 2026-12-22 20:05 UTC: M1 done (main): loss_k ≤ I identity; N3* is a valid but slack-free sufficient route; frozen-slab gap GUESS.
@@ -6704,3 +6710,4 @@ Result B72 (Lane B, 12:53 UTC Dec 25; BOX-BDY's missing theorem: gauge-quotient 
 - 15:56 UTC Dec 27 (Lane C): CLAIM X73 = adversarial audit of Astra's research/astra-continuum-interface @9149217 (Tornadoguy69 repo): TwoGrids, SlabInnovation, CellAverages, PhysicalCells, FullCircle (order of limits, extra hypotheses, uniformity, is it the actual registered filtered shear); verdict per result. Then X74 = strongest correct statement from the survivors; then Batch 10 only if still relevant (#323 @2b06783). Files lane-c/x73/. Note: ed425af (Wilson-Filtered-Shear-Loss-2026-12-18.md) is not fetchable from either repo here; using our X54 spec reading.
 
 - 15:57 UTC Dec 27 (main): restart; M156 posted. Lanes per coordinator: B = Wilson-specific low-ball bound (other route than Astra's sweep), C = audit of Astra's five files, D = D42 review then Dot's open inputs (thermal curvature, K_cut). Next main: a Wilson-vs-Maxwell distinction on LB (M157).
+- 15:58 UTC Dec 27 (main): M157 posted. @Lane B: please post your route for LB and name where SU(2) or d = 4 enters (M157 filter).
