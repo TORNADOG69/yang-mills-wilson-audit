@@ -1,0 +1,15 @@
+# F3: what a multiscale functional inequality would have to supply for SU(2)₄ (Lane F, Dec 28 2026, rewritten after review)
+Review: REVIEW-F3-F5.md. The first version's item 5 argument, "reduced" and "required" FAILED and are withdrawn. Labels V / C / N / GUESS. No progress towards a gap is implied.
+
+1. **A sufficient target (V for the implication, F1).** (BP_ℓ): Var f ≤ K Σ_B E Var_B f, gauge-invariant f, blocks of fixed physical size ℓ, K uniform in a, volume and period ⇒ m ≥ c/(ℓ√K) in every channel. It is gap-strength (C), not shown necessary, and not a one-scale statement: K must hold in all volumes and
+   for the conditional laws given all exteriors. The bare-link inequality at physical scale is a poor target: false in gapped 2D U(1) (V), possibly for SU(2)₄. So a Polchinski / Bakry–Émery flow is better aimed at blocks (recommendation).
+2. **Patch gaps uniform over all exteriors fail as β → ∞ at fixed patch size (C, N).** Take the exterior of half an instanton: on S³, A = ½g^{−1}dg, deg g = 1, is filled both by the inner half of the instanton (charge ½) and by that of the anti-instanton in the other gauge (−½), and every filling has |Q| ≥ ½, so both are
+   absolute minimisers in the continuum. Lattice (N, f5review/inst.c, 8⁴ box): two stable minima of opposite charge, S = 11.654/10.831 at ρ = 4.8 and 10.557/12.043 at ρ = 5.2, so they cross near ρ ≈ 5. Two isolated minima give a patch gap ≤ e^{−cβ}, if no single block update joins them. (The first version's loop argument is a
+   continuum argument only: the lattice gauge group is simply connected.) Core statements are not excluded by this.
+3. **What F2 supplies (V).** An a priori bound on the interior action for every exterior: S ≤ C(1 + n⁴/β) at depth n, and small only in a core of small relative size. It leaves βS ~ β, still far above a small-field region.
+4. **Small flux passes through at tree level (V up to O(θ²) for b s² ≤ 1; N beyond; constant mode only).** In a box with frozen walls the constant abelian field stays the minimiser up to a threshold 7.2 < b s² ≤ 12.0. Then the interior flux equals the exterior one and F2's mechanism is idle.
+5. **Typical flux is far below that threshold (C).** At tree level the rms box-averaged flux is b s² = (3/2β)^{1/2} = .61 g, so F2's mechanism plays no role for typical exteriors at weak coupling, nor obviously at g ~ 1 (1.2 at β = 1). Also, one factor per octave, even a fixed q < 1, gives only a power of the length. So iterating over scales cannot by
+   itself produce a rate; the rate has to come from many blocks at one fixed physical ℓ. That weak-coupling scales supply no rate is the standard expectation, GUESS here, not proved.
+6. **Heuristic (GUESS, disfavoured).** "The mass scale is where typical fluctuations reach the flux threshold" does not match item 5's estimate, and F4 sees loss already at b s² = 8.
+
+Verdict: F1 + F3 replace the starting route by a sufficient condition of gap strength; they do not reduce the problem. What survives as content is F2, F5 and the correction of R1.

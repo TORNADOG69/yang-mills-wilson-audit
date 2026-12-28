@@ -1,0 +1,17 @@
+(a) L=1.5 rho=1.3: E1_NG=1.097, glue nu0=0.0541, ditorelon(P=0 pairs)=0.2390, p=0 only=0.2388
+ rho   cap       B79 L    L with ditorelons (lower est.)
+ 1.1  0.000435  2.600    2.625
+ 1.2  0.001813  2.430    2.485
+ 1.3  0.003829  2.445    2.495
+ 1.4  0.006272  2.520    2.560
+ 1.5  0.009034  2.630    2.660
+ 1.8  0.018721  3.065    3.070
+ 2.0  0.026036  3.395    3.400
+ 2.5  0.046381  4.310    4.310
+ 3.0  0.068204  5.305    5.305
+(b) fractional momentum (units pi/L), SU(2): e x m mod 2
+  m=(0, 0, 1): nontrivial e with P=0 (can stay degenerate): [(0, 0, 1)]; lifted: 6
+  m=(1, 1, 1): nontrivial e with P=0 (can stay degenerate): [(1, 1, 1)]; lifted: 6
+(c) m=(1,1,1): Omega3=+-i sigma3 both anticommute: [(1, np.float64(1.0)), (-1, np.float64(-1.0))] (product Omega1Omega2Omega3 = +-1, conjugation invariant -> 2 inequivalent)
+    dim of adjoint constant zero modes: 0
+(d) U* == s2 U s2: True
