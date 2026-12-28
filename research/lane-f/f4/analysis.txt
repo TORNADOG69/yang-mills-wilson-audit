@@ -1,0 +1,14 @@
+group U1 beta 2.000 bs2 4.0: W_b/W_0 = 0.550(0.010)  cos(bm2) = 0.540
+group U1 beta 2.000 bs2 8.0: W_b/W_0 = -0.437(0.011)  cos(bm2) = -0.416
+group U1 beta 2.000 bs2 16.0: W_b/W_0 = -0.608(0.010)  cos(bm2) = -0.654
+group SU2 beta 2.300 bs2 4.0: W_b/W_0 = 0.492(0.084)  cos(bm2) = 0.540
+group SU2 beta 2.300 bs2 8.0: W_b/W_0 = 0.095(0.077)  cos(bm2) = -0.416
+group SU2 beta 2.300 bs2 16.0: W_b/W_0 = 0.216(0.079)  cos(bm2) = -0.654
+group SU2 beta 2.400 bs2 4.0: W_b/W_0 = 0.462(0.055)  cos(bm2) = 0.540
+group SU2 beta 2.500 bs2 4.0: W_b/W_0 = 0.514(0.028)  cos(bm2) = 0.540
+group SU2 beta 2.500 bs2 8.0: W_b/W_0 = -0.124(0.037)  cos(bm2) = -0.416
+group SU2 beta 2.500 bs2 16.0: W_b/W_0 = 0.278(0.035)  cos(bm2) = -0.654
+group SU2 beta 2.600 bs2 4.0: W_b/W_0 = 0.506(0.029)  cos(bm2) = 0.540
+group SU2 beta 2.700 bs2 4.0: W_b/W_0 = 0.524(0.016)  cos(bm2) = 0.540
+group SU2 beta 2.700 bs2 8.0: W_b/W_0 = -0.093(0.022)  cos(bm2) = -0.416
+group SU2 beta 2.700 bs2 16.0: W_b/W_0 = 0.315(0.021)  cos(bm2) = -0.654
