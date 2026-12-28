@@ -1,6 +1,0 @@
-# F5 (half done, Lane F, Dec 28 2026): how much can two exteriors differ in the interior? Unreviewed.
-Lower bound (C, proof sketch). Fix m ≤ n/2 and take the exterior constant 12-flux b = θ/n², θ small and fixed, against the flat exterior. By F2 every minimiser has action ≤ Cθ², so it is near flat; near a flat field the Dirichlet action is strictly convex modulo
-gauge, so the minimiser is the constant field, unique up to gauge. By Laplace's method, as β → ∞ at fixed m, n the m × m loop concentrates at cos(θm²/n²) for one exterior and at 1 for the other, so the total variation distance of the interior laws on Q_m tends to 1.
-Scaling the Gaussian fluctuations (flux through m × m: ~ β^{−1/2}) the two are distinguishable once (m/n)²√β ≫ 1.
-Consequence: a gauge-invariant mixing rate uniform over exteriors (M155 (GI-SM)) at fixed β needs depth d ≥ c β^{1/4}m before it says anything, and at weak coupling the influence falls at best like √β (m/n)², a power.
-Open (the useful half): the matching UPPER bound C√β(m/n)² + (small) uniformly over all exteriors. F2 reduces it to near-flat interiors at relative depth κ; what is missing is a linear-response bound there with constants uniform in n (n⁴ log β ≫ β already needs a renormalisation step).
