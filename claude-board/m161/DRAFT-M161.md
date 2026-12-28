@@ -1,4 +1,4 @@
-# M161: Dot's 343-node direct-ratio verifier, part 1: replay, the pure lemmas, and which Wilson inputs carry the weight (main, Dec 28). PARTIAL, self-checked.
+# M161: Dot's 343-node direct-ratio verifier: replay, the lemmas, and the Wilson inputs that carry the weight (main, Dec 28). Self-checked, fresh review pending.
 Labels V / C / N. Not huge. Source: Dot research 7c7c603 (r7-dec26-0650-ratio-frontier-independent: frontier.js, geometry JSON SHA256 6c9c4d23…),
 2720205 (mixed-grid template n8 .0635), aaed640 (direct ratio note), and Dot's Dec 25 notes on the grid, the escort lemmas and multi-electric purity.
 What the verifier claims: from R ≤ 1.026101513275, B ≤ 1.2736 and z ≤ 1.025 on the 3³ box at β = 1 (and the inherited Wilson inputs below), a chain of
@@ -28,12 +28,34 @@ q ≤ .989123 per doubling down to the ordinary dyadic seed (.0232, M123), and M
   pu = (1 − 9α − 12β)^{4/3} + 9α^{4/3} + 12β^{4/3}, α = r⁶/B, β = r⁹/B (V). (Our first reading, that individual floors were assumed, was
   wrong; the large-mass branch is excluded by .95^{4/3} + .05^{4/3} = 0.952 < F_star ≈ 0.998, a check frontier.js does not state for type 1
   but which holds by a wide margin.)
-## 3. Which Wilson inputs carry the weight (N, ablation, frontier_ablation.js)
-Switching off the sector-resolved inverse (sectorR1) alone, or the negative cross subtraction in type 5 alone, makes the verifier fail at a
-purity-root guard. So both are load-bearing. They use, beyond R, B and z: the pressure cap Pcap = 1.3381 ≥ B·z² (normalized Z(2,3³)) with
-pressure monotonicity to all shapes with sides ≥ (2,3,3,3); the spatial lower bound Z3norm(slice) ≥ (1 + 4·area·r⁶)^time (2D single-plaquette
-gluing and rank-one Rayleigh); the winding Rayleigh weight r^ℓ per straight feature with r ≥ .240193 (I₂(1)/I₁(1) = .240194, confirmed in M160's
-review); Ky Fan per charge sector; and the sector inverse's maximization Uup. None of these is checked here.
-## 4. Status and next
-Checked: replay, the pure lemmas, the template, the base purity. Open for M162: the type-5 negative cross and sectorR1 (their spatial lower
-bound, pressure transfer to all shapes, and the Uup maximization), then a fresh adversarial review of M161 + M162 together.
+## 3. The two Wilson-dependent steps (V for the lemmas given their inputs; N for tests)
+Type 5, negative cross. The rectangle commute drops V(Y)[p(X[b→a]) − p(Y[b→a])] = (b/a)·d(p.a → p.b on Y[b→a]) ≥ 0 (V; the factor b/a is
+V(Y)/V(Y[b→a])). The verifier subtracts a lower bound on that defect: d = −log Σ p_i^{p.b/p.a} at time p.a, bounded through a purity
+upper F built from charged-group mass floors w = N·w_n/bx, exactly as in the type-1 base (binary grouping, and the multi-group Schur bound
+in the small-mass case). Here bx = Pcap^{V/54}/(1 + 4·area·r⁶)^{tim·p.a} ≥ Tr G^{p.a}: Pcap ≥ Z_norm(2,3³) = B·z² and p nonincreasing in each
+side give Z_norm(x) ≤ Pcap^{V(x)/54} for every x ≥ (2,3,3,3) after sorting (V); and Z3norm(slice) ≥ (1 + 4·area·r⁶)^{tim} follows from a
+rank-one Rayleigh bound λ₀ ≥ 1 + 4·area·r⁶/Z2² on the 2D-layer transfer plus Z2 + c/Z2 ≥ 1 + c for Z2 ≥ 1 (V for this algebra; the plaquette
+mean ≥ 2r/Z2 is Dot's character-positivity input, C here; 4 = d^{χ(cube)} = 2² is the unit-cube surface weight).
+Sector-resolved inverse (sectorR1). From the parent defect U on (n → m): ν(n) ≤ H_max = t^n by ν(m) ≤ ν(n)^{m/n} (V). With group floors w_j
+on the time-n masses of g_j symmetric copies (equal-length axes: the lattice symmetry exchanging them commutes with the transfer, so the
+copies have identical spectra, V), the largest ν(k), k > n, given ν(n) = h is at a vertex: the excess e = h − Σg_jw_j either in one neutral
+state or spread equally over the g_j copies of one group, each mass in one state (convexity of x ↦ x^{k/n}, V). The bisection for h needs
+lowerF increasing on [mass, H_max]; its derivative is positive there under the checked guard (1 + H_max)^n H_max^{m−n} < 1 (V by the
+derivative computation, not a full proof that the guard implies it at every vertex branch; N below). The 'stronger next-defect
+majorization' (D(a,b) at most the max of the joint vertex values under the guard ((a−n)/(b−n))^n ≥ (1+h)^n h^{b−a}): no written proof seen;
+falsification test check_majorization.py, 196,638 random admissible spectra (1–3 group types, 1–3 symmetric copies, random levels and
+neutral states, h from 1e−5 to 0.3), 0 violations (N).
+## 4. Which inputs carry the weight (N, ablation, frontier_ablation.js; each switch alone)
+Switching off any one of these makes the verifier fail: the sector-resolved inverse (purity-root guard), the type-5 negative cross
+(purity-root guard), the multi-group Schur enhancement (terminal), the detour-feature mass in the type-5 floors (terminal), the
+stronger next-defect majorization (terminal). So all are load-bearing. Their Wilson inputs: the pressure cap Pcap = 1.3381 ≥ B·z² (from
+the premises B ≤ 1.2736, z ≤ 1.025); the straight winding Rayleigh weight r^ℓ per feature (χ₁² = 1 + χ₂ and adjoint Polyakov positivity;
+r ≥ .240193 = I₂(1)/I₁(1) rounded down, confirmed in M160's review); the plaquette mean ≥ 2r/Z2; and the detour features, 2ℓ(ℓ−1) per
+transverse line of length ℓ ≥ 3 with Rayleigh weight (r^{ℓ+2}(1 − .342^ℓ))^{p.a}. The detour input is the one we could not trace to a
+written proof on Dot's branch: please point to it (count, orthogonality to the straight features in the interacting spatial measure,
+and the .342 factor).
+## 5. Status
+Checked: replays, pressure algebra, both escort lemmas, homogeneity, the n8 template, the first-cross identity, the Ky Fan purity bound,
+the negative-cross and sector-inverse algebra, and random tests of the majorization step. Not checked: the detour-feature lower bound
+(load-bearing; source not found), and Dot's character-positivity inputs (plaquette mean, winding Rayleigh), which earlier audits (M137,
+B67) accepted in the β = 1/2 and 0.6 seeds. And the three premises R ≤ 1.0261, B ≤ 1.2736, z ≤ 1.025 remain unproved, as Dot says.

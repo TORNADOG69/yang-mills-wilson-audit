@@ -32,7 +32,7 @@ function sectorR1(p,a,b,U,old){if(process.env.NOSEC)return old;
  A(bx>=Q,"sector trace upper");
  let gs=[];for(const ell of new Set(trans)){
   let g=BigInt(trans.filter(k=>k===ell).length),N=V(trans)/BigInt(ell),wn=pow(r,ell*n,false);
-  if(trans.every(L=>L>=3)){
+  if(!process.env.NODET&&trans.every(L=>L>=3)){
    let damp=Q-pow(342n*Q/1000n,ell),diag=ml(pow(r,ell+2,false),damp);
    A(damp>0n,"detour adj lower");wn+=2n*BigInt(ell*(ell-1))*pow(diag,n,false);
   }
@@ -54,7 +54,7 @@ function sectorR1(p,a,b,U,old){if(process.env.NOSEC)return old;
 // Stronger next-defect majorization under derivative order guard.
 // ((m-n)/(b-n))^n >= (1+h)^n h^(b-m).
 let fullUsed=false,sg=mul(pow(Q+hi,n),pow(hi,b-a));
-if(BigInt(a-n)**BigInt(n)*Q>=BigInt(b-n)**BigInt(n)*sg){
+if(!process.env.NOFULL&&BigInt(a-n)**BigInt(n)*Q>=BigInt(b-n)**BigInt(n)*sg){
  let ex=hi-mass;
  function vPowLo(x,k){let t=rootNU(x,n)-1n;return pow(t<0n?0n:t,k,false)}
  let best=0n;
@@ -93,7 +93,7 @@ if(t===5){
   // Multi-group enhancement when |selected|>=.05 implies both selected and leftover >=.05.
   // In the small mass case, coordinate Schur-concavity follows (a s−1)19^{−(s−1)}<=a−1 for a>=2,s>1.
   // Decrease group sums to lower guards, average inside each group, grouped remainder one mass.
-  if(neutral>=Q/20n&&mass<Q/20n){
+  if(!process.env.NOMULTI&&neutral>=Q/20n&&mass<Q/20n){
    let lg=pow(rootN(95n*Q/100n,p.a),p.b)+pow(rootN(Q/20n,p.a),p.b);
    let q0=Q-mass,root= rootN(q0,p.a),star=pow(root,p.b)+groups.reduce((v,[n,w])=>v+n*pow(rootN(w,p.a),p.b),0n);
    // rootN rounded up; subtract 1 to get below exact root for large-mass comparison.
