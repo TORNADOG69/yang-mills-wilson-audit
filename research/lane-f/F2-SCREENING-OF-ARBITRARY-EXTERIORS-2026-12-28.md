@@ -9,6 +9,7 @@ Q_r = [−r, r]⁴ ∩ Z⁴ as a cubical complex, X_r = its boundary (a 3-comple
 every link not interior to Q_n; X_n's links are frozen.
 
 ## 1. Statements
+(Update, F5 Lemma 1: L = log(2+β)/β can be replaced by 1/β everywhere below, so the critical depth is β^{1/4}. Prior work: §9; the method of §5 and three-dimensional versions of Theorems 1 and 2 were posted by B. Yates on Dec 22 2026.)
 **Theorem 1 (minimisers).** Let U minimise the Wilson action in Q_n among configurations with the given links on X_n. Then
 S(Q_m) ≤ C (m/n)^α for all 1 ≤ m ≤ n/2, for EVERY boundary configuration. In particular S(Q_{n/2}) ≤ C and s_p ≤ C n^{−α} at the centre.
 
@@ -144,5 +145,8 @@ Referee: for random and Haar-random boundaries, sides 8 to 16, action/(1 + (rM)^
 
 ## 9. Related work
 Harmonic-map analogue: interior energy of minimisers bounded independently of boundary data for simply connected targets (Hardt–Kinderlehrer–Lin, AIHPC 5, 1988; Hardt–Lin). Controlled global
-SU(2) gauges and extensions in four dimensions, with exponential dependence on the energy: Petrache–Rivière, arXiv 1302.5659. I found no gauge-theory version of Theorem 1 (two searches; not exhaustive),
-and no version uniform in a lattice spacing; do not call it new before a proper check.
+SU(2) gauges and extensions in four dimensions, with exponential dependence on the energy: Petrache–Rivière, arXiv 1302.5659. 
+**Closest and earlier: Brandon Yates, Zenodo preprints of Dec 22 2026 (abstracts read on an index page, papers not opened, proofs unchecked by us).** "Action-minimizing SU(2) lattice gauge fields on ℤ³ are flat" (10.5281/zenodo.25556470): minimisers in a cube of half-side L have central |1−W| ≤ CL^{−2} for any boundary links, by averaging
+local gauges with independent random rotations (the idea of §5), and a conditional Wilson-measure bound uniform in the far links. "Interior action bounds and free energies for lattice gauge fields, uniform in arbitrary boundary values" (…25556391): d = 3, expected inner action ≤ C(h + h³/β). "How deep can boundary conditions frustrate …" (…25552799): general compact groups, d = 3.
+"An interior curvature estimate for critical points …" (…25556263): d = 3, 4, small scale-invariant energy gives curvature ≤ CR^{−2}·E^{1/2}. So F2 must be described as a four-dimensional counterpart found independently, NOT as new in method. Whether those papers contain d = 4 of Theorems 1 and 2 is not known to us.
+If …25556263 is right, it upgrades Theorem 1's exponent to the natural α = 4 (C): once S ≤ C(m/n)^α is below its threshold at some fixed ratio, s_p ≤ Cn^{−4} at the centre.

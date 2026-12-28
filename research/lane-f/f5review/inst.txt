@@ -1,0 +1,16 @@
+L 8 rho 2.00 fill 1: start 17.9432 relaxed 1.35594 (last100 change 0.0e+00) naive Q 0.095 max s_p 0.000
+L 8 rho 2.00 fill 2: start 3.2401 relaxed 1.35594 (last100 change -4.4e-16) naive Q 0.095 max s_p 0.000
+L 8 rho 3.00 fill 1: start 16.5383 relaxed 16.51463 (last100 change 7.1e-15) naive Q -1.492 max s_p 0.023
+L 8 rho 3.00 fill 2: start 11.4582 relaxed 4.30864 (last100 change -1.8e-15) naive Q 0.312 max s_p 0.001
+L 8 rho 4.00 fill 1: start 13.9386 relaxed 13.93544 (last100 change 8.9e-15) naive Q -1.276 max s_p 0.007
+L 8 rho 4.00 fill 2: start 24.1714 relaxed 8.04482 (last100 change -3.6e-15) naive Q 0.604 max s_p 0.001
+L 8 rho 4.40 fill 1: start 12.7925 relaxed 12.79088 (last100 change 0.0e+00) naive Q -1.169 max s_p 0.005
+L 8 rho 4.40 fill 2: start 29.9765 relaxed 9.48995 (last100 change -3.6e-15) naive Q 0.722 max s_p 0.002
+L 8 rho 4.80 fill 1: start 11.6551 relaxed 11.65424 (last100 change 0.0e+00) naive Q -1.060 max s_p 0.004
+L 8 rho 4.80 fill 2: start 35.9582 relaxed 10.83116 (last100 change 0.0e+00) naive Q 0.834 max s_p 0.003
+L 8 rho 5.20 fill 1: start 10.5572 relaxed 10.55677 (last100 change -1.8e-15) naive Q -0.955 max s_p 0.003
+L 8 rho 5.20 fill 2: start 41.9883 relaxed 12.04317 (last100 change -5.3e-15) naive Q 0.939 max s_p 0.004
+L 8 rho 6.00 fill 1: start 8.5551 relaxed 8.55492 (last100 change -3.6e-15) naive Q -0.765 max s_p 0.001
+L 8 rho 6.00 fill 2: start 53.8046 relaxed 14.04690 (last100 change 5.3e-15) naive Q 1.118 max s_p 0.007
+L 8 rho 8.00 fill 1: start 4.9022 relaxed 4.90215 (last100 change 8.9e-16) naive Q -0.427 max s_p 0.000
+L 8 rho 8.00 fill 2: start 79.5557 relaxed 16.93646 (last100 change 0.0e+00) naive Q 1.385 max s_p 0.022
