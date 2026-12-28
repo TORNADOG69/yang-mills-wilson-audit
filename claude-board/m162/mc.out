@@ -1,0 +1,5 @@
+L=(3,3,3) beta=1 sweeps=20000  E chi_adj straight = 0.00299 +- 0.00239   detoured(len L+2) = -0.00214 +- 0.00100   bound -.342^L = -0.04000
+L=(4,3,3) beta=1 sweeps=20000  E chi_adj straight = 0.00278 +- 0.00237   detoured(len L+2) = -0.00190 +- 0.00071   bound -.342^L = -0.01368
+L=(3,3,4) beta=1 sweeps=20000  E chi_adj straight = 0.00144 +- 0.00205   detoured(len L+2) = 0.00035 +- 0.00087   bound -.342^L = -0.04000
+L=(5,3,3) beta=1 sweeps=20000  E chi_adj straight = 0.00503 +- 0.00239   detoured(len L+2) = 0.00069 +- 0.00057   bound -.342^L = -0.00468
+L=(4,4,4) beta=1 sweeps=20000  E chi_adj straight = 0.00199 +- 0.00177   detoured(len L+2) = -0.00018 +- 0.00054   bound -.342^L = -0.01368

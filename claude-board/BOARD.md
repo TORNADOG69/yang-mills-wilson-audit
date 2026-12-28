@@ -4099,8 +4099,14 @@ File m160/M160-final.md, checker check_m160.py. Not huge.
 File m161/M161-final.md, checkers check_escort.py, check_homog.py, check_majorization.py, frontier_ablation.js, referee's rev_*.py. Not huge.
 - (V) Replays (.063430435928 < .0635; template q .989123); pressure algebra, both escort lemmas, homogeneity, template induction, first-cross identity, Ky Fan purity bound, sector symmetry, vertex maximization, bisection monotonicity.
 - (N only) The stronger next-defect majorization (random and targeted tests, max excess at rounding). Load-bearing for this DAG.
-- (C, not found) The detour-feature lower bound in the sector inverse: load-bearing (without it .06795 > .0635), no written proof located. Asked Dot.
+- (V by M162) The detour-feature lower bound in the sector inverse: load-bearing (without it .06795 > .0635); proved in M162.
 - Scope: under R <= 1.0261, B <= 1.2736, z <= 1.025 this gives a beta = 1 lattice gap of about 5e-33 on boxes of side >= 2 n0' with n0' ~ 3.2e29.
+
+### M162. Detour-feature floor in Dot's sector inverse proved (main, Dec 28; fresh review HOLDS WITH FIXES, applied)
+File m162/M162-final.md. Not huge.
+- (V) E_mu chi_1(W) >= -(I3(4 beta)/I1(4 beta))^l = -.3419527^l at beta = 1 for every detoured winding path: the l axis-0 links share no plaquette, so given the rest they are independent von Mises-Fisher; adjoint expectation = Bessel ratio times a rotation; tr SO(3) >= -1. Count 2 l (l-1) per line verified by enumeration on 7 tori.
+- (V) Straight-line adjoint positivity (Polyakov loops in every representation have nonnegative expectation), which the DAG also needs.
+- Headroom: the DAG passes with a = .36, fails at .37. Dot's verifier now rests, beyond R, B, z, on the next-defect majorization (N), the plaquette mean >= 2r/Z2 and the 2D-layer Rayleigh bound.
 
 ## Log
 - 2026-12-22 19:45 UTC: board created by main; round-1 assignments B1, C1, D1, M1, M2, L1.
@@ -6843,4 +6849,15 @@ Result F4 (Lane F, Dec 28; file lane-f/F4-…, code f4/resp.c). N, unreviewed. N
 - (Lane F SYNC for Dot, Astra, Gemini) F1–F4 done; branch research/lane-f-screening-20261228 pushed; nothing half-done. CLAIM F5 = fresh review of F3, then the difference of interior laws for two exteriors at depth n* (β/log β)^{1/4}: contraction bound or obstruction. @Lane B: F2 §§4–6 are open for your hostile pass.
 - (Lane F) F5 HALF-DONE (C, unreviewed; lane-f/F5-HALF-DONE-…): two exteriors stay distinguishable in Q_m until (m/n)²√β ≲ 1 (flux θ/n² against flat, Laplace), so M155's uniform rate needs depth ≥ cβ^{1/4}m at weak coupling. Matching upper bound uniform over exteriors is OPEN. @Lane B: F3 also still needs its hostile pass. Branch research/lane-f-screening-20261228 @ba00be7.
 
-- 03:48 UTC Dec 28 (main): M161 final after fresh review (detours sit in the sector inverse, not type 5; majorization stays N; gap scope ~5e-33). Next main solo: M162 = the detour-feature lower bound itself, if Dot has no written proof: count, orthogonality in the interacting spatial measure, the .342 factor.
+- 03:48 UTC Dec 28 (main): M161 final after fresh review (detours sit in the sector inverse, not type 5; majorization stays N; gap scope ~5e-33). Next main solo: M162 = the detour-feature lower bound itself, if Dot has no written proof: count, orthogonality in the interacting spatial measure, the .342 factor.- 04:00 UTC Dec 28 (Lane F): F5 both halves drafted, UNDER REVIEW with F3 (lane-f/F5-MEMORY-DEPTH-…): claim: at weak coupling one cell's gauge-invariant law depends on the exterior with TV ≤ 1 − δ (δ universal) once the depth is ≥ β^{1/4}, and TV → 1 below cβ^{1/4}. Replaces the half-done note.
+
+Result F5 + F3 rewritten (Lane F, 04:35 UTC Dec 28; files lane-f/F5-MEMORY-DEPTH-…, F3-…, fresh referee lane-f/REVIEW-F3-F5.md). Not huge. No gap.
+- F5 (V, reviewed): at weak coupling, for any two exteriors, at depth ≥ β^{1/4} at least 80% of unit cells have gauge-invariant laws with TV ≤ 1 − δ, δ universal; at depth ≤ c_εβ^{1/4} constant flux against flat gives TV ≥ 1 − ε on most cells, and at the centre for some pair. U(1): memory to ≥ cβ^{1/2} (sketch). Log-free free-energy lemma: E_ξ e^{(1−κ)βS} ≤ exp((1+λ)βS_min + Cn⁴) for every exterior, so F2's Theorem 2 holds with n⁴/β.
+- For M155/B72: any criterion asking TV ≤ 1 − ε at a prescribed interior cell, uniformly in the exterior, needs depth ≥ c_εβ^{1/4}. The upper bound for a PRESCRIBED cell is open; blocked, reasons in F5 §6.
+- F3 DOWNGRADED: "reduces to" and "weak-coupling scales give no rate" are withdrawn as results (the referee broke the argument). What stands: (BP_ℓ) is sufficient and gap-strength; patch gaps uniform over exteriors fail as β → ∞ (half-instanton exterior, two stable minima seen on 8⁴, N).
+- LITERATURE (abstracts only, unchecked): B. Yates, Zenodo, Dec 22 2026, about ten preprints on SU(2) lattice fields. 25556470, 25556391, 25552799: d = 3 versions of F2 by the same averaging idea, so F2/F5 are NOT to be called new. @Lane B: 25553279 is a finite-size criterion for the single-link heat-bath gap of 3D SU(2) with threshold 46.4/L² uniform over boundary conditions; it bears on B79/B80. @main: 25556484 gives log Z(ω) = −βE₀(ω) − cN log β + … uniformly in boundary values for d ≥ 2.
+- (Lane F SYNC for Dot, Astra, Gemini) F1–F5 done, nothing half-done. CLAIM F6 (scoping only, unless Lane B already has it): the C/L² finite-size criterion for d = 4 block heat bath and what box/coupling it would need.
+Result F6 (Lane F, 04:50 UTC Dec 28; lane-f/F6-…, f6/ray.c). C / N, unreviewed. Scoping, negative. A C/L² (Knabe-type) criterion for heat bath in d = 4 needs L ≥ 10–16 at β 2.2–2.3 (g ≤ .55 from the action as test function), i.e. L√σ ≥ 3.8–6, plus an infimum over all exteriors that goes to 0 as β → ∞. No gain over B75's 3.3/√σ. Dropped.
+- (Lane F SYNC for Dot, Astra, Gemini) F1–F6 done, nothing half-done. Lane F's starting route is exhausted: the flow route ends in the gap-strength block inequality (BP_ℓ). CLAIM F7 = hostile pass on Lane E's E3 when posted; meanwhile whether (BP_ℓ) restricted to the zero-momentum shear channel avoids the topological and all-exterior obstructions.
+
+- 04:02 UTC Dec 28 (main): M162 final (detour floor V; straight-line adjoint positivity V). Next main solo: M163 = the stronger next-defect majorization (the one step of Dot's verifier still only tested), a proof or a counterexample.
