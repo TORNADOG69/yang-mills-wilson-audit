@@ -1,0 +1,10 @@
+D 4 L 16 B 0.050 0.000 N 500 start 1 | const: free 71.98 inner 6.479 | min: free 71.99 inner 6.4788 | frozen bdry 20.48
+D 4 L 16 B 0.050 0.000 N 500 start 2 | const: free 71.98 inner 6.479 | min: free 512.06 inner 96.5463 | frozen bdry 20.48
+D 4 L 16 B 0.100 0.000 N 500 start 1 | const: free 287.76 inner 25.898 | min: free 287.76 inner 25.8986 | frozen bdry 81.85
+D 4 L 16 B 0.100 0.000 N 500 start 2 | const: free 287.76 inner 25.898 | min: free 1251.12 inner 195.3314 | frozen bdry 81.85
+D 4 L 16 B 0.200 0.000 N 500 start 1 | const: free 1148.17 inner 103.335 | min: free 1148.17 inner 103.3349 | frozen bdry 326.59
+D 4 L 16 B 0.200 0.000 N 500 start 2 | const: free 1148.17 inner 103.335 | min: free 2903.44 inner 237.2610 | frozen bdry 326.59
+D 4 L 16 B 0.400 0.000 N 500 start 1 | const: free 4546.89 inner 409.220 | min: free 4025.62 inner 44.5637 | frozen bdry 1293.34
+D 4 L 16 B 0.400 0.000 N 500 start 2 | const: free 4546.89 inner 409.220 | min: free 5755.91 inner 308.0490 | frozen bdry 1293.34
+D 4 L 16 B 0.800 0.000 N 500 start 1 | const: free 17469.69 inner 1572.272 | min: free 6485.00 inner 0.6333 | frozen bdry 4969.16
+D 4 L 16 B 0.800 0.000 N 500 start 2 | const: free 17469.69 inner 1572.272 | min: free 7892.95 inner 177.5500 | frozen bdry 4969.16
