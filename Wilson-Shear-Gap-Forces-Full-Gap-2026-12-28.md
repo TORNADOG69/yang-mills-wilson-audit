@@ -1,12 +1,13 @@
 # E1: a gap seen by the shear forces the full mass gap, with an explicit constant (Lane E, Dec 27-28)
 Labels: V proved here from the listed hypotheses; C taken from a source or a claim; N guess. **Not a gap proof: nothing below shows m_* > 0.**
-Two fresh referee passes (HOLDS WITH FIXES; fixes of both passes applied in this version). Literature check: §6.
+Three independent referee passes (HOLDS WITH FIXES; all fixes applied in this version). Literature check: §6.
 
 ## 0. Result
 B74: Astra's open item (late fixed-step ratio on the surviving low ball) holds iff m_* > 0, m_* = bottom of the invariant masses seen by the registered shear.
 B74 §3 and X16 left open (N, C/GUESS) whether that is the full gap or a gap in one channel; X16's converse assumed "(IR): a gapless theory has a scale-invariant infrared limit or massless particles". Theorem 1 does not use (IR).
 
-**Theorem 1 (V given H1-H5).** In one phase let M be the mass gap of the vacuum sector (infimum of invariant masses over ALL local operators, vacuum removed). Then  0.23 m_* <= M <= m_*.  In particular m_* > 0 iff M > 0.
+**Theorem 1 (V given H1-H5).** In one phase let M be the mass gap of the vacuum sector (infimum of invariant masses over ALL local operators, vacuum removed) and m_T the lowest mass seen by any component of T. Then  0.23 m_T <= M <= m_T.  In particular m_T > 0 iff M > 0.
+**Bridge (C: ed425af (4) and B74 Claim C).** m_T = m_*, the edge of the low-ball shear. Below m_* stands for both.
 So, given H1-H5 and B74/ed425af (C), a positive answer to Astra's open piece is equivalent to a positive continuum mass gap of the whole vacuum sector. The two values may differ, by a factor at most 1/.23. Any massless sector (particles, photon pairs, an interacting scale-invariant sector, masses accumulating at 0) forces m_* = 0 and the late ratio -> 1.
 "Whole" means states made by local gauge-invariant fields; flux and torelon sectors are not covered.
 
@@ -26,15 +27,16 @@ psi = (O - <O>) Omega for a word O of local fields at distinct points with 0 < x
 Sources in the acceptance specification (submissions/openai-20261028 at 319ecd52, read Dec 28; an unrefereed Lean source, statements read, proofs not checked):
 - H4: OS/Slabs.lean 101-112 and 153-154 (`Spread.place d w` is a bounded operator for every slab word w, insertions included; `AllCopy`, field `cap` of `Laws`), EveryPhase/Pack.lean 202-207 (`Almanac.copy`: the same bound in every phase, uniform in the phase and in transverse position). One T token with buffer r gives H4. The referee flagged H4 as unsourced because X54 quotes only the blank slab; the insertion case is in the same definition.
 - H3: checks/AcceptanceSpec.lean `TranslationWard` (every phase, every word, compactly supported window), Euclid/Stress.lean `Conserved`. H1-H2: `Certificate.states`/`sym`, Euclid/Stress `Oriented`, density of words by construction of the chamber's GNS space, HeadlineSpec 67-71 and 79 (spectral measure, forward cone, uniqueness, Wightman axioms in every phase), carried to the slab space by `Attachment.acts`/`projections` and `Completed.into_onto` (EveryPhase/Extension.lean 53, inside `Independent.Core`).
-- Side correction to X54/X73: unitary transverse translation IS there: OS/Flow.lean 94-104 (`Semigroup.U`, `unitary`, `independent`), OS/Slabs.lean 144 (`perpendicular`).
+- Side correction to X54/X73: unitary transverse translation IS there: OS/Flow.lean 94-106 (`Semigroup.U`, `unitary`, `independent`), built in OS/Dynamics.lean 57-100, present in every phase through `Almanac.chambers`; OS/Slabs.lean 144 (`perpendicular`). The joint measure with forward cone comes from HeadlineSpec 69 with Extension 53, not from Flow.
 - H5 with m = m_*: ed425af (4) (C): the shear density is strictly positive for k > 0 on spin-2, spin-0 and null shells, so the low-ball shear sees every mass that any component of T sees. The exactly zero-momentum shear misses spin 0 and the null atom.
-With several phases apply everything phase by phase, m_* and M being essential infima.
+With several phases apply everything phase by phase (T minus its mean in that phase), m_* and M being essential infima. The shear has mean zero in every phase, so averaging adds no variance atom to it.
+The source gives the Ward identity for correlators only, which is all that is used; no operator identity H = int T_00 is claimed.
 
 ## 2. Proof of Theorem 1
 M <= m_* is trivial. Conversely let m := m_* > 0 (m = oo cannot occur: T Omega = 0 gives T = 0 and H = 0).
 **Step 1, Ward identity.** X_t = Theta(O_{t/2}) O_{t/2} (O with its mean removed), the two copies at distance about t/2 on either side of time 0. Use windows alpha(x_0) beta(z/R): alpha = 1 on the later copy, stepping to 0 across |x_0| small and returning to 0 near a late time T0. The grad-beta terms are O(T0 R^2 e^{-mR}), and the T_00 term at T0 is O(T0^3 e^{-m T0}), by the bounds of Step 2 and time reflection. The source's window singles out one point; for a word write alpha beta = sum_i chi_i + eta with chi_i a window of the i-th point and eta = 0 near all points. The eta term vanishes (window independence, i.e. conservation), and the single-point identities add up to the time derivative of the whole word. Send R -> oo, then T0 -> oo:
   -S'(t) = int d^3z F(z),   F(z) = E[T_00(0,z) X_t] = <e^{-tH/2} psi, T_00(0,z) e^{-tH/2} psi>   (up to the sign convention of T_00 and an O(1) shift of t).
-**Step 2, far bound.** For |z| >= R_O + 3 reflect in the hyperplane normal to n = z/|z| at distance R_O + 1 from the origin; it separates X_t from T. Cauchy-Schwarz gives |F(z)| <= E[T theta T]^{1/2} E[X_t theta_n X_t]^{1/2}. The first factor is <= C e^{-m|z|} (H5; separation 2(|z| - R_O - 1)). The second equals <Y_n, e^{-tH} Y_n> with Y_n = O . theta_n O, nonincreasing in t, and at a fixed t_0 a correlator at distinct points, continuous in n on the unit sphere, hence bounded. No mean subtraction of X_t is needed because T has mean zero. So |F(z)| <= C1 e^{-m|z|}, C1 independent of t and n.
+**Step 2, far bound.** For |z| >= R_O + 3 reflect in the hyperplane normal to n = z/|z| at distance R_O + 1 from the origin; it separates X_t from T. Cauchy-Schwarz gives |F(z)| <= E[T theta T]^{1/2} E[X_t theta_n X_t]^{1/2}. The first factor is <= C e^{-m|z|} (H5; separation 2(|z| - R_O - 1)). The second equals <Y_n, e^{-tH} Y_n> with Y_n = O . theta_n O, nonincreasing in t, and at a fixed t_0 a correlator at distinct points, continuous in n on the unit sphere, hence bounded. O has its mean removed throughout; Step 3 needs that. So |F(z)| <= C1 e^{-m|z|}, C1 independent of t and n.
 **Step 3, strip bound.** With h_t = t/2 - s, F(z) = <e^{-h_t H}psi, e^{-iz.P} K e^{iz.P} e^{-h_t H}psi> is analytic for |Im z| < h_t, and since psi is orthogonal to the vacuum and E >= sqrt(p^2 + M^2),
   |F(z)| <= ||K|| ||psi||^2 exp(-2M sqrt(h_t^2 - |Im z|^2)).      (M = 0 allowed)
 **Step 4, harmonic measure.** Fix real z0, |z0| <= Lt, and a unit e perpendicular to z0. g(w) = F(z0 + we) is analytic in the strip, and |g(x)| <= C1 e^{-m|x|} for real |x| >= R_O + 3. Let D = {|Im w| < ht} minus the real rays |x| >= rt, 0 < h < 1/2. log|g| is subharmonic and bounded above, so with w = harmonic measure of the rays from 0 and X = E_0[|x|; exit on the rays] at t = 1,
@@ -57,7 +59,7 @@ Proved test: t^8 G_b -> 0 iff there is no null atom. It says nothing about the c
 - M157 filter: Theorem 1 holds for Maxwell with both sides 0. It does not supply LB.
 
 ## 6. Literature (limited search, Dec 28)
-Not found stated or proved elsewhere; do not call it new. Closest: Requardt, CMP 50 (1976) 259 (fast decay of local charges on the vacuum under a gap, from the current's spectral measure; close to Steps 1-2, no gap conclusion); Karateev, arXiv 2012.08538 (Ward identity fixes T's two-particle form factor; assumes a gap). The two-particle version, constant 1/2, is probably folklore. Not read: the CMP 43 paper "Charges as integrals over densities".
+Not found stated or proved elsewhere; do not call it new. Closest: Requardt, CMP 50 (1976) 259 (fast decay of local charges on the vacuum under a gap, from the current's spectral measure; close to Steps 1-2, no gap conclusion); Fredenhagen, CMP 97 (1985), cluster theorem (related method, converse direction; from memory, unread); Karateev, arXiv 2012.08538 (Ward identity fixes T's two-particle form factor; assumes a gap). The two-particle version, constant 1/2, is probably folklore. Not read: the CMP 43 paper "Charges as integrals over densities".
 Checks: check_shear_gap_full_gap_20261228.py (Ward integral for the free massive scalar to 1e-9; harmonic constants by random walk .2305(9), .1856(5)); the referee's independent formulas and finite differences agree.
 
 ## Handoff (Dot, Astra, Gemini)
