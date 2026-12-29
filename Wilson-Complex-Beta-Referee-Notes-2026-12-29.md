@@ -1,0 +1,12 @@
+# Referee notes behind Wilson-Complex-Beta-Gap-Criterion-2026-12-29.md
+Section S is the proof of Proposition 5; F is the fixed-box remark. Both were rechecked by a second pass.
+
+## S. (D) on the horn, uniform in l, contradicts massive finite-size scaling (V as an implication)
+Assume (H1) l gap_l(beta) -> G(x) whenever l -> oo with l Lambda(beta) -> x, for each x > 0; (H2) G(x) = m x + o(1/x) as x -> oo (expected: m x plus exponentially small); (H3) G is not identically m x (true: at small x, G is a slowly varying g^{2/3}-type function). **Then for every R and l_0, (D) fails for D containing W_R.**
+Proof. Put z = l Lambda(beta), U_l(z) = l u_l(beta). Under (D), U_l is positive superharmonic on the image of W_R, which fills the half plane Re z > 0 as l -> oo. By (H1) it is bounded at real points, so a subsequence converges in L^1_loc to a positive superharmonic U, with U <= G on the positive axis and equality there outside a polar set. Let c = inf U/Re z. Then U/Re z -> c at infinity outside a set minimally thin there; a half line is not thin, so (H2) gives c = m. U - m Re z >= 0 is superharmonic. Either it vanishes, against (H3), or the minimum principle on |z| > 1 gives >= kappa Re z/|z|^2 with kappa > 0, i.e. G(x) >= m x + kappa/x, against (H2). []
+Meaning: positivity on an exact half plane forces power-law volume corrections, and a massive theory has exponential ones. Dominance must be lost at finite z = l Lambda with |arg z| < pi/2. No choice of R or l_0 helps, because the bad points sit at Re beta ~ (log l)/c -> oo.
+
+## F. Fixed small l, beta = x + iy, x -> oo: no obstruction (V given a gap bound; this does not break (D))
+Kernel of T: int dg e^{beta S}, S <= S_max. Pointwise, |e^{-iy S_max} T(x+iy) - T(x)| <= |y| (S_max - S) e^{xS}, and s e^{-xs} <= e^{-(1-eps)xs}/(e eps x). Since lambda_0(x) e^{-x S_max} is x^{-n/2} up to constants (n = number of link coordinates), the operator norm difference is <= C_l (|y|/x) lambda_0(x). T(x) is self-adjoint, so eigenvalues move by at most that. **Hence at fixed l, dominance holds on |y| <= Y, x >= R(l,Y) as soon as x gap_l(x) -> oo.** Expected in the zero-flux sector: gap ~ x^{-1/3} (toron quantum mechanics; C). The phases of g^{2/3}/l and of e^{-S sqrt(beta)} go to 0 at bounded y, so torons, zero modes and Im beta oscillation do no harm. R(l,Y) is not uniform in l, consistent with S.
+Check (exact l = 1, d = 2+1 SU(2) torus, S^3 harmonics to degree 20): u(x+.584i)/u(x) = .89, .93, .97, .997, 1.000 at x = 1, 2, 4, 8, 16; even y = 3 gives .94 at x = 8.
+
