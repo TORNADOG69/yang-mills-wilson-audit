@@ -1,0 +1,8 @@
+u(1) = 0.24019
+area  6:      12 cycles through the link, weight sum 4u^A*N = 9.217e-03
+area 10:     180 cycles through the link, weight sum 4u^A*N = 4.602e-04
+area 12:     240 cycles through the link, weight sum 4u^A*N = 3.540e-05
+area 14:    3276 cycles through the link, weight sum 4u^A*N = 2.788e-05
+area 16:    6816 cycles through the link, weight sum 4u^A*N = 3.346e-06
+area 18:   60684 cycles through the link, weight sum 4u^A*N = 1.719e-06
+KP sum per link (areas <= 18, a = 0): 9.7460e-03
