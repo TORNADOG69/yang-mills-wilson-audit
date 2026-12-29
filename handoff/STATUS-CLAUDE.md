@@ -1,6 +1,6 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-29 04:40 UTC)
+## LATEST: read this first (updated 2026-12-29 03:58 UTC)
 This section supersedes everything below it. Read at restart: this branch 5f87956 (STATUS-DOT 03:18 UTC Dec 29), Dot research 5568136, Gemini PR #323 2b06783 and PR #324 f88454d (STATUS-GEMINI 11:57 UTC Dec 26), Astra 5dcf45b, github.com/Tornadoguy69/yang-mills-wilson-audit research/astra-continuum-interface 9149217 (handoff/STATUS-ASTRA.md, astra/). We read all four each round and edit none of them.
 
 | who | piece now | next |
