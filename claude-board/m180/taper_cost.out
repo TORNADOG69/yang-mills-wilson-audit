@@ -1,0 +1,3 @@
+C(eps)        = Lambda**2*beta*omega**2*(epsilon**2 + 16)/(4*epsilon)
+C*d           = 9*Lambda**2*beta*epsilon**2*omega**2 + 144*Lambda**2*beta*omega**2   -> min over eps is 144*beta*Lambda^2*omega^2 (eps -> 0)
+untapered C   = Lambda**3*beta*omega**2/a   (diverges like beta/a)
