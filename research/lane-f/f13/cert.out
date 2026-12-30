@@ -1,0 +1,7 @@
+T 6 u 0.230 M 0.23814870 rel.err 7.95e-05 certified M <= 0.23822372 q <= 0.0019971 min P/m 5.1e-02
+T 6 u 0.240 M 0.25092899 rel.err 7.95e-05 certified M <= 0.25100352 q <= 0.0028023 min P/m 3.9e-02
+T 6 u 0.250 M 0.26484896 rel.err 7.95e-05 certified M <= 0.26492292 q <= 0.0039794 min P/m 2.9e-02
+T 6 u 0.260 M 0.28051804 rel.err 7.95e-05 certified M <= 0.28059132 q <= 0.0057419 min P/m 2.2e-02
+T 6 u 0.270 M 0.29893880 rel.err 7.95e-05 certified M <= 0.29901123 q <= 0.0084490 min P/m 1.6e-02
+T 6 u 0.280 M 0.32176044 rel.err 7.95e-05 certified M <= 0.32183175 q <= 0.0127093 min P/m 1.2e-02
+T 6 u 0.300 M 0.39215773 rel.err 7.95e-05 certified M <= 0.39222504 q <= 0.0304039 min P/m 6.4e-03
