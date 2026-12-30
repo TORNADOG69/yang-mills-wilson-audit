@@ -1,0 +1,7 @@
+u_1(1.3) = 0.3043 (M211 ceiling ~1.25-1.31)
+Re beta 1.3: min over |Im|<=.584 of |u_1| = 0.3043  (ratio to u_1(1.3) 1.00)
+Re beta 1.5: min over |Im|<=.584 of |u_1| = 0.3441  (ratio to u_1(1.3) 1.13)
+Re beta 2.0: min over |Im|<=.584 of |u_1| = 0.4331  (ratio to u_1(1.3) 1.42)
+Re beta 3.0: min over |Im|<=.584 of |u_1| = 0.5679  (ratio to u_1(1.3) 1.87)
+Re beta 5.0: min over |Im|<=.584 of |u_1| = 0.7193  (ratio to u_1(1.3) 2.36)
+Re beta 10.0: min over |Im|<=.584 of |u_1| = 0.8542  (ratio to u_1(1.3) 2.81)
