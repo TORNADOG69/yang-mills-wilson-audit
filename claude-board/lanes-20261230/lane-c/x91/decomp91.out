@@ -1,0 +1,12 @@
+eps(4)=7.448e-13 = [3(2^5+1)]^-4 1.04e-08 * 2^-8 3.91e-03 * e^-4 1.83e-02 ; ln(1/eps)=27.9 = 18.4 + 5.5 + 4.0
+scenario                                                   m side 3m
+X87 baseline: eps(4), rate ln3                            49    147
+rate 3.0 (M214), eps(4)                                   16     48
+rate 3.4 (M214), eps(4)                                   14     42
+rate 3.0, drop e^-4                                       15     45
+rate 3.0, drop e^-4 and 2^-2d                             13     39
+rate 3.0, target 1 (all three OP constants dropped)        5     15
+rate 3.0, target 1, face count (3m)^3 -> m^3               3      9
+rate ln3, target 1                                        20     60
+rate 1.10: slab-width cost of [3(2^5+1)]^-4: 16.7, 2^-8: 5.0, e^-4: 3.6 (side = 3x)
+rate 3.00: slab-width cost of [3(2^5+1)]^-4: 6.1, 2^-8: 1.8, e^-4: 1.3 (side = 3x)

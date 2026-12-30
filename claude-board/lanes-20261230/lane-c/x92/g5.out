@@ -1,0 +1,19 @@
+L=5 rep=(-1, 0, 0) mult=8 D_G=1.0614 |m|_1(Lorenz)=1.0614
+L=5 rep=(-1, 0, 1) mult=16 D_G=1.4562 |m|_1(Lorenz)=1.4562
+L=5 rep=(-1, 0, 2) mult=8 D_G=1.5598 |m|_1(Lorenz)=1.5598
+L=5 rep=(-1, 1, 1) mult=8 D_G=2.0581 |m|_1(Lorenz)=2.0581
+L=5 rep=(-1, 1, 2) mult=8 D_G=2.2231 |m|_1(Lorenz)=2.2231
+L=5 rep=(-1, 2, 2) mult=2 D_G=2.4074 |m|_1(Lorenz)=2.4074
+L=5 rep=(0, 0, 0) mult=8 D_G=1.1369 |m|_1(Lorenz)=1.1369
+L=5 rep=(0, 0, 1) mult=16 D_G=1.5004 |m|_1(Lorenz)=1.5004
+L=5 rep=(0, 0, 2) mult=8 D_G=1.5895 |m|_1(Lorenz)=1.5895
+L=5 rep=(0, 1, 1) mult=8 D_G=2.0411 |m|_1(Lorenz)=2.0411
+L=5 rep=(0, 1, 2) mult=8 D_G=2.1803 |m|_1(Lorenz)=2.1804
+L=5 rep=(0, 2, 2) mult=2 D_G=2.3347 |m|_1(Lorenz)=2.3350
+L=5 rep=(1, 0, 0) mult=8 D_G=1.1871 |m|_1(Lorenz)=1.1871
+L=5 rep=(1, 0, 1) mult=16 D_G=1.5615 |m|_1(Lorenz)=1.5615
+L=5 rep=(1, 0, 2) mult=8 D_G=1.6509 |m|_1(Lorenz)=1.6509
+L=5 rep=(1, 1, 1) mult=8 D_G=2.1147 |m|_1(Lorenz)=2.1147
+L=5 rep=(1, 1, 2) mult=8 D_G=2.2542 |m|_1(Lorenz)=2.2542
+L=5 rep=(1, 2, 2) mult=2 D_G=2.4087 |m|_1(Lorenz)=2.4088
+RESULT L=5 meanD_G=1.7003 L/6=0.8333 Gamma=6D/L=2.0404 meanD/L=0.3401

@@ -1,0 +1,7 @@
+L=3 rep=(-1, 0, 0) mult=8 D_G=0.8627 |m|_1(Lorenz)=0.8627
+L=3 rep=(-1, 0, 1) mult=8 D_G=1.0588 |m|_1(Lorenz)=1.0588
+L=3 rep=(-1, 1, 1) mult=2 D_G=1.3137 |m|_1(Lorenz)=1.3137
+L=3 rep=(0, 0, 0) mult=8 D_G=0.9406 |m|_1(Lorenz)=0.9406
+L=3 rep=(0, 0, 1) mult=8 D_G=1.1254 |m|_1(Lorenz)=1.1254
+L=3 rep=(0, 1, 1) mult=2 D_G=1.3613 |m|_1(Lorenz)=1.3613
+RESULT L=3 meanD_G=1.0347 L/6=0.5000 Gamma=6D/L=2.0695 meanD/L=0.3449

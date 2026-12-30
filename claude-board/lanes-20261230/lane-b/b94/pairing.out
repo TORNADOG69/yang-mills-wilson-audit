@@ -1,0 +1,8 @@
+selected mass 0.25*p: worst flip fraction 0.2000
+selected mass 0.5*p: worst flip fraction 0.3820
+selected mass 1*p: worst flip fraction 0.6667
+selected mass 1.5*p: worst flip fraction 0.5528
+selected mass 2*p: worst flip fraction 0.4531
+selected mass 3*p: worst flip fraction 0.3207
+2/3 = 0.6666666666666666  2/(1+sqrt2) = 0.8284271247461902
+random finite laws: 3000 trials, violations 0, min slack 0.000e+00

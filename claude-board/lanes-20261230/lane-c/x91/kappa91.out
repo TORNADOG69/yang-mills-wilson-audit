@@ -1,0 +1,33 @@
+resampled links by midpoint distance to y:
+  [0.5,1.0): 2
+  [1.0,1.5): 23
+  [1.5,2.0): 72
+  [2.0,2.5): 187
+  [2.5,3.0): 318
+  [3.0,3.5): 577
+  [3.5,4.0): 910
+  [4.0,4.5): 1359
+  d<0.5: 0   nearest: [0.70710678 0.70710678 1.         1.22474487 1.22474487 1.22474487]
+
+Model L: k(z,y)=M214 plaquette response at same distance (per radian), tail e^{-m d} (m from M214). Lower bound on k.
+  beta=1.0 kappa_inf=0.188  -> L>6kappa=1.13, i.e. L=1 already passes this model
+  beta=1.2 kappa_inf=0.319  -> L>6kappa=1.91, i.e. L=1 already passes this model
+  beta=1.5 kappa_inf=0.593  -> L>6kappa=3.56, i.e. L=1 already passes this model
+  beta=2.0 kappa_inf=1.825  -> L>6kappa=10.95, i.e. L=1 already passes this model
+
+Model N: near field c on the 3 links of y's plaquette (d<1.2), others c*exp(-m(d-0.71)), m=3.0/3.4 (beta<=1.5), 1.8 (beta=2)
+  m=3.4 c=0.1 kappa_inf=1.03  L_needed=7
+  m=3.4 c=0.2 kappa_inf=2.07  L_needed=13
+  m=3.4 c=0.3 kappa_inf=3.10  L_needed=19
+  m=3.4 c=0.5 kappa_inf=5.17  L_needed=32
+  m=3.4 c=1.0 kappa_inf=10.34  L_needed=63
+  m=3.0 c=0.1 kappa_inf=1.39  L_needed=9
+  m=3.0 c=0.2 kappa_inf=2.78  L_needed=17
+  m=3.0 c=0.3 kappa_inf=4.17  L_needed=26
+  m=3.0 c=0.5 kappa_inf=6.95  L_needed=42
+  m=3.0 c=1.0 kappa_inf=13.91  L_needed=84
+  m=1.8 c=0.1 kappa_inf=5.84  L_needed=36
+  m=1.8 c=0.2 kappa_inf=11.67  L_needed=71
+  m=1.8 c=0.3 kappa_inf=17.51  L_needed=106
+  m=1.8 c=0.5 kappa_inf=29.18  L_needed=176
+  m=1.8 c=1.0 kappa_inf=58.35  L_needed=351

@@ -1,0 +1,2 @@
+L=1 rep=(-1, 0, 0) mult=2 D_G=0.3333 |m|_1(Lorenz)=0.3333
+RESULT L=1 meanD_G=0.3333 L/6=0.1667 Gamma=6D/L=2.0000 meanD/L=0.3333

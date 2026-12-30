@@ -1,0 +1,10 @@
+CENTRED LOW mean over cut (true covariance); free values from softc (means vanish by global conjugation symmetry); needed < L/6
+beta 1.50 L 4 (L/6 0.67): free 0.426 | cond centred 0.412 per V [0.411, 0.406, 0.419] (uncentred [0.42, 0.41, 0.43])
+beta 1.50 L 6 (L/6 1.00): free 0.432 | cond centred 0.424 per V [0.43, 0.421, 0.421] (uncentred [0.43, 0.42, 0.43])
+beta 1.50 L 8 (L/6 1.33): free 0.430 | cond centred 0.428 per V [0.425, 0.427, 0.431] (uncentred [0.43, 0.43, 0.44])
+beta 2.00 L 4 (L/6 0.67): free 1.091 | cond centred 0.608 per V [0.612, 0.632, 0.579] (uncentred [0.7, 0.9, 0.6])
+beta 2.00 L 6 (L/6 1.00): free 1.065 | cond centred 0.723 per V [0.736, 0.711, 0.722] (uncentred [0.95, 0.84, 1.19])
+beta 2.00 L 8 (L/6 1.33): free 1.054 (recheck centred 1.075) | cond centred 0.771 per V [0.758, 0.795, 0.76] (uncentred [1.18, 1.32, 0.78])
+beta 2.40 L 4 (L/6 0.67): free 3.510 | cond centred 0.700 per V [0.633, 0.728, 0.739] (uncentred [3.77, 2.08, 1.87])
+beta 2.40 L 6 (L/6 1.00): free 5.777 | cond centred 0.811 per V [0.813, 0.813, 0.808] (uncentred [4.2, 7.57, 6.2])
+beta 2.40 L 8 (L/6 1.33): free 7.352 (recheck centred 6.987) | cond centred 0.961 per V [0.967, 1.011, 0.906] (uncentred [14.34, 14.93, 2.88])

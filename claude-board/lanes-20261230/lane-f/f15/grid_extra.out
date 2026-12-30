@@ -1,0 +1,4 @@
+L 3 beta 1.20 haar |V| 432 nb 864 plaq 864 | D mean 0.4093 max 0.4172 lower 0.2442 (first order .283b = 0.340) => Gamma 0.819 (lower 0.488)
+L 3 beta 1.50 pi |V| 432 nb 864 plaq 864 | D mean 0.5383 max 0.5502 lower 0.3114 (first order .283b = 0.424) => Gamma 1.077 (lower 0.623)
+L 4 beta 1.50 haar |V| 1280 nb 1920 plaq 2400 | D mean 0.5734 max 0.5883 lower 0.2835 (first order .283b = 0.424) => Gamma 0.860 (lower 0.425)
+L 4 beta 2.00 haar |V| 1280 nb 1920 plaq 2400 | D mean 0.7740 max 0.8402 lower 0.3617 (first order .283b = 0.566) => Gamma 1.161 (lower 0.542)

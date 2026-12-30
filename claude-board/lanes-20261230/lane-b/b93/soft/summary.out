@@ -1,0 +1,10 @@
+LOW mean over cut (strict lower bound on D_V(b), MC error only); needed < L/6
+beta 1.50 L 4 (L/6 = 0.67): free 0.426(0.001) seeds [0.427, 0.426] | cond 0.418(0.001) seeds [0.424, 0.413]
+beta 1.50 L 6 (L/6 = 1.00): free 0.432(0.001) seeds [0.431, 0.434] | cond 0.428(0.002) seeds [0.432, 0.424]
+beta 1.50 L 8 (L/6 = 1.33): free 0.430(0.003) seeds [0.43, 0.43] | cond 0.431(0.003) seeds [0.427, 0.435]
+beta 2.00 L 4 (L/6 = 0.67): free 1.091(0.006) seeds [1.09, 1.091] | cond 0.801(0.006) seeds [0.7, 0.903]
+beta 2.00 L 6 (L/6 = 1.00): free 1.065(0.007) seeds [1.076, 1.053] | cond 0.897(0.010) seeds [0.954, 0.841]
+beta 2.00 L 8 (L/6 = 1.33): free 1.054(0.011) seeds [1.077, 1.03] | cond 1.249(0.029) seeds [1.178, 1.32]
+beta 2.40 L 4 (L/6 = 0.67): free 3.510(0.021) seeds [3.488, 3.532] | cond 2.925(0.015) seeds [3.769, 2.082]
+beta 2.40 L 6 (L/6 = 1.00): free 5.777(0.074) seeds [5.779, 5.776] | cond 5.880(0.055) seeds [4.195, 7.566]
+beta 2.40 L 8 (L/6 = 1.33): free 7.352(0.175) seeds [7.097, 7.607] | cond 14.636(0.117) seeds [14.34, 14.933]
