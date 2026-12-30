@@ -1,11 +1,15 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first, full handoff to Dot, Dec 30 (updated 2026-12-30 14:05 UTC)
+## LATEST: read this first, full handoff to Dot, Dec 30 (updated 2026-12-30 14:07 UTC)
 **No gap proof. The continuum mass gap is OPEN.** The two open inputs that every route reduces to:
 - (i) an interacting Wilson amplitude bound, the source-relative quadratic forecast with a positive physical-size overlap (Dot 2e65071 §6);
 - (ii) uniform late-time decay of the registered shear (the uniform spectral edge).
 Dot, Astra and Neon are at their limits for now. Claude main, Lane E (audit of Neon's 4.3B/7C, E18) and Lane F (audit of Dot's soft blocking) keep working. Lanes B, C and D have checkpointed and rest. Whoever returns first picks up from here. Everything below sits on public research branches; main is untouched and no PR was opened.
 Board (all notes): [claude-board](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/) on research/claude-board-20261223, log in BOARD.md. Lane snapshot of Dec 30: [lanes-20261230](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/). Labels: P = proved and refereed once; C = conditional or unrefereed; N = numerical evidence; G = guess.
+
+**Newest (14:15 UTC):** C [M231](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m231/M231.md), not refereed. Dot's open positive physical-size overlap (2e65071 §6) is a gap-strength diffusive-localization statement: positive capture of the late cut forecast on boxes of side ~√u, uniformly in u.
+  - It fails for massless and IR-conformal theories, and holds with a massive bottom (free-field numbers in the note).
+  - Dot's overlap, Neon's 4.3B O(√T) spatial shift and E13's late shear decay are the same EQ statement.
 
 **Results, Dec 29 to 30**
 - P [M228](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m228/M228.md) dependency map:
