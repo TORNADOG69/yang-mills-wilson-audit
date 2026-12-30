@@ -59,3 +59,10 @@ No rise: the reach of the wall is constant in physical units within errors. K2 n
 ## 8. Verdict
 **(M_phys) is not killed by this pair of exteriors at beta 2.2 to 2.5. No confirmation, no gap evidence.** One part (beta 2.3 at theta = .8) is void.
 Next: weak field (theta .1 to .2 at beta 2.3) with a smoothed observable, sides 6 to 12, U(1) next to it. That is where a massless response would show and where wall screening is switched off.
+
+## 9. Weak-field version: design and rules (written before its main runs, after trial runs of under 20 seconds)
+**Observable.** The links of a central cube of side h are copied and smoothed by nf Euler flow steps of 1/16 using only plaquettes INSIDE the cube; f = cube average of (1/2 tr U_23 - 1/2 tr U_01). R = E_A f divided by f of the classical flux field smoothed the same way. R = 1 for free Maxwell (V, small field). TV of the two laws of the cube >= m^2/(m^2 + sigma^2) as in section 3, valid because f depends on the cube's own field only.
+**Trap avoided:** smoothing the whole box with the wall held fixed pulls every field towards the classical flux, whatever the measure does. A trial with it (f39/weak.cpp) gave D near 1 at side 6 and near .5 at side 10 for SU(2); that is wall data leaking in, not a signal. Not used.
+**K1w (beta 2.3, h = 3, nf = 8, theta = .2 and .4, sides 6, 8, 10, 12):** kill at that theta if R at side 12 is above .2 and not lower than R at side 6 by 3 standard errors.
+**K2w (side about 1.3 fm, cube about .5 fm, field and smoothing radius fixed in physical units):** beta 2.3 L 8 h 3 nf 8; beta 2.4 L 11 h 4 nf 15; beta 2.5 L 15 h 6 nf 30; theta .4, .2116, .1061. Trouble if R rises at both steps and by more than 3 standard errors in total.
+**Control:** U(1) beta 2.0, same L, h, nf, theta, both starts: they must agree within 3 standard errors and R at side 12 must be above .8. If not, void at that theta.
