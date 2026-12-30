@@ -1,8 +1,8 @@
 # F28: one-loop shift of the coarse stiffness for F26's map at V = exp(eps*(-1)^x2 * T3) on links in direction 1.
-# usage: oneloop.py L kappa eps   -> appends to out.txt. Action/beta: sum(1-Sc U_p) + kappa sum(1-Sc V^*Q)
+# usage: oneloop.py L kappa eps NC (wave cos(2 pi x2/NC))   -> appends to out.txt. Action/beta: sum(1-Sc U_p) + kappa sum(1-Sc V^*Q)
 import numpy as np, itertools, sys, scipy.linalg as sl, scipy.sparse as sp, scipy.sparse.linalg as spl, time
-L=int(sys.argv[1]);kap=float(sys.argv[2]);eps=float(sys.argv[3]);h=(L-1)//2;t0=time.time()
-dims=np.array([L,2*L,L,L]);ns=int(dims.prod());n=4*ns;E=np.eye(4,dtype=int)
+L=int(sys.argv[1]);kap=float(sys.argv[2]);eps=float(sys.argv[3]);NC=int(sys.argv[4]);h=(L-1)//2;t0=time.time()
+dims=np.array([L,NC*L,L,L]);ns=int(dims.prod());n=4*ns;E=np.eye(4,dtype=int)
 def site(s):  # returns site index and winding numbers (for Bloch phases)
     q=np.floor_divide(s,dims);r=s-q*dims
     return int(np.ravel_multi_index(tuple(r),dims)),q
@@ -16,7 +16,7 @@ def steps(a,b):  # list of (site,dir,sign) from a to b in fixed order
             else: s=s-E[m];out.append((s.copy(),m,-1))
     return out
 tree=set()
-cells=[np.array([0,c*L,0,0]) for c in range(2)]
+cells=[np.array([0,c*L,0,0]) for c in range(NC)]
 root=np.array([h]*4)
 for c in cells:
     for z in itertools.product(range(L),repeat=4):
@@ -32,7 +32,7 @@ for s in sites:
                 i,q=site(t);p.append((i*4+mm,q,sg))
             plq.append(p)
 paths={}  # coarse link (cell c, dir m) -> list of paths
-for c in range(2):
+for c in range(NC):
     for m in range(4):
         P=[]
         for z in itertools.product(range(L),repeat=4):
@@ -49,7 +49,7 @@ for c in range(2):
                 else: R.append(x)
             P.append(R)
         paths[(c,m)]=P
-v={(c,m):(eps*(-1)**c if m==0 else 0.) for c in range(2) for m in range(4)}
+v={(c,m):(eps*np.cos(2*np.pi*c/NC) if m==0 else 0.) for c in range(NC) for m in range(4)}
 # classical abelian minimiser (linear), periodic
 r=[];cc=[];vv=[]
 for i,p in enumerate(plq):
@@ -119,11 +119,19 @@ def logdets(th,v,K,charged):
     c=sl.cholesky(D,lower=True,overwrite_a=True,check_finite=False)
     return 2*np.log(np.abs(np.diag(c))).sum()
 gn=gc=0;v0={k:0. for k in v};z=np.zeros(n)
-for K in itertools.product((0,1),repeat=3):
-    if K[1]>K[2]: continue
-    w=2 if K[1]!=K[2] else 1;KK={0:K[0],2:K[1],3:K[2]}
-    gn+=w*.5*(logdets(th,v,KK,False)-logdets(z,v0,KK,False))
-    gc+=w*(logdets(th,v,KK,True)-logdets(z,v0,KK,True))
-gn/=8;gc/=8
-line="L %d kappa %.2f eps %.3f | S_cl/eps^2 %.6f | shift of beta: U(1) %.5f  SU(2) %.5f  (charged %.5f) | %.0fs"%(L,kap,eps,scl/eps**2,gn/scl,(gn+gc)/scl,gc/scl,time.time()-t0)
+M1=int(sys.argv[5]);M=int(sys.argv[6]);tot=0
+import collections
+for a in range(M1):
+    for b in range(M):
+        for c_ in range(b,M):
+            # K and -K are related by complex conjugation with eps -> -eps (shift of the wave), so fold b,c_ only
+            fb,fc=min(b,M-b),min(c_,M-c_)
+            if (b,c_)!=(fb,fc): continue
+            mult=(1 if fb in (0,M/2) else 2)*(1 if fc in (0,M/2) else 2)*(1 if fb==fc else 2)
+            KK={0:2*a/M1,2:2*fb/M,3:2*fc/M};tot+=mult
+            gn+=mult*.5*(logdets(th,v,KK,False)-logdets(z,v0,KK,False))
+            gc+=mult*(logdets(th,v,KK,True)-logdets(z,v0,KK,True))
+assert tot==M1*M*M,tot
+gn/=tot;gc/=tot
+line="M %d %d NC %d L %d kappa %.2f eps %.3f | S_cl/eps^2 %.6f | shift of beta: U(1) %.5f  SU(2) %.5f  (charged %.5f) | %.0fs"%(M1,M,NC,L,kap,eps,scl/eps**2,gn/scl,(gn+gc)/scl,gc/scl,time.time()-t0)
 print(line);open("out.txt","a").write(line+"\n")

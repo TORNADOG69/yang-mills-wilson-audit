@@ -1,0 +1,31 @@
+L 2 kappa 1.00 eps 0.020 | S_cl/eps^2 0.888889 | shift of beta: U(1) -0.17746  SU(2) -0.76074  (charged -0.58328) | 0s
+L 2 kappa 1.00 eps 0.050 | S_cl/eps^2 0.888889 | shift of beta: U(1) -0.17748  SU(2) -0.76106  (charged -0.58358) | 0s
+L 3 kappa 1.00 eps 0.030 | S_cl/eps^2 0.907563 | shift of beta: U(1) -0.17546  SU(2) -0.75841  (charged -0.58295) | 2s
+L 2 kappa 20.00 eps 0.030 | S_cl/eps^2 5.714286 | shift of beta: U(1) -0.17405  SU(2) -0.77510  (charged -0.60105) | 0s
+L 3 kappa 20.00 eps 0.030 | S_cl/eps^2 6.585366 | shift of beta: U(1) -0.19376  SU(2) -0.88863  (charged -0.69487) | 2s
+L 4 kappa 20.00 eps 0.030 | S_cl/eps^2 6.956522 | shift of beta: U(1) -0.20472  SU(2) -0.98441  (charged -0.77969) | 11s
+L 5 kappa 20.00 eps 0.030 | S_cl/eps^2 7.142857 | shift of beta: U(1) -0.22662  SU(2) -1.05212  (charged -0.82550) | 59s
+L 2 kappa 1000.00 eps 0.030 | S_cl/eps^2 7.936508 | shift of beta: U(1) -0.22317  SU(2) -0.73117  (charged -0.50799) | 0s
+L 3 kappa 1000.00 eps 0.030 | S_cl/eps^2 9.722722 | shift of beta: U(1) -0.27395  SU(2) -0.62271  (charged -0.34875) | 2s
+L 4 kappa 1000.00 eps 0.030 | S_cl/eps^2 10.554090 | shift of beta: U(1) -0.29877  SU(2) -0.50616  (charged -0.20739) | 11s
+L 5 kappa 1000.00 eps 0.030 | S_cl/eps^2 10.989011 | shift of beta: U(1) -0.33458  SU(2) -0.23657  (charged 0.09801) | 60s
+NC 2 L 2 kappa 20.00 eps 0.030 | S_cl/eps^2 5.714286 | shift of beta: U(1) -0.17405  SU(2) -0.77510  (charged -0.60105) | 0s
+NC 4 L 2 kappa 20.00 eps 0.030 | S_cl/eps^2 2.352941 | shift of beta: U(1) -0.21405  SU(2) -0.71397  (charged -0.49992) | 1s
+NC 6 L 2 kappa 20.00 eps 0.030 | S_cl/eps^2 1.621622 | shift of beta: U(1) -0.22909  SU(2) -0.61301  (charged -0.38392) | 2s
+NC 8 L 2 kappa 20.00 eps 0.030 | S_cl/eps^2 1.225410 | shift of beta: U(1) -0.23463  SU(2) -0.47765  (charged -0.24303) | 3s
+NC 4 L 3 kappa 20.00 eps 0.030 | S_cl/eps^2 2.488479 | shift of beta: U(1) -0.22536  SU(2) -0.83147  (charged -0.60611) | 5s
+NC 6 L 3 kappa 20.00 eps 0.030 | S_cl/eps^2 1.663244 | shift of beta: U(1) -0.23591  SU(2) -0.72592  (charged -0.49001) | 18s
+NC 4 L 4 kappa 20.00 eps 0.030 | S_cl/eps^2 2.539683 | shift of beta: U(1) -0.22945  SU(2) -0.87643  (charged -0.64697) | 55s
+M 2 2 NC 4 L 2 kappa 20.00 eps 0.030 | S_cl/eps^2 2.352941 | shift of beta: U(1) -0.21405  SU(2) -0.71397  (charged -0.49992) | 1s
+M 4 2 NC 4 L 2 kappa 20.00 eps 0.030 | S_cl/eps^2 2.352941 | shift of beta: U(1) -0.21415  SU(2) -0.80914  (charged -0.59500) | 1s
+M 6 2 NC 4 L 2 kappa 20.00 eps 0.030 | S_cl/eps^2 2.352941 | shift of beta: U(1) -0.21415  SU(2) -0.80944  (charged -0.59529) | 2s
+M 4 4 NC 4 L 2 kappa 20.00 eps 0.030 | S_cl/eps^2 2.352941 | shift of beta: U(1) -0.21378  SU(2) -0.80303  (charged -0.58925) | 2s
+M 4 2 NC 8 L 2 kappa 20.00 eps 0.030 | S_cl/eps^2 1.225410 | shift of beta: U(1) -0.23474  SU(2) -0.77522  (charged -0.54049) | 5s
+M 6 2 NC 8 L 2 kappa 20.00 eps 0.030 | S_cl/eps^2 1.225410 | shift of beta: U(1) -0.23474  SU(2) -0.77673  (charged -0.54200) | 10s
+M 4 2 NC 2 L 2 kappa 20.00 eps 0.030 | S_cl/eps^2 5.714286 | shift of beta: U(1) -0.17414  SU(2) -0.86939  (charged -0.69525) | 0s
+M 4 2 NC 2 L 3 kappa 20.00 eps 0.030 | S_cl/eps^2 6.585366 | shift of beta: U(1) -0.19368  SU(2) -0.99148  (charged -0.79780) | 4s
+M 4 2 NC 2 L 4 kappa 20.00 eps 0.030 | S_cl/eps^2 6.956522 | shift of beta: U(1) -0.20471  SU(2) -1.20857  (charged -1.00386) | 21s
+M 4 2 NC 4 L 3 kappa 20.00 eps 0.030 | S_cl/eps^2 2.488479 | shift of beta: U(1) -0.22538  SU(2) -0.91898  (charged -0.69360) | 11s
+M 4 2 NC 4 L 4 kappa 20.00 eps 0.030 | S_cl/eps^2 2.539683 | shift of beta: U(1) -0.22954  SU(2) -1.00310  (charged -0.77356) | 124s
+M 4 2 NC 2 L 5 kappa 20.00 eps 0.030 | S_cl/eps^2 7.142857 | shift of beta: U(1) -0.22644  SU(2) -1.35420  (charged -1.12776) | 126s
+M 4 2 NC 8 L 3 kappa 20.00 eps 0.030 | S_cl/eps^2 1.243040 | shift of beta: U(1) -0.23970  SU(2) -0.86315  (charged -0.62345) | 99s
