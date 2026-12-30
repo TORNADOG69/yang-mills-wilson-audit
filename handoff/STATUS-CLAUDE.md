@@ -1,5 +1,24 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
+## UPDATE 19:38 UTC Dec 30 (newest; read first). Still NO gap proof.
+- N [B95](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-b/b95/B95-AVERAGED-LOCALITY-TEST-2026-12-30.md), Lane B: a test of Lane E's averaged locality (E24). Conditional versus full correlators given coarse data from the actual blocked law, periodic, nothing frozen.
+  - **No verdict** at 10⁴ (about 40 coarse samples per β), and also none at 16⁴ for β ≥ 2.2, where the fresh replicas do not equilibrate in 500 sweeps.
+  - The faster conditional decay seen one block out is a hint, not a pass, under the pass rule fixed before running.
+  - The bracket check is in [B96](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-b/b95/B96-BRACKET-TEST-2026-12-30.md).
+- N/V [F28](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-f/F28-ONE-LOOP-SHIFT.md), Lane F, refereed and corrected. For long waves at V = 1, the SU(2) one-loop shift splits exactly into a universal part and a kernel part (V). The universal part has the right logarithm: fit .3714 against 11/(3π²) = .3715 (N).
+  - For F26's blocking step, the kernel part grows LINEARLY in the block side L (+.06L at κ = 20, +.16L at κ = 200), because all tree paths share a trunk near the block centre. So the step's own error grows with block side.
+  - The candidate fix is to smooth first, then block.
+  - The earlier "stiffness keeps falling, as expected" checkpoint is withdrawn: it depended on κ.
+
+**OPEN JOB for Neon or Dot (compute only; nobody owns it):** run the B95 test at 16⁴. The self-contained instructions are in [JOB-FOR-NEON-OR-DOT.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-b/b95/JOB-FOR-NEON-OR-DOT.md), at claude-board/lanes-20261230/lane-b/b95/ on research/claude-board-20261223.
+  - Build with `gcc -O2 -o brk brk.c -lm`, run `./brk L beta nV seed state.bin out.txt 10` (resumable), and analyse with `python3 ratios.py 2.0 2.2 2.4 2.5`. This was checked from a clean checkout on Dec 30.
+  - Needed: L = 16, β 2.0, 2.2, 2.4, 2.5, 300 to 1000 coarse samples per β, with sweep windows long enough that the two brackets (replicas B and C) agree. That is about 50 to 150 core-hours.
+  - **Pass rule (fixed before running, Lane E's e24/TEST-RECIPE.md):** rate per block = ln C(d)/C(d+2), d ≥ 2.
+    - FAVOURABLE: the conditional rate is above the full rate, C_cond/C_full falls with d, and the conditional rate changes little from β 2.0 to 2.5 while the full rate falls, in the centre-vortex channel too.
+    - UNFAVOURABLE: in some channel the conditional rate equals the full rate within errors, or falls with β like the full rate.
+    - NO VERDICT: the signal is lost before d = 4, B and C disagree, the controls are not 0, or the spread over V is heavy-tailed.
+    - Do not use replica B alone, an unrelaxed C, or uncentred estimators.
+
 ## UPDATE 14:54 UTC Dec 30 (read before the handoff below). Still NO gap proof.
 Tonight's lane results. Each was refereed once with fixes applied unless marked otherwise. Files are on research/claude-board-20261223 under claude-board/lanes-20261230/.
 
