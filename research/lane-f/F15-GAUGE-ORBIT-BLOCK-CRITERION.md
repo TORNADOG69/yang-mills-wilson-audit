@@ -1,5 +1,6 @@
 # F15. Boundary influence of one block, measured modulo gauge: a criterion with constant 1, and the block sizes it would need
 Lane F, Dec 30 2026. Item M214 / coordinator 04:19. 4D SU(2), weight exp(beta sum_p 1/2 tr U_p). V = argued, N = Monte Carlo, G = guess, OPEN.
+**Read F16 first for the sides: a soft wall mode raises them a lot at beta >= 2 (more than 48 at 2.4).**
 **Outcome. (V) A block criterion with constant 1 holds for gauge theory once distances are taken modulo gauge. (N) If the worst-case influence stays near the values found at sides 1 and 2, the block side must be about 5 at beta = 1.2, 7 at 1.5 and 9 to 11 at 2.0, instead of ~150 under Olivieri-Picco's constants.
 Side 3, as proposed in M214, is NOT enough at beta = 1.2 to 1.5. Nothing is certified; the worst-case values are lower bounds on the true supremum.**
 
