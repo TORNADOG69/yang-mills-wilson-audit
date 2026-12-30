@@ -55,4 +55,4 @@ No exact enumeration here shows failure of S <= a at beta = 1; for spin-1/2 surf
 ## Referee note
 One fresh pass, Dec 30. Sections 1-4 survived: exact contraction of 10,596 random surfaces (link degree up to 6) gave no violation of (2); the vertex table was recomputed by Monte Carlo.
 It found the wired.cpp bug and the wording points now fixed. Its suggested extra (an unconditional tame bound for u <= .189 from the minimal-area potential) is NOT adopted: the cube-corner loop above breaks the argument.
-Its check of q reran the same program, so q has no independent confirmation yet.
+Its check of q reran the same program, but F11's referee later confirmed q at u' = .28, .30, .32 with an independent program. F11 supersedes §4-5: the target is now q(.28) <= .00285 or q(.30) <= .0045.
