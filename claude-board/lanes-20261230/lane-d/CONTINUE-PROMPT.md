@@ -1,7 +1,17 @@
-# CURRENT as of 04:04 UTC Dec 30
-NOW (04:04 UTC Dec 30): D46, D47 done and posted. D48 running (resumable: lane-d/d48/run.sh; rerun it, it skips chunks with .done markers).
+# CURRENT as of 14:03 UTC Dec 30
+NOW (14:03 UTC Dec 30): CHECKPOINT for hand-off to Dot (usage near limit). D46-D50 done or posted; no runs in flight. Stopped until the user reopens.
 
 ## Lane D state, Dec 30 (read this first)
+- D48 (N, finished): lane-d/D48-UNIFORM-BOUNDARY-INFLUENCE-VS-BETA-2026-12-30.md, code d48/ (box.c, run.sh..run4.sh resumable, an48.py,
+  an48*.out). Whole-boundary influence decays at ~ glueball rate near the wall; slow tail (rate 0.6-0.9 < log 3) from beta ~2.2, clear at
+  2.4; none at 2.0. F16 soft wall included. Next: per-plaquette soft-wall influence; sides 14-16 at 2.2-2.4.
+- D49 (V/C map, not refereed): lane-d/D49-NEAR-TARGET-RETENTION-MAP-2026-12-30.md, d49/check_endpoint.py. Astra's six-step traces give full
+  resolution; Dot's gate bound vacuous there; left = ungated near retention ||P_X v|| >= delta (Astra's lane). Amplitude lemma:
+  eps <= 1 - kappa, kappa = (E|g|)^2/E g^2; threshold kappa > .464 for TV < 1; Gaussian 2/pi passes (not gap input).
+- D50 (V, no referee): lane-d/D50-AUDIT-DOT-SIGNED-BOOK-DEFECT-2026-12-30.md. Dot's signed book-defect steps hold, generic (Maxwell passes);
+  centered skew sources: exact criteria empty, L^1 version forces near-constant modulus; difference amplitudes: sign indefinite.
+- Next if reopened: referee D49/D50; MC of kappa and weighted modulus variance for the registered shear at beta 2.3-2.6.
+
 - D46 (V, refereed HOLDS): z = Z3(3^3, beta 1) <= 1.02335 (target 1.025). lane-d/D46-Z3-CUBE-UPPER-BOUND-BETA1-2026-12-29.md, code d46/
   (exact2d.py, a1.py, levels.py, mktables.py NC, enum.c compiled to /tmp, assemble.py), review d46/review/REVIEW.md.
 - D47 (V reduction + OPEN remainder, refereed HOLDS WITH FIXES): Dot's B <= 1.2736 needs no E. B = Z4norm(2x3^3)/z^2 <= exp(sum|w|)/z^2;
