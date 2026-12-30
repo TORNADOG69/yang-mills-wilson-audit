@@ -1,0 +1,8 @@
+L 3 beta 2.7 G 10.77 dense seed 1 measured 180 acc 12 flips 21 / 98 max cost 10 start 1.003 LOW final 1.576
+L 3 beta 2.4 G 10.77 dense seed 1 measured 164 acc 12 flips 19 / 98 max cost 10 start 0.853 LOW final 1.131
+L 4 beta 2.4 G 10.77 dense seed 1 measured 76 acc 5 flips 19 / 152 max cost 10 start 0.782 LOW final 0.818
+L 4 beta 2.7 G 10.77 dense seed 1 measured 102 acc 5 flips 20 / 152 max cost 10 start 0.87 LOW final 0.984
+L 3 beta 2.2 G 10.77 dense seed 2 measured 782 acc 15 flips 21 / 98 max cost 10 start 0.721 LOW final 1.011
+L 4 beta 2.3 G 10.77 dense seed 2 measured 328 acc 5 flips 23 / 152 max cost 10 start 0.853 LOW final 0.935
+L 5 beta 2.4 G 10.77 dense seed 2 measured 266 acc 5 flips 33 / 218 max cost 10 start 0.955 LOW final 0.982
+L 5 beta 2.4 G 10.77 dense seed 3 measured 240 acc 5 flips 33 / 218 max cost 10 start 0.982 LOW final 0.988

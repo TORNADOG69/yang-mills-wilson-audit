@@ -1,0 +1,21 @@
+// F16: soft collective mode. Boundary all +1 except the links crossing the hyperplane between x1 = c and c+1, which carry checkerboard signs on every face.
+// H_y = n(y) t n(y+e1)^{-1} (gauge invariant at interior vertices, based at an outer vertex, b' = +-1 stripped). For a boundary link b on the cut:
+// F_a = sum_y Im_a H_y over link-disjoint plaquettes is 1-Lipschitz per link, so D_V(b) >= beta * sum_y <Im_a H_b Im_a H_y> =: LOW. Strict up to Monte Carlo error.
+// usage: soft L beta nsweep seed [pattern: 0 checker, 1 random signs, 2 stripes]
+#include <bits/stdc++.h>
+using namespace std;struct Q{double a,b,c,d;};static inline Q mul(const Q&x,const Q&y){return{x.a*y.a-x.b*y.b-x.c*y.c-x.d*y.d,x.a*y.b+x.b*y.a+x.c*y.d-x.d*y.c,x.a*y.c-x.b*y.d+x.c*y.a+x.d*y.b,x.a*y.d+x.b*y.c-x.c*y.b+x.d*y.a};}static inline Q cj(const Q&x){return{x.a,-x.b,-x.c,-x.d};}
+mt19937_64 R;static inline double rn(){return((R()>>11)+.5)*0x1p-53;}normal_distribution<double>G;
+int main(int c,char**v){set<array<int,3>>ST;{ifstream f(v[5]);int x,y,z;while(f>>x>>y>>z)ST.insert({x,y,z});}int L=atoi(v[1]);double be=atof(v[2]);long ns=atol(v[3]);R.seed(atoi(v[4]));int pat=9;int S=L+2,nv=S*S*S*S,str[4]={S*S*S,S*S,S,1};auto co=[&](int i,int k){return i/str[k]%S;};vector<char>in(nv);for(int i=0;i<nv;i++){in[i]=1;for(int k=0;k<4;k++){int q=co(i,k);if(q<1||q>L)in[i]=0;}}
+ vector<Q>U(nv*4,Q{1,0,0,0});vector<int>V;struct St{int n;int l[6][3];};int cut=(L+1)/2;for(int i=0;i<nv;i++)for(int d=0;d<4;d++)if(co(i,d)<S-1){int j=i+str[d];if(in[i]||in[j]){V.push_back(i*4+d);double x[4]={G(R),G(R),G(R),G(R)},n=sqrt(x[0]*x[0]+x[1]*x[1]+x[2]*x[2]+x[3]*x[3]);U[i*4+d]=Q{x[0]/n,x[1]/n,x[2]/n,x[3]/n};}
+   else if(d==1&&co(i,1)==cut){int s=(co(i,0)+co(i,2)+co(i,3));bool neg=ST.count({co(i,0),co(i,2),co(i,3)});if(neg)U[i*4+d]=Q{-1,0,0,0};}}
+ auto sweep=[&]{for(int l:V){int i=l/4,d=l%4,j=i+str[d];double A[4]={0,0,0,0};for(int e=0;e<4;e++)if(e!=d){int q=co(i,e);if(q<S-1){Q w=mul(U[j*4+e],mul(cj(U[(i+str[e])*4+d]),cj(U[i*4+e])));A[0]+=w.a;A[1]+=w.b;A[2]+=w.c;A[3]+=w.d;}if(q>0){int m=i-str[e];Q w=mul(cj(U[(m+str[d])*4+e]),mul(cj(U[m*4+d]),U[m*4+e]));A[0]+=w.a;A[1]+=w.b;A[2]+=w.c;A[3]+=w.d;}}
+   double k=sqrt(A[0]*A[0]+A[1]*A[1]+A[2]*A[2]+A[3]*A[3])+1e-300,z=be*k,x,e=exp(-2*z);while(1){x=1+log(e+rn()*(1-e))/z;double t=rn();if(t*t<=1-x*x)break;}double s=sqrt(max(0.,1-x*x)),ct=2*rn()-1,f=2*M_PI*rn(),q=sqrt(1-ct*ct);U[l]=mul(Q{x,s*ct,s*q*cos(f),s*q*sin(f)},Q{A[0]/k,-A[1]/k,-A[2]/k,-A[3]/k});}};
+ // cut plaquettes: face k in {0,2,3}, side lo/hi; each crossing link t used once (link-disjoint)
+ struct C{int n1,t,n2;bool hi;int face;int y;};vector<C>P;set<int>used;for(int k:{0,2,3})for(int hi=0;hi<2;hi++)for(int i=0;i<nv;i++)if(in[i]&&co(i,1)==cut&&co(i,k)==(hi?L:1)){int t=i*4+1;if(used.count(t))continue;used.insert(t);C p;p.t=t;p.hi=hi;p.face=k*2+hi;p.y=i;int j=i+str[1];p.n1=hi?i*4+k:(i-str[k])*4+k;p.n2=hi?j*4+k:(j-str[k])*4+k;P.push_back(p);}
+ int np=P.size();vector<array<double,3>>h(np);
+ // choose b's: centre of face 0-lo, and a corner of the cut
+ int bf=-1,bc=-1;double best=1e9;for(int i=0;i<np;i++)if(P[i].face==0){double r=0;for(int k:{2,3})r+=pow(co(P[i].y,k)-(L+1)/2.,2);if(r<best){best=r;bf=i;}if(co(P[i].y,2)==1&&co(P[i].y,3)==1)bc=i;}
+ const int nb=20;vector<array<double,5>>bl;array<double,5>a{};for(int t=0;t<ns/5;t++)sweep();for(long t=0;t<ns;t++){sweep();double M[3]={0,0,0},F[3]={0,0,0};double e2=0;for(int i=0;i<np;i++){const C&p=P[i];Q n1=p.hi?cj(U[p.n1]):U[p.n1],n2=p.hi?cj(U[p.n2]):U[p.n2];Q H=mul(n1,mul(U[p.t],cj(n2)));h[i]={H.b,H.c,H.d};for(int k=0;k<3;k++){M[k]+=h[i][k];if(P[i].face==0)F[k]+=h[i][k];e2+=h[i][k]*h[i][k];}}
+   for(int k=0;k<3;k++){a[0]+=h[bf][k]*F[k]/3;a[1]+=h[bf][k]*M[k]/3;a[2]+=h[bc][k]*M[k]/3;a[4]+=M[k]*M[k]/3/np;}a[3]+=e2/np;if((t+1)%(ns/nb)==0){for(auto&z:a)z/=(ns/nb);bl.push_back(a);a={};}}
+ double m[5]={},er[5]={};for(auto&z:bl)for(int k=0;k<5;k++)m[k]+=z[k]/nb;for(auto&z:bl)for(int k=0;k<5;k++)er[k]+=pow(z[k]-m[k],2);for(int k=0;k<5;k++)er[k]=sqrt(er[k]/nb/(nb-1));
+ printf("L %d beta %.2f pat %d cut plaq %d | LOW face-centre b: own face %.3f(%.3f) all faces %.3f(%.3f) | corner b %.3f(%.3f) | mean over cut %.3f(%.3f) | <|Im H|^2> %.3f | needed L/6 = %.3f\n",L,be,pat,np,be*m[0],be*er[0],be*m[1],be*er[1],be*m[2],be*er[2],be*m[4],be*er[4],m[3],L/6.);}

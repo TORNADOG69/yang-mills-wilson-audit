@@ -1,0 +1,6 @@
+L 6 beta 2.40 pat 4 cut plaq 152 | LOW face-centre b: own face 0.894(0.033) all faces 0.977(0.075) | corner b 0.638(0.062) | mean over cut 1.227(0.025) | <|Im H|^2> 0.571 | needed L/6 = 1.000
+L 12 beta 2.40 pat 4 cut plaq 728 | LOW face-centre b: own face 1.713(0.281) all faces 1.012(0.887) | corner b 0.452(0.403) | mean over cut 1.382(0.080) | <|Im H|^2> 0.576 | needed L/6 = 2.000
+L 4 beta 2.40 pat 4 cut plaq 56 | LOW face-centre b: own face 1.253(0.020) all faces 1.471(0.052) | corner b 0.543(0.028) | mean over cut 1.093(0.013) | <|Im H|^2> 0.565 | needed L/6 = 0.667
+L 10 beta 2.40 pat 4 cut plaq 488 | LOW face-centre b: own face 0.860(0.121) all faces 0.732(0.302) | corner b 0.355(0.214) | mean over cut 1.370(0.065) | <|Im H|^2> 0.574 | needed L/6 = 1.667
+L 12 beta 2.50 pat 4 cut plaq 728 | LOW face-centre b: own face 2.176(0.152) all faces 2.672(0.668) | corner b 0.716(0.304) | mean over cut 1.483(0.068) | <|Im H|^2> 0.563 | needed L/6 = 2.000
+L 12 beta 2.50 pat 4 cut plaq 728 | LOW face-centre b: own face 1.801(0.214) all faces 1.746(0.455) | corner b 0.407(0.198) | mean over cut 1.424(0.061) | <|Im H|^2> 0.563 | needed L/6 = 2.000
