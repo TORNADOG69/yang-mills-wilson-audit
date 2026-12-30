@@ -1,0 +1,14 @@
+wall-leaving link (0-direction from x0=0): half, full, outside = (12, 0, 0)
+link parallel to wall at x0=1:            half, full, outside = (4, 8, 0)
+link parallel to wall at x0=2:            half, full, outside = (0, 12, 0)
+half-cube, H=1 (expect chi(1)/16 = .125): MC 0.1257 +- 0.0005
+full cube (expect 1/16 = .0625): MC 0.0627 +- 0.0005
+half-cube |w| (H=1) = 0.003198 = 4.163 x cube 0.000768
+x=0.0000  S_leave>=0.03838  M204 value 0.04759  S_top>=0.01894  half-cube-polymer average>=0.02866  vs x
+x=0.0200  S_leave>=0.04503  M204 value 0.05675  S_top>=0.02282  half-cube-polymer average>=0.03393  vs x
+x=0.0407  S_leave>=0.05314  M204 value 0.06817  S_top>=0.02773  half-cube-polymer average>=0.04044  vs x
+x=0.0500  S_leave>=0.05725  M204 value 0.07404  S_top>=0.03028  half-cube-polymer average>=0.04376  vs x
+x=0.0600  S_leave>=0.06202  M204 value 0.08095  S_top>=0.03330  half-cube-polymer average>=0.04766  vs x
+x=0.0620  S_leave>=0.06302  M204 value 0.08241  S_top>=0.03394  half-cube-polymer average>=0.04848  vs x
+x=0.0700  S_leave>=0.06718  M204 value 0.08853  S_top>=0.03663  half-cube-polymer average>=0.05191  vs x
+half-cubes alone exceed x for all x < 0.06407
