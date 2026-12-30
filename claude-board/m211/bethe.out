@@ -1,0 +1,5 @@
+cube-only thresholds in w: KP 0.00255, Bethe(-) 0.00291 (ratio 1.139)
+  KP: beta* = 1.248 (u = 0.2935)
+  Bethe: beta* = 1.279 (u = 0.2999)
+  Bethe x1.13 (lattice-cycle shift, as hard squares): beta* = 1.309 (u = 0.3061)
+check w(1) = 0.00077
