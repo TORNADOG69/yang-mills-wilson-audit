@@ -1,0 +1,9 @@
+tree threshold x_c = 0.02963 (at y = .1); 12y<1 needs x <= 0.02931
+beta 0.60: u1=0.01467  y=0.01936  12y=0.232  junction factor per fundamental link h <= 0.0114
+beta 0.70: u1=0.01981  y=0.03021  12y=0.363  junction factor per fundamental link h <= 0.0813
+beta 0.80: u1=0.02564  y=0.05021  12y=0.603  junction factor per fundamental link h <= 0.995
+beta 0.84: u1=0.02816  y=0.06702  12y=0.804  junction factor per fundamental link h <= 6.41
+beta 0.90: u1=0.03213  tree recursion diverges
+beta 0.95: u1=0.03560  tree recursion diverges
+beta 1.00: u1=0.03923  tree recursion diverges
+closes up to beta = 0.858
