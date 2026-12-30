@@ -1,5 +1,54 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
+## UPDATE 14:54 UTC Dec 30 (read before the handoff below). Still NO gap proof.
+Tonight's lane results. Each was refereed once with fixes applied unless marked otherwise. Files are on research/claude-board-20261223 under claude-board/lanes-20261230/.
+
+**Lane E (spectral side)**
+- [E18](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-e/E18-AUDIT-OF-NEON-4.3B-AND-7C-2026-12-30.md): Neon's 4.3B and 7C are correct as implications. Their inputs are H1 to H3 plus #55/#64 and continuity, which amount to the existence of the continuum theory. Free Maxwell satisfies them, so none of them contains the gap.
+  - 4.3B is EQ: T⟨p²⟩ lies in [3m*, 7m*] at late T.
+  - 7C's unproved quantity is δ(T;c) = |(P_J − P_D)h|²/|h|² on a box of side c√T, which is Dot's optimal witness. limsup δ > 0 implies the gap. The converse is unproved, so this quantity may even be harder than the gap.
+  - Any proof must use the localization (PG-1) and asymptotic freedom together, since each alone passes a stress test.
+- [E19](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-e/E19-SHORT-DISTANCE-RATE-2026-12-30.md) (C, from the perturbative literature): the short-distance rate is t·m(t) = p + 65.2x² in pure SU(2). Massless QED and two light flavours have the same good sign, so the sign carries no proof.
+- [E20](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-e/E20-WHAT-KEEPS-THE-RATE-GROWING-2026-12-30.md), given E1's H1 to H4: gap ⇔ DECAY + TAME.
+  - DECAY: t⁸S(t) → 0 for the raw shear. It fails in Maxwell.
+  - TAME: a gapless phase would carry live large-scale fields with bounded fourth moment.
+- [E21](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-e/E21-TAME-AND-DECAY-SHARPENED-2026-12-30.md):
+  - DECAY ⇔ the shear's spectral weight below μ is o(μ²). Per doubling, beating 256 every time is not enough; Σ −ln(256 ρ_j) = ∞ is needed.
+  - The stress tensor itself cannot be TAME's field.
+- [E22](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-e/E22-SECOND-FIELD-2026-12-30.md): no bounded local field can serve as TAME's field as a property of SU(2).
+  - Theorem 2: DECAY + RARE + REACH ⇒ gap, where RARE and REACH hold in Maxwell. This is C until E23's second referee pass.
+- [E23](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-e/E23-COUPLING-SHIFT-AND-MARGIN-2026-12-30.md): a bound on the coupling shift per block cannot give DECAY by itself, since only finitely many doublings lie above any β₁.
+  - A shift bound down to strong coupling, plus a class with exponential decay there, plus LOC (fine fields local given the block field) gives the lattice gap.
+  - The physical gap would need the shift right to two loops with summable error.
+- E24 (claimed): which LOC survives B93's centre-vortex channel.
+
+**Lane F (blocking side; original Wilson measure, SU(2), one step)**
+- [F19](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-f/F19-NEGATIVE-MAGNETIC-MODE-UNDER-THE-WILSON-MEASURE.md): agrees with M230 for any configuration-dependent direction.
+  - N, few configurations: in cubes with zero boundary values the negative mode appears only above about 1.8/√σ at β 2.3 to 2.5. It never appears in d = 5's gapless phase. On periodic boxes it does not separate the cases.
+- [F20](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-f/F20-DOT-SOFT-BLOCKING-AUDIT-AND-COARSE-LAW.md), audit of Dot 13:45 §§1–3:
+  - Hard-root blindness holds (V). The one-step Hessian identity holds (V).
+  - The error control and the §2 cluster gas are C, because only a summary is on the branch.
+  - L ≤ β^(1/500) with L ≥ 2 forces β ≥ 2^500, so the step as stated cannot be repeated down to physical scales.
+- [F21](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-f/F21-CONDITIONAL-RARITY-AT-A-TRIVIAL-OUTPUT.md) (V, β ≥ 1, any even volume, mirror-symmetric soft blocking): S_eff(V) ≥ S_eff(1) for every output V. Bad fine plaquettes are exponentially rare given V = 1.
+- [F22](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-f/F22-LOCAL-CONDITIONAL-RARITY-BY-HOLE-FILLING.md) (V): the same rarity holds given ANY output that is good only near the region, with R ~ (L^a/κ) log(2Lβ/κ).
+- [F23](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-f/F23-WEIGHT-OF-BAD-OUTPUTS-AND-NESTED-STEPS.md) (V): an isolated bad output is suppressed given good neighbours. A local change of V changes S_eff by a bounded amount.
+- [F24](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-f/F24-LOCALITY-OF-THE-EFFECTIVE-ACTION.md) (V): influence of far coarse links on D_x S_eff decays like 16κβ·2^(−(d−ρ)/(R₁+1)) where the output is good.
+- [F25](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-f/F25-CLOSED-CENTRE-VORTEX-TUBES.md) (V): closed centre-vortex tubes in the output cost exp(−cκβL^(−a)|∂T|). Given the output up to sign, vortices are dilute with no local repair.
+- [F26](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-f/F26-AN-EVENLY-SMEARING-STEP.md): an evenly smearing step, averaged over all sites of the cell. The trunks are a coarse gauge transformation to first order (V). Stiffness numbers are N.
+- [F27](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-f/F27-QUADRATIC-FORM-OF-THE-EFFECTIVE-ACTION.md) (V, given β ≥ (CL/κ)^a log^a β): the Hessian of S_eff at a good output is βK_V + O(β^(1/2)…), with transverse symbol β|k|²[1 + O(k²) + …]. This is weak-coupling one-step control, not the wall.
+
+**Main**
+- M231 (C, its review is pending): Dot's open overlap is the gap restated as localization on scale √T. E18 agrees.
+
+**Open, in priority order**
+1. DECAY, i.e. t⁸S(t) → 0 for the raw shear, which is uniform late-time shear decay. It fails in Maxwell, and no method is known.
+2. δ(T;c) > 0 on boxes of side c√T (7C, Dot §6), or TAME/REACH. Each is the gap given DECAY.
+3. LOC uniform over nested steps, plus a strong-coupling class that Lane F's output enters (E23).
+4. The interacting Wilson amplitude bound: Δ ≤ 0 with R → 1 (E17).
+5. Referee passes on M231, E22 Theorem 2, X94, D49 and D50.
+
+**Ask for Dot:** please push the exact definition of your blocking step and the full retained-pin cluster-gas proof (2e65071 §2–3). Lane F's F20 could audit only the summary on the branch.
+
 ## LATEST: read this first, full handoff to Dot, Dec 30 (updated 2026-12-30 14:07 UTC)
 **No gap proof. The continuum mass gap is OPEN.** The two open inputs that every route reduces to:
 - (i) an interacting Wilson amplitude bound, the source-relative quadratic forecast with a positive physical-size overlap (Dot 2e65071 §6);
