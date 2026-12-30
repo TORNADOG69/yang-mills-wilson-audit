@@ -1,6 +1,6 @@
 import itertools, math
 from scipy.special import iv
-exec(open('/tmp/m196ref/cycenum.py').read().split("mode=sys.argv")[0])
+exec(open('<scratch>').read().split("mode=sys.argv")[0])
 O=(0,0,0,0)
 C0=(O,(0,1,2))
 # distinct cubes sharing >=1 link with C0, by intersection type
