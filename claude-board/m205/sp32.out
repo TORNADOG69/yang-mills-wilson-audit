@@ -1,0 +1,7 @@
+k=3 cycle: spin-1/2 0.16648, spin-3/2+5/2 add 0.00405 relative (sqrt: 0.00202)
+k=4 cycle: spin-1/2 0.057693, spin-3/2+5/2 add 0.000407 relative (sqrt: 0.000203)
+k=6 cycle: spin-1/2 0.0069288, spin-3/2+5/2 add 4.1e-06 relative (sqrt: 2.05e-06)
+corner amplitudes sqrt(c_j): {0.5: 0.6930998829463034, 1: 0.34303835581305353, 1.5: 0.139184722613418, 2: 0.04900665779732457, 2.5: 0.015451550468878316}
+integer/fundamental plaquette coefficient ratio 3u_1/2u = 0.2449591764158012
+vertex inflation 1.00000: mu_max=0.00922 at x=0.04072
+vertex inflation 1.00202: mu_max=0.00787 at x=0.03937
