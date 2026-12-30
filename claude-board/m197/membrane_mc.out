@@ -1,0 +1,4 @@
+two cubes, same 3D, membrane on shared face: integral = 0.003943 +- 0.000443   (product-of-cubes prediction 0.003906)
+two cubes, different 3D subspaces, membrane on shared face: integral = 0.003911 +- 0.000343   (product-of-cubes prediction 0.003906)
+three cubes in a row, two membranes: integral = 0.000915 +- 0.000683   (product-of-cubes prediction 0.000244)
+three cubes in a row, one membrane: integral = 0.000247 +- 0.000722
