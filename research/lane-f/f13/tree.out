@@ -1,0 +1,11 @@
+0.5 weight 0.139 r 0.539 lambda 4.5e-07 e*lambda*G 0.0346
+0.54 weight 0.150 r 0.581 lambda 1.2e-06 e*lambda*G 0.155
+0.56 weight 0.156 r 0.602 lambda 1.9e-06 e*lambda*G 0.321
+0.58 weight 0.161 r 0.622 lambda 3.0e-06 e*lambda*G 0.661
+0.59 weight 0.164 r 0.633 lambda 3.7e-06 e*lambda*G 0.947
+0.6 weight 0.166 r 0.643 lambda 4.6e-06 e*lambda*G 1.35
+0.65 weight 0.180 r 0.695 lambda 1.3e-05 e*lambda*G 8.04
+0.7 weight 0.193 r 0.747 lambda 3.2e-05 e*lambda*G 48.8
+0.8 weight 0.220 r 0.848 lambda 1.7e-04 e*lambda*G 2.55e+03
+0.9 weight 0.245 r 0.948 lambda 7.2e-04 e*lambda*G 9.74e+05
+1.0 weight 0.271 r 1.046 lambda 2.6e-03 e*lambda*G inf

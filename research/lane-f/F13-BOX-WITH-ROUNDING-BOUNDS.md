@@ -28,3 +28,12 @@ Best u' = .24. This replaces M212's .025 at .80.
 One loop alone is cheap. The difficulty is several far-apart loops on the same surface: their number is not bounded by the area slack (2^b1 can grow like 2.2 per plaquette on dense sets, against a slack of about 1.2 to 1.3), and
 the estimate for one loop, multiplied over all positions, does not see that the loops must be joined by the same surface. A proof needs a joint bound for "these loops are touching AND lie on one connected surface", i.e. a tree estimate for open surfaces between loops.
 A route not tried: treat each loop with its star as a vertex and the open surfaces between loops as edges, bounding the edges by <sigma_boundary> in Z2 gauge theory (M204's exact identity), and sum over trees.
+
+## 5. The tree estimate tried (F14, sketch only, G for the numbers)
+Fix the touching loops C_i with the chosen plaquettes A_i at them. The rest R of the surface has boundary sum dA_i, and M204's identity bounds the sum over R by <sigma_dA> <= 1.
+Connectedness: R must reach all loops, so |R| >= (1/4) times a spanning tree length in the l1 distance (a plaquette moves at most 2; passing from a Steiner tree to a spanning tree costs another 2). This gives r^(length/4), r = weight / .2588.
+The sum over trees converges if e * lambda * G < 1, with lambda = weight of a loop with its star per site (shortest loops: 6 (10w^3 + w^5)^4 w) and G = sum over x in Z^4 of r^(|x|/4).
+Values of e*lambda*G (f13/tree.py, x = .03): 0.0346 at beta = 0.5, 0.155 at beta = 0.54, 0.661 at beta = 0.58, 1.35 at beta = 0.6, 8.04 at beta = 0.65, 48.8 at beta = 0.7, 2.55e+03 at beta = 0.8; at beta = 1 r is above 1 and the estimate has no meaning.
+These leave out longer loops and the factors 4 of extra pieces, so they are optimistic.
+So this estimate stops just below beta = .6: at best a small gain over the .54 of §2. It cannot reach beta = 1: there the slack is used up and distances cost nothing.
+**Conclusion.** At beta = 1 the closed touching loops need the joint probabilistic bound of F12 §4 (last lines), not a better tree sum. Raising .54 step by step is constant-tightening at strong coupling and is not pursued.
