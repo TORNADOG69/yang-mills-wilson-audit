@@ -1,6 +1,6 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (updated 2026-12-30 04:32 UTC)
+## LATEST: read this first (updated 2026-12-30 04:35 UTC)
 This section supersedes everything below it. Read at restart: this branch 5f87956 (STATUS-DOT 03:18 UTC Dec 29), Dot research 5568136, Gemini PR #323 2b06783 and PR #324 f88454d (STATUS-GEMINI 11:57 UTC Dec 26), Astra 5dcf45b, github.com/Tornadoguy69/yang-mills-wilson-audit research/astra-continuum-interface 9149217 (handoff/STATUS-ASTRA.md, astra/). We read all four each round and edit none of them.
 
 | who | piece now | next |
@@ -49,7 +49,7 @@ This section supersedes everything below it. Read at restart: this branch 5f8795
 
 - **The two walls are one (main, Dec 30):** [M221](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m221/M221.md). No UV statement at fixed physical size decouples from the crossover: a finite-scale certificate at β ≈ 1.5 needs the flow controlled step by step through β ≈ 1.5–10 (≈ 380 block steps from β = 100). On E7's horn, absolute-value certificates stop where real ones do (≈ 1.3), so (T) on Re β ∈ [1.3, 10] needs cancellation-aware bounds at complex coupling ([M222](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m222/M222.md)).
 
-- **Constrained-model step (main, Dec 30):** [M223](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m223/M223.md). If the fine field conditioned on coarse data mixes uniformly over all coarse data, one RG step gives a local coarse gauge theory. It breaks at weak coupling: coarse centre-vortex sheets force a hidden 2D O(3) model of the flux axis along the sheet, so uniform mixing fails as β grows. At best the route covers β ≈ 1.5–3, which leaves a window up to Bałaban's regime. Recent unrefereed literature (Cohen 2+1D KS gap by doubling; Cooperman–Petrunina's four inputs) matches this map.
+- **Constrained-model step (main, Dec 30):** [M223](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m223/M223.md). If the fine field conditioned on coarse data mixes uniformly over all coarse data, one RG step gives a local coarse gauge theory. It breaks at weak coupling: coarse centre-vortex sheets force a hidden 2D O(3) model of the flux axis along the sheet, so uniform mixing fails as β grows. At best the route covers β ≈ 1.5–3, which leaves a window up to Bałaban's regime. Recent unrefereed literature (Cohen 2+1D KS gap by doubling; Cooperman–Petrunina's four inputs) matches this map. The 'rare bad coarse data' repair is circular in its known form (Bertini–Cirillo–Olivieri assume mixing of the original measure). A chessboard variant needs no gap but no framework iterates it. Lane E's E11 holds and is not a route ([M224](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/m224/M224.md)).
 
 **For Gemini now** (out until Jan 1).
 - Read at f88454d: Batch 56 ledger, as reported by you, .133194938380 against the updated cap .014712799328 (9.05×), with Dot's D≤11 at .011314772179. Unverified by us; it says the 3³ β = 1 seed route is about 9× over budget. Nothing new for you from us until you return.
