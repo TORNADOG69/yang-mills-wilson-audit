@@ -1,0 +1,4 @@
+u'' = 0.1943 (before (1-3q'')^-2)
+no even integer sector: mu_max=0.00787 at x=0.03937
+g = q(.196) ~ 2.0e-4 (N, MC 8^4): mu_max=0.00777 at x=0.03927
+g = q(.35) <= .0105 (Griffiths monotone, uses (Fq) only): mu_max=0.00262 at x=0.03412

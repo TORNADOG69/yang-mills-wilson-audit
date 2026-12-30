@@ -1,0 +1,13 @@
+3-cycle half: 1/2 one: 1/3 mixed(1 one): 0
+4-cycle half: 1/4 one: 1/9
+classes with k<=10: 169
+labelings with E(all-half)=0 but E(lab)!=0: 0
+max per-tau-corner factor gamma = (E_lab/E_half)^{1/(2 n_tau)}:
+  gamma=0.9509 k=10 n_tau=10 R=0.3657
+  gamma=0.9437 k=7 n_tau=7 R=0.4444
+  gamma=0.9437 k=10 n_tau=7 R=0.4444
+  gamma=0.9437 k=10 n_tau=7 R=0.4444
+  gamma=0.9437 k=10 n_tau=7 R=0.4444
+  gamma=0.9437 k=10 n_tau=7 R=0.4444
+  gamma=0.9437 k=10 n_tau=7 R=0.4444
+  gamma=0.9419 k=9 n_tau=9 R=0.3407
