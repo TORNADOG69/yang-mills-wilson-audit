@@ -1,0 +1,8 @@
+m=0.0 u=4: fixed w=5 -> 0.689   diffusive w=2sqrt(u) (4) -> 0.576   ballistic w=u/2 (2) -> 0.289
+m=0.0 u=8: fixed w=5 -> 0.415   diffusive w=2sqrt(u) (5) -> 0.415   ballistic w=u/2 (4) -> 0.328
+m=0.0 u=16: fixed w=5 -> 0.229   diffusive w=2sqrt(u) (8) -> 0.375   ballistic w=u/2 (8) -> 0.375
+m=0.0 u=32: fixed w=5 -> 0.134   diffusive w=2sqrt(u) (11) -> 0.321   ballistic w=u/2 (16) -> 0.469
+m=0.5 u=4: fixed w=5 -> 0.861   diffusive w=2sqrt(u) (4) -> 0.734   ballistic w=u/2 (2) -> 0.369
+m=0.5 u=8: fixed w=5 -> 0.610   diffusive w=2sqrt(u) (5) -> 0.610   ballistic w=u/2 (4) -> 0.468
+m=0.5 u=16: fixed w=5 -> 0.357   diffusive w=2sqrt(u) (8) -> 0.613   ballistic w=u/2 (8) -> 0.613
+m=0.5 u=32: fixed w=5 -> 0.191   diffusive w=2sqrt(u) (11) -> 0.558   ballistic w=u/2 (16) -> 0.790
