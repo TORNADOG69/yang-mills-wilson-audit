@@ -1,0 +1,13 @@
+beta 0.8  u 0.1949  cube-tree KP (e*60): yes   (60, optimistic): yes   thin-chain ratio 18.6u^4 = 0.027
+beta 0.9  u 0.2178  cube-tree KP (e*60): yes   (60, optimistic): yes   thin-chain ratio 18.6u^4 = 0.042
+beta 1.0  u 0.2402  cube-tree KP (e*60): yes   (60, optimistic): yes   thin-chain ratio 18.6u^4 = 0.062
+beta 1.1  u 0.2621  cube-tree KP (e*60): yes   (60, optimistic): yes   thin-chain ratio 18.6u^4 = 0.088
+beta 1.2  u 0.2835  cube-tree KP (e*60): no    (60, optimistic): no    thin-chain ratio 18.6u^4 = 0.120
+beta 1.3  u 0.3043  cube-tree KP (e*60): no    (60, optimistic): no    thin-chain ratio 18.6u^4 = 0.159
+beta 1.4  u 0.3245  cube-tree KP (e*60): no    (60, optimistic): no    thin-chain ratio 18.6u^4 = 0.206
+beta 1.5  u 0.3441  cube-tree KP (e*60): no    (60, optimistic): no    thin-chain ratio 18.6u^4 = 0.261
+beta 1.6  u 0.3632  cube-tree KP (e*60): no    (60, optimistic): no    thin-chain ratio 18.6u^4 = 0.324
+beta 1.7  u 0.3816  cube-tree KP (e*60): no    (60, optimistic): no    thin-chain ratio 18.6u^4 = 0.394
+beta 1.8  u 0.3994  cube-tree KP (e*60): no    (60, optimistic): no    thin-chain ratio 18.6u^4 = 0.473
+beta 1.9  u 0.4166  cube-tree KP (e*60): no    (60, optimistic): no    thin-chain ratio 18.6u^4 = 0.560
+beta 2.0  u 0.4331  cube-tree KP (e*60): no    (60, optimistic): no    thin-chain ratio 18.6u^4 = 0.655
