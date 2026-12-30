@@ -1,0 +1,4 @@
+beta 1.0: u=0.2402  u^4 (2x2 loop, u_eff) = 0.0033  cube 4u^6 = 7.68e-04  wall half-cubes per leaving link 12*4u^5 = 0.038  coarse cube 4u_eff^6 = 5.4e-15
+beta 1.2: u=0.2835  u^4 (2x2 loop, u_eff) = 0.0065  cube 4u^6 = 2.08e-03  wall half-cubes per leaving link 12*4u^5 = 0.088  coarse cube 4u_eff^6 = 2.9e-13
+beta 1.5: u=0.3441  u^4 (2x2 loop, u_eff) = 0.0140  cube 4u^6 = 6.65e-03  wall half-cubes per leaving link 12*4u^5 = 0.232  coarse cube 4u_eff^6 = 3.0e-11
+beta 2.0: u=0.4331  u^4 (2x2 loop, u_eff) = 0.0352  cube 4u^6 = 2.64e-02  wall half-cubes per leaving link 12*4u^5 = 0.732  coarse cube 4u_eff^6 = 7.6e-09
