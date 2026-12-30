@@ -1,4 +1,4 @@
-"""Checks for Wilson-Gap-Free-No-Growth-Condition-DRAFT-2026-12-30.md: free-field angles; W=1 fails (slightly) for the one-plaquette SU(2) Hamiltonian at complex beta although its spectrum is fine."""
+"""Checks for Wilson-Accretive-Reformulation-2026-12-30.md: free-field angles; W=1 fails (slightly) for the one-plaquette SU(2) Hamiltonian at complex beta although its spectrum is fine."""
 import numpy as np
 for th in (.3,.8,1.2,1.5):
     M=.1*np.exp(-1j*th); k=np.linspace(0,np.pi,400); w=np.sqrt(M*M+4*np.sin(k/2)**2); print("theta",th,"arg omega in [%.4f, %.4f]"%(np.angle(w).min(),np.angle(w).max()))
