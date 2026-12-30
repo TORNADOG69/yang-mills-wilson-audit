@@ -1,0 +1,8 @@
+b0 0.62: disc 0.601, width .584 up to Re 0.147, width .292 up to Re 0.542
+b0 0.80: disc 0.760, width .584 up to Re 0.513, width .292 up to Re 0.739
+b0 1.00: disc 0.926, width .584 up to Re 0.778, width .292 up to Re 0.949
+b0 1.20: disc 1.078, width .584 up to Re 1.012, width .292 up to Re 1.156
+--- rows for M216's closure with junctions
+b0 0.65: disc 0.628, width .584 up to Re 0.240, width .292 up to Re 0.576
+b0 0.70: disc 0.673, width .584 up to Re 0.348, width .292 up to Re 0.631
+E9 Cor. check n=1, Y=.62, x=16: bound = 1.024
