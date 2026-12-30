@@ -1,0 +1,4 @@
+delta beta per factor-2 block step (one loop) = 0.2575
+beta_UV = 1e+02: about 383 steps to reach beta ~ 1.5
+beta_UV = 1e+04: about 3.88e+04 steps to reach beta ~ 1.5
+beta_UV = 1e+44: about 3.88e+44 steps to reach beta ~ 1.5
