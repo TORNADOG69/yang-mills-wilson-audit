@@ -20,7 +20,7 @@ Lower bound (Jensen, axial gauge, independent links with density ~ e^{lambda tr 
 
 | c | z < 1 | z < 1/(4e), sheets of one orientation | z^{1/6} < 1/(20e), all orientations |
 |---|---|---|---|
-| -.5 | beta 46.4 | 50.9 | 91.9 |
+| -.5 | beta 46.4 | 51.0 | 91.9 |
 | -.75 | 34.5 | 37.9 | 68.9 |
 | -.9 | 27.4 | 30.2 | **55.5** |
 | -.99 | 20.6 | 23.0 | 43.8 |
