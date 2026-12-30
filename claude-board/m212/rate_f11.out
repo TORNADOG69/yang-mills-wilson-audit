@@ -1,0 +1,6 @@
+beta 1.00, MC q (N): mu_max = 0.0237 at (u',q,a) = (0.3, 0.0033, 0.0375)
+beta 0.70, box q (C): mu_max = 0.0890 at (0.25, 0.0041, 0.028)
+beta 0.75, box q (C): mu_max = 0.0559 at (0.25, 0.0041, 0.028)
+beta 0.80, box q (C): mu_max = 0.0252 at (0.25, 0.0041, 0.028)
+beta 0.84, box q (C): mu_max = 0.0021 at (0.25, 0.0041, 0.028)
+beta 0.86, box q (C): mu_max = -1.0000 at None

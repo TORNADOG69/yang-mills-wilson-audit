@@ -1,0 +1,3 @@
+u=0.24019 u1=0.03923 3u1=0.11768 u1/u=0.1633
+pure spin-1 closed pieces vs F11 count (.0386 at u): 9*(u1/u)^6*.0386 = 6.59e-06
+per-link loop factor on a surface: 3*sqrt(u1)=0.594 (needs <1)
