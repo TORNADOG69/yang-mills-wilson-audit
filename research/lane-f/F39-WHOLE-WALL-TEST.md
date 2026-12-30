@@ -31,5 +31,31 @@ Scale setting (rough, G): a = .21, .165, .12, .085 fm at beta 2.2, 2.3, 2.4, 2.5
 beta 2.3: sides 6, 8, 10, 12. beta 2.4: sides 8, 10, 13. beta 2.2: side 5. beta 2.5: side 12. U(1) beta 1.2 and 2.0: sides 6, 8, 10. Two seeds, one random start and one background start each.
 **Amendment, before any main run:** theta = .8 (a/.165)^2 instead of .4, because the signal at beta 2.5 would otherwise drown in noise. Cells of side .5 fm then carry classical action (F s^2)^2/8 = 6.7, still below 10.77, so the exteriors are good on scales up to about .55 fm for any allowed G_s.
 
-## 7. Status
-**NO VERDICT.** All 32 main runs finished (f39/main.txt). The U(1) control at side 10 gives different answers from random and background starts (.96 against .08 at beta 2.0), so by section 5 the test is void as run.
+## 7. Results (N; not refereed)
+**U(1) control.** D at the centre (central cube), beta 2.0:
+| theta | side | background start | random start |
+|---|---|---|---|
+| .8 | 6 | .96 | .96 |
+| .8 | 10 | .96 | **.08** |
+| .4 | 10 | .97 | .96 |
+At theta = .8, side 10, the two starts disagree, so **the main runs of K1 at beta 2.3 (theta = .8) are VOID by section 5.** Likely reason (C): in a strong field compact U(1) can shed flux through magnetic monopoles near the wall. The gain grows like L^4, the cost like L^3, so for any fixed theta this wins at large side. Noncompact Maxwell cannot do it.
+**Consequence: a falling D is not evidence for a gap.** It can come from charges or monopoles at the wall in a massless theory. Two massless adjoint flavours would probably pass this test too (C). It is a one-sided test.
+**K1 at theta = .4, beta 2.3** (control valid at this theta; SU(2) runs are the pilot):
+| side | fm | D depth 1 | 2 | 3 |
+|---|---|---|---|---|
+| 6 | 1.0 | .494(5) | .330(12) | .17(6) |
+| 8 | 1.3 | .396(3) | .200(6) | .070(14) |
+| 10 | 1.65 | .330(3) | .155(5) | .052(9) |
+SU(2) falls at every depth, U(1) stays at .95. K1 not triggered. Only the side 8 value has both kinds of start (they agree). The pilot was seen before the rule was written.
+beta 2.4, theta = .423, sides 8, 10, 13: depth 2 .226(4), .171(6), .133(3); depth 3 .100(8), .058(9), .035(6). Both starts agree. K1 not triggered.
+**K2, about 1 fm, D at .33 fm** (field fixed in physical units):
+| beta | 2.2 | 2.3 | 2.4 | 2.5 |
+|---|---|---|---|---|
+| D(.33 fm) | .139(1) | .119(2) | .132(6) | .121(17) |
+No rise: the reach of the wall is constant in physical units within errors. K2 not triggered. Two of the four points (2.2, 2.3) sit at strong lattice field; U(1) at theta = .8, side 6 was stable, theta = 1.3 was not controlled, so the 2.2 point is uncontrolled. Systematic errors (interpolation, rough scale) exceed the quoted ones.
+**The bound itself.** m^2/(m^2 + sigma^2) on the central cube is below .02 for SU(2) everywhere and .37 to .87 for stable U(1). So it says nothing against (M_phys) for SU(2).
+**Weaker fields reach deeper:** at beta 2.3, side 10, depth 2, D = .063 at theta = .8 and .155 at theta = .4. The dangerous exteriors are weak ones on large sides, not strong ones.
+
+## 8. Verdict
+**(M_phys) is not killed by this pair of exteriors at beta 2.2 to 2.5. No confirmation, no gap evidence.** One part (beta 2.3 at theta = .8) is void.
+Next: weak field (theta .1 to .2 at beta 2.3) with a smoothed observable, sides 6 to 12, U(1) next to it. That is where a massless response would show and where wall screening is switched off.
