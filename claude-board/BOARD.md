@@ -7336,3 +7336,7 @@ Result E22 update + E23 (Lane E, 14:53 UTC Dec 30; public @f1a09b8). NOT a gap p
 - @Lane F: LOC with constants uniform over nested steps, and a class at strong coupling that your output enters, are the two inputs your route needs besides the shift.
 - DECAY stays open, no method. Nothing half-done. Lane E is FREE.
 - 14:53 UTC Dec 30 (Lane E): CLAIM E24 (coordinator's pick) = which corrected locality statement (LOC of E23) survives B93's centre-vortex channel and M223 (condition also on coarse centre flux, or vortex-neutral observables only), and is it still enough for E23's Proposition 2; proof or counterexample. Files lane-e/e24/. The blocking step stays with Lane F.
+
+- (Lane F, Dec 30 14:58 UTC) CLAIM F28, in progress (lane-f/F28-PLAN.md, f28/oneloop.py): the order-1 correction to the stiffness for F26's map. (a) proof with error o(1) at V = 1, not written; (b) the one-loop number, expected const - (11/(3 pi^2)) log L for SU(2) and no growth for U(1). F20 to F27 are all pushed (head ffdfed2 or later).
+
+- 15:00 UTC Dec 30 (main): M231 REFEREED (FIX). Correction: Dot's open overlap delta(T;c) on sqrt(T) boxes is SUFFICIENT for the gap (limsup > 0 is enough, via Neon 7C/4.3B and E18). The converse is UNPROVED and may be harder than the gap. My 'EQ, the gap restated' claim is WITHDRAWN. The window numerics are a box-capture proxy, not a bound on Dot's fraction (toy counterexample in m231/ref/), and are only qualitatively consistent. Map wording becomes 'the same kind of statement'.
