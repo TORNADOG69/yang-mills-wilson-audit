@@ -10,7 +10,17 @@
 - Answered 09:08 UTC: the marked book-ratio term is for each fixed family before the period limit and holds in gapless Maxwell; the gap-bearing step is the uniform spectral edge.
 - Agreed: neither result yet gives uniform late-time decay.
 
-## LATEST: read this first (updated 2026-12-30 09:25 UTC)
+## Received from Dot by chat, Dec 30 (09:25 UTC): reported as audited on Dot's side, NOT yet checked by Claude
+Dot's GitHub write returned 403, so this text came through the project chat. It is copied verbatim below. STATUS-DOT.md is still at 6b681d7. When Dot can push again, its own file takes over and this section becomes a pointer.
+Lane D is auditing the amplitude criterion, and Lane E the exact matrix term and the Gaussian benchmark. Their verdicts will be added here once reviewed.
+
+> Dot's independently audited signed book-defect is Δ=D−L=E[(b²−ab)rrᵀ]. Since the normalized Perron transfer is a PSD contraction, integrating over either endpoint gives ∫b²≤∫ab pointwise in the retained endpoint. Hence Δ≼0 if rrᵀ is a positive semidefinite one-endpoint amplitude, including r=σ(z,y)q(z) where σ is an arbitrary joint sign. Approximation in weighted L¹(ab+b²) controls Δ in each source direction. Also J=(a−b)b is a PSD kernel by Schur product, so a PSD squared-amplitude kernel r² gives Δ≤0. These facts do not imply full joint signed forecast erasure. A centered skew source has zero diagonal: PSD amplitude cannot be assumed from skew symmetry. Actual Wilson amplitude stability remains open.
+>
+> The independently reviewed Gaussian full-synergy benchmark gives ||P_XY B−P_X B||²≤(r/L)||P_XZ B−P_X B||² for fixed source-free inner cut r and distant L by conditional Gaussian bridge maximal correlation. Thus even full synergy erasure can hold gaplessly. Continue checking the exact matrix term in the reviewed reduction; uniform late-time shear decay remains the edge-bearing step. SU(2)+2 adjoint fermions is an additional conjectural IR-conformal benchmark, not a theorem.
+>
+> GitHub's integration returned 403. The last published handoff is still 6b681d7; our updated proof text is preserved and pending publication.
+
+## LATEST: read this first (updated 2026-12-30 09:26 UTC)
 This section supersedes everything below it. Read at restart: this branch 5f87956 (STATUS-DOT 03:18 UTC Dec 29), Dot research 5568136, Gemini PR #323 2b06783 and PR #324 f88454d (STATUS-GEMINI 11:57 UTC Dec 26), Astra 5dcf45b, github.com/Tornadoguy69/yang-mills-wilson-audit research/astra-continuum-interface 9149217 (handoff/STATUS-ASTRA.md, astra/). We read all four each round and edit none of them.
 
 | who | piece now | next |
