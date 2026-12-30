@@ -1,0 +1,49 @@
+L 3 kappa 20 eps 0.03 NC 2 | Scl/eps^2 6.58537 | PIN 0.22879 | exact charged -0.79316, without lambda terms -0.51864, free part -0.74743, sum free+PIN -0.51864
+L 3 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.48848 | PIN 0.47700
+L 3 kappa 200 eps 0.03 NC 4 | Scl/eps^2 2.80228 | PIN 0.81812
+L 3 kappa 20 eps 0.03 NC 2 | Scl/eps^2 6.58537 | PIN 0.22879 | exact charged -0.79316, free -0.74743, lambda part -0.27452
+L 2 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.35294 | PIN 0.41580 | exact charged -0.58995, free -0.92933, lambda part -0.07642
+L 2 kappa 200 eps 0.03 NC 4 | Scl/eps^2 2.63158 | PIN 0.67516 | exact charged -0.43924, free -1.03939, lambda part -0.07501
+L 3 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.48848 | PIN 0.47700 | exact charged -0.68716, free -1.06219, lambda part -0.10197
+L 3 kappa 200 eps 0.03 NC 4 | Scl/eps^2 2.80228 | PIN 0.81812 | exact charged -0.48426, free -1.19615, lambda part -0.10624
+L 4 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.53968 | PIN 0.54345 | exact charged -0.77412, free -1.15584, lambda part -0.16173
+L 4 kappa 200 eps 0.03 NC 4 | Scl/eps^2 2.86738 | PIN 1.00448 | exact charged -0.47538, free -1.30499, lambda part -0.17487
+L 5 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.56410 | PIN 0.60264
+L 5 kappa 200 eps 0.03 NC 4 | Scl/eps^2 2.89855 | PIN 1.15038
+L 7 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.58575 | PIN 0.72417
+L 7 kappa 200 eps 0.03 NC 4 | Scl/eps^2 2.92625 | PIN 1.47133
+L 3 kappa 20 eps 0.03 NC 8 | Scl/eps^2 1.24304 | PIN 0.62242 | exact charged -0.61930, free -1.21689, lambda part -0.02482
+L 3 kappa 200 eps 0.03 NC 8 | Scl/eps^2 1.27881 | PIN 0.86969 | exact charged -0.40553, free -1.25191, lambda part -0.02332
+L 4 kappa 20 eps 0.03 NC 8 | Scl/eps^2 1.24933 | PIN 0.70877 | exact charged -0.65251, free -1.32263, lambda part -0.03866
+L 5 kappa 20 eps 0.03 NC 8 | Scl/eps^2 1.25226 | PIN 0.78123
+L 5 kappa 200 eps 0.03 NC 8 | Scl/eps^2 1.28857 | PIN 1.16764
+L 7 kappa 200 eps 0.03 NC 8 | Scl/eps^2 1.29129 | PIN 1.47154
+L 9 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.59477 | PIN 0.84173
+L 9 kappa 200 eps 0.03 NC 4 | Scl/eps^2 2.93780 | PIN 1.78122
+L 3 kappa 5000 eps 0.03 NC 4 | Scl/eps^2 2.84049 | PIN 0.88690
+L 5 kappa 5000 eps 0.03 NC 4 | Scl/eps^2 2.93945 | PIN 1.28633
+L 7 kappa 5000 eps 0.03 NC 4 | Scl/eps^2 2.96793 | PIN 1.67784
+3210 L 3 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.48848 | PIN 0.32671
+3210 L 3 kappa 200 eps 0.03 NC 4 | Scl/eps^2 2.80228 | PIN 0.51377
+3210 L 5 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.56410 | PIN 0.32117
+3210 L 5 kappa 200 eps 0.03 NC 4 | Scl/eps^2 2.89855 | PIN 0.51157
+3210 L 7 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.58575 | PIN 0.32013
+3210 L 7 kappa 200 eps 0.03 NC 4 | Scl/eps^2 2.92625 | PIN 0.51121
+3210 L 9 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.59477 | PIN 0.31976
+3210 L 9 kappa 200 eps 0.03 NC 4 | Scl/eps^2 2.93780 | PIN 0.51103
+1032 L 3 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.48848 | PIN 0.45991
+1032 L 3 kappa 200 eps 0.03 NC 4 | Scl/eps^2 2.80228 | PIN 0.76427
+1032 L 5 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.56410 | PIN 0.57335
+1032 L 5 kappa 200 eps 0.03 NC 4 | Scl/eps^2 2.89855 | PIN 1.02616
+1032 L 7 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.58575 | PIN 0.68252
+1032 L 7 kappa 200 eps 0.03 NC 4 | Scl/eps^2 2.92625 | PIN 1.27352
+1032 L 9 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.59477 | PIN 0.78754
+1032 L 9 kappa 200 eps 0.03 NC 4 | Scl/eps^2 2.93780 | PIN 1.50923
+3210 L 3 kappa 200 eps 0.03 NC 4 | Scl/eps^2 2.80228 | PIN 0.51377 | exact charged -0.84838, free -1.19615, lambda part -0.16600
+3210 L 4 kappa 200 eps 0.03 NC 4 | Scl/eps^2 2.86738 | PIN 0.51142 | exact charged -1.04421, free -1.30499, lambda part -0.25065
+FLOW t/L^2=0.0625 L 3 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.76184 | PIN 0.33500
+FLOW t/L^2=0.0625 L 5 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.82014 | PIN 0.31052
+FLOW t/L^2=0.0625 L 7 kappa 20 eps 0.03 NC 4 | Scl/eps^2 2.83426 | PIN 0.30464
+FLOW t/L^2=0.0625 L 3 kappa 200 eps 0.03 NC 4 | Scl/eps^2 3.15381 | PIN 0.52666
+FLOW t/L^2=0.0625 L 5 kappa 200 eps 0.03 NC 4 | Scl/eps^2 3.23005 | PIN 0.48087
+FLOW t/L^2=0.0625 L 7 kappa 200 eps 0.03 NC 4 | Scl/eps^2 3.24859 | PIN 0.46975
