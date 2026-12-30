@@ -1,0 +1,6 @@
+F9 Monte Carlo q: mu_max=0.01497 at x=0.0505 u'=0.36 q=0.01186 (S=0.03553)
+u'=.35, q=0.0100: mu_max=0.01223 at x=0.0422
+u'=.35, q=0.0105: mu_max=0.00921 at x=0.0407
+u'=.35, q=0.0110: mu_max=0.00614 at x=0.0391
+spin-1 sheet cost ~0.00018 at x=0.0505 -> mu ~ 0.01479
+heuristic true sum (G): mu_max=0.0771 at x=0.1499
