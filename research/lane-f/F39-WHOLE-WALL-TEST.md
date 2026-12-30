@@ -29,3 +29,7 @@ Scale setting (rough, G): a = .21, .165, .12, .085 fm at beta 2.2, 2.3, 2.4, 2.5
 - **Void** if U(1) does not trigger K1, or random and background starts disagree by more than 3 standard errors.
 ## 6. Runs (resumable: one line per job, f39/jobs-*.txt; one minute each on one core)
 beta 2.3: sides 6, 8, 10, 12. beta 2.4: sides 8, 10, 13. beta 2.2: side 5. beta 2.5: side 12. U(1) beta 1.2 and 2.0: sides 6, 8, 10. Two seeds, one random start and one background start each.
+**Amendment, before any main run:** theta = .8 (a/.165)^2 instead of .4, because the signal at beta 2.5 would otherwise drown in noise. Cells of side .5 fm then carry classical action (F s^2)^2/8 = 6.7, still below 10.77, so the exteriors are good on scales up to about .55 fm for any allowed G_s.
+
+## 7. Status
+**NO VERDICT.** All 32 main runs finished (f39/main.txt). The U(1) control at side 10 gives different answers from random and background starts (.96 against .08 at beta 2.0), so by section 5 the test is void as run.
