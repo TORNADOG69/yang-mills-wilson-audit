@@ -1,0 +1,15 @@
+# B95 plan (fixed BEFORE running): Lane E's E24 test of averaged locality (lane-e/e24/TEST-RECIPE.md, which replaces the coordinator's first wording)
+Model: 4D SU(2) Wilson, periodic 16^4, nothing frozen. V = decimation products on every pair (x->x+1, x+1->x+2), x_mu even, all 4 directions (every link is in one pair). V from the ACTUAL blocked law: products of an equilibrium sample of the ordinary heat bath (10 sweeps between V samples).
+Replicas given V: U = the master sample (exact conditional sample), continued 40 constrained sweeps; U' and U''' from Haar-random V-consistent starts (U1 Haar, U2 = U1^dag V); U'' from the start U1 = 1, U2 = V. Each replica: 150 burn + 40 measured constrained sweeps.
+Observables per time slice t (zero momentum): P = spatial plaquette; Sh = P12 - P13 (shear); T2, S2 = trace and sign of trace of 2x2 spatial loops at ODD offset; T4, S4 = same for 4x4 loops at odd offset; C2 = trace of 2x2 loops on coarse lines (even offset), a function of V: CONTROL, its conditional signal must be 0.
+Estimators (jackknife over V): C_cond(d) = E_V[<f_t g_{t+d}>_U - <f_t>_U <g_{t+d}>_U'] (symmetrised over the pair (U,U')); C_full(d) from the master chain (mean removed); parity of t (even/odd) kept separate. Code identity: C_full - C_cond = Cov(f_t(U), g_{t+d}(U')). Spread: E[Cov(f,g|V)^2] from the independent pairs (U,U') and (U'',U''').
+Equilibrium checks: E f(U') = E f(U'') = E f(U) per observable; if a vortex observable does not equilibrate, no rate is quoted for it.
+Validation with a known answer: beta = 0 (L = 8): slices independent and spatial pairs stay in a slice, so C_cond(d) = C_full(d) = 0 exactly for d >= 1.
+VERDICT (rate per block = ln C(d)/C(d+2), d >= 2), per channel, betas 2.0, 2.2, 2.4, 2.5:
+  FAVOURABLE (pass, one step only): conditional rate above the full rate, C_cond/C_full falling with d, and the conditional rate changes little from 2.0 to 2.5 while the full rate falls; vortex channel included.
+  UNFAVOURABLE (fail): in some channel the conditional rate equals the full rate within errors, or falls with beta like the full rate.
+  NO VERDICT: signal lost in noise before d = 4, no equilibrium, or a heavy-tailed spread with mean near 0.
+False passes to guard against (Lane E): fading alone; control C2 not zero; non-equilibrated replicas; uncentred estimators (B93 slip); mean near 0 with heavy spread.
+
+## Amendment 15:45 UTC (before any production data were used)
+First production (runs/, burn 150) FAILED the equilibrium check: fresh replicas at beta 2.4 sat at P .607 vs .630 for the exact replica (sign of 2x2 loops .30 vs .38), at beta 2.0 .5000 vs .5011, both starts agreeing with each other. relax.c (L = 8) shows the fresh replicas reach equilibrium after ~400-500 sweeps (slow centre-vortex defects; an exact V-preserving pair flip -U1,-U2 is accepted ~0, so it does not help). runs/ is discarded except as evidence. Production now runs2/, burn 500, 16^4. C_full is also estimated through the identity C_full = C_cond + Cov(f(U), g(U')) (lower noise).
