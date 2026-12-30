@@ -1,0 +1,10 @@
+1x1 loop: kappa >= 6.90
+1x2 loop: kappa >= 5.79
+1x4 loop: kappa >= 5.04
+1x8 loop: kappa >= 4.59
+1x32 loop: kappa >= 4.22
+2x2 loop: kappa >= 4.08
+2x4 loop: kappa >= 2.88
+4x4 loop: kappa >= 1.43
+8x8 loop: kappa >= 0.18
+needed for the sum over B (M205): kappa < 19.4
