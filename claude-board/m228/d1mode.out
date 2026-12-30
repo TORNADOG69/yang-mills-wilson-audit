@@ -1,0 +1,6 @@
+omega*H = 0.25  relative marked term = 0.3034   e^{-omega H} = 0.7788
+omega*H = 0.5  relative marked term = 0.2529   e^{-omega H} = 0.6065
+omega*H = 1  relative marked term = 0.1809   e^{-omega H} = 0.3679
+omega*H = 2  relative marked term = 0.0986   e^{-omega H} = 0.1353
+omega*H = 4  relative marked term = 0.0275   e^{-omega H} = 0.0183
+omega*H = 8  relative marked term = 0.0015   e^{-omega H} = 0.0003
