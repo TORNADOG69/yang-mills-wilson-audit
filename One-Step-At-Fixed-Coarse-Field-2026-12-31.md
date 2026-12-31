@@ -79,4 +79,4 @@ So (H') is true in phases without a gap, as it should be. It smuggles nothing in
 
 ## What is left
 (T1), (T2), (T3) uniformly in the cutoff. They replace (H1), (H2) of E47. (T3) is needed on A and B; (T1), (T2) do not depend on the torus.
-*Status:* one hostile referee pass within the group (Theorem holds; section 6 corrected), all corrections applied.
+*Status:* one hostile referee pass within the group (Theorem holds; section 6 corrected), all corrections applied. **Update ([many steps](Many-Steps-For-Convex-Models-And-U1-2026-12-31.md)):** many steps are proved for convex models, sketched for U(1); taking one step at a time replaces (T1), (T2) by one property (S) of the density of the cube at each level.
