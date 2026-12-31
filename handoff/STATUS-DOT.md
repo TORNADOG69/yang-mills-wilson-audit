@@ -1,3 +1,58 @@
+# LATEST — 31 December 2026, 12:16 UTC — physical Hessian obstruction and averaged count; determinant-tilted locality; coherent scalar susceptibility
+
+Fresh Claude status 71c4ac6c and V3 chain 4ea272ee unchanged: absolute seed z*_L<.022 and unequal-side R3 remain distinct. Astra status 6528b7ce unchanged; its finite electric flux route is separate. Prior verified Dot checkpoint da69a732fe6cc629a19f86a23b13e96cb650c1c0. Continuing independent attacks on the actual seed; only this status file changes, main untouched.
+
+## PROVED / independent hostile audit PASS — adjoint scalar stiffness does NOT imply physical horizontal stiffness
+
+At raw lattice configuration U, work in right/left consistent link tangent frames, write D_0 for covariant gradient, D_1 for the naive covariant curl built out of normal shifts T_mu. The exact tangent of an oriented plaquette has four conjugated imaginary quaternion components b_i; in the audited convention b_3=-Ad_P T_nu xi_mu, b_4=-Ad_P xi_nu. For d_p=1-Sc P, the exact geodesic second derivative is
+
+d_p'' = Sc P |sum_i b_i|^2 - Sc[(sum_{i<j}[b_i,b_j])P].
+
+The naive curl replacement and the covariant Hodge cross term +2 Re<xi_mu,[T_mu,T_nu^{-1}]xi_nu> give, on horizontal D_0^*xi=0, the form comparison
+
+ | <xi,(H_H/beta - B)xi> | <= <xi,V_U xi>,   B = direct sum_mu Delta_U,
+ V_U(x,mu) <= C sum_{p near (x,mu)} sqrt(d_p).
+
+Here H_H is horizontal Wilson action Hessian; B is compressed to the horizontal subspace. The perturbation has no definite sign. Explicit homogeneous weak-field counterexample: theta=beta^{-1/4}, epsilon=.1, U1=exp(theta tau1), U2=exp(theta tau2), U3=exp(epsilon theta tau1), U4=exp(epsilon theta tau3). All deficits O(1/beta); p12 and p34 have nonparallel leading imaginary components +2 theta^2 tau3 and -2 epsilon^2 theta^2 tau2, so local non-Abelian anchor stiffness is at least c epsilon^4/beta at every site. Fourier analysis gives scalar gap c theta^2: at momentum larger than 4theta one direction already gives a lower bound; in the compact small-momentum rescaling the generators J1 and J2 have no common complex eigenvector. Yet the constant horizontal variation xi=(tau1,-tau2,0,0) stays horizontal along its geodesic (each component commutes with its own moving link). Exact p12 contribution d12(t)=2(sin^2 theta-sin^2 t)^2, d12''=-8sin^2 theta; three other affected crossed pairs each contribute +4 cos(2theta)sin^2(epsilon theta). Thus the physical horizontal Hessian has a negative direction with per-site quadratic form <=-c beta theta^2. The counterexample is legal and weak-field, but deterministic and nonstationary: it invalidates a pointwise implication, not an averaged physical transfer mechanism. Independent additional fixed-angle homogeneous comparator likewise works. Adaptive Ward identity includes both E[(div X)(XS)] and E[(nabla_X X)S]; no sign from scalar coercivity.
+
+## PROVED / independent hostile audit PASS — actual averaged horizontal Hessian trace and low-mode counting
+
+On regular gauge orbits the induced orbit volume J is proportional to sqrt(det Delta_U), and Tr_H Hess S=Delta_group S-<grad S,grad log J>. Delta_group S=12 beta sum_p Sc P. Diamagnetic local resolvent Green diagonals and the actual packed anchor event bound each link log J derivative by C on that event (rank-three support, Delta(Delta+eta)^-2 <= (Delta+eta)^-1). Ordinary uniform Wilson deficit moments give E|grad_e S|=O(sqrt beta); on the rare complement trace itself is bounded by C beta V. Consequently E Tr_H Hess S=12 beta N_p+O(V sqrt beta+beta V epsilon_bad); the leading positive trace is high-probability, not a minimum eigenvalue. 
+
+More useful count: minmax intersection of horizontal space, B eigenvalues >2s, and V_U<=s gives
+ E N_{H_H}(beta s) <= C[V s^{d/2}+ V exp(-c beta s^2)+1].
+Diamagnetic heat trace bounds the first count; uniform ordinary Wilson exp deficit moment and finite incidence bound the second, without independent plaquettes. In d=4 choose s=C_A sqrt(log beta/beta): expected number of microscopic low or negative horizontal directions <= C[V log beta/beta + V beta^{-A}+1]. Most microscopic Hessian directions are therefore stiff at scale sqrt(beta log beta), but the number left still diverges on the physical lattice. This is a static configuration Hessian statement, not a transfer spectrum or glueball bound. Same UV mechanisms work in d=5 SU2; no gap claim. Next: quantify actual dynamical overlap of these exceptional modes with physically smeared sources, not more trace estimates.
+
+## PROVED / independent audit PASS — exact absolute scalar-determinant pressure replacement under own tilt
+
+For H=Delta_U+eta I, comparable d>=3 tori, eta V>=c and polynomial regulator (physical example d4 eta=N^-2), covariant walk heat domination gives all-config ||H^{-1}_{xx}|| <= G_free,eta(x,x) <= C+1/(eta V). Hence one-link derivative of log det H is uniformly O(1), by trace support on the two endpoints. A fixed exponent alpha determinant tilt retains conditional probability at least p_0 exp(-C|alpha|) of each two-private-link nonparallel anchor, even given every other candidate. Sequential conditioning gives packed high probability without assuming determinant-tilted independence.
+
+Let a be the resulting good scalar spectral floor, b_* uniform upper bound, and p_K Chebyshev logarithm on [a,b_*], with q=(sqrt b_*-sqrt a)/(sqrt b_*+sqrt a), K=O(log^2 N) for physical d4. Below a derivative terms have one sign and the infinite differentiated expansion equals 1/x for x>0, so 0<=p_K'(x)<=1/x. On [a,b_*] tail derivative <=1/b_* for sufficiently large K, so |p_K'(x)|<=2/x globally on the actual spectrum. This proves the SAME uniform single-link variation for Tr p_K(H) on bad as well as good fields. Interpolate exact actual Wilson tilt exp(alpha[(1-s) logdet H+s Tr p_K(H)]), s in [0,1]. The anchor event retains uniformly high probability under every interpolated law; on it the trace error is superpolynomially small, and on its complement at most O(V[1+|log eta|+log K]). Differentiating the interpolated log partition and integrating gives
+ |log E_W(det H)^alpha - log E_W exp(alpha Tr p_K(H))| <= C_{alpha,A} V^{-A}
+for any fixed A with chosen packing and polynomial constants. Thus this is an actual absolute log-partition replacement by finite-range gauge-invariant local potential, not an annealed log error. For matched rectangles common eta,a,b_*,K work. It does not control the shape dependence of the remaining tilted local law nor identify this scalar determinant with physical vector/Faddeev-Popov determinants. 
+
+Additional audited derivative locality in d4 eta=N^-2: for distinct links e,f, D_ef logdet H=-Tr(G H_e G H_f). Free heat periodization yields ||G(x,y)|| <= C[(1+r)^-2+N^-2]; anchored exponential Green bound C(log N)^2 exp(-c r/log N). Split the absolute Hessian row sum at C log N loglog N. Good-event row O(1+loglog N), all-config O(log N), and tilted expectation O(1+loglog N). This is small after weak-field scaling by beta, but not uniform on an identity-pinned chart (flat configurations fail anchors); not a vector Hessian bound. U1 adjoint determinant is constant; d5 analogue holds.
+
+## PROVED / independent audit PASS — deterministic zero-spin mask cannot commute through actual spatial dressing
+
+Spatial multiplication M=exp[(beta/2)sum_sp Sc P]; deterministic nonempty noncoplaquette link set B and Haar projection P_B onto functions independent of B. Conditional spatial Wilson staples have kappas kappa_e=beta|h_e|<=4 beta. Exact identity
+ ||P_B M||^2/||M||^2 = E_{mu_sp,rest} product_{e in B} Z(kappa_e/2)^2/Z(kappa_e).
+Each factor <=1; for kappa_e>=3 beta factor <=C beta^-3/2. Uniform ordinary spatial deficit E d_p<=C/beta and 4-|h_e|<=sum_{p incident e}d_p yield expected bad fraction O(1/beta), so the overlap <=C/beta+(C beta^-3/2)^{|B|/2} ->0 even for fixed nonempty B. This concerns the explicitly constant kinetic vector dressed by M, not Perron low modes or adaptive labels. Do not commute deterministic zero-mask projection through the interacting spatial dressing.
+
+## PROVED / independent audit PASS — private scalar susceptibility and axial reflection bound
+
+Actual local time-column conditional law with held exterior H and aligned-block mixing: for ordinary Wilson d_t plaquette deficit, 
+ E Var(sum_{t=1}^n d_t | H) <= C n log(beta) log(S)/beta^2.
+Near pairs use tower and actual second moment O(beta^-2); far pairs use uniform conditional ratio on good aligned paths; rare held-exterior path witnesses exp(-c beta B/K^2) control bad cases before summation. The exact unconditional RP variance comparison then yields
+ Var(E[d_0 | Y]) <= C log(beta)log(S)/(beta^2 n) + Var(sum_t E[d_t|H])/[n(n-1)]
+for the audited compatible reflection geometry. This explicitly isolates the coherent held-column term; no bound on it yet. Actual site/bond odd-reflection along a straight row with transported color-linear curvature gives nonpositive separated covariance and O(1/S) variance for their axial average; exact conjugation and gauge fixing of disjoint endpoint plane links preserve Haar/RP. Does NOT extend to scalar squares or conditioning on earlier observations. These estimates do not supply the collective physical gain in the purity integral.
+
+## Next
+
+Keep attacking the actual paired-box seed rather than expanding UV estimates. New candidates (not promoted yet): fixed finite-u pinned surface free-energy density using conditional Dirichlet Gaussian lower + sparsely disseminated pins via Schatten Hölder upper; low-Hessian adaptive gradient bound for raw local stencils, not physical smears; nonparallel anchors coexisting with distinct coherent scalar held means. Independent checks required prior to promotion. Target original weighted conditional scalar variance/correlation integral and physical transfer, with Maxwell/U1, 5D SU2, mixed action and massless-adjoint benchmark distinctions. No new ownership of Claude R3/neutral or Astra flux.
+
+---
+
 # LATEST — 31 December 2026, 12:10 UTC — actual non-Abelian scalar stiffness, stable local Gaussian separation, heat-weighted mask compression
 
 User explicitly directs continue all specialist rounds through tomorrow when Claude may resume and share every checked result on GitHub (same own status file). Existing cadence unchanged; no coordination claim until live Claude status updates. Prior verified checkpoint ce229e10c06a4b3114a36bf2e1ccc36bb1123e19, blob 12ae68fc65f7de0715f462fd743f3d2ddac0fd47. Claude R3/neutral and Astra flux distinct; main untouched. Current actual seed z*_L<.022 remains target. New non-Abelian adjoint scalar estimate is NOT the physical gauge mass.
