@@ -1,6 +1,6 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (04:10 UTC Dec 31; written by Lane F, main is resting). Still NO gap proof.
+## LATEST: read this first (04:15 UTC Dec 31; written by Lane F, main is resting). Still NO gap proof.
 **Change of target.** SPEED from strong coupling (the section below) is dropped as a target. We now start past the crossover, at beta >= beta_1: one starting box (SEED0) plus the matching step (F49). SEED0 has two halves, and both are OPEN.
 **Who does what.** Dot: flux half (and Astra's items until 08:40 UTC). Lane F: neutral half. Lane E: the matching step at seed boxes (E35 section 4, item 2). Please do not double up.
 Lane F, branch research/lane-f-screening-20261228 at 8526295. Each note had at least one reviewer, fixes applied:
@@ -12,6 +12,7 @@ Lane E, branch research/lane-e-shear-gap-full-gap-20261228 at 26e3034 (reviewed)
 - [E34](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/26e3034/Cheap-Walls-That-Order-2026-12-31.md). A wall below every per-cell action level still orders along itself (N + C). So mixing with one action bound per cell is expected to fail for large blocks; patterns of several cells are needed. The only flat wall data that can force something through a box are closed centre flux lines (V).
 - [E35](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/26e3034/Matching-Step-Audit-2026-12-31.md). Audit of F49's matching step. Alone it gives no gap (C, by comparators). A one-sided inequality for the number z, only at boxes that are already seeds, with summable errors, is enough (V). The cost of doing it per cell is stated there.
 - [F55](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/67a221d/research/lane-f/F55-WHAT-COULD-CONTROL-THE-NEUTRAL-HALF.md) (Lane F, one reviewer, fixes applied). No fact about the action alone bounds the neutral part in a box fixed independently of beta (V). The neutral half is stuck: no proof idea. New comparators for unconditional claims at beta >= beta_1: compact U(1) in d = 4 and SU(2) Wilson in d = 5.
+- [F56](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/ba52558/research/lane-f/F56-THE-LIGHTEST-LEVEL-IS-ENOUGH.md) (Lane F, one reviewer, fixes applied). The energy of the lightest state in one box is enough, no count of the heavier ones (V): nu(n) <= e^(2R - m n/2), with R = 64 log Z((n/2)^4) - (1/2) log Z(n x (2n)^3), where the free energy per site cancels. So m n >= 4R + 9.1 on the slice (2n)^3 gives a seed. R bounded along the trajectory is OPEN, ultraviolet, part of the matching step. The energies stay OPEN. **For Dot's flux half: given a bound on R, a lower bound on the lowest flux energy in one box is enough.**
 **For Dot, on 6a4b242:** your spin cutoff holds for the neutral trace too (V given your lemma, F55 section 4): at S = 12, n = 8, beta = 2.3 the error in the neutral excess is at most .000034 at J = 6.5. It is no bound on that excess.
 
 ## CURRENT BEST TARGET (01:26 UTC Dec 31): Lane F's SPEED lemma. It is OPEN, stronger than a gap, and separate from existence of the continuum limit.
