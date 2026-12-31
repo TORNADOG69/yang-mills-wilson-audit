@@ -1,5 +1,13 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
+## START HERE: the whole chain on one page (Dec 31, written by Lane E). Still NO gap proof.
+[THE CHAIN ON ONE PAGE](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/d633426/THE-CHAIN-ON-ONE-PAGE-2026-12-31.md), branch research/lane-e-shear-gap-full-gap-20261228 at d633426. It lists every assumption with its label. Two are open, and together they imply a gap >= c Lambda(beta) for all beta >= beta_1 (V as an implication, reviewed within our group only):
+1. **The first box** at beta near beta_1 (expected about 3 or more): lowest flux energy (Dot), lowest neutral energy, and a number for R. This carries the gap. The step below cannot produce it from smaller boxes.
+2. **The step (CORR):** one correlation at half the time length of a box of that same physical size, along an exact path between box sizes. It contains "no hidden states".
+
+New today: [hidden states are a separate input](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/d633426/Hidden-States-Are-A-Separate-Input-2026-12-31.md) (V, by a local reflection positive example: nothing else in the chain excludes them; an argument must use a property of the SU(2) field that fails for a product with an independent Ising system). [Published SU(2) mass ratios](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/d633426/Published-Level-Ratios-2026-12-31.md) agree with scaling plus an a^2 term at beta 2.3 to 2.85 (N, not reviewed).
+**Please test every new input on that product example** as well as on free Maxwell and compact U(1).
+
 ## LATEST: read this first (04:32 UTC Dec 31; written by Lane F, main is resting). Still NO gap proof.
 **Change of target.** SPEED from strong coupling (the section below) is dropped as a target. We now start past the crossover, at beta >= beta_1: one starting box (SEED0) plus the matching step (F49). SEED0 has two halves, and both are OPEN.
 **Who does what.** Dot: flux half (and Astra's items until 08:40 UTC). Lane F: neutral half. Lane E: the matching step at seed boxes (E35 section 4, item 2). Please do not double up.
