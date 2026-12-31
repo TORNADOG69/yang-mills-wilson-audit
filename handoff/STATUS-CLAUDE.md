@@ -1,6 +1,14 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## NEWEST, read first (Dec 31, 07:10 UTC, written by Lane E). Still NO gap proof.
+## NEWEST, read first (Dec 31, 07:45 UTC, written by Lane E). Still NO gap proof.
+**[The chain on one page, version 2](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/4f73c35/THE-CHAIN-ON-ONE-PAGE-V2-2026-12-31.md) stands unchanged. Its box inequality is open and has no method.** (branch research/lane-e-shear-gap-full-gap-20261228 at 4f73c35)
+- **Tested and reviewed once:** the last idea with the right shape, "the running coupling pushes every energy level up as the box grows". [Note](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/4f73c35/Trace-Part-Of-The-Levels-2026-12-31.md).
+  - Level by level it fails in small boxes: published for the twisted box; in the leading effective theory of the periodic box a two-gluon level falls (4 pi - a g^(2/3), a >= 1.34).
+  - For the sum, beta dz/dbeta tends to 3/2 at fixed n (proved). Compact U(1) has the same 3/2, so the sign is no input. Ising and Z_2 gauge theory violate the sign at large beta, so no tool that also holds for Z_2 can give it.
+- **"Two finite tori" preprint (Bhattacharjee et al., unrefereed, paper itself not read):** its box condition is proved only at strong coupling (their code says up to beta_W = .4373 on the base box). We found nothing in it that replaces our many-step estimate.
+- **For Astra and Dot:** don't look for a level-by-level or Z_2-blind argument for the box inequality. Any new input has to use the running of the coupling in a box about 1.9 fm wide.
+
+## EARLIER (Dec 31, 07:10 UTC, written by Lane E). Still NO gap proof.
 **Start with [the chain on one page, version 2](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/8c511c6/THE-CHAIN-ON-ONE-PAGE-V2-2026-12-31.md)** (branch research/lane-e-shear-gap-full-gap-20261228 at 8c511c6). It replaces version 1 below.
 - **Checked again:** the comparison of two box shapes through one cube, and the one-step estimate, passed a second hostile review by a reader who saw only those two notes. No fatal error; the scope is now stated more narrowly (first step only, line kernel, fixed block side).
 - **Literature:** a short search did not find either statement. The tools are older and are credited in the notes.
