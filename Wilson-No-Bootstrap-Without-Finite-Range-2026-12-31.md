@@ -1,0 +1,39 @@
+# E30: does "every large box is forgotten" improve itself into a gap? (Dec 31)
+Labels: V proved here; C conditional, expectation or cited from memory; N numeric. **Not a gap proof.** Refereed once, fixes applied. rho, eta_k as in E29. Third form: rho(L, L/2) <= eps < 1/16 for all L >= L_0.
+
+**Verdict.**
+1. **No bootstrap from general principles (V).** There is a translation invariant, reflection positive, mixing lattice field in 4D that satisfies the third form, and even the uniform margin form, with eps as small as we like; all correlations of its local functions are of order t^{-10} or smaller; and it has NO gap. Unlike Wilson's, its observed field has no finite-range weight.
+2. **For finite-range weights, which is the Wilson case: undecided.** No proof and no counterexample. The one use of finite range I know (E29's nesting) gives powers only as it stands.
+3. **I have no one-scale criterion.** Section 4 states one that would suffice, what the natural route to it lacks, and the scale at which it would be tested.
+
+## 1. The example (V)
+phi = massless Gaussian lattice scalar on Z^4 (nearest-neighbour action), psi = (nabla_1)^n phi with a SPATIAL lattice derivative, xi = independent white noise. Observed field: **X = psi + sqrt(lambda) xi**, functions of X only.
+**Proposition 1.** For n >= 4 and lambda large:
+(a) X is translation invariant, reflection positive in time and mixing. (It singles out direction 1. arctan X_x generates the same functions, so a bounded field does equally well.)
+(b) rho(A,B) <= (C_n/lambda) d^{2-2n} for ALL sets A, B at distance d >= 1, of any size and shape. So eps is as small as we like in every form of E29.
+(c) <X_0 X_t> ~ c t^{-2n-2}, c > 0: no gap. For local f, g of fixed support |Cov(f, g_t)| <= C t^{-2n-2}|f||g|, faster than t^{-8} for n >= 4. For functions of a whole slice the rate is only t^{-(2n-1)}.
+(d) Even the single-site block gap holds: Var f <= K sum_x E Var_x f with K <= 1 + 4^{n-1}/lambda.
+Proof. (a) (phi, xi) is reflection positive and X_x uses one time slice only, so functions of X in a half-space are functions of (phi, xi) there. The covariance tends to 0. (b) For Gaussian fields rho is the largest correlation of linear functions (Kolmogorov-Rozanov). The covariance of X is lambda 1 + K, K >= 0, |K(x)| <= C (1+|x|)^{-2n-2}. So |sum f_x g_y K(x-y)| <= |f||g| sum_{|x| >= d}|K(x)| (Schur), and the variances are at least lambda|f|^2, lambda|g|^2. (c) K in the time direction is (2n)! c' t^{-2n-2} plus smaller lattice terms; local functions by (b)'s argument. (d) On linear functions sum_x (1-E_x) acts as Q/Q_00, Q = precision matrix, with lowest value >= lambda/(lambda + 4^{n-1}). On the m-th chaos E_x is P_x^{tensor m} <= P_x tensor 1 ... tensor 1, so the sum is at least the same number. []
+**No finite-range weight:** Q in Fourier space is D/(lambda D + N), D = sum s_i, N = s_1^n, s_i = 4 sin^2(k_i/2), not a trigonometric polynomial. X is a Gibbs field with weak pair couplings that have a power tail.
+**Why E28 and E29 are not contradicted.** They use the finite range of the observed field's weight: E28 so that local updates stay local; E29 so that the norm in the physical space is the L2 norm on one slice, which turns rho <= eps into |T^d| <= eps, and for the nesting.
+**What this teaches.** Reflection positivity, clustering, and forgetting numbers below eps d^{-p} for all sets, with eps and p fixed as we like in advance, do not give a gap. A proof from forgetting numbers must use something X lacks; finite range on gauge-invariant functions is the obvious candidate.
+**For blocking arguments:** after blocking the effective weight is in general not of finite range. A criterion checked on blocked fields must then also control the tails; without that, Proposition 1 shows the criterion alone does not give a gap. It does not show that blocked Wilson fields behave like X.
+
+## 2. Why the known step stops at powers
+E29: the forecast |E[z|G_n]| is at most prod eta_k |z|. With eta_k <= eps this is a power, and nothing in the argument makes eta_{k+1} smaller than eta_k. Free Maxwell is a finite-range case with eta_k tending to a constant: 1/4 for balls, at least 1/4 and below 1 for cubes. So an improvement eta_{k+1} <= F(eta_k), F(x) < x, can hold only for x below that constant. If there is a finite-range theory whose lowest operator is the stress tensor (C), the same holds with its constant: 1/16 for balls, at least 1/16 for cubes. For SU(2) with two adjoint flavours masslessness is a HYPOTHESIS, and its fermions leave no finite-range positive weight for the links.
+
+## 3. A theorem for a whole class must be quantitative (V)
+**Proposition 2.** Take a class of reflection positive fields with finite-range local specifications, all of range <= R, closed under countable independent products (a product of countably many compact fields is one field per site). Gap = spectral gap of the transfer operator on all physical states. The third form with (eps, L_0) implies a gap for every member iff there is m_0(eps, L_0) > 0 bounding all their gaps from below.
+Proof. The maximal correlation of an independent product is the supremum over the factors (tensorisation; Witsenhausen, Csaki-Fischer). If members X_j satisfied the form with gaps m_j -> 0, their product would satisfy it, and its gap is inf m_j = 0. []
+So a counterexample can be sought among GAPPED finite-range models: long correlation length, yet small forgetting numbers at all scales between L_0 and that length. This does not restrict a proof that uses SU(2) Wilson measures only.
+
+## 4. What one physical scale would need
+**(ONE)** There is eps* > 0, depending only on the class, such that for every field of the class, every L above the range and every eps <= eps*: rho(L, L/2) <= eps implies rho(2L, L) <= C eps^2, with C eps* < 1.
+Then rho(L_0, L_0/2) <= eps* at ONE size gives rho(2^k L_0, 2^{k-1} L_0) <= C^{-1}(C eps*)^{2^k}: exponential decay and a gap of order ln(1/(C eps*))/L_0. **(ONE) is not proved.** eps* must lie below Maxwell's constant for cubes.
+- **Missing step on the route I see:** cut the margin of the box of side 2L into pieces of side L. The forecast across one piece has to be controlled with the neighbouring pieces FROZEN. rho averages over them and does not see them. A bound for frozen neighbours, uniform over good ones plus return from bad ones, is the screening note's (S)+(M).
+- **Known criteria (from memory except the arXiv numbers).** Dobrushin-Shlosman, Martinelli-Olivieri: one size, uniform in ALL exteriors. Simon-Lieb and Aizenman-Simon (ferromagnets): one box with one free boundary condition, by correlation inequalities; none of that type is known for SU(2) gauge fields. Knabe (order 1/n), Gosset-Mozgunov (n^{-2}, 1512.00088), Lemm-Mozgunov (n^{-3/2}, with boundary, 1801.08915), stated in one and two dimensions for frustration-free systems; for a heat bath the local gap is taken with every exterior. Dobrushin-Pechersky: good exteriors plus return, as in F36. **Without correlation inequalities I know no criterion with exteriors only averaged.** Nothing here is claimed as new.
+- **Scale (C):** if the lightest state dominates, rho(L, L/2) is about e^{-mL/2}, below 1/16 only for L >= about 5.5/m, a lower estimate of the size needed. With m about 1.6 GeV: inner box .7 fm, outer 1.4 fm, side 6 in 12 at beta 2.4. The margin is then .35 fm, where the lightest state need not dominate, and Wilson loops on the collar could need more (E28).
+- **Simulations cannot confirm it:** trial codes give lower bounds on rho, so they can only refute rho <= eps.
+
+## 5. Status
+Third form for Wilson SU(2): not known. Its implication to a gap: false without finite range, open with it. The shared node of both routes stays the block gap; (S)+(M) at one size is the only finite-size test with good exteriors that we have. Next, if wanted: (ONE) in two dimensions first, or a finite-range family as in section 3.
