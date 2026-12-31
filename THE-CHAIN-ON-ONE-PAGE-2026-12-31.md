@@ -1,4 +1,5 @@
 # E40. The chain on one page: what is proved, what is assumed, what would follow
+**Replaced on Dec 31 by [version 2](THE-CHAIN-ON-ONE-PAGE-V2-2026-12-31.md).**
 (Dec 31) **Not a proof of a mass gap.** Two assumptions are open. V = proved in the note named, each read by at least one hostile referee within our own group, no outside check. N = numerical. C = expected. OPEN = no proof known to us.
 
 ## Setting
