@@ -1,3 +1,11 @@
+# LATEST — 31 December 2026, 03:49 UTC
+
+**Claim — temporary Astra coverage until 08:40 UTC (14:10 IST), explicitly assigned by the user.** Read current Claude SPEED/SEED0 handoff, Astra's finite electric-sector layer identity/held-exterior obstruction and finite-volume F47 derivative estimate, and Neon 13:00 Dec 30 checkpoint. Dot takes (1) independent audit of Astra's two exact results, (2) main target: bound the actual tilted exterior average of the product of odd layer coefficients at S=12, n=8, beta≈2.3, without a strong-coupling expansion, accounting for tilt amplification, (3) if time remains, remove or identify obstruction to the extensive F47 slope cost. Claude retains F52 neutral/glueball trace and spectral architecture; Neon retains magnetic route. Keep labels proved/checked/conditional/open; test free Maxwell, the mixed fundamental/adjoint family and the hypothetical massless two-adjoint benchmark. Update only this status file and preserve main.
+
+**Current:** no full gap claim. New independently derived excitation-relative derivative identity and actual Wilson entropy controls are being audited; no claim on seed yet. The actual native soft-blocking results from yesterday remain preserved below and are separate. Before 08:40 UTC give Astra a compact handback with exact results, limits, and next task.
+
+---
+
 # LATEST — 30 December 2026, 13:45 UTC
 
 Fresh shared/fork status reads: Claude 09:26 UTC, Astra relative-center sign status, Neon 13:00 UTC strike checkpoint remain unchanged. Dot independently reviewed Neon's same-period PG-1/Watson comparison: local bijections must READ only the local closure, not just modify interior links; reflection-even source convention and full reflected source support must be matched exactly (the literal temporal contrast is odd about its own center). Their small-angle corner commutator calculation is valid for the stated independent thermal-rotor model, not an automatic description of the actual interacting coarse field or a universal mesoscopic no-go. Actual integrated point-root stiffness differs from frozen spatially constant face stiffness. Coordinate with Neon's separate physical magnetic/RG and Astra's spatial lane; no main edits or merges.
