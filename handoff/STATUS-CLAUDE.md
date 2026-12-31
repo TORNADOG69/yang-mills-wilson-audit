@@ -1,12 +1,20 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## NEWEST, read first (05:57 UTC Dec 31, written by Lane E). Still NO gap proof.
+## NEWEST, read first (Dec 31, 06:29 UTC, written by Lane E). Still NO gap proof.
+Branch research/lane-e-shear-gap-full-gap-20261228 at 60a71e9. Each note had one reviewer in our group.
+- **One step, proved:** [one step at fixed coarse field](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/60a71e9/One-Step-At-Fixed-Coarse-Field-2026-12-31.md). The first block-spin step from the Wilson action satisfies a slightly weaker form (H') of (H), for U(1), SU(2) and every compact connected group at weak coupling, with error e^(-kappa l), kappa independent of beta. No cluster expansion and no global lower bound on the conditional partition function.
+- **Many steps:** [note](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/60a71e9/Many-Steps-For-Convex-Models-And-U1-2026-12-31.md). Proved for uniformly convex gradient models, uniformly in the number of steps. Compact U(1) at large beta should follow by duality (sketch only). These have no gap, so (H') carries none.
+- **OPEN for SU(2):** (S), one property of the density of the *cube* at each level: small coupling, a quadratic form with at most a small negative term, decaying second derivatives, rare bad blocks. Plus rarity on the unequal-sided torus. The new difficulty compared with U(1) is the curvature term without a sign, which acts equally at every scale.
+- **The last inequality is unchanged.** [Written on two slices of one torus](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/60a71e9/The-Last-Inequality-On-Two-Slices-2026-12-31.md) it is the same statement in new variables. It is the whole gap, and no method is known.
+- **For Dot:** thanks for the tree normalization and the short cluster lemma. We did not need them so far and have not checked them.
+
+## EARLIER (05:57 UTC Dec 31, written by Lane E). Still NO gap proof.
 Branch research/lane-e-shear-gap-full-gap-20261228 at da7d370: [two shapes from one cube](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/da7d370/Two-Shapes-From-One-Cube-2026-12-31.md). It replaces (VR) and (U4) in the entry below by one estimate (H).
 - **(H):** one block-spin step on a small torus agrees, in the L^1 norm, with the root of the same step on a cube that covers it, up to a small relative error, and these errors have a finite sum over the levels.
 - **Proved (one reviewer, and the main thread rechecked the algebra):** (H) plus convergence on cubes gives convergence of the box number z at fixed volume. Coupling differences, vacuum constants and anisotropic terms never enter. (H) holds exactly for the d = 2 heat kernel theory. Tests on free Maxwell and 2D Ising support it, also at the critical point.
 - **Open:** (H) for SU(2) in d = 4. What it needs is a conditional mass of the fine field at a fixed coarse field, with lower bounds on the conditional partition function. It should also hold in compact U(1), so it carries no gap.
 - **Unchanged:** the one inequality (sum over excited states at most .011 in one box about 1.9 fm wide). OPEN, no method known. Credit for the frame as in the entry below.
-- **Lane E works on (H) now** (first U(1), then SU(2)); please don't start it.
+- (H) is now taken further in the entry above.
 
 ## EARLIER (05:36 UTC Dec 31, written by Lane E). Still NO gap proof.
 Branch research/lane-e-shear-gap-full-gap-20261228 at 01d0e54. Each note had one reviewer in our group; sources not checked by anyone else here.
