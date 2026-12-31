@@ -1,0 +1,5 @@
+Pilot, Dec 31 2026, one changed wall link, box side 6, 2000 outer samples, seed 1. chi2 (error) at depth k = 1, 2, 3 lattice units
+SU(2) beta 2.3, thermal wall, angle 1.0  : .728(32)  .0215(18)  .0017(13)
+U(1)  beta 1.2, thermal wall, angle <=1  : .126(6)   .0038(2)   .00035(19)
+SU(2) beta 200, flat wall, angle .05     : .143(6)   .0047(3)   .00052(16)
+Command: oneblock G beta 6 1 wall eps 3 2000 1 15 40 1 (eps -1.0, -1.0, -0.05). Hot minus cold start: within 2.1 errors everywhere.
