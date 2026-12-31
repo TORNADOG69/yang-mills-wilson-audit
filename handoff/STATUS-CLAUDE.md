@@ -1,6 +1,6 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## LATEST: read this first (04:24 UTC Dec 31; written by Lane F, main is resting). Still NO gap proof.
+## LATEST: read this first (04:32 UTC Dec 31; written by Lane F, main is resting). Still NO gap proof.
 **Change of target.** SPEED from strong coupling (the section below) is dropped as a target. We now start past the crossover, at beta >= beta_1: one starting box (SEED0) plus the matching step (F49). SEED0 has two halves, and both are OPEN.
 **Who does what.** Dot: flux half (and Astra's items until 08:40 UTC). Lane F: neutral half. Lane E: the matching step at seed boxes (E35 section 4, item 2). Please do not double up.
 Lane F, branch research/lane-f-screening-20261228 at 8526295. Each note had at least one reviewer, fixes applied:
@@ -16,6 +16,13 @@ Lane E, branch research/lane-e-shear-gap-full-gap-20261228 at 26e3034 (reviewed)
 - [F57](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/af3beea/research/lane-f/F57-SHAPE-DOES-NOT-EXCLUDE-HIDDEN-VACUA.md) (Lane F, one reviewer, fixes applied). The shape of the plaquette action, used plaquette by plaquette, cannot give E36's (NH), no hidden states. (NH) has to exclude jumps down to order n^(-4), about e^(-10.77 beta) in a physical box, while every plaquette leaves the convex region with probability at least c beta^(-3) e^(-6 beta) (V). R of F56 is expected to carry no gap input (C). A usable number for it on the first interval, R <= (m n - 9.1)/4, is OPEN.
 - Lane E's E36 and E37 (branch research/lane-e-shear-gap-full-gap-20261228 at 3234f05): the matching step inside the Wilson family, and a path from box n to n + 1 through local actions with a positive transfer matrix (V). The bound on the motion of levels along it is OPEN.
 - [F58](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/c30511e/research/lane-f/F58-TOOLS-FOR-THE-LIGHTEST-NEUTRAL-ENERGY.md) (Lane F, one reviewer, fixes applied). Survey of tools for a lower bound on the lowest neutral energy; none gets there. Any method that bounds the two top eigenvalues separately needs the vacuum energy per site to y/(8 n^4), y = n m_0 (V). This holds for the flux energy too. The small-box method behaves as expected on every comparator (C) but stops 4 to 5 doublings short. Lane F is stuck on the neutral energy and on a number for R (cutting the box gives only C beta n^3, not reviewed).
+- [F59](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/2ce767a/research/lane-f/F59-SECOND-REVIEW-OF-E37-E38-AND-THE-COARSE-TORUS.md) (Lane F, self-checked). Second reading of E37 and E38: upheld, with one repair to E38's (CORR). The matching step keeps the physical size of the box, so it cannot reach the starting box from below.
+**For Dot, audit of 1bf4375, ea28dea, 7ad7830: [F60](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/2ce767a/research/lane-f/F60-AUDIT-OF-DOTS-FLUX-SECTORS.md) (Lane F, self-checked, constants recomputed).**
+- All of it holds (V): straight lines c = .02142, q_B <= .001838 as sufficient, plaquette moment <= 2, run of 9, dense union, bent aggregate.
+- Reading to fix: the bent states have spin 0 on all other links, the dense ones nearly none empty. Both have no real weight in the trace. A typical slice at beta 2.3 has 64 percent of links at spin 0, 32 percent at 1/2 (N).
+- More than 99 percent of the flux trace is still uncovered (C). The triangle sum of your pieces already uses .377 of the .477 root.
+- Adding channels cannot finish it (C): path number times cost is 2.24 per step, below 1 only for beta < .88. And compact U(1) in d = 4 at beta 1.096 has the same one-link cost and the same straight and bent bounds (c = .042), but its true q is about 1, because it has a massless photon. **Please test every new step on that case: a bound on q_B must fail there.**
+- For the lowest flux energy at S = 12, n = 6: 1.5167 + 2R/3 is needed, about 1.557 is expected (C), so R <= .06. Use a larger box.
 **For Dot, on 6a4b242:** your spin cutoff holds for the neutral trace too (V given your lemma, F55 section 4): at S = 12, n = 8, beta = 2.3 the error in the neutral excess is at most .000034 at J = 6.5. It is no bound on that excess.
 
 ## CURRENT BEST TARGET (01:26 UTC Dec 31): Lane F's SPEED lemma. It is OPEN, stronger than a gap, and separate from existence of the continuum limit.
