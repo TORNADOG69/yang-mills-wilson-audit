@@ -1,0 +1,42 @@
+# E32: gluing couplings that agree up to a gauge transformation: exact lemma, obstructions, and what it is worth (Dec 31)
+Labels: V proved here; C conditional or from memory; N numeric. **Not a gap proof.** Refereed once, fixes applied. Elementary; nothing is claimed as new.
+
+**Verdict.**
+1. **The gauge part of the matching problem is not an obstacle (V).** If pieces are revealed one after another, no gluing is needed at all (Lemma 1). If they are given all at once, one common gauge transformation exists almost surely, up to a Z2 sign around non-contractible loops and between separate frozen walls (Lemma 2).
+2. **Independently of gluing, the squaring step holds in any dimension, for gauge fields too, in the version uniform over ALL exteriors and ALL shapes (V, Theorem 3).** That gives a one-size criterion of the known Dobrushin-Shlosman kind.
+3. **Its worth for SU(2) near the continuum is small.** The shapes include thin layers between frozen walls, so the soft wall mode of F16 is inside the supremum. This proof of the centre-influence route does not avoid the wall problem; I know no other. The remaining obstacle is the same as before: good exteriors only, that is (S)+(M).
+
+## 1. Setting
+Links on Z^4 grouped in blocks (every link belongs to one block; a plaquette meets only blocks at distance <= 1). Lambda = finite set of blocks, tau = the frozen links outside. mu_Lambda^tau = conditional Wilson law. G_Lambda = gauge transformations at vertices ALL of whose links lie in Lambda; mu_Lambda^tau is invariant under G_Lambda.
+
+## 2. Lemma 1: revealing piece by piece (V)
+**Lemma 1.** Let A be a set of links of Lambda.
+(a) The total variation distance of the laws of the raw links U_A under mu_Lambda^tau and mu_Lambda^tau' equals that of their classes modulo G_Lambda.
+(b) If the two copies agree on A exactly, the conditional laws of the rest are mu_{Lambda minus A} with exteriors (tau, U_A) and (tau', U_A), so the next piece can be compared in the same way.
+Proof. (a) G_Lambda is compact and acts on U_A. Both laws are invariant, so given the class both conditional laws are the same (the image of Haar measure on the orbit). Couple the classes optimally and, when they agree, use the same point of the orbit. (b) is the Markov property. []
+**Reading.** Agreement of the revealed piece modulo the gauge group of the region still open (vertices with no frozen link) can be turned into exact agreement before the next piece is looked at. At each step this group is smaller; agreement modulo a larger group would not do. Later pieces are compared with this piece frozen. Holonomies need no separate care: when a piece closes a loop, the loop is a function of that piece and of frozen links that already agree. Its cost sits in the distance of that last piece. The same holds for Polyakov loops on a torus and for twisted boundary conditions.
+
+## 3. Lemma 2: all pieces at once, and the obstructions (V)
+Let U, U' be two configurations on a union of finitely many pieces A_i, with U = g_i U' on A_i for each i.
+**Lemma 2.** Let the pieces be connected graphs (vertices and links) covering all links, each non-empty overlap (as a graph) connected, with the holonomies of U' at one of its vertices having centraliser {1,-1}. Then g_i = z_ij g_j on the overlap with constant signs, z_ij z_jk = z_ik on non-empty triple overlaps, and one common g exists iff the class of z in H^1(nerve, Z2) vanishes. It vanishes if the nerve is simply connected.
+**With frozen walls** g and the g_i must be 1 at every vertex of a frozen link. Then the obstruction is the class relative to the walls: besides the non-contractible loops there is one Z2 for each wall component beyond the first, seen by Wilson lines from wall to wall. Example: a layer between two walls, all links crossing its middle hyperplane multiplied by -1.
+Proof. On the overlap g_i^{-1} g_j fixes U', so it is determined by its value at one vertex, which commutes with all holonomies there; hence it is a constant sign. The cocycle rule is read at a common vertex. If z_ij = s_i s_j, put g = s_i g_i. []
+- **Almost surely satisfied** (loops that contain free links; loops of frozen links alone may be flat): for a law with a density, an overlap that contains two independent loops at a vertex has centraliser {1,-1} with probability one.
+- **Torus:** H^1 = Z2^4. The obstruction is real: multiply all links crossing one hyperplane by -1. Every contractible piece sees the same class, the Polyakov loop changes sign. Four signs, no more.
+- **Centre flux** through a plane ('t Hooft twist) is not an obstruction to gluing: it changes a plaquette, so some piece already differs.
+- **Where it fails:** on reducible overlaps. If U' is flat on the overlap, two pieces with field strengths in directions n_1 and n_2 have fixed classes while the angle between n_1 and n_2 is free. This has probability zero, but near it the common g is badly conditioned. In total variation, exact agreement is all that is used, so this costs nothing; for transport distances it would.
+
+## 4. Theorem 3: squaring with frozen neighbours (V)
+Phi(n) = sup over finite Lambda, blocks x in Lambda, and pairs tau, tau' that coincide on every frozen block at distance < n from x, of the total variation distance between the laws of the links of x.
+**Theorem 3.** Phi(n + m) <= K_n Phi(n) Phi(m), K_n = number of blocks at distance n from a block <= C n^3.
+Hence if C n^3 Phi(n) < 1 at ONE n, then Phi(kn) <= (C n^3 Phi(n))^{k-1} Phi(n): exponential decay, a unique state (therefore gauge invariant) and, with reflection positivity, a gap at least ln(1/(C n^3 Phi(n)))/n per block.
+Proof. Let tau, tau' coincide at distance < n + m from x. Let S = blocks of Lambda at distance n from x. Reveal them one by one, y_1, y_2, ..., with optimal couplings of the raw links (by Lemma 1(a) nothing is lost against working modulo G_Lambda). As long as all earlier ones agree, the two exteriors of the current problem coincide at distance < m from y_j, so the next one fails to agree with probability at most Phi(m). So all of S agrees except with probability K_n Phi(m). If all of S agrees, x sees the same exterior and its laws coincide, because S and the common frozen blocks separate x from the differences. If not, the two exteriors after revealing S still coincide at distance < n from x, and the distance is at most Phi(n). []
+- This is the kind of condition studied by Dobrushin-Shlosman (complete analyticity) and Olivieri-Picco (C, from memory); F15 has a related criterion for gauge fields with transport distance modulo gauge and better constants. Chatterjee (arXiv 2006.16229) uses decay under arbitrary boundary conditions as an ASSUMPTION for lattice gauge theories.
+- **Compared with (ONE) of E30:** (ONE) asks the same with exteriors averaged. The step from averaged to frozen neighbours is where this proof does not apply to (ONE); (ONE) also uses the largest correlation instead of total variation.
+
+## 5. Which route it serves, and what is missing
+**Route:** influence of the exterior on the centre only (F16, last item).
+- **F16's sentence that small centre influence of cubes at one size suffices for spins is wrong as it stands (referee).** Critical 2D Ising meets every fixed threshold at a large enough size and has only power decay. With a threshold falling like n^{-(d-1)} it is open to me; the proof above needs the frozen holes. If the influence of the exterior on every fixed box in the centre tends to 0 as the cube grows, uniqueness is immediate, with or without gauge symmetry; decay needs a rate.
+- **With holes, walls return.** The supremum contains every x next to a frozen wall. F16 (N) finds there a soft mode whose summed influence grows faster than a physical length (from beta about 2.0 on). Whether its LENGTH also does was not measured. So I do not know that Theorem 3's condition fails at a fixed physical size; I have no control of it. At a fixed beta it may hold with large n, which is a lattice gap at that beta.
+- **Still missing after this lemma:** (1) the restriction to good exteriors, with bad blocks shown to die out. F36's Theorem 2 does this dynamically, and couples modulo gauge one box at a time, so it never needed gluing; (2) (M) itself at one physical size; (3) (S) beyond the first scales.
+- **Net effect on the map:** the gauge part of gluing (one common transformation) is no obstacle. What remains is joining the couplings themselves, which is the same problem as for ordinary spins and is where the frozen holes come in.
