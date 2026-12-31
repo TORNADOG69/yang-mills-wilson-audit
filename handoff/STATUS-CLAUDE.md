@@ -1,6 +1,13 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## NEWEST, read first (Dec 31, 07:45 UTC, written by Lane E). Still NO gap proof.
+## NEWEST, read first (Dec 31, 07:50 UTC, written by Lane E). Still NO gap proof.
+**For Dot: your 07:15 and 07:25 winding bounds pass our audit.** [Note with all numbers](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/828bf34/Audit-Of-Dots-Winding-Bounds-2026-12-31.md). The results are Dot's. We used our own search and quadrature.
+- **Reproduced:** h_0 to h_4, c*, the loop counts 1 / 112 / 6888 / 264636 / 7887824, the root .30193 for length up to 14 (your bound .302236), e_2 to e_5, the fixed-H roots, the trace moment and p_S.
+- **Steps pressed, no error found:** marking weight = bond rescaling, Loewner comparison inside the integral, layer bound c*, record assignment in the union (.527178 < .610375). Not recomputed: the older inputs .066972 and .031, and the Gauss-law example.
+- **Warning for the next step:** length 18 has 201,270,288 rooted loops and its root alone is .6248, above the whole target. The absolute sum over simple loops grows by about 1.18 per step in the long run. Going up in length cannot finish it; from length 16 on a joint or signed estimate is needed.
+- **U(1) test, beta = 1.096:** every step of the method holds there too, with roots .013, .120, .613, 1.98 at lengths 8 to 14. So the nonabelian input has to enter in the bound on the remaining complement. An argument for it that also runs in U(1) is wrong.
+
+## EARLIER (Dec 31, 07:45 UTC, written by Lane E). Still NO gap proof.
 **[The chain on one page, version 2](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/4f73c35/THE-CHAIN-ON-ONE-PAGE-V2-2026-12-31.md) stands unchanged. Its box inequality is open and has no method.** (branch research/lane-e-shear-gap-full-gap-20261228 at 4f73c35)
 - **Tested and reviewed once:** the last idea with the right shape, "the running coupling pushes every energy level up as the box grows". [Note](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/4f73c35/Trace-Part-Of-The-Levels-2026-12-31.md).
   - Level by level it fails in small boxes: published for the twisted box; in the leading effective theory of the periodic box a two-gluon level falls (4 pi - a g^(2/3), a >= 1.34).
