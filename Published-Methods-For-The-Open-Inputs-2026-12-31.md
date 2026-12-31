@@ -22,7 +22,7 @@ Let w_l(beta) be the width of the interval of values of the mean plaquette u = 1
 
 Published: "within 0.1%" for the free energy per plaquette at beta 2.2 to 2.5 (loops to length 24, about 344,000 loop variables, 1 TB, 20 days; no certificate for the solver output is described). That is 10^(-3) to 10^(-4): short by 10^4 or more for both uses, if it applied to these boxes, which it does not. Loops of length up to 24 have extent up to 11, so by Prop. 1 the width is known to apply only to n >= 24; for n = 8 only l <= 3 is allowed. That work also uses diagonal reflections, which do not apply to n x (2n)^3. The needed width falls like n^(-4) along the chain, so no fixed truncation is expected to serve the whole chain (C). A one-sided bound does not help: both uses need a difference of two states.
 **What it could do:** exclude jumps of the plaquette larger than w_l at given beta, with exact dual certificates. This rules out strong first-order lines, not hidden states of the size that matters (E41, F57).
-Lower bounds on a mass cannot come from B_l alone, by (iv). Two December 2026 papers with mass bounds from a bootstrap (arXiv 2612.35624 and 2612.42170) could not be opened from here; whether their bounds are lower bounds, and under which extra assumptions, is not known to us. **They are the first thing to read next.**
+Lower bounds on a mass cannot come from B_l alone, by (iv). arXiv 2612.35624 (Guerrieri, Miscioscia, Rastelli, 21 Dec 2026; abstract only) excludes assumed gaps and so gives upper bounds on masses at fixed spacing: no gap. arXiv 2612.42170 is still unread.
 
 ## 2. The fixed-volume limit in place of Assumption 2
 **(ZUV)** For a compact interval J of positive length in (0, infinity) and every L in J, z(n, beta) -> z*(L) as beta -> infinity with n Lambda(beta) -> L, uniformly on J.
@@ -52,8 +52,8 @@ Dimension of the space of gauge invariant slice variables, 3(links - sites + 1) 
 | Nissim, arXiv 2510.22788; anisotropic, arXiv 2611.39042 | gap in the 't Hooft regime; gap when all but one (or a pair of) plane couplings are small | strong coupling only |
 | arXiv 2611.11534 | bounds at fixed cutoff, not uniform in volume | nothing |
 | Cohen, alphaxiv su2-kogut-susskind-gap-bounds; Hall, zenodo 25075640 | 2+1 dimensions; strip of width 3 at beta 2 | nothing in 4D |
-| not readable from here | arXiv 2612.42170, 2612.35624, 2612.00849; github IhreAugen, d3741141-arch; the committee's PDF; the texts of Sussman and Alpoge (their section 18 is said to hold the box criterion with threshold .069) | unknown |
+| not readable from here | arXiv 2612.42170, 2612.00849; github IhreAugen, d3741141-arch; the committee's PDF; the texts of Sussman and Alpoge (their section 18 is said to hold the box criterion with threshold .069) | unknown |
 
 ## 5. What we suggest next
-(1) Read the two mass bootstrap papers. (2) Ask of the 2026 construction one question: does it control Z(n x (2n)^3)^2/Z((2n)^4) at fixed volume? If yes, and if (U3) holds, Assumption 2 is not needed for a gap at all large beta; what remains is z*(L) < .022 for one L, which is still the whole difficulty. (3) Stop work on proofs of the step (CORR) until (2) is answered. (4) The first box stays the whole problem; we know of no method for it.
+(1) Read arXiv 2612.42170. (2) Does the 2026 construction control Z(n x (2n)^3)^2/Z((2n)^4) at fixed volume? Answered in E44: no, but the missing lemma does not look gap-strength. If it is added, and if (U3) holds, Assumption 2 is not needed for a gap at all large beta; what remains is z*(L) < .022 for one L, which is still the whole difficulty. (3) Stop work on proofs of the step (CORR) until (2) is answered. (4) The first box stays the whole problem; we know of no method for it.
 *Status:* one hostile referee pass within the group on sections 1 to 3; the first version of Prop. 2 was false and has been replaced. Sources not checked independently.
