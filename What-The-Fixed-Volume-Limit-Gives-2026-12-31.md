@@ -14,6 +14,7 @@
 5. **The missing lemma looks laborious but not gap-strength (C, heuristic; points to check: constants per torus, uniformity in s).** It is expected to hold in gapless theories as well. The gap stays entirely in the number z*.
 
 ## The lemma that would have to be added
+(Shorter form, E47: one estimate for one block-spin step, with data from a cube only, replaces (VR), and (U4) is not needed.)
 Units: level-0 spacing = 1, a_N = 1/D_N. L an integer, 4 | L, large enough for the construction's side conditions. Shapes A = L x (2L)^3 and B = (2L)^4, refined to spacing a_N. sigma^S_N = the field-independent constant of the level-0 action on shape S, Q^S_N = the level-0 density without it. beta_N(s) = the bare coupling the construction assigns to B for the level-0 coupling beta-bar + w s.
 **Lemma (VR), to be proved.** For |s| <= s_0, uniformly in s:
  (a) for both shapes S = A, B, started from the same bare coupling beta_N(s), the construction runs with couplings in their bands, and at every fixed level m the density without its constant and the one-step logarithm w^S_m (next section) converge as N -> infinity, uniformly in |s| <= s_0; at level 0 the integrals of Q^A and Q^B are bounded below by a positive constant uniformly in s and N (for B at the tuned coupling this is in the source; uniformity in s is part of the lemma);
