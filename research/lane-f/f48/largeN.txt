@@ -1,0 +1,29 @@
+infinite volume, d=2: mass, beta, -dlog(m)/dbeta (limit 2 pi = 6.283)
+  m 3.00 beta 0.0456 rate 7.9508
+  m 2.00 beta 0.1101 rate 5.3965
+  m 1.50 beta 0.1660 rate 5.0142
+  m 1.00 beta 0.2466 rate 5.1195
+  m 0.70 beta 0.3144 rate 5.4095
+  m 0.50 beta 0.3751 rate 5.6820
+  m 0.30 beta 0.4625 rate 5.9818
+  m 0.20 beta 0.5294 rate 6.1204
+  m 0.10 beta 0.6415 rate 6.2308
+  m 0.05 beta 0.7524 rate 6.2673
+  m 0.02 beta 0.8984 rate 6.2801
+infinite volume, d=3: rate grows (critical point)
+  m 1.00 beta 0.1673 rate 11.712 rate*m 11.712
+  m 0.50 beta 0.2107 rate 23.015 rate*m 11.507
+  m 0.30 beta 0.2279 rate 39.165 rate*m 11.749
+  m 0.20 beta 0.2364 rate 59.770 rate*m 11.954
+torus, d=2, seed quantity: n, beta, zeta, w=log(1/zeta), rate -dw/dbeta / w
+  n 4 beta 0.2 zeta 3.16e-02 w 3.46 rate 6.11
+  n 8 beta 0.2 zeta 2.55e-04 w 8.28 rate 5.64
+  n 8 beta 0.3 zeta 1.06e-02 w 4.55 rate 6.40
+  n 16 beta 0.2 zeta 1.37e-08 w 18.10 rate 5.39
+  n 16 beta 0.3 zeta 3.37e-05 w 10.30 rate 5.98
+  n 16 beta 0.4 zeta 4.40e-03 w 5.43 rate 6.85
+  n 32 beta 0.4 zeta 5.90e-06 w 12.04 rate 6.41
+  n 32 beta 0.5 zeta 2.20e-03 w 6.12 rate 7.12
+  n 64 beta 0.5 zeta 1.44e-06 w 13.45 rate 6.69
+  n 64 beta 0.6 zeta 1.21e-03 w 6.72 rate 7.22
+  n 64 beta 0.7 zeta 4.17e-02 w 3.18 rate 7.72

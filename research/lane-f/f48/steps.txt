@@ -1,0 +1,10 @@
+n 4 b(n) 0.18361 
+n 8 b(n) 0.32694 step/(log2/2pi) 1.2992
+n 16 b(n) 0.44986 step/(log2/2pi) 1.1143
+n 32 b(n) 0.56441 step/(log2/2pi) 1.0384
+n 64 b(n) 0.67606 step/(log2/2pi) 1.0120
+n 128 b(n) 0.78678 step/(log2/2pi) 1.0036
+n 256 b(n) 0.89721 step/(log2/2pi) 1.0011
+beta 0.5 m 0.23929 A_s/m 2.536 A_t/m 3.532 sum 6.068 beta(A_t-A_s)/m 0.498
+beta 0.7 m 0.06940 A_s/m 2.771 A_t/m 3.485 sum 6.255 beta(A_t-A_s)/m 0.500
+beta 0.9 m 0.01980 A_s/m 2.862 A_t/m 3.418 sum 6.280 beta(A_t-A_s)/m 0.500

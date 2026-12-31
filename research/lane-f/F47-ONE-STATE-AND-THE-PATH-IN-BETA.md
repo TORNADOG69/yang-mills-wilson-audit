@@ -27,6 +27,7 @@ Write w = log(1/z).
 *Proof.* w' = -I_n/z >= -kappa w - C w^(1 - theta). So u = w^theta has u' >= -theta kappa u - theta C, and
  u(beta) >= e^(-theta A(beta)) u(beta_0) - C/kappa_0, as long as z <= .022. At beta_0 small the cluster expansion gives w(n, beta_0) >= m_0 n/2 for large n. So n = C' e^(A(beta)) keeps w >= log(1/.022) on all of [beta_0, beta] (the lower bound is decreasing in beta, so the condition z <= .022 is never lost on the way). Theorem B (i). []
 **Why the form z log(1/z).** z is about the total weight of the excited states, sum of e^(-n E). Its derivative is n times the thermal sum of dE/dbeta. If every state obeys |dE/dbeta| <= kappa E, then I_n/z is at most kappa times (n <E>), and n <E> = w + log 2 + entropy of the thermal excited state + O(z). The entropy is of order log w for a dilute gas of particles. So SPEED says: **no light state carries a larger plaquette excess, measured against the vacuum, than kappa times its energy.** (Michael's sum rule. The Dec 10 note has the first version of this speed limit, for single levels of the Hamiltonian; it also shows, given asymptotic scaling, that a rate uniform in log beta is impossible, which is why kappa here is per unit of beta.)
+**Not concluded:** existence of a continuum limit. "Physical units" means units of the two-loop Lambda(beta) (F48 section 3).
 **Expected true for SU(2) (C):** in the scaling region w = n m(beta) + logs and -d log m/dbeta -> 3 pi^2/11.
 
 ## 4. What SPEED excludes, and the comparators
