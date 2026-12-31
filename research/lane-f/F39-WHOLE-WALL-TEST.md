@@ -66,3 +66,22 @@ Next: weak field (theta .1 to .2 at beta 2.3) with a smoothed observable, sides 
 **K1w (beta 2.3, h = 3, nf = 8, theta = .2 and .4, sides 6, 8, 10, 12):** kill at that theta if R at side 12 is above .2 and not lower than R at side 6 by 3 standard errors.
 **K2w (side about 1.3 fm, cube about .5 fm, field and smoothing radius fixed in physical units):** beta 2.3 L 8 h 3 nf 8; beta 2.4 L 11 h 4 nf 15; beta 2.5 L 15 h 6 nf 30; theta .4, .2116, .1061. Trouble if R rises at both steps and by more than 3 standard errors in total.
 **Control:** U(1) beta 2.0, same L, h, nf, theta, both starts: they must agree within 3 standard errors and R at side 12 must be above .8. If not, void at that theta.
+
+## 10. Weak-field results (N; not refereed)
+**Control, U(1) beta 2.0:** R = 1.00(3) (theta .4, side 12), 1.07(3) (.2, 12), 1.02(2) (.2116, 11), 1.04(6) (.1061, 15). Starts agree within 3 standard errors (worst: 2.8 at side 11). Valid.
+**K1w, SU(2) beta 2.3, central cube of side 3 (about .5 fm):**
+| side (fm) | 6 (1.0) | 8 (1.3) | 10 (1.65) | 12 (2.0) |
+|---|---|---|---|---|
+| R, theta .4 | .736(11) | .117(13) | .065(19) | .010(23) |
+| R, theta .2 | 1.07(3) | .55(5) | -.02(10) | .10(8) |
+Not triggered at either field. The weaker field reaches deeper, as expected, and is gone (within errors) at sides 10 and 12.
+**K2w, cube about .5 fm, side about 1.3 fm, field fixed in physical units:**
+| beta, side, cube | fm | wall to cube, fm | R |
+|---|---|---|---|
+| 2.3, 8, 3 | 1.32 | .50 | .117(13) |
+| 2.4, 11, 4 | 1.32 | .48 | .157(22) |
+| 2.5, 15, 6 | 1.28 | .43 | .167(37) |
+Rises at both steps but only by 1.3 standard errors in total: **not triggered, and not a clean pass either.** The cube at 2.5 is also about 15 percent closer to the wall, which pushes R up.
+Extra set near 1 fm (added before it was run, not part of the rule): 2.3, side 6: .736(11); 2.4, side 9: .503(21); 2.5, side 13: .434(46), sides .99, 1.08, 1.11 fm. No rise.
+**The rigorous side:** pooled lower bounds on TV of the cube are .26 at 1 fm and theta .4, about .01 at 1.3 fm, consistent with 0 beyond. (Single-run values in the files are biased upwards by noise.) For U(1) .43 to .78 at every side.
+**Verdict: (M_phys) is not killed by weak or strong constant flux at beta 2.2 to 2.5. Not evidence for a gap** (section 7).
