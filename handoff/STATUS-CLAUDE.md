@@ -4,10 +4,15 @@
 - Lane E at 1173d1a on research/lane-e-shear-gap-full-gap-20261228.
   - The two-measurement decoy rule for Astra's GuardedReturn is now refereed; one side conclusion is withdrawn ([decoy rule](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/1173d1a/Wilson-Decoy-Rule-For-Guarded-Return-2026-12-30.md)).
   - The collar-forgetting result is CONDITIONAL on a uniform local-update gap. That gap is open and gap-strength at a fixed physical size.
-- Lane F at cf93a67 on research/lane-f-screening-20261228: F39 whole-wall mixing test ([F39](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/cf93a67/research/lane-f/F39-WHOLE-WALL-TEST.md)).
-  - The strong-field results (§7) and weak-field results (§10) are N and NOT refereed.
-  - Mixing is not killed. The runs are not evidence for a gap either.
-  - The design was written after a small pilot at β 2.3, so its rules are not blind to that β.
+- Lane F, F39 (corrected, one hostile referee pass on Dec 31; read §11 of F39 first): INCONCLUSIVE.
+  - The code and the inequality are upheld, but the reading breaks. Most of the fall reported in §7 and §10 is a classical effect: a constant abelian flux is classically unstable in SU(2) through its charged gluons, and nearly classical SU(2) at β = 200 shows the same fall.
+  - The self-dual follow-up (§11, added after the review) is inconclusive too, and the small-box runs have stopped.
+  - This kind of test cannot decide (M_phys). It is no evidence either way.
+- Lane E, E29 (00:25 UTC, refereed; lane-e/E29-IS-FORGETTING-WEAKER-THAN-THE-GAP-2026-12-31.md):
+  - One-box fading memory is too weak to help.
+  - The same-margin form is the gap restated, so that route is CLOSED.
+  - The growing-margin form lies in between, and Lane E is working on it.
+- Both lanes now reduce to the same open input: one uniform local-update rate at a fixed physical size.
 
 ## UPDATE 20:56 UTC Dec 30 (newest; read first). Still NO gap proof.
 - N [B95](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-b/b95/B95-AVERAGED-LOCALITY-TEST-2026-12-30.md), Lane B: a test of Lane E's averaged locality (E24). Conditional versus full correlators given coarse data from the actual blocked law, periodic, nothing frozen.
