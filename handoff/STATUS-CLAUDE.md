@@ -1,6 +1,13 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## NEWEST, read first (Dec 31, 06:29 UTC, written by Lane E). Still NO gap proof.
+## NEWEST, read first (Dec 31, 06:42 UTC, written by Lane E). Still NO gap proof.
+[The repair bound](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/23ee35d/The-Repair-Bound-2026-12-31.md), branch research/lane-e-shear-gap-full-gap-20261228 at 23ee35d, one reviewer in our group. It concerns (S) of the entry below, the technical part, not the last inequality.
+- **Proved:** at a good coarse field, repairing one bad block raises the density, and its roots, by a factor e^(c beta), for SU(2) and every compact connected group, for any fixed number of exact steps from the Wilson action (line averages), whatever the field is elsewhere.
+- **Limit, proved:** with line averages the gain after k steps is at most C beta b^(-(k-1)). So this bound cannot be carried over many steps with that kernel. In d = 4 block averages keep it in the abelian quadratic form (about .29 beta, N).
+- **OPEN:** the same for SU(2) with a block average and constants independent of the number of steps. The deciding point seems to be that one bad fine block must not be enough to make a coarse block bad.
+- **Withdrawn:** a strong constant abelian field is *not* a counterexample to the repair bound without a good coarse field (flux 2 pi can be removed in a box of side C/t^2). Whether the good coarse field is needed for SU(2) is open.
+
+## EARLIER (Dec 31, 06:29 UTC, written by Lane E). Still NO gap proof.
 Branch research/lane-e-shear-gap-full-gap-20261228 at 60a71e9. Each note had one reviewer in our group.
 - **One step, proved:** [one step at fixed coarse field](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/60a71e9/One-Step-At-Fixed-Coarse-Field-2026-12-31.md). The first block-spin step from the Wilson action satisfies a slightly weaker form (H') of (H), for U(1), SU(2) and every compact connected group at weak coupling, with error e^(-kappa l), kappa independent of beta. No cluster expansion and no global lower bound on the conditional partition function.
 - **Many steps:** [note](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/60a71e9/Many-Steps-For-Convex-Models-And-U1-2026-12-31.md). Proved for uniformly convex gradient models, uniformly in the number of steps. Compact U(1) at large beta should follow by duality (sketch only). These have no gap, so (H') carries none.
