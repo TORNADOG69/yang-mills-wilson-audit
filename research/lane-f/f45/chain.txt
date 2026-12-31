@@ -1,0 +1,17 @@
+k     1 averaged TV 9.931e-03  TV/eta*k^6 0.9931
+k     2 averaged TV 5.000e-03  TV/eta*k^6 32
+k     4 averaged TV 1.293e-03  TV/eta*k^6 529.7
+k     8 averaged TV 1.052e-04  TV/eta*k^6 2758
+k    16 averaged TV 3.899e-06  TV/eta*k^6 6541
+k    32 averaged TV 1.078e-07  TV/eta*k^6 1.157e+04
+k    64 averaged TV 2.305e-09  TV/eta*k^6 1.584e+04
+k   128 averaged TV 4.230e-11  TV/eta*k^6 1.861e+04
+k   256 averaged TV 7.170e-13  TV/eta*k^6 2.018e+04
+k   512 averaged TV 1.167e-14  TV/eta*k^6 2.103e+04
+k  1024 averaged TV 1.862e-16  TV/eta*k^6 2.146e+04
+k  2048 averaged TV 2.939e-18  TV/eta*k^6 2.169e+04
+k  4096 averaged TV 4.616e-20  TV/eta*k^6 2.18e+04
+k  8192 averaged TV 7.231e-22  TV/eta*k^6 2.185e+04
+pair chain, states 5 gap 6.25e-02 lowest eigenvalue -2.5e-16 largest change of the next-step law when one block is changed: 0.0e+00
+pair chain, states 7 gap 1.56e-02 lowest eigenvalue -4.0e-16 largest change of the next-step law when one block is changed: 0.0e+00
+pair chain, states 9 gap 3.91e-03 lowest eigenvalue -4.5e-16 largest change of the next-step law when one block is changed: 0.0e+00
