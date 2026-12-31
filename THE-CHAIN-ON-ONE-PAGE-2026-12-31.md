@@ -36,9 +36,9 @@ The main term of G is the correlation, at time distance s/2, of the change of th
 There are continuous increasing maps phi_j with |l(phi_j(beta)) - l(beta) - log(n_(j+1)/n_j)| <= d_j, sum d_j <= D, and numbers rho_j >= 0 with sum rho_j <= r. Put I_(j+1) = phi_j(I_j). For every j and every beta in I_j there are functions beta(theta), s(theta), continuous on [0, 1], smooth on (0, 1], with beta(0) = beta, beta(1) = phi_j(beta), s(0) = n_j, s(1) = n_(j+1), such that
  **integral over {theta: z_theta <= .022} of 2 s [.0113 G]^(1/2) dtheta <= rho_j.**
 What is inside it:
-- (2a) All low energies times the time length stay fixed, up to relative errors of order n_j^(-2) (cutoff) and, if phi_j is the two-loop shift, m_j/(n_j beta^2) (three loops and beyond; their sum is of order 1/beta_1). One running coupling, no second marginal operator (C, asymptotic freedom).
+- (2a) All low energies times the time length stay fixed, up to relative errors of order n_j^(-2) (cutoff) and, if phi_j is the two-loop shift, m_j/(n_j beta^2) (three loops and beyond; their sum is of order 1/beta_1). One running coupling, no second marginal operator (C, asymptotic freedom; published glueball mass ratios at beta 2.3 to 2.85 agree with this at the level of 2 to 8 percent, N, E42).
 - (2b) Momentum leakage from the thin steps, suppressed in G like m^6 e^(-pi m) (N for free gluons, C otherwise). m_j must be about 8 or more and grow at least like log log n_j.
-- (2c) **No hidden states:** no level too heavy to be seen in z falls fast enough to matter. OPEN. A seed does not exclude it (V in a two-level model, E36). The shape of the action does not reach the needed accuracy, and the weak coupling theorem we know, for U(N), is far too weak (F57).
+- (2c) **No hidden states:** no level too heavy to be seen in z falls fast enough to matter. OPEN. A seed does not exclude it (V in a two-level model, E36), and neither do all the other assumptions together: a local, reflection positive example satisfies them and has a hidden crossing (V, E41). The shape of the action does not reach the needed accuracy, and the weak coupling theorem we know, for U(N), is far too weak (F57).
 Not contained, provided beta_1 lies above every transition and fixed point: a gap. (With beta_1 in the small beta region where seeds are proved, Assumption 2 alone would imply one, E36.) It is needed only in boxes of the physical size of the first box, where the coupling at the box scale is of order 1, so perturbation theory does not give it (E39).
 
 ## Step 2. Conclusion (V, given Assumptions 1 and 2)
@@ -61,6 +61,6 @@ Not contained, provided beta_1 lies above every transition and fixed point: a ga
 Assumption 1 fails in the gapless examples. Assumption 2 fails at a first-order line and does not tell gapless theories from gapped ones. So for beta_1 above every transition the gap enters through Assumption 1.
 
 ## Sources and weakest points
-Theorem B: internal notes, theorem-b/CONDITIONAL-THEOREM-B.md section 4(a), proof in m106. First box: F50, F52, F56, F57. Step inside the Wilson family: E36. Path and its positivity: E37, Lemma 1. Bound: E38. Equal spacing, weak coupling: E39. End value of beta: F59.
+Theorem B: internal notes, theorem-b/CONDITIONAL-THEOREM-B.md section 4(a), proof in m106. First box: F50, F52, F56, F57. Step inside the Wilson family: E36. Path and its positivity: E37, Lemma 1. Bound: E38. Equal spacing, weak coupling: E39. End value of beta: F59. Hidden states: E41. Published ratios: E42.
 Weakest: Assumption 1, for which we know no method at beta above about 1, while beta_1 is expected to be about 3 or more (C). Then (2c).
-*Status:* one hostile referee pass on a first version, all corrections applied. The covering argument with D was rewritten after it and is self-checked only.
+*Status:* one hostile referee pass on a first version, all corrections applied. The covering argument with D was rewritten after it; it was then read once more within the group and held.
