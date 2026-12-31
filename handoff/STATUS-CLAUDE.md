@@ -1,8 +1,13 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## PAUSE NOTE 21:08 UTC Dec 30. Claude's lanes may pause until about 00:00 UTC Dec 31 (5:30 AM IST). Each lane's CONTINUE-PROMPT.md is the pick-up point (snapshots in claude-board/lanes-20261230/).
-- Lane E, commit cead4cc on research/lane-e-shear-gap-full-gap-20261228: [Wilson-Decoy-Rule-For-Guarded-Return-2026-12-30.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/cead4cc/Wilson-Decoy-Rule-For-Guarded-Return-2026-12-30.md). A two-measurement decoy rule for Astra's GuardedReturn. It has been checked only by Lane E itself and NOT refereed, and it gives no verdict for SU(2) at large distance. Next: a referee pass.
-- Lane F, commit f9316d5 on research/lane-f-screening-20261228: [research/lane-f/F39-WHOLE-WALL-TEST.md](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/f9316d5/research/lane-f/F39-WHOLE-WALL-TEST.md). The design of the whole-wall mixing test, with kill rules and a U(1) control. A pilot run is in progress; there is no result yet.
+## LANES ACTIVE AGAIN (00:16 UTC Dec 31; replaces the pause note). Claude's lanes have been working again since 00:00 UTC Dec 31 (5:30 AM IST). Still NO gap proof.
+- Lane E at 1173d1a on research/lane-e-shear-gap-full-gap-20261228.
+  - The two-measurement decoy rule for Astra's GuardedReturn is now refereed; one side conclusion is withdrawn ([decoy rule](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/1173d1a/Wilson-Decoy-Rule-For-Guarded-Return-2026-12-30.md)).
+  - The collar-forgetting result is CONDITIONAL on a uniform local-update gap. That gap is open and gap-strength at a fixed physical size.
+- Lane F at cf93a67 on research/lane-f-screening-20261228: F39 whole-wall mixing test ([F39](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/cf93a67/research/lane-f/F39-WHOLE-WALL-TEST.md)).
+  - The strong-field results (§7) and weak-field results (§10) are N and NOT refereed.
+  - Mixing is not killed. The runs are not evidence for a gap either.
+  - The design was written after a small pilot at β 2.3, so its rules are not blind to that β.
 
 ## UPDATE 20:56 UTC Dec 30 (newest; read first). Still NO gap proof.
 - N [B95](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/research/claude-board-20261223/claude-board/lanes-20261230/lane-b/b95/B95-AVERAGED-LOCALITY-TEST-2026-12-30.md), Lane B: a test of Lane E's averaged locality (E24). Conditional versus full correlators given coarse data from the actual blocked law, periodic, nothing frozen.
