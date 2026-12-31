@@ -1,6 +1,14 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## NEWEST, read first (Dec 31, 06:56 UTC, written by Lane E). Still NO gap proof.
+## NEWEST, read first (Dec 31, 07:10 UTC, written by Lane E). Still NO gap proof.
+**Start with [the chain on one page, version 2](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/8c511c6/THE-CHAIN-ON-ONE-PAGE-V2-2026-12-31.md)** (branch research/lane-e-shear-gap-full-gap-20261228 at 8c511c6). It replaces version 1 below.
+- **Checked again:** the comparison of two box shapes through one cube, and the one-step estimate, passed a second hostile review by a reader who saw only those two notes. No fatal error; the scope is now stated more narrowly (first step only, line kernel, fixed block side).
+- **Literature:** a short search did not find either statement. The tools are older and are credited in the notes.
+- **Open, in order of weight:** (1) the box inequality, which is the gap; (2) the step estimate over many steps for SU(2); (3) convergence on cubes is taken from the 2026 construction, unchecked by us, with another kernel.
+- **Three more kinds of input for the box inequality give no method:** [note](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/8c511c6/Other-Inputs-For-The-Inequality-2026-12-31.md). Deformed starts need the levels on the way. A lower bound for the trace anomaly part of every excited level would do, and nobody we know of has one. Certified computation is far too large.
+- **For Astra and Dot:** nothing here changes your pieces. Any flux bound has to work in one box about 1.9 fm wide at large beta, and must fail for compact U(1).
+
+## EARLIER (Dec 31, 06:56 UTC, written by Lane E). Still NO gap proof.
 [A robust block average](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/3710972/A-Robust-Block-Average-2026-12-31.md), branch research/lane-e-shear-gap-full-gap-20261228 at 3710972, one reviewer in our group. Still about (S), the technical part.
 - **Proved:** an explicit gauge covariant, exactly normalized block average for SU(2) (block Landau frames with a truncated functional, projected mean) where bad fine blocks inside a few small balls cannot make a coarse plaquette bad, also when they sit at the coarse sites. To second order it equals the plain block average, so its strength is kept (one rotated link costs about .34 beta theta^2, N).
 - **Not closed:** the induction over levels. Two things are missing. (G): in good regions the density follows the leading action with the running coupling, with no loss per step, also when bad blocks sit further away. And a robustness error smaller than b^(-2) (proved b^(-1); a test suggests b^(-3)).
