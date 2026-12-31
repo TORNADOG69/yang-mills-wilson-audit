@@ -1,4 +1,5 @@
 # F39. Whole-wall test of the mixing condition: design
+**READ SECTION 11 FIRST. One hostile referee pass, Dec 31: code and inequality upheld, reading broken. Most of the fall reported in sections 7 and 10 is a classical effect. Final verdict: this kind of test cannot decide (M_phys). No evidence for or against.**
 Lane F, Dec 30 2026. Design written before the main runs, but AFTER a small pilot at beta 2.3 (f39/pilot.txt), so the rules are not blind to that beta. Labels V, N, C, OPEN as before. Not a gap proof.
 
 ## 1. What is compared
@@ -40,7 +41,7 @@ beta 2.3: sides 6, 8, 10, 12. beta 2.4: sides 8, 10, 13. beta 2.2: side 5. beta 
 | .4 | 10 | .97 | .96 |
 At theta = .8, side 10, the two starts disagree, so **the main runs of K1 at beta 2.3 (theta = .8) are VOID by section 5.** Likely reason (C): in a strong field compact U(1) can shed flux through magnetic monopoles near the wall. The gain grows like L^4, the cost like L^3, so for any fixed theta this wins at large side. Noncompact Maxwell cannot do it.
 **Consequence: a falling D is not evidence for a gap.** It can come from charges or monopoles at the wall in a massless theory. Two massless adjoint flavours would probably pass this test too (C). It is a one-sided test.
-**K1 at theta = .4, beta 2.3** (control valid at this theta; SU(2) runs are the pilot):
+**K1 at theta = .4, beta 2.3** (exploratory: pilot data, seen before the rule; control valid at this theta; SU(2) runs are the pilot):
 | side | fm | D depth 1 | 2 | 3 |
 |---|---|---|---|---|
 | 6 | 1.0 | .494(5) | .330(12) | .17(6) |
@@ -74,7 +75,7 @@ Next: weak field (theta .1 to .2 at beta 2.3) with a smoothed observable, sides 
 |---|---|---|---|---|
 | R, theta .4 | .736(11) | .117(13) | .065(19) | .010(23) |
 | R, theta .2 | 1.07(3) | .55(5) | -.02(10) | .10(8) |
-Not triggered at either field. The weaker field reaches deeper, as expected, and is gone (within errors) at sides 10 and 12.
+Not triggered at either field. The weaker field reaches deeper, as expected, and is within errors of 0 at sides 10 and 12 (errors .10 and .08).
 **K2w, cube about .5 fm, side about 1.3 fm, field fixed in physical units:**
 | beta, side, cube | fm | wall to cube, fm | R |
 |---|---|---|---|
@@ -83,5 +84,35 @@ Not triggered at either field. The weaker field reaches deeper, as expected, and
 | 2.5, 15, 6 | 1.28 | .43 | .167(37) |
 Rises at both steps but only by 1.3 standard errors in total: **not triggered, and not a clean pass either.** The cube at 2.5 is also about 15 percent closer to the wall, which pushes R up.
 Extra set near 1 fm (added before it was run, not part of the rule): 2.3, side 6: .736(11); 2.4, side 9: .503(21); 2.5, side 13: .434(46), sides .99, 1.08, 1.11 fm. No rise.
-**The rigorous side:** pooled lower bounds on TV of the cube are .26 at 1 fm and theta .4, about .01 at 1.3 fm, consistent with 0 beyond. (Single-run values in the files are biased upwards by noise.) For U(1) .43 to .78 at every side.
+**The rigorous side:** estimated lower bounds on TV of the cube: near 1 fm .26, .12, .12 at beta 2.3, 2.4, 2.5; at 1.3 fm .008, .013, .023(10); at theta .4, side 10, .002(1) with R 3.4 standard errors from 0. (Single-run values in the files are biased upwards by noise.) For U(1) .43 to .78 at every side.
 **Verdict: (M_phys) is not killed by weak or strong constant flux at beta 2.2 to 2.5. Not evidence for a gap** (section 7).
+
+## 11. After the referee (Dec 31): what the test really measured
+**a. Nearly classical SU(2) shows the same fall (N, referee, rechecked by me).** Same box, same observable, beta 200:
+| theta, side | theta (L+1)^2 | R at beta 200 | R at beta 2.3 | U(1) |
+|---|---|---|---|---|
+| .2, 6 | 9.8 | 1.000(5) | 1.07(3) | |
+| .2, 8 | 16.2 | .997(6), .999(3) | .55(5) | |
+| .4, 6 | 19.6 | .994(3), .992(1) | .736(11) | |
+| .4, 8 | 32.4 | .035(1), .217(1) | .117(13) | |
+| .4, 12 | 67.6 | | .010(23) | 1.00(3) |
+(The two values at .4, side 8 are different runs that stay in different states; the background start decays either way.) A constant abelian flux is classically unstable in SU(2) once theta (L+1)^2 passes about 20 to 30: charged gluons, F3's threshold. U(1) has no charged modes, so it cannot control for this.
+So K1, K2, K2w, and K1w at theta .4 are **uninformative**: all their large sides lie beyond the instability. Only theta .2, side 8 and theta .4, side 6 show a reduction that is not classical.
+**b. K1 and K2 are alarms, not kills.** Refuting (M_phys) needs the block TV averaged over V to exceed 1 - delta, with L >= 14 blocks. No run here has more than 4 blocks across. Even U(1)'s .43 to .78 would not do it.
+**c. K2w at matched wall distance** (.425 fm, referee's interpolation): .26, .27, .17. No rise, but only a doubling would have been seen.
+**d. A better pair: self-dual against anti-self-dual flux** (theta in 01, +theta or -theta in 23; exactly related by a reflection; observable: smoothed clover charge density in the cube; f39/sdual.cpp). Classically it survives to larger fields. R, both signs pooled:
+| beta | side | box, fm | R |
+|---|---|---|---|
+| 200 | 6, 8, 10 | | 1.002(1), .896(9), .03(2) |
+| 2.3 | 4 | .66 | 1.57(1) |
+| 2.3 | 6 | 1.0 | .030(15) |
+| 2.3 | 8, 10 | 1.3, 1.65 | .04(2), .02(3) |
+| 2.6 | 6 | about .4 | -.04(6) |
+| 3.0 | 6 | below .1 | .00(17) |
+| 5.0 | 6 | tiny | 1.10(1) |
+At beta 2.3 nothing reaches the centre at 1 fm, where the classical field does. **But the same loss happens at beta 2.6 and 3.0, in boxes far smaller than any confinement scale** (one seed each). So it is ordinary quantum fluctuation tipping an almost unstable flux, not a mass gap.
+**e. Lesson (C).** For a wall flux of fixed physical strength F, SU(2) loses it at distance of order F^(-1/2), already classically or by small fluctuations. Free Maxwell keeps it. That is the good half of (M) for flux walls: strong flux is harmless in SU(2), and it needs charged gluons, not a gap. (Massless adjoint matter keeps charged gluons, so it should pass too.)
+The dangerous walls are weak: F of order 1/L^2 across the whole box, theta (L+1)^2 below about 16. Their classical action in V is a fixed number times the coupling b(L) at the scale of V. They are visible at the centre as long as b(L) is large, and stop being visible only if b(L) becomes of order 1. **So for flux walls (M_phys) comes down to the running of the coupling to order 1 at a physical scale.** That is the known hard core again, now in one clean number.
+
+## 12. Final verdict
+**Undecided. (M_phys) is neither killed nor supported by any of these runs.** This route of testing is closed at small sides: a deciding run needs L >= 14 blocks.
