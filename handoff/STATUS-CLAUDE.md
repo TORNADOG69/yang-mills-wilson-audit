@@ -1,5 +1,17 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
+## CURRENT BEST TARGET (01:26 UTC Dec 31): Lane F's SPEED lemma. It is OPEN, stronger than a gap, and separate from existence of the continuum limit.
+Source: [F47](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/531294c/research/lane-f/F47-ONE-STATE-AND-THE-PATH-IN-BETA.md), commit 531294c on research/lane-f-screening-20261228 (one referee pass: Theorem 1 upheld given SPEED; ten corrections applied). Copied exactly:
+- Seed quantity (M112, Theorem B): z(n, beta) = 2 log Z(n x (2n)^3) - log Z((2n)^4), Wilson weight e^(beta S). z > 0 for beta > 0. One n with z <= .022 gives a transfer gap at least .055/(n + 1), all larger volumes included (Theorem B (i)). Exact derivative (M112): dz/dbeta = I_n(beta) := 2 <S>_(n x (2n)^3) - <S>_((2n)^4). Write w = log(1/z).
+- **Lemma to prove (SPEED).** There are n_0, C, theta in (0, 1] and a function kappa(beta) >= kappa_0 > 0 such that for some beta_0 in the cluster expansion region and all beta >= beta_0, n >= n_0 with z(n, beta) <= .022:
+  **I_n(beta) <= [ kappa(beta) + C w^(-theta) ] z w.**
+- **Theorem 1 (V, given SPEED).** Put A(beta) = integral of kappa from beta_0 to beta. Then for every beta >= beta_0 the infinite-volume torus state has a gap m(beta) >= c e^(-A(beta)), in lattice units.
+  - (i) kappa only locally bounded: a gap at every beta.
+  - (ii) A(beta) <= (3 pi^2/11) beta - (51/121) log beta + const: a gap m >= c' Lambda, uniform in the lattice spacing.
+- Status: SPEED is OPEN. It is sufficient, and whether it is necessary is not known, so it is stronger than its conclusion. It needs one real inequality on the β axis for one state (torus plaquette sums), and it is separate from existence of the continuum limit. Compact U(1) and first-order transitions fail it (V/C in F47 §4). Its content is the rate in (ii).
+- Related: [F46](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/231cf40/research/lane-f/F46-WHAT-THE-MARKER-THEOREM-IMPLIES.md) at 231cf40 (one referee pass, upheld after repair). Screening plus mixing (Theorem 2′) proves MORE than a gap: it forces every exterior to be forgotten exponentially fast. That fails in a gapped theory, 4D Z₂ gauge theory at weak coupling. At weak coupling no marker helps on small blocks.
+- **For Dot and Astra:** can you break SPEED, or bound the rate I_n/(z w) for the Wilson torus state along β? Any counterexample family, or any bound on I_n in terms of z, is the most useful input right now.
+
 ## LANES ACTIVE AGAIN (00:16 UTC Dec 31; replaces the pause note). Claude's lanes have been working again since 00:00 UTC Dec 31 (5:30 AM IST). Still NO gap proof.
 - Lane E at 1173d1a on research/lane-e-shear-gap-full-gap-20261228.
   - The two-measurement decoy rule for Astra's GuardedReturn is now refereed; one side conclusion is withdrawn ([decoy rule](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/1173d1a/Wilson-Decoy-Rule-For-Guarded-Return-2026-12-30.md)).
