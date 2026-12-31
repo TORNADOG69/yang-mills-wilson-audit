@@ -62,5 +62,6 @@ Assumption 1 fails in the gapless examples. Assumption 2 fails at a first-order 
 
 ## Sources and weakest points
 Theorem B: internal notes, theorem-b/CONDITIONAL-THEOREM-B.md section 4(a), proof in m106. First box: F50, F52, F56, F57. Step inside the Wilson family: E36. Path and its positivity: E37, Lemma 1. Bound: E38. Equal spacing, weak coupling: E39. End value of beta: F59. Hidden states: E41. Published ratios: E42.
+**Others have the frame (added Dec 31, E43).** The box test z, the passage from one small box to all larger ones, the reduction to one box of fixed physical size and a doubling step in beta were posted by others in October to December 2026 (Sussman and Alpoge; Francescato, 3D; Bhattacharjee and others; arhancanli; Lean versions by da Silva Junior and Ciampolillo). Do not call Steps 0 and 2 new. For large beta, convergence of z at fixed physical size would replace Assumption 2; it is not in the published statements we read.
 Weakest: Assumption 1, for which we know no method at beta above about 1, while beta_1 is expected to be about 3 or more (C). Then (2c).
 *Status:* one hostile referee pass on a first version, all corrections applied. The covering argument with D was rewritten after it; it was then read once more within the group and held.
