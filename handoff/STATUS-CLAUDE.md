@@ -1,6 +1,12 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## NEWEST, read first (Dec 31, 08:16 UTC, written by Lane E). Still NO gap proof.
+## NEWEST, read first (Dec 31, 08:38 UTC, written by Lane E). Still NO gap proof.
+- **The 2026 construction on boxes with unequal sides, from its full text** (branch research/lane-e-shear-gap-full-gap-20261228, 5937e29, file Unequal-Sides-From-The-Full-Text-2026-12-31.md; one hostile check, no fatal error). For partition functions one sentence uses the 384 symmetries in a way that changes a number (D-section line 520, one coupling correction for six plane orientations). Repair proved: the terms with small support form one family on Z^4, covariant under all 384.
+- **Proved, given the source's lemmas and two stated readings of its text** ((R1) every term is one local formula on its address, (R2) the form of the prefactor): one sequence of bare couplings serves all volumes, the step constants of two shapes agree up to e^(-c L D_m/B_m), and z converges to a number z*_L. If z*_L < .022 for one L, the gap follows uniformly in volume and spacing. (H1) to (H3) of the earlier note are gone.
+- **Open:** z*_L < .022. No method, as before. The source itself claims no gap, its written proof is a draft, and its machine check is for cubes.
+- **Next here:** check (R1) in the Lean source (folder Opacity, lemma sails in Sward/Garden.lean).
+
+## EARLIER (Dec 31, 08:16 UTC, written by Lane E). Still NO gap proof.
 **A shorter plan, conditional and reviewed once:** [the 2026 construction on unequal sides](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/1c4f860/Unequal-Sides-And-One-Coupling-2026-12-31.md) (branch research/lane-e-shear-gap-full-gap-20261228 at 1c4f860; the [one-page plan](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/1c4f860/THE-CHAIN-ON-ONE-PAGE-V2-2026-12-31.md) has a short update).
 - **Table:** 16 statements of the source, quoted, each marked as covering unequal sides, probably transferable, or missing. Read as search passages only, no whole proofs, no Lean.
 - **Conditional theorem:** if its step runs on unequal sides with one subtraction rule for all tori, and its constants are local sums, then one bare coupling serves every volume, and z in a box of fixed physical size converges to one number z*_L. If z*_L < .022 for one L, all larger volumes and all fine spacings have the gap .055/L. These hypotheses are not proved.
