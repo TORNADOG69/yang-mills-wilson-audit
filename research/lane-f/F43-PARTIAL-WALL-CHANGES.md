@@ -1,5 +1,5 @@
 # F43. Mixing when only part of the wall changes
-Lane F, Dec 31 2026. Labels V, C, OPEN. Not a gap proof. One hostile referee pass (with F41, F42): Propositions 1 and 2 upheld after repair; the first version's verdict ("the whole wall decides") was WRONG and is replaced. Good walls only (bad walls: Lane E).
+Lane F, Dec 31 2026. Labels V, C, OPEN. Not a gap proof. Two hostile referee passes (see the end). First pass: Propositions 1 and 2 upheld after repair; the first version's verdict ("the whole wall decides") was WRONG and is replaced. Good walls only (bad walls: Lane E).
 Setting of F36: V = L^4 blocks of side l, wall dV. **(M):** for good exteriors that differ on A, E #(disagreeing blocks) <= sum over b in A of k(b), sum over dV of k(b) <= (1 - delta) L^4. "Disagreeing" = outside the largest set of blocks on which ONE gauge transformation, equal to 1 on dV, makes the fields equal. b = 4/g^2 at the scale of a block. Lengths in blocks.
 
 ## 1. What a partial change adds to F40
