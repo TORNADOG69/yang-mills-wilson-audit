@@ -108,7 +108,7 @@ So K1, K2, K2w, and K1w at theta .4 are **uninformative**: all their large sides
 | 2.3 | 6 | 1.0 | .030(15) |
 | 2.3 | 8, 10 | 1.3, 1.65 | .04(2), .02(3) |
 | 2.6 | 6 | about .4 | -.04(6) |
-| 3.0 | 6 | below .1 | .00(17) |
+| 3.0 | 6 | about .1 | .00(17) |
 | 5.0 | 6 | tiny | 1.10(1) |
 At beta 2.3 nothing reaches the centre at 1 fm, where the classical field does. **But the same loss happens at beta 2.6 and 3.0, in boxes far smaller than any confinement scale** (one seed each). So it is ordinary quantum fluctuation tipping an almost unstable flux, not a mass gap.
 **e. Lesson (C).** For a wall flux of fixed physical strength F, SU(2) loses it at distance of order F^(-1/2), already classically or by small fluctuations. Free Maxwell keeps it. That is the good half of (M) for flux walls: strong flux is harmless in SU(2), and it needs charged gluons, not a gap. (Massless adjoint matter keeps charged gluons, so it should pass too.)
