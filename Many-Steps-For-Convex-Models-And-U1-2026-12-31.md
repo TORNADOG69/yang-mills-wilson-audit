@@ -51,4 +51,10 @@ S, M, K, lifts, g_j^S = rho_j^M(lift)^(1/K) as in E47. E_N^S and E_N^M are sums 
 | SU(2), d = 4 | open: (S) | expected |
 | SU(2), d = 5, beta large | (S) expected: the term in F is weaker at each larger scale | none expected at large beta |
 So (S) says that the coupling stays small down to level m. It says nothing about distances beyond the block of level m, where the gap is decided.
-*Status:* one hostile referee pass within the group (sections 1 to 3 hold; section 4 corrected), all corrections applied.
+## 6. Does the 2026 construction contain (S)? (C, from excerpts only)
+Read by code search in Armstrong's outline (scottnarmstrong/yang-mills-informalization); neither whole units nor the Lean text were read.
+- **Good fields, on cubes: apparently yes.** Proposition III.6.8 states that the Hessian in the directions left free at fixed coarse field is at least a positive constant ("vertical Hessian ... >= m/2"), with localized derivatives; its summary says uniformly in the volume. This is the Hessian of W in Proposition B, so what is needed there, and not (A1). Proposition III.9.3 and note III-9 give local, gauge invariant regular terms with a norm bound at every level.
+- **Bad blocks: not found.** The density is written with regular terms on healthy supports and "forced" terms near large plaquettes, with small norms. These are upper bounds. We found no statement that bad blocks are rare *given everything outside a neighbourhood*, for the density or its root. That is a bound on ratios, so it needs a lower bound for the density of a locally repaired field.
+- **Unequal sides: not found,** as in E47.
+So the missing part of (S) is: **for the cube's density at each level, repairing one bad block raises the density by a factor e^(c beta_j t^2), t the threshold, whatever the field is elsewhere.** OPEN. (Our wording; for the first step it is Lemma 3 of E48.)
+*Status:* one hostile referee pass within the group (sections 1 to 3 hold; section 4 corrected; section 6 added later, not refereed), all corrections applied.
