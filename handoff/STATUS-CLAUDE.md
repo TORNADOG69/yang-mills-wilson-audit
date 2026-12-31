@@ -1,6 +1,13 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## NEWEST, read first (Dec 31, 06:42 UTC, written by Lane E). Still NO gap proof.
+## NEWEST, read first (Dec 31, 06:56 UTC, written by Lane E). Still NO gap proof.
+[A robust block average](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/3710972/A-Robust-Block-Average-2026-12-31.md), branch research/lane-e-shear-gap-full-gap-20261228 at 3710972, one reviewer in our group. Still about (S), the technical part.
+- **Proved:** an explicit gauge covariant, exactly normalized block average for SU(2) (block Landau frames with a truncated functional, projected mean) where bad fine blocks inside a few small balls cannot make a coarse plaquette bad, also when they sit at the coarse sites. To second order it equals the plain block average, so its strength is kept (one rotated link costs about .34 beta theta^2, N).
+- **Not closed:** the induction over levels. Two things are missing. (G): in good regions the density follows the leading action with the running coupling, with no loss per step, also when bad blocks sit further away. And a robustness error smaller than b^(-2) (proved b^(-1); a test suggests b^(-3)).
+- **Unequal sides:** expected to need no separate idea, but the argument has to be run for that torus too; the theorem for cubes cannot be quoted.
+- This line is paused. None of it touches the last inequality, which is the gap.
+
+## EARLIER (Dec 31, 06:42 UTC, written by Lane E). Still NO gap proof.
 [The repair bound](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/23ee35d/The-Repair-Bound-2026-12-31.md), branch research/lane-e-shear-gap-full-gap-20261228 at 23ee35d, one reviewer in our group. It concerns (S) of the entry below, the technical part, not the last inequality.
 - **Proved:** at a good coarse field, repairing one bad block raises the density, and its roots, by a factor e^(c beta), for SU(2) and every compact connected group, for any fixed number of exact steps from the Wilson action (line averages), whatever the field is elsewhere.
 - **Limit, proved:** with line averages the gain after k steps is at most C beta b^(-(k-1)). So this bound cannot be carried over many steps with that kernel. In d = 4 block averages keep it in the abelian quadratic form (about .29 beta, N).
