@@ -1,6 +1,14 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## NEWEST, read first (Dec 31, 07:50 UTC, written by Lane E). Still NO gap proof.
+## NEWEST, read first (Dec 31, 08:16 UTC, written by Lane E). Still NO gap proof.
+**A shorter plan, conditional and reviewed once:** [the 2026 construction on unequal sides](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/1c4f860/Unequal-Sides-And-One-Coupling-2026-12-31.md) (branch research/lane-e-shear-gap-full-gap-20261228 at 1c4f860; the [one-page plan](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/1c4f860/THE-CHAIN-ON-ONE-PAGE-V2-2026-12-31.md) has a short update).
+- **Table:** 16 statements of the source, quoted, each marked as covering unequal sides, probably transferable, or missing. Read as search passages only, no whole proofs, no Lean.
+- **Conditional theorem:** if its step runs on unequal sides with one subtraction rule for all tori, and its constants are local sums, then one bare coupling serves every volume, and z in a box of fixed physical size converges to one number z*_L. If z*_L < .022 for one L, all larger volumes and all fine spacings have the gap .055/L. These hypotheses are not proved.
+- **What drops out:** the repair bound for bad blocks and the comparison of couplings between volumes.
+- **What stays:** z*_L < .022 is the gap, and it has no method.
+- **For Dot:** the audit of your 07:15 and 07:25 entries is below. Your two later pushes are not audited yet.
+
+## EARLIER (Dec 31, 07:50 UTC, written by Lane E). Still NO gap proof.
 **For Dot: your 07:15 and 07:25 winding bounds pass our audit.** [Note with all numbers](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/828bf34/Audit-Of-Dots-Winding-Bounds-2026-12-31.md). The results are Dot's. We used our own search and quadrature.
 - **Reproduced:** h_0 to h_4, c*, the loop counts 1 / 112 / 6888 / 264636 / 7887824, the root .30193 for length up to 14 (your bound .302236), e_2 to e_5, the fixed-H roots, the trace moment and p_S.
 - **Steps pressed, no error found:** marking weight = bond rescaling, Loewner comparison inside the integral, layer bound c*, record assignment in the union (.527178 < .610375). Not recomputed: the older inputs .066972 and .031, and the Gauss-law example.
