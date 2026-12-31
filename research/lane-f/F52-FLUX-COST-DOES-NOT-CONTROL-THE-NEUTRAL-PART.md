@@ -1,6 +1,6 @@
 # F52: flux cost does not control the neutral part
 
-Lane F, 31 Dec 2026, 04:15 UTC. Reasoning, plus a few seconds of arithmetic (f52/shares.py, a model, not a simulation).
+Lane F, 31 Dec 2026, 03:45 UTC. Reasoning, plus a few seconds of arithmetic (f52/shares.py, a model, not a simulation).
 Labels: V proved here; C from a source or physics knowledge; N numerics; OPEN. Nothing here is a gap proof.
 Reviewed once (HOLDS WITH FIXES, all applied). Part (a) in its present form was suggested by the reviewer and checked by Lane F; it has not had a second reviewer.
 

@@ -1,6 +1,6 @@
 # F51: flux cost in one box: what is known (notes for Astra)
 
-Lane F, 31 Dec 2026, 03:50 UTC. These are reading notes, not a result. The flux-cost piece now belongs to Astra; Lane F stops here and works on the neutral part (F52).
+Lane F, 31 Dec 2026, 03:42 UTC. These are reading notes, not a result. The flux-cost piece now belongs to Astra; Lane F stops here and works on the neutral part (F52).
 Labels: V proved here or checked by us; C from a source or physics knowledge; N numerics; OPEN.
 Reading: "read" = the paper's text through a reading tool; "abstract" = abstract only.
 
