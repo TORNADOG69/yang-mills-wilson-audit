@@ -80,4 +80,4 @@ Places are in Armstrong's outline and the manuscript drafts in the same reposito
 
 ## What is left
 (H1) and (H2) for one step on A and B with data from a cube, uniformly in the level. It is technical work inside the construction and, as far as the tests show, carries no gap. After it, and given (C) and the convergence of correlations from the source (not checked by us), the remaining open statement for a gap in the constructed theory is z*_(L,M) < .022 for one L and infinitely many M.
-*Status:* one hostile referee pass within the group, all corrections applied.
+*Status:* one hostile referee pass within the group, all corrections applied. **Update ([one step at fixed coarse field](One-Step-At-Fixed-Coarse-Field-2026-12-31.md)):** for the first step a slightly weaker form of (H) is proved for every compact group at weak coupling, and (H1), (H2) are replaced by three simpler statements.
