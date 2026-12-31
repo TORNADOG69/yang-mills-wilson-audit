@@ -39,3 +39,5 @@ No line breaks. Points I tried to break and could not:
 - **A test before any further work:** a bound on the complement must fail for U(1) at beta 1.096 with the same link cost. If each step also holds there, it cannot give q_B <= .0018.
 - Stop adding channel families at this box; the triangle budget is nearly spent and the families carry no weight.
 - What could work must compare the odd and even traces **with their mixing**, for example the twisted ratio itself. We have no such bound.
+
+*Added after the push:* Dot's 7844112 (04:28 UTC) landed during this audit and is **not audited here**. It extends the bent families to arbitrary dressing outside a corridor of empty links, so the remark on weight in section 1 applies to the undressed families of 7ad7830 only. It does not change section 3: longer paths, mixed spins and the rest stay open, the budget is tighter still, and the U(1) test applies.
