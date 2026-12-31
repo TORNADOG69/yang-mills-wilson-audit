@@ -58,4 +58,4 @@ So the theorem is true and empty in all of them. The gap sits in m n, as it shou
 - SEED0 can be asked for energies instead of weights: **one box where the lightest flux state and the lightest neutral state both have energy at least K/n above the vacuum, with K = 4R + 9.1.** Extra vacua count as light neutral states.
 - For the flux half: a lower bound on the lowest flux energy is enough. Given a bound on R, no count of flux states is needed.
 - For the neutral half, given a bound on R: the entropy of moving glueballs (most of nu_0 in the true box, F52) is no longer part of the problem. The lightest level is, and it stays OPEN with no idea on our list (F55).
-- New ultraviolet input: R bounded along the trajectory. It belongs to the matching step.
+- New input: a bound on R, on the first interval of couplings if the later steps are done with z alone (F57 section 4), along the whole trajectory otherwise. It belongs to the matching step.
