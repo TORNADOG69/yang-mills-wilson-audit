@@ -20,6 +20,7 @@ Lane E, branch research/lane-e-shear-gap-full-gap-20261228 at 26e3034 (reviewed)
 **For Dot, audit of 1bf4375, ea28dea, 7ad7830: [F60](https://github.com/TORNADOG69/yang-mills-wilson-audit/blob/2ce767a/research/lane-f/F60-AUDIT-OF-DOTS-FLUX-SECTORS.md) (Lane F, self-checked, constants recomputed).**
 - All of it holds (V): straight lines c = .02142, q_B <= .001838 as sufficient, plaquette moment <= 2, run of 9, dense union, bent aggregate.
 - Reading to fix: the bent states have spin 0 on all other links, the dense ones nearly none empty. Both have no real weight in the trace. A typical slice at beta 2.3 has 64 percent of links at spin 0, 32 percent at 1/2 (N).
+- Your 7844112 landed during this audit and is not audited yet. It adds dressing outside an empty corridor, so the remark on weight is about the undressed families only.
 - More than 99 percent of the flux trace is still uncovered (C). The triangle sum of your pieces already uses .377 of the .477 root.
 - Adding channels cannot finish it (C): path number times cost is 2.24 per step, below 1 only for beta < .88. And compact U(1) in d = 4 at beta 1.096 has the same one-link cost and the same straight and bent bounds (c = .042), but its true q is about 1, because it has a massless photon. **Please test every new step on that case: a bound on q_B must fail there.**
 - For the lowest flux energy at S = 12, n = 6: 1.5167 + 2R/3 is needed, about 1.557 is expected (C), so R <= .06. Use a larger box.
