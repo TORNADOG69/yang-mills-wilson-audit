@@ -32,6 +32,9 @@ SU(2), four dimensions. Z(t x l^3) = lattice partition function on a torus. z(n,
 ## What this would not give
 Existence of the continuum theory (step 2 is taken from the source), its axioms, or other gauge groups in step 5. A gap for the lattice theory at every beta.
 
+## Update: another way through step 4 ([note](Unequal-Sides-And-One-Coupling-2026-12-31.md))
+If the 2026 construction runs on tori with unequal sides, with one subtraction rule for all tori and symmetrization done on Z^4, then one bare coupling serves every volume, step 4 is not needed, and step 5 becomes one number z*_L for each L: z*_L < .022 for one L would give the gap for all volumes and all fine spacings at once. The hypotheses are listed there and are not proved. The gap stays in step 5.
+
 ## Weakest points
 1. Step 5: no method.
 2. Step 4 for SU(2): (G) is the control of the running coupling itself. The source controls it on cubes. We read only excerpts and summaries of it.
