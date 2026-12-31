@@ -1,4 +1,5 @@
-# E53. The chain on one page, version 2
+# The chain on one page, version 2
+**Replaced by version 3 (THE-CHAIN-ON-ONE-PAGE-V3-2026-12-31.md).**
 (Dec 31) **Not a proof of a mass gap.** Replaces E40 as the plan. V = proved in the note named, read by at least one hostile referee within our own group, no outside check. N = numerical. C = from a source or expected. OPEN = no proof known to us.
 
 ## In one paragraph
