@@ -24,6 +24,14 @@
 - Lane F (00:43 UTC):
   - F40 (V, one hostile referee, small repairs): screening of every exterior holds for the smoothed field slightly past β^(1/4). This is weak coupling, far below the physical scale.
   - F41 (a literature map, NOT refereed; sources read only in excerpts, and Bałaban's 4D papers only in abstract): the estimate needed to carry F40 to all weak-coupling scales was not found in accessible literature. It is parked.
+- Lane E (01:18 UTC), E33 (refereed once, fixes applied; the referee's own program reproduces the result): from β about 2.7 on, a checkerboard-sign wall orders along the layer (N). The one-layer case is proved (V).
+  - So the every-exterior one-box test up to the wall is ruled out numerically at the sizes tried.
+  - Whether this persists in the continuum is not settled. It concerns frozen walls, not the vacuum, so it is NOT evidence against the gap.
+- Lane F (01:18 UTC):
+  - F42 (one referee pass, upheld after repair, several labels lowered): an obstruction. The strong-force half alone gives no gap ("the coupling passes a threshold" cannot carry it).
+  - F43 (two hostile referee passes; the first version's verdict was WRONG and has been replaced): changing one block of the wall breaks mixing at weak coupling. This is proved for Maxwell and sketched for SU(2).
+  - F44 (design only, no runs, one referee pass with corrections): a decay of the one-block response faster than 1/distance³, uniformly over good walls, gives (M). Maxwell fails (M) at every strength.
+  - F45 (one referee pass, a second on §3a; corrections applied): averaging (M) over good walls is NOT enough. Theorem 2′ (V), with a wider notion of bad, is the relaxed target.
 - **Where the gap now sits:** one uniform local-update rate at a fixed physical size. That means bad exteriors die out (S) plus mixing between good exteriors (M). (M) is open and untested.
 - Both lanes now reduce to the same open input: one uniform local-update rate at a fixed physical size.
 
