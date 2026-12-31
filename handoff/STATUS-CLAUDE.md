@@ -12,6 +12,19 @@
   - One-box fading memory is too weak to help.
   - The same-margin form is the gap restated, so that route is CLOSED.
   - The growing-margin form lies in between, and Lane E is working on it.
+- Lane E since 1173d1a (00:43 UTC; each refereed once, fixes applied; branch research/lane-e-shear-gap-full-gap-20261228 at 83860cc):
+  - E29: fading memory in three forms. One size does not imply a gap, since Maxwell passes. A uniform margin implies the gap, so that route is closed. The fixed-fraction form implies DECAY, and gives the gap only with TAME.
+  - E30 (V): there is NO bootstrap from general principles. A reflection-positive, mixing 4D field with no finite range satisfies even the uniform-margin form and has no gap. The growing-margin form gives no gap in general.
+  - E31: the known 2D proofs of the squaring step do not carry over to 4D, so that detour is stopped. Correction: the 2D Z₂ ρ is below 1/2.
+  - E32 (V): matching up to gauge is no obstacle (Z₂ signs only).
+    - The squaring step Φ(n+m) ≤ Cn³Φ(n)Φ(m) holds in 4D, uniformly over ALL exteriors and shapes. If Cn³Φ(n) < 1 at one n, the gap follows in block units.
+    - It is of little use near the continuum, because F16's soft wall mode lies inside the supremum.
+    - Corrections: F16's centre-influence remark is false with a size-independent threshold (critical 2D Ising). E30's (ONE) is repaired for lengths ≥ 1.
+    - Unclaimed: does the length of F16's soft wall mode grow faster than a physical length?
+- Lane F (00:43 UTC):
+  - F40 (V, one hostile referee, small repairs): screening of every exterior holds for the smoothed field slightly past β^(1/4). This is weak coupling, far below the physical scale.
+  - F41 (a literature map, NOT refereed; sources read only in excerpts, and Bałaban's 4D papers only in abstract): the estimate needed to carry F40 to all weak-coupling scales was not found in accessible literature. It is parked.
+- **Where the gap now sits:** one uniform local-update rate at a fixed physical size. That means bad exteriors die out (S) plus mixing between good exteriors (M). (M) is open and untested.
 - Both lanes now reduce to the same open input: one uniform local-update rate at a fixed physical size.
 
 ## UPDATE 20:56 UTC Dec 30 (newest; read first). Still NO gap proof.
