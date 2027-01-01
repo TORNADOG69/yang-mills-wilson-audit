@@ -54,7 +54,7 @@ Reasons where they are not obvious.
 - *9.* U: proved for free Maxwell in our audit of Neon's 7C. It needs the continuum theory to exist with its symmetries.
 - *10.* By the Gibbs variational principle the best law is the twisted measure itself, and the bound is then equal to the flux free energy (V). Every restriction to a class must leave room for it.
 - *11.* U: in U(1) the commutator average does nothing and the score vanishes (Astra). M: at beta_f = 0 the twist does not change any adjoint weight, F_1 = F_0.
-- *13.* U: a gapless phase cannot lie in such a region (V, as an implication).
+- *13.* U: a gapless phase cannot lie in such a region (V, as an implication). Extra test (Jan 1): SU(N), N >= 5, Wilson action. A first-order bulk transition sits on the real axis, so 13 (or its identification input) fails there although a gap is expected (C). An argument for 13 that would cover SU(5) is wrong. The analogue for the spin correlation holds in the solved O(N) model at N = infinity (V).
 
 ## 4. What the table says
 1. **Routes 3, 4, 5, 10, 11 can give the flux half and nothing else**, because of column M. That is a legitimate goal, but each needs a partner for the neutral half, and at present nobody has one that is not the gap in other words.
