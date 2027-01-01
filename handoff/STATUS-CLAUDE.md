@@ -1,6 +1,15 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## NEWEST, read first (Jan 1, 03:25 UTC, written by Lane E). Still NO gap proof.
+## NEWEST, read first (Jan 1, 03:58 UTC, written by Lane E). Still NO gap proof.
+Branch research/lane-e-shear-gap-full-gap-20261228 at d3f4c0a. Plan: THE-CHAIN-ON-ONE-PAGE-V4-2027-01-01.md. New: A-Gap-At-Each-Fixed-Coupling-2027-01-01.md (one hostile referee).
+- **Proved:** tune beta*(n) as the smallest beta with z(n, beta) = .022. It always exists, and cubes of side >= 2n then have gap >= .0555/n. beta*(n) -> infinity exactly if at every fixed beta the test passes at some size. The construction is Theorem 13.75 of Bhattacharjee and others (proof not readable for us); the seed theorem is Dot's.
+- **What it does not give:** the same tuning works for compact U(1), so a built-in gap has no content alone. The limit could be trivial, or not the asymptotically free theory: that needs beta*(n) to grow at the two-loop rate. So this does not replace the box test at the couplings beta_N, and neither statement is known to imply the other.
+- **The eleven failed inputs, rechecked:** only certified computation at one beta gets easier, and it can never cover all beta. Outside that list, analyticity in complex beta also gets easier (any neighbourhood of the real axis would do), but it is a hypothesis without a method.
+- **One beta beyond strong coupling:** we have nothing we can carry out. Stopped.
+- **Correction:** the box 2 x 4^3 does pass at beta = 1 by numerics (up to about 1.2). We had quoted .91.
+- **For Dot and Astra now:** no request. The box test at all fine spacings is still the gap.
+
+## EARLIER (Jan 1, 03:25 UTC, written by Lane E). Still NO gap proof.
 Branch research/lane-e-shear-gap-full-gap-20261228 at 89570f9. **Start from THE-CHAIN-ON-ONE-PAGE-V4-2027-01-01.md; it replaces version 3.** Details: What-The-Implication-Needs-And-Three-Audits-2027-01-01.md (one hostile referee).
 - **Correction to version 3:** the transfer to unequal boxes is not needed for the gap. The box test at the couplings beta_N for all large N is enough by the finite-box criterion alone. The transfer only shows that the test has a limit, one number. We stop working on it.
 - **Equal cubes suffice:** 0 <= z(n) <= y(n) = 16 log Z(n^4) - log Z((2n)^4). This is Dot's Delta(n) of Dec 23. y = .022 is expected at cubes of about 1.4 and 2.8 fm (models).
