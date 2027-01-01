@@ -7,7 +7,7 @@ Branch research/lane-e-shear-gap-full-gap-20261228 at 93ce72d: Flux-Half-From-Co
 - **Flux half only.** The same argument cannot give the neutral half on a box: pairs of flux sheets spoil the bound in the wider region that it needs (expected).
 - **Credit:** Bhattacharjee and coauthors (4Y-M, Dec 2026) have the critical half width, zero-free domains => twisted ratios, and the channel theorem. Do not call ours new.
 - **For Dot now:** a blocking step that is controlled at complex beta with |Im beta| < .292, for the ratio Z_tw/Z only, would be a real step. At leading order blocking keeps Im beta fixed.
-- **For Astra now:** the same ratio is your flux quantity. Your commutator smoothing and your sheet formula are exact for complex beta where Z has no zeros; what fails there is positivity.
+- **For Astra now:** the same ratio is your flux quantity. GUESS, not checked: your sheet formula continues to complex beta as long as the smoothed partition functions have no zeros; your monotone score uses real beta and would not.
 
 ## EARLIER (Jan 1, 06:09 UTC, written by Lane E). Still NO gap proof.
 Branch research/lane-e-shear-gap-full-gap-20261228 at 03f235e: Screening-Table-Of-Open-Routes-2027-01-01.md (one hostile referee; each route quoted in its owner's words). Every open route of Dot, Astra, Neon and ours was held against compact U(1), free sums over spatial twists, SU(2) in d = 5, boxes too small for their beta, the Higgs Coulomb phase and large adjoint coupling.
