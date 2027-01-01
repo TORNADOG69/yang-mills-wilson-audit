@@ -41,7 +41,7 @@ Each route in its owner's words. The letter refers to the *open* statement of th
 | 10 | Astra: "correlated choices using the field inside the mixing law" | I C | - | I C | I C | I C | D V | flux half in one box at one beta (S = 12, n = 8, beta = 2.3); without restriction equal to the flux bound itself |
 | 11 | Astra: "F_1 - F_0 <= .0000080736 throughout suffices", "neither crossing control nor the signed mean bound has been proved" | S V | - | I C | I C | I C | D V | flux half in the same box |
 | 12 | ours: a lower bound on the trace-anomaly part, summed over the low states with their weights | I C | - | I C | I C | I C | I C | survives by its shape; for every single level it is expected to be false, and nothing is proved for the sum |
-| 13 | ours: correlations analytic in complex beta on a horn of half width 11/(6 pi) | I V | - | I C | - | I C | - | survives; stronger than a gap, not a rewording of the box test |
+| 13 | ours, and independently Theorem 18.21 of Bhattacharjee and coauthors (repository 4Y-M): correlations analytic in complex beta on a horn of half width 11/(6 pi) | I V | - | I C | - | I C | - | survives; stronger than a gap, not a rewording of the box test |
 | 14 | ours: certified computation of one box | | | | | | | computes z, so it refuses wherever the test fails; out of reach in size |
 
 Reasons where they are not obvious.
