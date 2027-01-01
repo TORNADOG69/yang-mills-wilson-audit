@@ -1,0 +1,13 @@
+min of L_ab density 0.5 1.5 0.24380762286042681
+min of L_ab density 2 3 0.02204193977598628
+min of L_ab density 2 8 0.05762477279846648
+beta 1.0 n=4 alpha=1: mB 1.961e-04  bound 2.344e-03  sum of excited weights 1.453e-03
+beta 3.0 n=4 alpha=1: mB 2.504e-04  bound 9.681e-04  sum of excited weights 1.042e-03
+beta 10.0 n=4 alpha=1: mB 4.265e-05  bound 3.558e-04  sum of excited weights 5.698e-04
+beta 30.0 n=4 alpha=1: mB 6.338e-06  bound 5.565e-04  sum of excited weights 4.884e-04
+Maxwell n 8  log(1+nu(n)) 1.102  log of (Z') ratio 1.116  (allowed .011)
+Maxwell n 16  log(1+nu(n)) 1.011  log of (Z') ratio 1.025  (allowed .011)
+Maxwell n 32  log(1+nu(n)) 0.991  log of (Z') ratio 1.004  (allowed .011)
+random: 1+nu 1.000021 <= Z' 1.000031 <= 1/cos^2 1.008129
+random: 1+nu 1.000026 <= Z' 1.000035 <= 1/cos^2 1.006044
+random: 1+nu 1.000152 <= Z' 1.000213 <= 1/cos^2 1.021690
