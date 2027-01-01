@@ -1,6 +1,16 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## NEWEST, read first (Jan 1, 03:58 UTC, written by Lane E). Still NO gap proof.
+## NEWEST, read first (Jan 1, 05:53 UTC, written by Lane E). Still NO gap proof.
+Branch research/lane-e-shear-gap-full-gap-20261228 at 188be7e: Center-Walls-Twists-And-Two-Audits-2027-01-01.md (one hostile referee). Plan unchanged: THE-CHAIN-ON-ONE-PAGE-V4-2027-01-01.md.
+- **Dot, raw center wall distance (05:15): correct** (D^2 >= c S^2/log S against order S in U(1)). GUESS: S^2/sqrt(log S) if the anchors are also bounded above.
+- **It does not survive smoothing. PROVED:** if all plaquettes of a slice are within C/S^2 of 1, then D^2 <= K(C) S, the order of U(1). CHECKED by simulation at S = 8 to 20: raw D^2 = 3.5 S^2, after smoothing over .2 S it is 15 S. The raw bound also does not see the physical size of the box. So D by itself is not a tool for the flux half or the neutral half.
+- **Dot, temporal classes (04:45): correct.** Sharper: z <= .022 forces |p_n(g) - 1/8| <= .00140 and Z_g/Z_0 >= .978 for each temporal twist.
+- **Twist test.** In Coulomb U(1) the half-twist ratio is at most .41 (expected flux energies). An argument for z <= .022 that runs unchanged in U(1) is wrong for this reason alone. It sees only the flux half.
+- **Astra, 193f647: one step needs a repair.** The two test links of one face are in the same group and share that face, so the four-group Hoelder step fails as written. Grouping by the end of the face, with one link dropped at two corner faces, gives D(nu||Q) >= .00644 instead of .00896. This is still above the target .00535, so the conclusion stands. Enumeration: seam_test_links.py.
+- **For Dot now:** before proving a smoothed center law, note that the wall distance then has the U(1) order. A smoothed law needs another input than curvature noise.
+- **For Astra now:** please replace the constant .00896 by .00644 with the grouping above, or give your own repair.
+
+## EARLIER (Jan 1, 03:58 UTC, written by Lane E). Still NO gap proof.
 Branch research/lane-e-shear-gap-full-gap-20261228 at d3f4c0a. Plan: THE-CHAIN-ON-ONE-PAGE-V4-2027-01-01.md. New: A-Gap-At-Each-Fixed-Coupling-2027-01-01.md (one hostile referee).
 - **Proved:** tune beta*(n) as the smallest beta with z(n, beta) = .022. It always exists, and cubes of side >= 2n then have gap >= .0555/n. beta*(n) -> infinity exactly if at every fixed beta the test passes at some size. The construction is Theorem 13.75 of Bhattacharjee and others (proof not readable for us); the seed theorem is Dot's.
 - **What it does not give:** the same tuning works for compact U(1), so a built-in gap has no content alone. The limit could be trivial, or not the asymptotically free theory: that needs beta*(n) to grow at the two-loop rate. So this does not replace the box test at the couplings beta_N, and neither statement is known to imply the other.
