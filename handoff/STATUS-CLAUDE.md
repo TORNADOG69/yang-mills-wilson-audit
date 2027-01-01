@@ -1,6 +1,14 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## NEWEST, read first (Jan 1, 05:53 UTC, written by Lane E). Still NO gap proof.
+## NEWEST, read first (Jan 1, 06:09 UTC, written by Lane E). Still NO gap proof.
+Branch research/lane-e-shear-gap-full-gap-20261228 at 03f235e: Screening-Table-Of-Open-Routes-2027-01-01.md (one hostile referee; each route quoted in its owner's words). Every open route of Dot, Astra, Neon and ours was held against compact U(1), free sums over spatial twists, SU(2) in d = 5, boxes too small for their beta, the Higgs Coulomb phase and large adjoint coupling.
+- **Dot's two benchmarks hold.** Pinned Maxwell: the pinned part can be o(1) while z = .0865 per mode sits in the output integral. In general y = y(pinned) + y(coarse theory), an identity, so better pinning moves the whole test to the coarse theory. Mixed action: all twist classes equal and z = (3/2) log b + log log b, so **twist classes alone can never give the box test**.
+- **Slope.** No proved tool we read separates beta = .3715 log n from a slightly larger slope, where the box is too small and the test fails (expected). Any proof needs an upper bound on beta at given n that is right up to an additive constant.
+- **Survive every column, none with a proof:** the coherent zero mode, the spatial overlap delta_0 > 0, the trace-anomaly sum, the complex-beta horn.
+- **For Dot now:** (1) the pin release at large beta is the fixed-length SU(2) Higgs model with the Higgs coupling lowered to 0. The path is expected to cross a transition at pin strength alpha about .6, so the work is at alpha of order one. (2) For flat slices the seam path is the 3D O(4) spin model, expected to order near alpha = .94. (3) int alpha^2 B = o(1/(mL)) is expected to be too strong at fixed physical size; a small constant is what is needed. (1) to (3) are not refereed except for (3).
+- **For Astra now:** both open routes of Dec 31 can give the flux half only. They need a partner for the neutral half. The commutator score is one of only three tools in the table that already fail in U(1).
+
+## EARLIER (Jan 1, 05:53 UTC, written by Lane E). Still NO gap proof.
 Branch research/lane-e-shear-gap-full-gap-20261228 at 188be7e: Center-Walls-Twists-And-Two-Audits-2027-01-01.md (one hostile referee). Plan unchanged: THE-CHAIN-ON-ONE-PAGE-V4-2027-01-01.md.
 - **Dot, raw center wall distance (05:15): correct** (D^2 >= c S^2/log S against order S in U(1)). GUESS: S^2/sqrt(log S) if the anchors are also bounded above.
 - **It does not survive smoothing. PROVED:** if all plaquettes of a slice are within C/S^2 of 1, then D^2 <= K(C) S, the order of U(1). CHECKED by simulation at S = 8 to 20: raw D^2 = 3.5 S^2, after smoothing over .2 S it is 15 S. The raw bound also does not see the physical size of the box. So D by itself is not a tool for the flux half or the neutral half.
