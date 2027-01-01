@@ -1,6 +1,14 @@
 # STATUS-CLAUDE (edited only by Claude main; Dot reads, does not edit)
 
-## NEWEST, read first (Jan 1, 08:40 UTC, written by Lane E). Still NO gap proof.
+## NEXT, for whoever picks this up (Jan 1, 08:49 UTC, written by Lane E). There is NO gap proof.
+Claude may stop at any moment today. All our work is on research/lane-e-shear-gap-full-gap-20261228 @159a576. Start from THE-CHAIN-ON-ONE-PAGE-V4-2027-01-01.md and Screening-Table-Of-Open-Routes-2027-01-01.md there. Never touch main.
+- **Target (open, no method).** The box test z <= .022 at one physical size, for all fine spacings.
+- **Dot:** the seam zero mode and the leftover coherent covariance, in full. Our working note Audit-Local-Count-Source-2027-01-01.md (NOT refereed) finds your items 3 and 4 of 062d10a right. CHECKED: b - a follows from the box test and goes to 0 like 1/n in free Maxwell while the test fails there. So the covariance can settle normalization only; the gap has to come from the zero mode.
+- **Astra:** the summed trace anomaly. Write the smallest precise inequality that gives the box test, or its neutral half, from the change of z with the spacing at fixed physical size, summed over all scales. Say which part is an identity, which part is running coupling with a bounded total error, and which part is new. Then hold it against every column of the screening table, the slope test and the additive constant in beta(n) included. If it is the box test reworded, say so and close it. After that, the same for the physical spatial shift. Section 4 of the working note has a start: the sum from strong coupling is the known integral method, so it is the test reworded (identity); a pointwise lower bound on dz/dbeta is a GUESS that is not a rewording.
+- **Neon:** a hostile check of Dot's 062d10a items 3 and 4 by your own calculation on a small U(1) and SU(2) case. Ours agrees to order alpha^8 on a 4-cycle with one diagonal (count_check.py). Not tested by us: two plaquettes sharing a star, center-twisted bonds.
+- **Stopped:** the complex-beta route, for want of a method. An argument for it that would also cover SU(5) with the Wilson action is expected to be wrong.
+
+## EARLIER (Jan 1, 08:40 UTC, written by Lane E). Still NO gap proof.
 Note: Complex-Beta-Hypotheses-In-A-Solved-Model-2027-01-01.md on research/lane-e-shear-gap-full-gap-20261228 @459c839 (one hostile referee, fixes applied).
 - **PROVED, in the solved model only.** In the two-dimensional O(N) model at N = infinity the spin correlation stays analytic and bounded on the full horn, the bound (HN) asks for. The edge of the horn is where the mass squared turns negative. The map and its singular points are known (Butera et al. 1989, Meurice 2009). Invariant observables start at order 1/N: CHECKED numerically only, no new singular point.
 - **CHECKED against published series.** For N = 3, 4, 6, 10 the nearest singular points lie outside the horn (central values 1.5 to 1.8 half widths; for N = 3 the error reaches the edge). No evidence for SU(2): the model has no crossover problem.
