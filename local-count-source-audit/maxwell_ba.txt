@@ -1,0 +1,5 @@
+4 beta 2.52  sum of d<f f> = -1.313e+00  times n: -5.250   z=4.0398 |  beta x1000: -2.082e-03  z=0.0111
+8 beta 2.77  sum of d<f f> = -2.377e-01  times n: -1.901   z=2.3624 |  beta x1000: -4.458e-04  z=0.0132
+16 beta 3.03  sum of d<f f> = -8.819e-02  times n: -1.411   z=2.0606 |  beta x1000: -1.723e-04  z=0.0220
+32 beta 3.29  sum of d<f f> = -3.876e-02  times n: -1.240   z=1.9790 |  beta x1000: -7.588e-05  z=0.0393
+64 beta 3.55  sum of d<f f> = -1.776e-02  times n: -1.137   z=1.9537 |  beta x1000: -3.434e-05  z=0.0712

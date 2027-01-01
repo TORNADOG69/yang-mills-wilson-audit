@@ -6,7 +6,7 @@ def run(n,beta,alpha=4.):
     for lam,m in zip(u,c):
         kap=np.arccosh(1+lam/2)
         def chain(per): # per copies of an open chain of n steps (precision beta*...) joined by seams of precision alpha
-            r=n-1; a=beta*(np.sinh(kap)/np.tanh(r*kap)); b=beta*np.sinh(kap)/np.sinh(r*kap) # endpoints quadratic form a(x^2+y^2)/2-bxy, half layer of spatial action on each end included
+            r=n-1; a=beta*(np.sinh(kap)/np.tanh(r*kap)+lam/2); b=beta*np.sinh(kap)/np.sinh(r*kap) # endpoints quadratic form a(x^2+y^2)/2-bxy, half layer of spatial action on each end included
             N=2*per; M=np.zeros((N,N))
             for i in range(per):
                 x,y=2*i,2*i+1; M[x,x]+=a; M[y,y]+=a; M[x,y]-=b; M[y,x]-=b
