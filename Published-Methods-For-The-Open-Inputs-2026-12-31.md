@@ -37,7 +37,7 @@ Lower bounds on a mass cannot come from B_l alone, by (iv). arXiv 2612.35624 (Gu
 **What would then be left:** z*(L) < .022 for one L, a statement about the continuum theory in one box of side about 4.2 divided by the root of the string tension. A lattice computation at a finite beta_1 supplies it only with an explicit rate in (ZUV). Block-step estimates known to us with constants start at beta about 665 (C, arhancanli), where the box would have about 10^775 sites per side (two-loop formula, scale fixed at beta 2.3 to 2.4, N).
 
 ## 3. Certified numerics for the first box
-Best cases found (C): 3D SU(2) for beta <= 1.80, and 2 with side 3, by enclosing spectra of 2D slices up to 4 x 4 (Francescato); 2D Hamiltonian lattices up to coupling about .59 (Cohen); 4D 2 x 4^3 box up to .91, where the test itself stops being true, and larger boxes up to about .81 (arhancanli, Rajabu as quoted there).
+Best cases found (C): 3D SU(2) for beta <= 1.80, and 2 with side 3, by enclosing spectra of 2D slices up to 4 x 4 (Francescato); 2D Hamiltonian lattices up to coupling about .59 (Cohen); 4D 2 x 4^3 box up to .91 (their page reads as if the test itself stops being true there; that is not so for our test, which by numerics holds on this box up to about 1.2, corrected Jan 1), and larger boxes up to about .81 (arhancanli, Rajabu as quoted there).
 Dimension of the space of gauge invariant slice variables, 3(links - sites + 1) (before the last global rotation): 51 for the 3D slice 4 x 4; 10,371 for the 12^3 slice needed at beta 2.3. We know no enclosure method for the second. Our own condition at beta = 1 (still conditional) would be ahead of .91 if finished, but is not past the crossover either.
 
 ## 4. List
