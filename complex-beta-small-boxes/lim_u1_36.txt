@@ -1,0 +1,7 @@
+x=0.850 Var  2604  resolved to y=0.055  min |Z|/gauss there 0.98  real Ztw/Z 0.99403  sup |Ztw/Z| 1.025(0.149) at y=0.055
+x=0.900 Var  3119  resolved to y=0.050  min |Z|/gauss there 1.00  real Ztw/Z 1.00070  sup |Ztw/Z| 1.166(0.162) at y=0.050
+x=0.930 Var  3693  resolved to y=0.045  min |Z|/gauss there 1.00  real Ztw/Z 0.98312  sup |Ztw/Z| 0.986(0.032) at y=0.020
+x=0.950 Var  4599  resolved to y=0.040  min |Z|/gauss there 1.00  real Ztw/Z 0.94755  sup |Ztw/Z| 0.987(0.048) at y=0.025
+x=1.000 Var  9089  resolved to y=0.030  min |Z|/gauss there 1.00  real Ztw/Z 0.07238  sup |Ztw/Z| 0.072(0.007) at y=0.000
+x=1.050 Var  2510  resolved to y=0.060  min |Z|/gauss there 1.00  real Ztw/Z 0.00472  sup |Ztw/Z| 0.005(0.001) at y=0.000
+x=1.100 Var  1666  resolved to y=0.070  min |Z|/gauss there 1.00  real Ztw/Z 0.00183  sup |Ztw/Z| 0.002(0.000) at y=0.000

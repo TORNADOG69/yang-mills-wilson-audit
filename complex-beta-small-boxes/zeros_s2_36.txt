@@ -1,0 +1,8 @@
+s2_36 Z 2.1854+0.1081i err 0.0148 0.0131
+s2_36 Ztw 2.2125+0.0938i err 0.0032 0.0033
+Z   configs 9.9e+06 runs 15  zero 2.1854+0.1081i err 0.0148 0.0131  Var 1579  noise level 3.2e-04
+     half blocks 0-9 2.1833+0.1115i
+     half blocks 10-19 2.1899+0.1048i
+Ztw configs 2.2e+06 runs 11  zero 2.2125+0.0938i err 0.0032 0.0033  Var 1329  noise level 6.7e-04
+     half blocks 0-9 2.2087+0.0938i
+     half blocks 10-19 2.2147+0.0920i

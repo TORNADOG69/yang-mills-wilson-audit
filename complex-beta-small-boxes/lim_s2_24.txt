@@ -1,0 +1,16 @@
+x=1.500 Var   193  resolved to y=0.225  min |Z|/gauss there 0.99  real Ztw/Z 0.99097  sup |Ztw/Z| 1.007(0.040) at y=0.190
+x=1.600 Var   202  resolved to y=0.225  min |Z|/gauss there 1.00  real Ztw/Z 0.96946  sup |Ztw/Z| 0.982(0.014) at y=0.125
+x=1.700 Var   220  resolved to y=0.220  min |Z|/gauss there 0.97  real Ztw/Z 0.91591  sup |Ztw/Z| 1.390(0.296) at y=0.220
+x=1.800 Var   258  resolved to y=0.240  min |Z|/gauss there 1.00  real Ztw/Z 0.76317  sup |Ztw/Z| 1.115(0.038) at y=0.195
+x=1.850 Var   288  resolved to y=0.235  min |Z|/gauss there 1.00  real Ztw/Z 0.61986  sup |Ztw/Z| 1.625(0.273) at y=0.235
+x=1.900 Var   316  resolved to y=0.220  min |Z|/gauss there 0.63  real Ztw/Z 0.43600  sup |Ztw/Z| 2.658(0.129) at y=0.195
+x=1.950 Var   322  resolved to y=0.200  min |Z|/gauss there 0.47  real Ztw/Z 0.25398  sup |Ztw/Z| 2.015(0.182) at y=0.195
+x=2.000 Var   304  resolved to y=0.215  min |Z|/gauss there 0.97  real Ztw/Z 0.12266  sup |Ztw/Z| 0.320(0.052) at y=0.215
+x=2.100 Var   251  resolved to y=0.215  min |Z|/gauss there 1.00  real Ztw/Z 0.02037  sup |Ztw/Z| 0.021(0.000) at y=0.100
+x=2.200 Var   210  resolved to y=0.240  min |Z|/gauss there 1.00  real Ztw/Z 0.00318  sup |Ztw/Z| 0.003(0.000) at y=0.000
+x=2.300 Var   180  resolved to y=0.255  min |Z|/gauss there 1.00  real Ztw/Z 0.00063  sup |Ztw/Z| 0.001(0.000) at y=0.000
+x=2.400 Var   156  resolved to y=0.270  min |Z|/gauss there 0.93  real Ztw/Z 0.00018  sup |Ztw/Z| 0.000(0.000) at y=0.000
+x=2.500 Var   136  resolved to y=0.300  min |Z|/gauss there 1.00  real Ztw/Z 0.00007  sup |Ztw/Z| 0.000(0.000) at y=0.000
+x=2.600 Var   120  resolved to y=0.300  min |Z|/gauss there 0.94  real Ztw/Z 0.00003  sup |Ztw/Z| 0.000(0.000) at y=0.000
+x=2.700 Var   108  resolved to y=0.300  min |Z|/gauss there 1.00  real Ztw/Z 0.00002  sup |Ztw/Z| 0.000(0.000) at y=0.000
+x=2.800 Var    98  resolved to y=0.300  min |Z|/gauss there 1.00  real Ztw/Z 0.00001  sup |Ztw/Z| 0.000(0.000) at y=0.000

@@ -1,0 +1,6 @@
+x=2.100 Var  1403  resolved to y=0.085  min |Z|/gauss there 1.00  real Ztw/Z 0.88206  sup |Ztw/Z| 1.051(0.240) at y=0.085
+x=2.150 Var  1532  resolved to y=0.080  min |Z|/gauss there 0.95  real Ztw/Z 0.69372  sup |Ztw/Z| 1.086(0.227) at y=0.080
+x=2.180 Var  1580  resolved to y=0.080  min |Z|/gauss there 0.68  real Ztw/Z 0.50649  sup |Ztw/Z| 1.463(0.243) at y=0.080
+x=2.200 Var  1554  resolved to y=0.085  min |Z|/gauss there 0.79  real Ztw/Z 0.36949  sup |Ztw/Z| 1.072(0.200) at y=0.085
+x=2.220 Var  1478  resolved to y=0.085  min |Z|/gauss there 0.69  real Ztw/Z 0.24810  sup |Ztw/Z| 0.552(0.099) at y=0.085
+x=2.250 Var  1329  resolved to y=0.095  min |Z|/gauss there 1.00  real Ztw/Z 0.12216  sup |Ztw/Z| 0.134(0.007) at y=0.065
