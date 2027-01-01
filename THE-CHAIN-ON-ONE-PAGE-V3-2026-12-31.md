@@ -1,4 +1,5 @@
 # The chain on one page, version 3
+**Replaced by version 4 (THE-CHAIN-ON-ONE-PAGE-V4-2027-01-01.md): the transfer step is not needed for the implication.**
 (Dec 31) **Not a proof of a mass gap.** Replaces version 2 as the plan. V = proved in the note named, read by at least one hostile referee within our own group, no outside check. S = stated in the 2026 source. R = our reading, not written out. C = expectation. OPEN = no proof and no method known to us.
 
 ## In one paragraph

@@ -1,4 +1,5 @@
 # The 2026 construction on tori with unequal sides, read from the full text
+**Jan 1: the convergence shown here is not needed for the implication to the gap; see THE-CHAIN-ON-ONE-PAGE-V4-2027-01-01.md.**
 (Dec 31) **Not a gap proof.** This replaces section 1 to 3 of the note "Unequal sides and one coupling", which was written from excerpts. Labels: V proved here, S stated in the source, R our reading of the source, C expectation.
 
 **Sources, read only, nothing built or run.** (i) scottnarmstrong/yang-mills-informalization, commit 86d5be3, manuscript/: part1/05 and 09, part2/B, C, D, E (B, C, D read whole, E its unmarked part). (ii) yang-mills-group/OpenAI-YM-20261028, commit 3456e5e (Lean), looked up at single places. "D:520" means part2/D-section.tex, line 520; P5, P9 are part1/05-renormalization.tex and part1/09-constants.tex; n4 is outline/notes/III-4.md.
