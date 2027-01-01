@@ -1,0 +1,25 @@
+S 16 one mode k=1: z=0.08998 formula 0.08998 ; pinned delta=.5: 3.68e-03
+   alpha*S=  0.01  z(alpha)/z=0.003
+   alpha*S=  0.10  z(alpha)/z=0.032
+   alpha*S=  0.30  z(alpha)/z=0.091
+   alpha*S=  1.00  z(alpha)/z=0.258
+   alpha*S=  3.00  z(alpha)/z=0.546
+   alpha*S= 10.00  z(alpha)/z=0.897
+   alpha*S= 16.00  z(alpha)/z=1.000
+S 32 one mode k=1: z=0.08736 formula 0.08736 ; pinned delta=.5: 2.04e-05
+   alpha*S=  0.01  z(alpha)/z=0.003
+   alpha*S=  0.10  z(alpha)/z=0.031
+   alpha*S=  0.30  z(alpha)/z=0.089
+   alpha*S=  1.00  z(alpha)/z=0.249
+   alpha*S=  3.00  z(alpha)/z=0.515
+   alpha*S= 10.00  z(alpha)/z=0.823
+   alpha*S= 32.00  z(alpha)/z=1.000
+S 64 one mode k=1: z=0.08670 formula 0.08670 ; pinned delta=.5: 3.80e-10
+   alpha*S=  0.01  z(alpha)/z=0.003
+   alpha*S=  0.10  z(alpha)/z=0.031
+   alpha*S=  0.30  z(alpha)/z=0.088
+   alpha*S=  1.00  z(alpha)/z=0.245
+   alpha*S=  3.00  z(alpha)/z=0.501
+   alpha*S= 10.00  z(alpha)/z=0.791
+   alpha*S= 64.00  z(alpha)/z=1.000
+all photon modes z= 1.9432630949202692
