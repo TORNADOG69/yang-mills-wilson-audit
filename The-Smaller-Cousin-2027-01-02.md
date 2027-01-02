@@ -14,9 +14,11 @@
 
 ## 2. The mechanism in the cousin (READ, in our words; credit to Li)
 Pin the boundary spins of a box of side L to directions in the 1-2 plane with slowly varying angle t f, |grad f| <= 1/L. Let P(t) = Z(t)/Z(0), and stiffness K = -P''(0). M_n = the largest K over all such f and all bond strengths in [0, beta], in a box of side n.
-1. **Freezing stiffens.** Pinning more spins in the 1-2 plane cannot lower K, and if it hardly changes K then it hardly changes P(t) at any t. So the best stiffness M_n settles to a limit M* >= 0, and a big box costs about exp(-M* A^2/2) for total twist A.
-2. **Twist can be undone cheaply.** A twist A can be unwound through the third direction in a boundary strip of width L/A, at cost <= C beta A. That is less than A^2. So M* <= 2C beta/A for every A, hence M* = 0.
-3. **Floppy means decorrelated.** Small stiffness means that clusters rarely cross a box.
+1. **Freezing stiffens.** For B inside T: 0 <= K_B <= K_T, and 0 <= P_B(t) - P_T(t) <= |t| e^{t^2 D} sqrt(K_T - K_B), D = sum b_e (grad f)^2 (his Prop. 3.3, any finite graph, any strengths >= 0). The proof: given the third components, the spins are an XY model; P(t) = E exp(i t J(f)) with J an integer current; the sum and the difference of two independent currents, one for B and one for T, are conditionally independent copies (after Tokushige); and the third components can be ordered (Griffiths-Ginibre and FKG). So line 1 stands on a positive current representation. SU(2) links have none that we know.
+   Order of limits: fix A and n. Take the worst field for the box of side mn, let m -> infinity, then take the infimum over n, then let A -> infinity.
+2. **Twist can be undone cheaply.** -log P(A) <= C beta A for 1 <= A <= L (Lemma 3.5). The spins are turned by half-turns that carry e3 to the boundary value, all equal beyond a strip of width L/A, and then Jensen. So M* A^2/2 <= C beta A for every A, hence M* = 0.
+3. **Floppy means decorrelated.** In an annulus with boundary spins +e1, P(crossing by a Wolff cluster) = 1 - P(pi) = 2 P(J odd) <= 2K, at most 16 M_n. Boundary +e1 is the worst boundary, disjoint annuli multiply, and a path count gives decay (Lemmas 2.1, 3.1, 3.2, 3.4).
+His theorem: for every beta there are constants c, C depending on beta with 0 <= <s_x.s_y> <= C e^{-c|x-y|}, for every finite subgraph with free boundary, every N >= 3 and all strengths in [0, beta]. It is a lattice statement at each fixed beta, not uniform in the spacing, and says nothing about neutral states.
 In two plain sentences: a twist of the field can always leak away into the third direction, so a large box can't stay stiff. Once it isn't stiff, distant spins no longer know about each other.
 For O(2) line 2 fails (no third direction), as it must.
 
@@ -96,4 +98,4 @@ Tests:
 **Weakest link now: (PIN).** It is the nonperturbative form of "antiscreening at every scale", and it can be tested in finite boxes.
 
 ## 6. Credit and limits
-Section 3's lattice placement, the equal-strength failures, the one-loop numbers and the side-3 results are the referees'. Li (arXiv 2612.44513) was read through a page-summarising tool, not in full text; section 2 may miss conditions. Pinned surfaces as a definition of the coupling: Luescher, Narayanan, Weisz, Wolff (1992), and for SU(2) with an abelian surface field Luescher, Sommer, Wolff, Weisz (1993). We claim no novelty for (PIN); we did not find it stated, after a short look only.
+Section 3's lattice placement, the equal-strength failures, the one-loop numbers and the side-3 results are the referees'. Li (arXiv 2612.44513v1, 8 pages, unrefereed; the author says an AI model contributed substantially) was read in full on Jan 2. We went through Lemmas 2.1, 3.1, 3.2, 3.4, 3.5, 4.1, 4.2 and Prop. 3.3 step by step and found no error; the cited inputs (Campbell-Chayes, Ginibre, FKG, Graham-Grimmett, the Peierls count) were not re-derived. Pinned surfaces as a definition of the coupling: Luescher, Narayanan, Weisz, Wolff (1992), and for SU(2) with an abelian surface field Luescher, Sommer, Wolff, Weisz (1993). We claim no novelty for (PIN); we did not find it stated, after a short look only.
