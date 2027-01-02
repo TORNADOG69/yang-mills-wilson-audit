@@ -1,0 +1,8 @@
+nonouter faces 216
+free-set sizes uncut Counter({2: 96, 3: 96, 4: 24}) cut Counter({2: 96, 3: 96, 4: 24}) on walls 0
+triples uncut 64 cut 64 uncut ones on walls 0
+fluxes depend on pinned links only: ok
+dim of fields with nonzero E 129
+rank T_f 48 rank T_c 48 rank w 0 rank (w,T_c) 48
+w=0 space dim 129 T_c kernel there 81 T_f on that kernel 1.5309732093568173e-16
+beta->0 limit of max K_f/K_c (free parts, w=0): 1.0000000000000027  min T_c/g^2: 3.999999999999991

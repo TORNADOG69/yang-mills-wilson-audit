@@ -1,0 +1,4 @@
+sup min_gauge |theta|^2/E = 2.1145 (claimed bound 2.5)
+beta 0.5 max K_f/K_c same seed 0.555, other seed 0.517  | corner triangles only: min eig (K_old+b w^2-K_f)/b -0.0266, other seed -0.0159
+beta 1.0 max K_f/K_c same seed 0.670, other seed 0.654  | corner triangles only: min eig (K_old+b w^2-K_f)/b -0.1647, other seed -0.1509
+beta 2.2 max K_f/K_c same seed 0.957, other seed 0.956  | corner triangles only: min eig (K_old+b w^2-K_f)/b -0.6674, other seed -0.6624

@@ -1,0 +1,7 @@
+beta 0.5 fields 186 smallest kept/b 0.030 largest dropped/b 0.030 max K_f/K_core1: same seed 1.185 other seed 1.009 K_f/b on dropped 0.040
+beta 1.0 fields 475 smallest kept/b 0.031 largest dropped/b 0.030 max K_f/K_core1: same seed 0.886 other seed 0.801 K_f/b on dropped 0.044
+beta 2.2 fields 506 smallest kept/b 0.031 largest dropped/b 0.029 max K_f/K_core1: same seed 1.112 other seed 0.477 K_f/b on dropped 0.084
+difference test: direction from one pair of runs, value from an independent pair
+beta 0.5 lowest (K_core1-K_f)/b -0.0567 independent, lowest 4 directions [0.0023, -0.0004, 0.0012, -0.0014]
+beta 1.0 lowest (K_core1-K_f)/b -0.0989 independent, lowest 4 directions [0.0082, 0.0176, -0.0055, 0.0172]
+beta 2.2 lowest (K_core1-K_f)/b -0.1915 independent, lowest 4 directions [0.0096, 0.0129, 0.0075, 0.0156]
