@@ -12,7 +12,7 @@ static inline double U(){return((nx()>>11)+.5)*0x1p-53;}
 static inline Q mul(Q x,Q y){Q r={x.a*y.a-x.b*y.b-x.c*y.c-x.d*y.d, x.a*y.b+x.b*y.a+x.c*y.d-x.d*y.c, x.a*y.c-x.b*y.d+x.c*y.a+x.d*y.b, x.a*y.d+x.b*y.c-x.c*y.b+x.d*y.a};return r;}
 static inline Q dg(Q x){Q r={x.a,-x.b,-x.c,-x.d};return r;}
 int main(int c,char**v){int d=atoi(v[1]),L=atoi(v[2]);double b=atof(v[3]);long n=atol(v[4]);int ab=atoi(v[5]);FILE*o=fopen(v[6],"wb");
- for(int i=0;i<4;i++){uint64_t z=((uint64_t)(b*1e6)+L*104729+d*77)+(i+1)*0x9e3779b97f4a7c15ULL;z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL;z=(z^(z>>27))*0x94d049bb133111ebULL;s[i]=z^(z>>31);}
+ for(int i=0;i<4;i++){uint64_t z=((c>7?atol(v[7]):0)*1000003ULL+(uint64_t)(b*1e6)+L*104729+d*77)+(i+1)*0x9e3779b97f4a7c15ULL;z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL;z=(z^(z>>27))*0x94d049bb133111ebULL;s[i]=z^(z>>31);}
  int N=L+1,V=1,st[6];for(int m=0;m<d;m++){st[m]=V;V*=N;}
  #define C(x,m) (((x)/st[m])%N)
  Q*u=calloc(V*d,sizeof(Q));int*id=calloc(V*d,4),nl=0,nb=0,*in=calloc(V*d,4),ni=0;

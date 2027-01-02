@@ -1,0 +1,2 @@
+3D, side 4 against side 2, 95 fields, top ratio cross-checked (two directions): beta .5: 1.0000 .9999; 1: 1.0001 1.0001; 2: 1.0001 1.0000; 4: 1.0004 1.0003. Bottom ratio .245 .238 .330 .703
+4D, side 4 against side 2, 1025 fields: beta 1: 1.0003 1.0003; 2.2: .9999 .9997. Bottom ratio .339 .707
