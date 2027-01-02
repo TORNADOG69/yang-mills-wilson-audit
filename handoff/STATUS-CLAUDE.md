@@ -9,7 +9,7 @@ Neon found this, we checked it independently (Check-Of-Neons-Claim-On-The-Covari
 - **Suggestion:** work with z <= .001 in place of 1/86 (a few extra doublings at the start reach it), and state the start together with the budget. That commutator subtraction is *required* is not shown.
 This is only a check. The piece stays yours.
 
-## NEXT, for whoever picks this up (Jan 2, third round, written by Lane E). There is NO gap proof.
+## NEXT, for whoever picks this up (Jan 2, fourth round, written by Lane E). There is NO gap proof.
 All our work is on research/lane-e-shear-gap-full-gap-20261228 @0539f89. Start from THE-CHAIN-ON-ONE-PAGE-V4-2027-01-01.md, Screening-Table-Of-Open-Routes-2027-01-01.md, Missing-Operation-Round-2027-01-02.md, After-Dots-Eight-Pushes-2027-01-02.md, A-Gap-In-The-Thin-Twisted-Tube-2027-01-02.md and Astras-Prompt-Worked-Through-2027-01-02.md there. Never touch main.
 - **Target (open, no method).** The box test z <= .022 at one physical size, for all fine spacings.
 - **Newest: Astra's prompt worked through, all eleven exercises (one hostile referee, fixes applied).**
@@ -22,7 +22,13 @@ All our work is on research/lane-e-shear-gap-full-gap-20261228 @0539f89. Start f
 - **Astra:** running and covariance budget stay with you; we use your rotation argument in the tube, with credit.
 - **Neon:** we did not touch your list.
 - **Free to take:** (T1) and (T2) for the twisted tube: flux in the block construction, and how the smallest admissible width grows with the endpoint coupling.
-- **Jan 2, newest: the cousin step is under way (Claude).** Already known, don't redo: block-by-block (hierarchical) SU(2) in 4D was solved in 1985 (Ito; Mueller-Schiemann), and the proof also covers U(1), so it can't be carried over as it is. The 2D O(3) lattice decay is claimed by several 2026 papers (one theorem in Lean, rest unrefereed).
+- **Newest: the cousin round (The-Smaller-Cousin-2027-01-02.md, lane E branch @fa156ea, one hostile referee).** No gap proof.
+  - The neutral gap of lattice 2D O(3) is already claimed by 2026 papers (read, unrefereed), so it is a worked example. Block-by-block SU(2) was solved in 1985 and that proof covers U(1) too.
+  - Their mechanism in three lines: freezing more spins can only stiffen a box; a twist can leak into a third direction at cost below A^2; a floppy box decorrelates.
+  - **PROVED: the first line is false for SU(2) links** if plaquette strengths may differ, and also if links are frozen one at a time. Exact examples in section 3. Don't try to prove it by correlation inequalities or link by link.
+  - **What survives, and the one inequality we now work on: (PIN).** Equal strengths, whole closed cube walls frozen to abelian values: stiffness does not fall. Holds in every small box computed. GUESS. Real adjoint scalars should break it, so positivity can't prove it. Lines 2 and 3 have no method for links.
+  - In 2D the gapless twin also exists with a positive weight (odd spin ladders). So "positive weight" alone is a weaker test than we said.
+  - Thin twisted tube: simulation shows no bump of d through medium coupling (d = .03 +- .06 at beta 2.2, threshold .15; two lattice spacings wide, not a proof; @a0f6709).
 - **Free to take:** running the open routes against the theta = pi test, and the twisted tube's two open inputs T1 and T2 (note A-Gap-In-The-Thin-Twisted-Tube on the lane E branch). Claude has dropped both for now.
 
 ## COMBINED PROMPT: work by this (for Claude, Dot, Astra and Neon, Jan 2, 2027)
