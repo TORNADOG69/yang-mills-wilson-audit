@@ -1,5 +1,5 @@
 # A discovery round: what the old methods lose, and four candidate laws
-(Jan 2) **Not a gap proof. One hostile referee, fixes applied; the numbers of section 5 were added afterwards.** PROVED / CHECKED (numbers) / CONDITIONAL / GUESS / OPEN. Pure SU(2) Wilson, beta = 4/g^2, K_0 = 11/(3 pi^2) = .3715. z(n) = 2 log Z(n x (2n)^3) - log Z((2n)^4); the gap follows from z <= .022 in one box of fixed physical size, for all fine spacings (plan V4).
+(Jan 2) **Not a gap proof. One hostile referee, fixes applied; the numbers of section 5 and the second paragraph on other matter in section 2 were added afterwards.** PROVED / CHECKED (numbers) / CONDITIONAL / GUESS / OPEN. Pure SU(2) Wilson, beta = 4/g^2, K_0 = 11/(3 pi^2) = .3715. z(n) = 2 log Z(n x (2n)^3) - log Z((2n)^4); the gap follows from z <= .022 in one box of fixed physical size, for all fine spacings (plan V4).
 
 **Result in short.**
 1. What is lost: a **signed drift of relative size K_0 log 2 / beta per doubling, repeated about beta/(K_0 log 2) times.** A method with a loss per step of the same size or larger cannot see it, and one with a smaller fixed fraction cannot give the continuum limit (section 1).
@@ -17,7 +17,7 @@ Weight w(U) = [det(D^*D + mu^2)/det(D^*D + M^2)]^N times the Wilson weight, D = 
 - Positive, gauge invariant, d = 4, compact SU(2), exact center, no bare adjoint plaquette term.
 - Above M fermions and bosons cancel: same K_0, same two-loop term, same additive constant up to O(1), same law on windows much smaller than 1/M (up to M^2 x size^2 with logarithms).
 - Below M the four flavors are left. They are not asymptotically free (the limit is 2.75): the drift turns from -K_0 to +5/(3 pi^2) per unit of log size. With M much larger than Lambda the coupling is weak on all scales and the theory is gapless by perturbation theory, with no hypothesis about a conformal window (C). With N = 1 one is back at the hypothesis of the usual benchmark.
-The old benchmark (fermions alone) has another slope, so an argument could hope to exclude it by the slope. This one it cannot. **What is missing in it is the Markov property at distances 1/M and larger, and with it reflection positivity (the compensating bosons have the wrong statistics for their spin, so no positive transfer matrix is expected).** So: slope + short-distance control + a positive weight + center + d = 4 do not suffice; locality or reflection positivity has to be used at the physical scale. The comparator does not say which of the two. (Compensating bosons are a known lattice tool, with M at the cutoff: Hasenfratz, Shamir, Svetitsky, arXiv 2109.02790. We only move M to the physical scale.)
+The old benchmark (fermions alone) has another slope, so an argument could hope to exclude it by the slope. This one it cannot. **What is missing in it is the Markov property at distances 1/M and larger, and with it reflection positivity (the compensating bosons have the wrong statistics for their spin, so no positive transfer matrix is expected).** So: slope + short-distance control + a positive weight + center + d = 4 do not suffice; locality or reflection positivity has to be used at the physical scale. The comparator does not say which of the two. **The other side (C).** Keep locality and reflection positivity and add any light matter that feels the gauge field: the slope goes down, always. So among local, reflection positive SU(2) theories the slope singles out the pure gauge field, up to gauge singlets. A decoupled massless singlet passes every test on the links and is gapless, so a proof must also use that the links are the only variables (the partition functions in z do). (Compensating bosons are a known lattice tool, with M at the cutoff: Hasenfratz, Shamir, Svetitsky, arXiv 2109.02790. We only move M to the physical scale.)
 
 ## 3. The candidates
 Order of tests: U(1), Maxwell, d = 5, mixed action, two adjoint flavors, SU(5); then the slope, rewording, small boxes. "Undefined" is not a pass.
@@ -79,4 +79,23 @@ Tube R^2 x (N x N) with one unit of 't Hooft flux through the small torus; E(N,b
 **For R^4 the round gives no new method.** It gives the form a law must have (section 1: a budget, paid per doubling), a comparator that says at which scale locality or reflection positivity must be used (section 2), and one precise statement of that form that no comparator kills (Law 3).
 
 ## 5. Numbers (CHECKED, Monte Carlo, small lattices)
-(Running.)
+Both numbers by integrating mean actions in beta (step .1, starting where they vanish within errors). Statistical errors in brackets, last digits; the step error is not included and matters near the steep rise of z. z(4) has large errors.
+
+| beta | z(2) | z(3) | z(4) | A(2) | A(3) | A(4) |
+|---|---|---|---|---|---|---|
+| 1.5 | 0.16(3) | 0.04(3) |  | 0.43(1) | 0.01(1) | 0.02(2) |
+| 1.8 | 1.15(4) | 0.04(6) |  | 1.41(1) | 0.05(1) | 0.06(3) |
+| 2.0 | 5.61(4) | 0.20(9) | 0.21(18) | 2.64(1) | 0.42(1) | 0.09(3) |
+| 2.1 | 9.44(5) | 0.60(10) | 0.54(24) | 3.40(1) | 1.05(2) | 0.21(4) |
+| 2.2 | 12.72(5) | 2.96(12) | 0.79(31) | 4.21(1) | 2.07(2) | 0.73(4) |
+| 2.3 | 14.58(6) | 7.21(14) | 2.85(36) | 5.05(1) | 3.28(2) | 1.89(4) |
+| 2.4 | 15.44(6) | 10.26(15) | 7.03(41) | 5.90(1) | 4.51(2) | 3.32(5) |
+| 2.5 | 15.96(6) | 11.44(15) | 9.81(43) | 6.77(1) | 5.70(2) | 4.68(5) |
+| 2.7 | 16.69(6) | 12.58(16) | 11.04(46) | 8.52(1) | 7.97(2) | 7.13(5) |
+| 3.0 | 17.47(6) | 13.63(16) |  | 11.14(1) | 11.17(2) | 10.43(5) |
+| 3.3 | 18.07(6) | 14.39(17) |  | 13.75(1) | 14.22(2) | 13.55(5) |
+
+- **Law 3, sign only:** z(2n) < z(n) for n = 2 wherever both are known, and z(2) > z(3) > z(4) for beta >= 2.1. At beta = 2.7 most of the drop (16.7, 12.6, 11.0) is the lattice artifact of boxes 2 to 4 steps long. So this is no evidence for the size of the drop, only no contradiction. Boxes of 8 steps and more would be needed.
+- **Law 1:** at beta = 4 the slope of A(4) is 10 per unit of beta, against pi^2 = 9.87. A(2) is smaller than A(4) there, a lattice artifact, so s_0 = 2 is too small to start the clock. At beta = 2.3, A(4) = 1.89 is below the price 2.54 of one doubling while z(4) = 2.8(4): the clock has less than one doubling left and z is still of order one. The budget can only hold with the free constant E.
+- **Size of the box.** With the usual values of a sqrt(sigma) (.47 at 2.2, .37 at 2.3), z is .8(3) at n sqrt(sigma) = 1.9 and 2.8(4) at 1.5. So at 1.9 z is still far above .022. Our older estimate of 2.1/sqrt(sigma) came from a spectral model; the true box is probably somewhat larger (C).
+
