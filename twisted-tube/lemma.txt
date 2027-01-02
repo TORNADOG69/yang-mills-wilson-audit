@@ -1,0 +1,18 @@
+0 d 0.15 nu 0.19063 gap*s >= 1.65742
+1 d 0.072679 nu 0.080393 gap*s >= 1.26041
+2 d 0.012926 nu 0.01314 gap*s >= 1.08302
+3 d 0.00034534 nu 0.00034549 gap*s >= 0.996318
+4 d 2.3873e-7 nu 2.3873e-7 gap*s >= 0.952996
+5 d 1.1398e-13 nu 1.1398e-13 gap*s >= 0.931336
+6 d 2.5984e-26 nu 2.5984e-26 gap*s >= 0.920505
+inf over k<10: 0.911029  limit log(1/(2 nu))/2^k: 0.909675
+W 2 s 5 d_free 0.0726 s/W 2.5 d at s=2W 0.27795
+W 3 s 6 d_free 0.1389 s/W 2.0 d at s=2W 0.13886
+W 4 s 8 d_free 0.1026 s/W 2.0 d at s=2W 0.10262
+W 5 s 10 d_free 0.0891 s/W 2.0 d at s=2W 0.08907
+W 6 s 11 d_free 0.1357 s/W 1.833 d at s=2W 0.08242
+W 8 s 15 d_free 0.1109 s/W 1.875 d at s=2W 0.0762
+W 12 s 22 d_free 0.1191 s/W 1.833 d at s=2W 0.07199
+W 16 s 29 d_free 0.1244 s/W 1.812 d at s=2W 0.07055
+W 24 s 42 d_free 0.1483 s/W 1.75 d at s=2W 0.06954
+W 32 s 56 d_free 0.1476 s/W 1.75 d at s=2W 0.06919
